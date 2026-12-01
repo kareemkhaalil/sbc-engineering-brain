@@ -1,158 +1,162 @@
-# 🧠 SBC Engineering Brain (v1.0 Milestone)
-**Autonomous Saudi Building Code Structural Steel Engineering, FEA Optimization & Multi-CAD Pipeline**
+# 🧠 SBC Engineering Brain (v4.0)
 
-[![SBC Compliance](https://img.shields.io/badge/Code-SBC%20301%20%7C%20302%20%7C%20303%20%7C%20304%20%7C%20306-006C35.svg)](02_Extracted_Knowledge/)
-[![Quality Gatekeeper](https://img.shields.io/badge/QA%20Gatekeeper-5%2F5%20PASS-brightgreen.svg)](engine/09_qa_gatekeeper.py)
-[![Dual FEA Solver](https://img.shields.io/badge/Dual%20Solver-Pynite%20%2B%20OpenSeesPy%20(%3C0.5%25%20diff)-blue.svg)](engine/08_compare_opensees.py)
-[![Pipeline Speed](https://img.shields.io/badge/Production%20Runtime-%3C%2060s%20End--to--End-orange.svg)](engine/run_project.py)
+**Multi-Code Deterministic Structural Engineering, Dual-Solver FEA Verification, OpenBIM & MCP Pipeline**
+
+[![Code Standards](https://img.shields.io/badge/Codes-SBC%202024%20%7C%20ECP%20201%2F205-006C35.svg)](02_Extracted_Knowledge/)
+[![QA Gatekeeper](https://img.shields.io/badge/QA%20Gatekeeper-30%2F30%20PASS%20(5%20Projects)-brightgreen.svg)](engine/09_qa_gatekeeper.py)
+[![Dual FEA Solver](https://img.shields.io/badge/Dual%20Solver-PyniteFEA%20%2B%20OpenSeesPy-blue.svg)](engine/08_compare_opensees.py)
+[![MCP Server](https://img.shields.io/badge/MCP%20Server-13%20Tools%20(JSON--RPC%202.0)-purple.svg)](engine/mcp_structural_server.py)
+[![SBC-Bench v0.2](https://img.shields.io/badge/SBC--Bench%20v0.2-89.8%25%20M1%20%7C%200%20M4-success.svg)](benchmark/README.md)
+[![CI](https://github.com/kareemkhaalil/sbc-engineering-brain/actions/workflows/ci.yml/badge.svg)](.github/workflows/ci.yml)
 
 ---
 
 ## 📌 Overview
 
-**SBC Engineering Brain** is a production-grade, autonomous structural engineering and digital delivery system tailored specifically for the Kingdom of Saudi Arabia. It bridges the gap between raw architectural CAD drawings and final council-ready deliverables by automating:
+**SBC Engineering Brain** is a deterministic structural engineering, dual-solver verification, and OpenBIM delivery pipeline built for **Saudi Building Code (`SBC 2024`: 301 / 303 / 304 / 306)** and **Egyptian Code (`ECP 201 / 205`)**. Given a project brief or architectural CAD DXF, it executes an end-to-end engineering workflow with zero silent unsafe errors:
 
-1. **Arbitrary Geometry Parsing:** Ingests any arbitrary 2D/3D architectural CAD DXF (`ARCH_COLS`, `ARCH_BEAMS`, `ARCH_PURLINS`, `ARCH_SLAB`) into an interconnected structural topology graph (`geometry_graph.json`).
-2. **Autonomous 3D FEA & Section Optimization:** Runs multi-iteration 3D frame analysis under full SBC load combinations (LRFD strength + Service drift/deflection limits) with automatic section pruning across standard European/AISC profiles.
-3. **Substructure & Connection Design:** Computes reinforced concrete isolated footings, tie-beams, anchor bolts with concrete cone breakout checks (ACI 318-19 / SBC 304), and bolted steel moment/shear connections.
-4. **CSI & Specialized Software Interoperability:** Generates native export models for **CSI SAP2000 (`.s2k`)**, **CSI SAFE (`.f2k`)**, and **IDEA StatiCa (`.json`)**.
-5. **Full AutoCAD Drawing Production:** Automatically crafts 5 formal engineering drawing sheets in DXF format with localized Arabic/English title blocks, dimension callouts, and high-resolution PNG previews.
-6. **Dual-Solver Cross-Verification:** Mathematically verifies internal forces, reactions, and deflections against independent solver **OpenSeesPy** with strict $\le 5.0\%$ error threshold.
-7. **Saudi BOQ & Cost Estimation:** Generates detailed Bill of Quantities in Saudi Riyals (SAR) reflecting local regional market rates.
-8. **Executive Deliverable Dashboard:** Synthesizes a standalone, interactive, and printable executive HTML dashboard.
+1. **Multi-Code Structural Engine (`SBC 2024` + `ECP 201/205`):** Parses regular grids or arbitrary DXF topologies (`geometry_graph.json`) and designs both **structural steel frames/hangars** (`PRJ-001..003`, `PRJ-005`) and **multi-story reinforced concrete buildings** (`PRJ-004`).
+2. **Dual-Solver Cross-Verification:** Analyzes and optimizes 3D models in **PyniteFEA** and cross-verifies reactions, member forces, and lateral drift against **OpenSeesPy** (`<= 5.0%` tolerance).
+3. **NSGA-II Pareto Value Engineering:** Generates strictly distinct, non-dominated trade-off alternatives (**Option A: Economy**, **Option B: Balanced**, **Option C: High-Stiffness**) reconciled 1-to-1 with regional KSA tender BOQ pricing (`SAR` + `15% VAT`).
+4. **OpenBIM & Engineering Software Interoperability:** Exports **OpenBIM IFC4** (`.ifc`), **CSI SAP2000** (`.s2k`), **CSI SAFE** (`.f2k`), **IDEA StatiCa** (`.json`), **5 AutoCAD DXF sheets** + 300 DPI previews, Word calculation notes (`.docx`), and self-contained HTML review briefs.
+5. **6-Gate QA Gatekeeper (`30/30 PASS`):** Audits static equilibrium, pedestal clearance (`LL-006`), SAFE completeness, cross-file consistency, dual-solver agreement, and footing proportions across all 5 benchmark projects (`PRJ-001`..`PRJ-005`).
+6. **13-Tool MCP Server & SBC-Bench v0.2:** Exposes deterministic structural tools over stdio JSON-RPC 2.0 (`engine/mcp_structural_server.py`) and is evaluated on the 50-case **SBC-Bench v0.2** suite (`89.8% M1`, `0 M4` silent unsafe errors).
 
 ---
 
-## 🚀 1-Click Master Orchestrator
+## 🚀 Quickstart
 
-Execute the complete end-to-end production pipeline for any project using a single command:
+### 1. Install Dependencies
 
 ```bash
-# Run on Windows PowerShell / Terminal:
-.\engine\.venv\Scripts\python.exe engine\run_project.py --project <folder_name>
+# Editable install with CLI entrypoints & dev tools (recommended):
+pip install -e ".[dev]"
 
-# Example 1: Regular Grid Rectangular Project (Jeddah Marina)
-.\engine\.venv\Scripts\python.exe engine\run_project.py --project PRJ-001_Jeddah_Marina_Room_6x8
-
-# Example 2: Arbitrary Geometry L-Shaped Workshop (Qassim Buraidah)
-.\engine\.venv\Scripts\python.exe engine\run_project.py --project PRJ-002_Qassim_LShape_Workshop
+# Or install directly from requirements:
+pip install -r engine/requirements.txt
 ```
 
-The orchestrator dynamically inspects the project directory:
-- If `input_architectural_plan.dxf` exists $\rightarrow$ executes generic arbitrary geometry modules (`00`, `03b`, `06b`, `07b`, `08b`).
-- If a regular parameterized grid is configured $\rightarrow$ executes high-speed rectangular modules (`03`, `06`, `07`, `08`).
-- Strict Error Handling: If any single module fails, the pipeline aborts immediately (`Exit Code 1`).
+### 2. Run End-to-End Pipeline
+
+```bash
+# Using CLI entrypoint (after pip install -e .):
+sbc-run --project PRJ-005_Dammam_Logistics_Hangar_24x42
+
+# Or directly via Python:
+python engine/run_project.py --project PRJ-005_Dammam_Logistics_Hangar_24x42
+python engine/run_project.py --project PRJ-004_Jeddah_3Story_RC_Admin
+```
+
+### 3. Run Tests, CI Suite, MCP Server & Benchmark Scoring
+
+```bash
+# Run unified pytest suite (golden hand-calc checks + regression integrity):
+pytest -v
+
+# Run 5-project CI verification suite (30/30 QA Gates, 5/5 IFC4, Multi-Code, MCP):
+sbc-ci-bench
+# or: python engine/run_ci_benchmark_suite.py
+
+# Start 13-tool MCP Server (JSON-RPC 2.0 over stdio):
+sbc-mcp
+# or: python engine/mcp_structural_server.py
+
+# Score SBC-Bench v0.2 predictions:
+python benchmark/scoring/score.py \
+  --cases benchmark/cases \
+  --reference benchmark/reference \
+  --pred results/B3/all_predictions.json \
+  --out results/b3_check_scores.json
+```
 
 ---
 
-## 🛡️ The 5 Quality Assurance Gates (`09_qa_gatekeeper.py`)
+## 🛡️ The 6 Quality Assurance Gates (`engine/09_qa_gatekeeper.py`)
 
-Every project must achieve a **100% PASS (5/5)** score across all automated quality gates before any deliverable is approved:
+Every project (`PRJ-001` through `PRJ-005`) must pass **6/6 gates** (`30/30` total across the benchmark portfolio):
 
 | Gate | Name | Engineering Rule & Compliance Criterion | Pass Condition |
 | :---: | :--- | :--- | :---: |
-| **Gate 1** | **Static Equilibrium Gate** | Total applied factored gravity loads must equal sum of base reactions ($\sum F_z = 0$). | Error $\le 0.50\%$ |
-| **Gate 2** | **Pedestal Clearance Gate (LL-006)** | Concrete pedestal dimension must exceed steel base plate by $\ge 100\text{ mm}$ ($50\text{ mm}$ edge distance all around). | $C_p - B_p \ge 100\text{ mm}$ |
-| **Gate 3** | **SAFE Completeness & Uplift Gate** | All column bases exported to CSI SAFE; anchor uplift governed by concrete breakout ($\phi T_n = 137.5\text{ kN}$). | All bases loaded & $D/C \le 1.0$ |
-| **Gate 4** | **Cross-File Consistency Gate** | Sections, connection forces, and regional materials match across FEA, CAD, Notes, and BOQ without geographic contamination. | Zero mismatch |
-| **Gate 5** | **Dual-Solver Verification Gate** | PyniteFEA results verified against OpenSeesPy for axial, shear, moments, and deflections. | Difference $\le 5.0\%$ |
+| **GATE-01** | **Static Equilibrium Gate** | Total applied factored gravity loads equal base reactions ($\sum F_z = 0$). | Error $\le 0.50\%$ |
+| **GATE-02** | **Pedestal / RC Detailing Gate** | Steel: pedestal $\ge B_p + 100\text{ mm}$ (`LL-006`). RC: column P-M-M & detailing (`LL-008`). | $D/C \le 1.0$ |
+| **GATE-03** | **SAFE Completeness & Material Gate** | All column bases exported to CSI SAFE `.f2k` with unfactored loads & marine/soil material checks. | 100% bases & $D/C \le 1.0$ |
+| **GATE-04** | **Cross-File Consistency & Leakage Gate** | Sections, quantities, and regional materials match across FEA, CAD, Notes, and BOQ with zero cross-project leakage. | Zero mismatch |
+| **GATE-05** | **Dual-Solver Cross-Verification Gate** | PyniteFEA forces, reactions, and deflections verified against OpenSeesPy. | Diff $\le 5.0\%$ |
+| **GATE-06** | **Footing Proportions & Coverage Sanity Gate** | Spread footing geometry, bearing pressure, and punching shear sanity checks. | Compliant |
 
 ---
 
-## ⏱️ Production Performance & Runtimes
+## 📊 SBC-Bench v0.2 Benchmark Results
 
-Measured production runtimes on standard workstation hardware (Intel Core i7, 16 GB RAM):
+**Distinction between `benchmark/` and `ple_bench/`:**
+- **`benchmark/` (`SBC-Bench v0.2`):** Internal 50-case structural engineering benchmark (`L1` single calculations, `L2` full members, `L3` full buildings & edge cases) scored by `benchmark/scoring/score.py` on accuracy (`M1`) and silent unsafe errors (`M4`).
+- **`ple_bench/`:** Isolated setup and WSL2/Docker harness for Google's external **Physical Engineering's Last Exam (`PLE`)** benchmark (`google/physical-engineerings-last-exam`).
 
-| Pipeline Stage | PRJ-001 (Jeddah 48 m²) | PRJ-002 (Qassim 132 m²) | Artifact Produced |
-| :--- | :---: | :---: | :--- |
-| **01. Architectural DXF Parser** | *(Skipped - Regular)* | 1.03 s | `geometry_graph.json` |
-| **02. 3D FEA Structural Optimizer** | 44.25 s | 35.78 s | `structural_results.json` |
-| **03. Foundation & Connections Engine** | 0.18 s | 0.14 s | `foundation_and_connections.json`, `ideastatica_connections_input.json` |
-| **04. CSI SAP2000 Model Exporter** | 0.14 s | 0.12 s | `sap2000_model.s2k`, `safe_foundation_model.f2k` |
-| **05. AutoCAD CAD Drawings & Previews** | 7.50 s | 7.77 s | 5x `.dxf` CAD drawings + 5x high-res `.png` previews |
-| **06. Formal Calculation Note & Audit** | 0.51 s | 0.55 s | `Calculation_Note.docx`, `03_How_It_Was_Built_And_Audit_Trail.md` |
-| **07. Dual-Solver OpenSeesPy Audit** | 0.37 s | 0.40 s | `opensees_comparison.json` |
-| **08. BOQ & Cost Estimator (SAR)** | 0.14 s | 0.13 s | `boq_and_cost_estimation.json`, `BOQ_Summary.md` |
-| **09. QA Gatekeeper Verification** | 0.15 s | 0.17 s | `qa_gatekeeper_report.json` (5/5 PASS) |
-| **10. Executive Deliverable Dashboard** | 0.01 s | 0.00 s | `Executive_Dashboard.html` |
-| **🏁 Total End-to-End Runtime** | **53.24 s** | **46.09 s** | **Complete Council-Ready Package** |
+| Baseline | Configuration | Scored | M1 Case-Level | Field-Level Acc | L1 | L2 | L3 | M4 Silent Errors | M5 Determinism |
+|---|---|---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| **B0** | Direct LLM (`qwen2.5:7b`, `T=0.0`) | 49 | **0.0%** | 19.0% | 0.0% | 0.0% | 0.0% | **1** | 70% |
+| **B1** | LLM + BM25 RAG (`top_k=3`) | 49 | **0.0%** | 19.0% | 0.0% | 0.0% | 0.0% | **1** | 60% |
+| **B2** | *(Planned Ablation)* LLM + Python/FEA Tools without QA Gatekeeper | — | — | — | — | — | — | — | — |
+| **B3** | **Full Deterministic Engine + PyniteFEA + 6 QA Gates** | 49 | **89.8%** | **97.9%** | 88.5% | 93.8% | 85.7% | **0** | **100%** |
+
+> See [results/paper_comparison_summary.md](results/paper_comparison_summary.md) and [benchmark/README.md](benchmark/README.md) for split-level (`dev` / `test`) details and open licensed-engineer verification roadmap.
 
 ---
 
-## 📈 Computational Scalability Benchmark (`11_scalability_benchmark.py`)
+## 🖼️ Deliverables & Benchmark Showcase
 
-Verified scalability profile with zero equilibrium error across progressive building footprints:
-
-| Tier | Building Classification | Footprint | Total Members | FEA Solve Time | Optimizer Time | Memory (RAM) | Equilibrium Error | Status |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **TIER-01** | Small Room / Pavilion | 100 m² | 29 | 0.027 s | 0.085 s | 91.5 MB | 0.000% | **PASS** |
-| **TIER-02** | Single-Bay / L-Shape Workshop | 500 m² | 75 | 0.078 s | 0.229 s | 93.5 MB | 0.000% | **PASS** |
-| **TIER-03** | Multi-Bay Industrial Warehouse | 1,500 m² | 150 | 0.141 s | 0.443 s | 96.5 MB | 0.000% | **PASS** |
-| **TIER-04** | Complex Multi-Zone Steel Building | 3,000 m² | 300 | 0.311 s | 0.949 s | 101.8 MB | 0.000% | **PASS** |
+| 3D RC Structural Model (`PRJ-004`) | Riyadh Gable Pareto Front (`PRJ-003`) | SBC-Bench Accuracy (`B0` vs `B1` vs `B3`) |
+| :---: | :---: | :---: |
+| ![3D RC Structural Model](04_Projects/Deliverables_Showcase/01_3D_RC_Structural_Model.png) | ![Riyadh Pareto Front](04_Projects/Deliverables_Showcase/09_PRJ003_Riyadh_Pareto_Front.png) | ![Accuracy by Level](results/figures/fig1_accuracy_by_level.png) |
 
 ---
 
-## 📚 Institutional Knowledge & Lessons Learned
+## 📚 Institutional Knowledge & Lessons Learned (`03_Lessons_Learned/`)
 
-The system embeds past engineering failures and code lessons into active algorithmic constraints:
-
-- [LL-001: Coastal Marine Corrosion (Jeddah)](03_Lessons_Learned/LL-001_Coastal_Corrosion_Jeddah.md) $\rightarrow$ Mandatory C5-M epoxy coating + SRC cement + 75mm clear cover within 5 km of sea.
-- [LL-002: Concrete Over Steel Sheet Deflection](03_Lessons_Learned/LL-002_Concrete_Over_Steel_Sheet_Deflection.md) $\rightarrow$ Wet concrete ponding limit $\delta \le L/360$.
-- [LL-003: Marina High Water Table Foundations](03_Lessons_Learned/LL-003_Marina_High_Water_Table_Foundations.md) $\rightarrow$ Buoyant uplift verification + continuous tie-beam grid.
-- [LL-004: High Wind Uplift on Lightweight Roofs](03_Lessons_Learned/LL-004_High_Wind_Uplift_Lightweight_Roofs.md) $\rightarrow$ Strict $0.9D + 1.6W$ load combination check on purlins and anchors.
-- [LL-005: Drift-Governed Frames Use X-Bracing](03_Lessons_Learned/LL-005_Drift_Governed_Frames_Use_XBracing.md) $\rightarrow$ Suggests perimeter vertical X-bracing when drift governs to reduce steel weight by 40–50%.
-- [LL-006: Pedestal & Base Plate Clearance](03_Lessons_Learned/LL-006_Pedestal_BasePlate_Clearance.md) $\rightarrow$ Pedestals must be $\ge B_p + 100\text{ mm}$ to prevent concrete edge blowout.
+- [LL-001: Coastal Marine Corrosion](03_Lessons_Learned/LL-001_Coastal_Corrosion_Jeddah.md) — Mandatory ISO 12944 C5-M coating + SRC Type V cement + raised pedestals in coastal zones.
+- [LL-002: Concrete Over Steel Sheet Deflection](03_Lessons_Learned/LL-002_Concrete_Over_Steel_Sheet_Deflection.md) — Wet concrete ponding limit $\delta \le L/360$.
+- [LL-003: Marina High Water Table Foundations](03_Lessons_Learned/LL-003_Marina_High_Water_Table_Foundations.md) — Buoyant uplift verification + continuous tie-beam grid.
+- [LL-004: High Wind Uplift on Lightweight Roofs](03_Lessons_Learned/LL-004_High_Wind_Uplift_Lightweight_Roofs.md) — Strict $0.9D + 1.6W$ uplift check on purlins and anchors.
+- [LL-005: Drift-Governed Frames Use X-Bracing](03_Lessons_Learned/LL-005_Drift_Governed_Frames_Use_XBracing.md) — Perimeter vertical X-bracing to control wind drift efficiently.
+- [LL-006: Pedestal & Base Plate Clearance](03_Lessons_Learned/LL-006_Pedestal_BasePlate_Clearance.md) — Pedestals must satisfy $C_p \ge B_p + 100\text{ mm}$ to prevent edge blowout.
+- [LL-007: Portal Frame Base Fixity & Footing Proportions](03_Lessons_Learned/LL-007_Portal_Frame_Base_Fixity_And_Footing_Proportions.md) — Base fixity modeling and spread footing aspect-ratio / cantilever sanity bounds.
+- [LL-008: RC Minimum Tie Size & Confinement](03_Lessons_Learned/LL-008_RC_Minimum_Tie_Size_And_Confinement.md) — SBC 304 / ACI 318-19 minimum transverse tie bar size and spacing for RC columns.
 
 ---
 
 ## 📁 Repository Structure
 
-```
+```text
 SBC_Engineering_Brain/
-├── 00_Inbox_Dropzone/          # Drop zone for architectural inputs and references
-├── 01_Raw_References/          # Official SBC building codes, soil reports, and catalogs
-├── 02_Extracted_Knowledge/      # Structured engineering knowledge base
-├── 03_Lessons_Learned/         # Institutional engineering memory bank (LL-001 .. LL-006)
-├── 04_Projects/                # Project directories
-│   ├── PRJ-001_Jeddah_Marina_Room_6x8/
-│   │   ├── outputs/            # DXF, PNG, docx, s2k, f2k, json, Executive_Dashboard.html
-│   │   └── design_parameters.json
-│   └── PRJ-002_Qassim_LShape_Workshop/
-│       ├── input_architectural_plan.dxf
-│       ├── geometry_graph.json
-│       └── outputs/            # Full production deliverables + Executive_Dashboard.html
-├── config/                     # Regional market rates and unit costs (SAR)
-├── engine/                     # Production engines (00 through 11)
-│   ├── run_project.py          # 1-Click Master Orchestrator
-│   ├── 00_dxf_geometry_parser.py
-│   ├── 03_steel_fea_optimizer.py
-│   ├── 03b_general_fea_optimizer.py
-│   ├── 04_foundation_and_connections.py
-│   ├── 05_export_sap_s2k.py
-│   ├── 06_generate_cad_dxf.py
-│   ├── 06b_arbitrary_cad_dxf.py
-│   ├── 07_generate_calc_note_and_audit.py
-│   ├── 07b_arbitrary_calc_note_and_audit.py
-│   ├── 08_compare_opensees.py
-│   ├── 08b_arbitrary_opensees_compare.py
-│   ├── 09_qa_gatekeeper.py
-│   ├── 10_boq_and_cost_estimator.py
-│   └── 11_scalability_benchmark.py
-└── README.md                   # System documentation and execution guide
+├── .github/workflows/ci.yml      # GitHub Actions CI (pytest + SBC-Bench B3 scoring)
+├── pyproject.toml                # PEP 621 packaging, pytest config & CLI entrypoints
+├── config/                       # Regional KSA unit rates (ksa_unit_rates_sar.json)
+├── 02_Extracted_Knowledge/       # Structured engineering knowledge base & steel catalog
+├── 03_Lessons_Learned/           # Institutional engineering memory bank (LL-001..LL-008)
+├── 04_Projects/                  # 5 verified projects (PRJ-001..PRJ-005) + Deliverables_Showcase/
+├── benchmark/                    # SBC-Bench v0.2 (50 cases, reference/, scoring/score.py)
+├── ple_bench/                    # External Google PLE WSL2/Docker evaluation harness
+├── experiments/                  # Benchmark runners & paper asset generator
+├── results/                      # B0/B1/B3 predictions, paper tables & figures
+├── tests/                        # Unified pytest suite (golden checks & regression integrity)
+└── engine/                       # Production modules (00..16), core/, MCP server & CI suite
+    ├── core/                     # Shared paths, material loaders & BOQ markup utilities
+    ├── run_project.py            # 1-Click Master Orchestrator (sbc-run)
+    ├── mcp_structural_server.py  # 13-tool MCP Server over stdio JSON-RPC 2.0 (sbc-mcp)
+    ├── run_ci_benchmark_suite.py # 4-stage, 5-project CI verification suite (sbc-ci-bench)
+    ├── 09_qa_gatekeeper.py       # 6-Gate automated QA verifier
+    ├── 10_boq_and_cost_estimator.py  # Steel & RC BOQ generator (boq_and_cost_estimate.json)
+    ├── 14_pareto_optimizer.py    # NSGA-II multi-objective Pareto optimizer
+    ├── 15_generate_engineer_package.py  # RC executive HTML/DOCX review pack
+    └── 16_generate_hangar_review_pack.py # Steel hangar self-contained review brief
 ```
-
----
-
-## 🧪 Benchmark & Baselines
-
-Evaluation baselines in `benchmark/` and `results/` follow the progression: `B0` (Direct LLM) → `B1` (LLM + BM25 RAG `top_k=3`) → `B2` (Planned Ablation: LLM + Python/FEA Tools without QA Gatekeeper) → `B3` (Full Deterministic Engine + `PyniteFEA` + 6 QA Gates). See [benchmark/README.md](benchmark/README.md) for details.
 
 ---
 
 ## 📄 License
 
-- **Codebase (`engine/`, `experiments/`):** Licensed under the [MIT License](LICENSE).
-- **Benchmark Dataset (`benchmark/`):** Licensed under [CC-BY-4.0](benchmark/LICENSE-DATA).
+- **Codebase (`engine/`, `experiments/`, `tests/`, `benchmark/scripts/`, `benchmark/scoring/`):** Licensed under the [MIT License](LICENSE).
+- **Benchmark Dataset (`benchmark/cases/`, `benchmark/reference/`):** Licensed under [CC-BY-4.0](benchmark/LICENSE-DATA).
 
 ---
-*Developed with rigorous Saudi Building Code compliance by the Antigravity Structural AI Team.*
+*Maintained by Kareem Khalil — Licensed under MIT / CC-BY-4.0.*
