@@ -7,14 +7,30 @@ engine/.pdf_cache/
 __pycache__/
 *.pyc
 *.pyo
+.pytest_cache/
+.mypy_cache/
+*.egg-info/
 
-# Large installers, archives & copyrighted raw code PDFs
+# Secrets & local env (keep *.env.example)
+.env
+*.env
+!*.env.example
+!engine/.env.example
+!ple_bench/local.env.example
+
+# Binaries, installers, archives & unauthorized license files
+*.dll
 *.exe
 *.msi
+*.iso
 *.rar
+*.zip
+lservrc
+SAAAPPP*
+
+# Copyrighted raw building code PDFs
 01_Raw_References/SBC_Codes/*.pdf
 
-# Environment & OS
-*.env
+# OS
 .DS_Store
 Thumbs.db

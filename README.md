@@ -142,4 +142,11 @@ SBC_Engineering_Brain/
 ```
 
 ---
+
+## 📄 License
+
+- **Codebase (`engine/`, `experiments/`):** Licensed under the [MIT License](LICENSE).
+- **Benchmark Dataset (`benchmark/`):** Licensed under [CC-BY-4.0](benchmark/LICENSE-DATA).
+
+---
 *Developed with rigorous Saudi Building Code compliance by the Antigravity Structural AI Team.*
