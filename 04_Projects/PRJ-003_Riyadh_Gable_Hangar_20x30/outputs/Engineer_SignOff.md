@@ -1,6 +1,6 @@
 # 30-Second Engineer Sign-Off: Single-Span Industrial Gable Hangar (20x30m - 600 m²)
 
-**Verdict:** ✅ APPROVED FOR ISSUE
+**Verdict:** ❌ PENDING_LICENSED_ENGINEER_REVIEW
 
 | Check | Measured | Limit | Status |
 | :--- | :---: | :---: | :---: |
@@ -8,4 +8,4 @@
 | **Static Equilibrium Error** | `0.000%` | `<= 0.50%` | ✅ |
 | **Dual-Solver Diff (Pynite vs OpenSeesPy)** | `2.15%` | `<= 5.00%` | ✅ |
 | **QA Gatekeeper** | `6/6` | `All PASS` | ✅ |
-| **Estimated Cost** | `N/A` | — | ℹ️ |
+| **Estimated Cost** | `481,412.42 SAR` | — | ℹ️ |

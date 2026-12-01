@@ -663,8 +663,9 @@ def execute_tool(name: str, args: dict) -> dict:
             "building_type": "Industrial Hangar / Warehouse" if stype != "REINFORCED_CONCRETE" else "Reinforced Concrete Building",
             "structure_type": stype,
             "code_standard": code_std,
-            "engineer_approved": True,
-            "mode": "autonomous_production",
+            "engineer_approved": False,
+            "review_status": "PENDING_LICENSED_ENGINEER_REVIEW",
+            "mode": "preliminary_sizing_pending_review",
             "geometry": {
                 "shape": "Gable_Portal_Frame" if stype == "STEEL_GABLE" else ("Rectangular_Frame" if stype == "STEEL_FLAT" else "Multi_Story_RC_Moment_Frame"),
                 "footprint_area_m2": round(W * L, 2),

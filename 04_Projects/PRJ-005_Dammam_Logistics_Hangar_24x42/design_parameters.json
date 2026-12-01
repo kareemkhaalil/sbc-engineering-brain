@@ -5,8 +5,9 @@
   "building_type": "Industrial Hangar / Warehouse",
   "structure_type": "STEEL_GABLE",
   "code_standard": "SBC_2024",
-  "engineer_approved": true,
-  "mode": "autonomous_production",
+  "engineer_approved": false,
+  "review_status": "PENDING_LICENSED_ENGINEER_REVIEW",
+  "mode": "preliminary_sizing_pending_review",
   "geometry": {
     "shape": "Gable_Portal_Frame",
     "footprint_area_m2": 1008.0,

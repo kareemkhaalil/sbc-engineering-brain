@@ -88,11 +88,15 @@ def test_sbc304_rc_column_and_negative_overload():
 
 
 def test_signoff_verdict_logic():
-    """Verify Engineer Sign-Off approves valid benchmark projects."""
-    s = compute_signoff_summary("PRJ-001_Jeddah_Marina_Room_6x8")
-    assert s["approved"] is True and s["verdict"] == "APPROVED FOR ISSUE", s
-    assert s["max_dc"] <= 1.0 and s["equilibrium_error_pct"] <= 0.5, s
-    print(f"PASS [Test 4 - Sign-Off Gate]: PRJ-001 -> {s['verdict']} (Max D/C={s['max_dc']:.3f})")
+    """Verify Engineer Sign-Off handles both PENDING_REVIEW and APPROVED states."""
+    pending = compute_signoff_summary("PRJ-001_Jeddah_Marina_Room_6x8")
+    assert pending["technically_verified"] is True, pending
+    assert pending["approved"] is False and pending["verdict"] == "PENDING_LICENSED_ENGINEER_REVIEW", pending
+    assert pending["max_dc"] <= 1.0 and pending["equilibrium_error_pct"] <= 0.5, pending
+
+    approved = compute_signoff_summary("PRJ-001_Jeddah_Marina_Room_6x8", engineer_approved_override=True)
+    assert approved["approved"] is True and approved["verdict"] == "APPROVED FOR ISSUE", approved
+    print(f"PASS [Test 4 - Sign-Off Gate]: PRJ-001 -> {pending['verdict']} / override -> {approved['verdict']} (Max D/C={pending['max_dc']:.3f})")
 
 
 if __name__ == "__main__":

@@ -19,13 +19,18 @@ def _load_json(path: Path) -> dict[str, Any]:
         return json.load(f)
 
 
-def compute_signoff_summary(project_folder: str) -> dict[str, Any]:
+def compute_signoff_summary(
+    project_folder: str,
+    engineer_approved_override: bool | None = None,
+) -> dict[str, Any]:
     """Builds a 1-page engineering sign-off summary from project outputs."""
-    out = PROJECTS_DIR / project_folder / "outputs"
+    prj_dir = PROJECTS_DIR / project_folder
+    out = prj_dir / "outputs"
+    dp = _load_json(prj_dir / "design_parameters.json")
     sr = _load_json(out / "structural_results.json")
     qa = _load_json(out / "qa_gatekeeper_report.json")
     ops = _load_json(out / "opensees_comparison.json")
-    boq = _load_json(out / "boq_and_cost_estimation.json")
+    boq = _load_json(out / "boq_and_cost_estimate.json") or _load_json(out / "boq_and_cost_estimation.json")
 
     perf = sr.get("performance_metrics", {})
     dc_items = {k: v for k, v in perf.items() if "dc_ratio" in k and isinstance(v, (int, float))}
@@ -48,14 +53,35 @@ def compute_signoff_summary(project_folder: str) -> dict[str, Any]:
     if ops_diff > 5.0:
         reasons.append(f"OpenSeesPy diff {ops_diff:.2f}% > 5.00%")
 
-    approved = len(reasons) == 0
-    total_sar = boq.get("summary", {}).get("total_estimated_cost_sar") or boq.get("total_cost_sar")
+    technically_verified = len(reasons) == 0
+    licensed_approved = (
+        bool(engineer_approved_override)
+        if engineer_approved_override is not None
+        else bool(dp.get("engineer_approved", False))
+    )
+    if not technically_verified:
+        verdict = "HOLD — REVISIONS REQUIRED"
+        approved = False
+    elif licensed_approved:
+        verdict = "APPROVED FOR ISSUE"
+        approved = True
+    else:
+        verdict = "PENDING_LICENSED_ENGINEER_REVIEW"
+        approved = False
+
+    total_sar = (
+        boq.get("financial_estimate_sar", {}).get("grand_tender_total_sar")
+        or boq.get("summary", {}).get("total_estimated_cost_sar")
+        or boq.get("total_cost_sar")
+    )
 
     return {
         "project_id": project_folder,
         "project_name": sr.get("project_name", project_folder),
-        "verdict": "APPROVED FOR ISSUE" if approved else "HOLD — REVISIONS REQUIRED",
+        "verdict": verdict,
         "approved": approved,
+        "technically_verified": technically_verified,
+        "engineer_approved": licensed_approved,
         "reasons": reasons,
         "max_dc": max_dc,
         "governing_dc_metric": gov_dc_key,

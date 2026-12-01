@@ -2,8 +2,9 @@
 type: extracted_parameters
 project_id: "PRJ-001"
 project_name: "غرفة منشأ معدني - مارينا اليخوت بجدة (6م × 8م × 5م)"
-engineer_approved: true
-mode: "autonomous_benchmark"
+engineer_approved: false
+review_status: "PENDING_LICENSED_ENGINEER_REVIEW"
+mode: "preliminary_sizing_pending_review"
 created_at: "2026-11-20"
 governing_code: "SBC 2024 (SBC 301, SBC 303, SBC 306)"
 tags: [project, jeddah, marina, parameters, verification, sbc-2024, autonomous-benchmark]
