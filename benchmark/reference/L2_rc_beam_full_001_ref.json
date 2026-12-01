@@ -1,0 +1,46 @@
+{
+  "case_id": "L2_rc_beam_full_001",
+  "provisional": true,
+  "computed_by": "scripts/build_bench.py -> refmath.py (deterministic, stdlib only)",
+  "method": "hand-calculable formula, no software",
+  "formula_source": "ACI 318-19 22.2 flexure + 22.5.5.1 Vc + 9.6.3.3 minimum stirrups",
+  "sbc_clause_to_verify": "SBC 304 (RC) - clauses TO_VERIFY; aligned with ACI 318-19 9.6 / 22.5",
+  "steps": {
+    "flexure": {
+      "As_req_mm2": 1369.0,
+      "As_min_mm2": 540.0,
+      "As_design_mm2": 1369.0,
+      "rho": 0.00845,
+      "a_mm": 75.2,
+      "c_mm": 89.9,
+      "eps_t": 0.015,
+      "tension_controlled": true,
+      "phi_Mn_kNm": 260.0,
+      "status": "PASS"
+    },
+    "shear": {
+      "Vc_kN": 150.8,
+      "Vs_req_kN": 89.2,
+      "Av_over_s_req": 0.3931,
+      "Av_over_s_min": 0.25,
+      "Av_over_s": 0.3931,
+      "governs": "strength"
+    },
+    "Av_mm2": 157.1,
+    "s_req_mm": 399.6,
+    "s_max_mm": 270.0,
+    "s_used_mm": 250.0
+  },
+  "expected_output": {
+    "As_req_mm2": 1369.0,
+    "rho": 0.00845,
+    "phi_Mn_kNm": 260.0,
+    "stirrup_spacing_mm": 250.0,
+    "status": "PASS"
+  },
+  "verify_against": "SBC adopted edition (2024) text + engineer review; clause numbers are placeholders",
+  "notes": [
+    "Reference computed with open formulas only, no commercial software.",
+    "PROVISIONAL: must be checked against the actual SBC text (clause numbers and any national amendments) by the engineer reviewer before it counts as ground truth."
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "case_id": "L2_steel_column_full_002",
+  "level": 2,
+  "category": "steel_column_full",
+  "description": "Select the lightest SHS column: factored axial 1500 kN, length 6.0 m, K=1.0, S355.",
+  "sbc_clauses": [
+    "SBC 306 (steel) - clause TO_VERIFY; aligned with AISC 360-16 E3"
+  ],
+  "input": {
+    "Pu_kN": 1500.0,
+    "L_m": 6.0,
+    "K": 1.0,
+    "steel_grade": "S355",
+    "Fy_MPa": 355,
+    "section_candidates": [
+      "SHS150x150x6",
+      "SHS160x160x8",
+      "SHS180x180x8",
+      "SHS200x200x8",
+      "SHS200x200x10",
+      "SHS220x220x10",
+      "SHS250x250x10",
+      "SHS250x250x12",
+      "SHS300x300x12"
+    ]
+  },
+  "expected_output": {
+    "selected_section": "SHS200x200x10",
+    "A_mm2": 7600,
+    "KL_over_r": 77.2,
+    "phi_Pn_kN": 1549.61,
+    "dc_ratio": 0.968,
+    "status": "PASS"
+  },
+  "reference_source": "AISC 360-16 E3, lightest section passing phi Pn >= Pu - scripts/refmath.py",
+  "tolerance_pct": 3.0,
+  "split": "test",
+  "reference_status": "PROVISIONAL - engineer verification required"
+}

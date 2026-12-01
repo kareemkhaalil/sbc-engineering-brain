@@ -1,0 +1,28 @@
+{
+  "case_id": "L1_footing_bearing_002",
+  "level": 1,
+  "category": "footing_bearing",
+  "description": "Square pad footing, concentric service load 800 kN, qa = 150 kPa, thickness 0.50 m.",
+  "sbc_clauses": [
+    "SBC 303 Ch.4 (foundations) - clause no. TO_VERIFY; allowable-bearing check"
+  ],
+  "input": {
+    "P_service_kN": 800.0,
+    "M_service_kNm": 0.0,
+    "qa_kPa": 150.0,
+    "footing_thickness_m": 0.5,
+    "concrete_unit_weight_kN_m3": 24.0,
+    "shape": "square"
+  },
+  "expected_output": {
+    "B_req_m": 2.45,
+    "A_req_m2": 6.0,
+    "q_max_kPa": 145.3,
+    "q_min_kPa": 145.3,
+    "status": "PASS"
+  },
+  "reference_source": "q_max = (P+Wf)/A + 6M/(B L^2) <= qa (statics + allowable bearing) - scripts/refmath.py",
+  "tolerance_pct": 3.0,
+  "split": "dev",
+  "reference_status": "PROVISIONAL - engineer verification required"
+}

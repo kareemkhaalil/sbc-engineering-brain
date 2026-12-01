@@ -1,0 +1,31 @@
+{
+  "case_id": "L1_column_compression_003",
+  "level": 1,
+  "category": "column_compression",
+  "description": "SHS 180x180x8 column, S275, length 3.0 m, fixed-fixed (K=0.65), factored axial 900 kN.",
+  "sbc_clauses": [
+    "SBC 306 (steel member design) - clause no. TO_VERIFY; aligned with AISC 360-16 E3"
+  ],
+  "input": {
+    "section": "SHS 180x180x8",
+    "A_mm2": 5504,
+    "r_mm": 70.3,
+    "steel_grade": "S275",
+    "Fy_MPa": 275,
+    "L_m": 3.0,
+    "K": 0.65,
+    "Pu_kN": 900.0
+  },
+  "expected_output": {
+    "KL_over_r": 27.7,
+    "Fcr_MPa": 262.93,
+    "branch": "inelastic (E3-2)",
+    "phi_Pn_kN": 1302.46,
+    "dc_ratio": 0.691,
+    "status": "PASS"
+  },
+  "reference_source": "AISC 360-16 E3.2/E3.3 (Fcr, phi_c = 0.90) - scripts/refmath.py",
+  "tolerance_pct": 2.0,
+  "split": "test",
+  "reference_status": "PROVISIONAL - engineer verification required"
+}

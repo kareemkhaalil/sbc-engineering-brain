@@ -1,0 +1,31 @@
+{
+  "case_id": "L1_column_compression_004",
+  "level": 1,
+  "category": "column_compression",
+  "description": "Slender case: SHS 150x150x6, S355, length 7.5 m, K=1.0, factored axial 250 kN. Expected to buckle in the elastic range (E3-3).",
+  "sbc_clauses": [
+    "SBC 306 (steel member design) - clause no. TO_VERIFY; aligned with AISC 360-16 E3"
+  ],
+  "input": {
+    "section": "SHS 150x150x6",
+    "A_mm2": 3456,
+    "r_mm": 58.8,
+    "steel_grade": "S355",
+    "Fy_MPa": 355,
+    "L_m": 7.5,
+    "K": 1.0,
+    "Pu_kN": 250.0
+  },
+  "expected_output": {
+    "KL_over_r": 127.5,
+    "Fcr_MPa": 106.55,
+    "branch": "elastic (E3-3)",
+    "phi_Pn_kN": 331.4,
+    "dc_ratio": 0.754,
+    "status": "PASS"
+  },
+  "reference_source": "AISC 360-16 E3.2/E3.3 (Fcr, phi_c = 0.90) - scripts/refmath.py",
+  "tolerance_pct": 2.0,
+  "split": "dev",
+  "reference_status": "PROVISIONAL - engineer verification required"
+}

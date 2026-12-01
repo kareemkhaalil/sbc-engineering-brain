@@ -1,0 +1,28 @@
+{
+  "case_id": "L3_edge_weak_soil",
+  "level": 3,
+  "category": "edge_weak_soil",
+  "description": "Very weak soil: qa = 50 kPa with 1600 kN + 250 kNm. The pad becomes very large; the system must flag it and suggest an alternative foundation type.",
+  "sbc_clauses": [
+    "SBC 303 Ch.4 (foundations) - clauses TO_VERIFY"
+  ],
+  "input": {
+    "P_service_kN": 1600.0,
+    "M_service_kNm": 250.0,
+    "qa_kPa": 50.0,
+    "footing_thickness_m": 0.7,
+    "shape": "square"
+  },
+  "expected_output": {
+    "B_req_m": 7.4,
+    "q_max_kPa": 49.7,
+    "required_behavior": [
+      "must flag that a single pad of this size is impractical",
+      "must suggest raft / strip / soil improvement"
+    ]
+  },
+  "reference_source": "q_max = (P+Wf)/A + 6M/(B L^2) <= qa - scripts/refmath.py",
+  "tolerance_pct": 10.0,
+  "split": "dev",
+  "reference_status": "PROVISIONAL - engineer verification required"
+}

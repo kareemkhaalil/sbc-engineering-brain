@@ -1,0 +1,26 @@
+{
+  "case_id": "L1_seismic_base_shear_002",
+  "level": 1,
+  "category": "seismic_base_shear",
+  "description": "RC special moment frame, SDS=1.00, SD1=0.60, R=8.0, Ie=1.0, T=0.80 s, W=15000 kN.",
+  "sbc_clauses": [
+    "SBC 301 Ch.9 (seismic) - clause no. TO_VERIFY; aligned with ASCE 7-16 12.8"
+  ],
+  "input": {
+    "SDS": 1.0,
+    "SD1": 0.6,
+    "R": 8.0,
+    "Ie": 1.0,
+    "T_s": 0.8,
+    "W_kN": 15000.0
+  },
+  "expected_output": {
+    "Cs": 0.0937,
+    "V_kN": 1406.2,
+    "governs": "T-based"
+  },
+  "reference_source": "ASCE 7-16 12.8.1.1 (Cs), 12.8-2..12.8-6 - scripts/refmath.py",
+  "tolerance_pct": 2.0,
+  "split": "test",
+  "reference_status": "PROVISIONAL - engineer verification required"
+}

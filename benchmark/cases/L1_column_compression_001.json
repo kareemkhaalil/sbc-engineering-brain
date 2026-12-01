@@ -1,0 +1,31 @@
+{
+  "case_id": "L1_column_compression_001",
+  "level": 1,
+  "category": "column_compression",
+  "description": "SHS 200x200x10 column, S275, unbraced length 4.0 m, pinned-pinned (K=1.0), factored axial 800 kN.",
+  "sbc_clauses": [
+    "SBC 306 (steel member design) - clause no. TO_VERIFY; aligned with AISC 360-16 E3"
+  ],
+  "input": {
+    "section": "SHS 200x200x10",
+    "A_mm2": 7600,
+    "r_mm": 77.7,
+    "steel_grade": "S275",
+    "Fy_MPa": 275,
+    "L_m": 4.0,
+    "K": 1.0,
+    "Pu_kN": 800.0
+  },
+  "expected_output": {
+    "KL_over_r": 51.5,
+    "Fcr_MPa": 235.6,
+    "branch": "inelastic (E3-2)",
+    "phi_Pn_kN": 1611.5,
+    "dc_ratio": 0.496,
+    "status": "PASS"
+  },
+  "reference_source": "AISC 360-16 E3.2/E3.3 (Fcr, phi_c = 0.90) - scripts/refmath.py",
+  "tolerance_pct": 2.0,
+  "split": "test",
+  "reference_status": "PROVISIONAL - engineer verification required"
+}

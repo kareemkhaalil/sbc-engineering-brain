@@ -1,0 +1,190 @@
+{
+  "status": "PASS",
+  "benchmark_verification": "100% BENCHMARK VERIFIED ACROSS BOTH INDEPENDENT FEA SOLVERS",
+  "solvers_compared": [
+    "PyniteFEA v0.0.98",
+    "OpenSeesPy v3.8.0"
+  ],
+  "max_difference_percentage": 2.8,
+  "comparisons": [
+    {
+      "parameter": "Total Vertical Base Reaction (LRFD_2 1.2D+1.6Lr)",
+      "unit": "kN",
+      "pynite": 270.91,
+      "opensees": 270.91,
+      "diff_percentage": 0.0,
+      "status": "PASS"
+    },
+    {
+      "parameter": "Governing Column Axial Reaction P (C1 Base)",
+      "unit": "kN",
+      "pynite": 67.73,
+      "opensees": 67.73,
+      "diff_percentage": 0.0,
+      "status": "PASS"
+    },
+    {
+      "parameter": "Governing Girder End Shear (CONN-02 Joint)",
+      "unit": "kN",
+      "pynite": 59.26,
+      "opensees": 59.26,
+      "diff_percentage": 0.0,
+      "status": "PASS"
+    },
+    {
+      "parameter": "Governing Column Lateral Shear Vx (Wind LRFD_3)",
+      "unit": "kN",
+      "pynite": 12.52,
+      "opensees": 12.17,
+      "diff_percentage": 2.8,
+      "status": "PASS"
+    },
+    {
+      "parameter": "Governing Column Lateral Shear Vy (Governing LRFD)",
+      "unit": "kN",
+      "pynite": 9.02,
+      "opensees": 9.02,
+      "diff_percentage": 0.0,
+      "status": "PASS"
+    },
+    {
+      "parameter": "Max Girder Vertical Total Deflection (SERV_TOTAL)",
+      "unit": "mm",
+      "pynite": 30.41,
+      "opensees": 30.41,
+      "diff_percentage": 0.0,
+      "status": "PASS"
+    },
+    {
+      "parameter": "Max Purlin Mid-Span Total Deflection (SERV_TOTAL)",
+      "unit": "mm",
+      "pynite": 18.98,
+      "opensees": 18.98,
+      "diff_percentage": 0.0,
+      "status": "PASS"
+    },
+    {
+      "parameter": "Lateral Story Drift along X (SERV_WIND_X)",
+      "unit": "mm",
+      "pynite": 4.34,
+      "opensees": 4.34,
+      "diff_percentage": 0.0,
+      "status": "PASS"
+    },
+    {
+      "parameter": "Governing Lateral Story Drift along Y (SERV_WIND_Y)",
+      "unit": "mm",
+      "pynite": 8.36,
+      "opensees": 8.36,
+      "diff_percentage": 0.0,
+      "status": "PASS"
+    }
+  ],
+  "opensees_raw_results": {
+    "LRFD_2": {
+      "total_vertical_reaction_kN": 270.91,
+      "C1_reaction": {
+        "axial_kN": 67.73,
+        "shear_x_kN": 1.31,
+        "shear_y_kN": 9.02,
+        "moment_kNm": 15.18
+      },
+      "girder_deflection_mm": 39.28,
+      "purlin_total_deflection_mm": 24.51,
+      "drift_x_mm": 0.0,
+      "drift_y_mm": 0.03,
+      "girder_shear_end_kN": 59.26,
+      "girder_moment_end_kNm": 0.0
+    },
+    "LRFD_3": {
+      "total_vertical_reaction_kN": 218.11,
+      "C1_reaction": {
+        "axial_kN": 52.37,
+        "shear_x_kN": 12.17,
+        "shear_y_kN": 7.26,
+        "moment_kNm": 21.15
+      },
+      "girder_deflection_mm": 31.61,
+      "purlin_total_deflection_mm": 19.73,
+      "drift_x_mm": 6.95,
+      "drift_y_mm": 0.03,
+      "girder_shear_end_kN": 47.71,
+      "girder_moment_end_kNm": 0.0
+    },
+    "LRFD_4": {
+      "total_vertical_reaction_kN": 218.11,
+      "C1_reaction": {
+        "axial_kN": 53.26,
+        "shear_x_kN": 1.05,
+        "shear_y_kN": 2.51,
+        "moment_kNm": 2.49
+      },
+      "girder_deflection_mm": 30.79,
+      "purlin_total_deflection_mm": 19.73,
+      "drift_x_mm": 0.0,
+      "drift_y_mm": 13.4,
+      "girder_shear_end_kN": 46.45,
+      "girder_moment_end_kNm": 0.0
+    },
+    "SERV_TOTAL": {
+      "total_vertical_reaction_kN": 209.76,
+      "C1_reaction": {
+        "axial_kN": 52.44,
+        "shear_x_kN": 1.01,
+        "shear_y_kN": 6.98,
+        "moment_kNm": 11.76
+      },
+      "girder_deflection_mm": 30.41,
+      "purlin_total_deflection_mm": 18.98,
+      "drift_x_mm": 0.0,
+      "drift_y_mm": 0.03,
+      "girder_shear_end_kN": 45.88,
+      "girder_moment_end_kNm": 0.0
+    },
+    "SERV_LIVE": {
+      "total_vertical_reaction_kN": 48.0,
+      "C1_reaction": {
+        "axial_kN": 12.0,
+        "shear_x_kN": 0.23,
+        "shear_y_kN": 1.6,
+        "moment_kNm": 2.69
+      },
+      "girder_deflection_mm": 6.96,
+      "purlin_total_deflection_mm": 4.34,
+      "drift_x_mm": 0.0,
+      "drift_y_mm": 0.01,
+      "girder_shear_end_kN": 10.5,
+      "girder_moment_end_kNm": 0.0
+    },
+    "SERV_WIND_X": {
+      "total_vertical_reaction_kN": 0.0,
+      "C1_reaction": {
+        "axial_kN": 1.35,
+        "shear_x_kN": 8.26,
+        "shear_y_kN": 0.0,
+        "moment_kNm": 11.93
+      },
+      "girder_deflection_mm": 0.01,
+      "purlin_total_deflection_mm": 0.0,
+      "drift_x_mm": 4.34,
+      "drift_y_mm": 0.0,
+      "girder_shear_end_kN": 0.0,
+      "girder_moment_end_kNm": 0.0
+    },
+    "SERV_WIND_Y": {
+      "total_vertical_reaction_kN": 0.0,
+      "C1_reaction": {
+        "axial_kN": 0.79,
+        "shear_x_kN": 0.0,
+        "shear_y_kN": 6.11,
+        "moment_kNm": 8.67
+      },
+      "girder_deflection_mm": 0.52,
+      "purlin_total_deflection_mm": 0.0,
+      "drift_x_mm": 0.0,
+      "drift_y_mm": 8.36,
+      "girder_shear_end_kN": 0.79,
+      "girder_moment_end_kNm": 0.0
+    }
+  }
+}

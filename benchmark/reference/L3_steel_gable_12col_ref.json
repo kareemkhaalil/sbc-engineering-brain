@@ -1,0 +1,35 @@
+{
+  "case_id": "L3_steel_gable_12col",
+  "provisional": true,
+  "computed_by": "scripts/build_bench.py -> refmath.py (deterministic, stdlib only)",
+  "method": "hand-calculable formula, no software",
+  "formula_source": "tributary-area gravity take-down + ASCE 7-16 Eq.27.3-1 wind + AISC 360 E3 - scripts/refmath.py",
+  "sbc_clause_to_verify": "SBC 301 (loads) + SBC 306 (steel) + SBC 303 (foundations) - clauses TO_VERIFY",
+  "steps": {
+    "slope_length_m": 10.198,
+    "roof_area_m2": 611.9,
+    "wu_kPa": 2.04,
+    "wind_qz": {
+      "Kz": 0.899,
+      "qz_kPa": 0.948,
+      "z_m": 6.0,
+      "exposure": "C",
+      "V_ms": 45.0
+    },
+    "wind_base_shear_kN": 125.7,
+    "note": "base shear uses wall Cp 0.8 + 0.5 with internal pressure cancelling on opposite walls"
+  },
+  "expected_output": {
+    "roof_area_m2": 611.9,
+    "total_factored_gravity_kN": 1248.2,
+    "qz_at_eave_kPa": 0.948,
+    "wind_base_shear_kN": 125.7
+  },
+  "verify_against": "SBC adopted edition (2024) text + engineer review; clause numbers are placeholders",
+  "notes": [
+    "Reference computed with open formulas only, no commercial software.",
+    "PROVISIONAL: must be checked against the actual SBC text (clause numbers and any national amendments) by the engineer reviewer before it counts as ground truth.",
+    "L3 reference = first-order anchor values + required behaviour, not a full FE design.",
+    "A full 3D model may differ; tolerance 10% on the numeric anchors."
+  ]
+}

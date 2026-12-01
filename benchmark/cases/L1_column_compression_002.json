@@ -1,0 +1,31 @@
+{
+  "case_id": "L1_column_compression_002",
+  "level": 1,
+  "category": "column_compression",
+  "description": "SHS 250x250x12 column, S355, cantilever length 6.0 m (K=2.0), factored axial 500 kN.",
+  "sbc_clauses": [
+    "SBC 306 (steel member design) - clause no. TO_VERIFY; aligned with AISC 360-16 E3"
+  ],
+  "input": {
+    "section": "SHS 250x250x12",
+    "A_mm2": 11424,
+    "r_mm": 97.3,
+    "steel_grade": "S355",
+    "Fy_MPa": 355,
+    "L_m": 6.0,
+    "K": 2.0,
+    "Pu_kN": 500.0
+  },
+  "expected_output": {
+    "KL_over_r": 123.3,
+    "Fcr_MPa": 113.78,
+    "branch": "elastic (E3-3)",
+    "phi_Pn_kN": 1169.86,
+    "dc_ratio": 0.427,
+    "status": "PASS"
+  },
+  "reference_source": "AISC 360-16 E3.2/E3.3 (Fcr, phi_c = 0.90) - scripts/refmath.py",
+  "tolerance_pct": 2.0,
+  "split": "test",
+  "reference_status": "PROVISIONAL - engineer verification required"
+}

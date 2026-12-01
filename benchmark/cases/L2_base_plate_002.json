@@ -1,0 +1,32 @@
+{
+  "case_id": "L2_base_plate_002",
+  "level": 2,
+  "category": "base_plate",
+  "description": "Base plate 450x550 mm under a 300 mm column: factored axial 900 kN + moment 90 kNm, f'c=30 MPa, S275. Max bearing pressure and plate thickness.",
+  "sbc_clauses": [
+    "SBC 306 (steel) - clause TO_VERIFY; aligned with AISC Design Guide 1 + AISC 360-16 J3"
+  ],
+  "input": {
+    "Pu_kN": 900.0,
+    "Mu_kNm": 90.0,
+    "plate_mm": [
+      450,
+      550
+    ],
+    "fc_MPa": 30.0,
+    "Fy_MPa": 275.0,
+    "column_depth_mm": 300.0,
+    "A2_over_A1": 2.0,
+    "condition": "axial + moment"
+  },
+  "expected_output": {
+    "fp_max_MPa": 7.603,
+    "phi_Pp_kN": 5801.5,
+    "tp_req_mm": 32.8,
+    "status": "PASS"
+  },
+  "reference_source": "AISC DG1 bearing (phi_c 0.65) + plate tp = sqrt(2 fp m^2/(0.9 Fy)) + AISC 360-16 J3 bolts",
+  "tolerance_pct": 3.0,
+  "split": "dev",
+  "reference_status": "PROVISIONAL - engineer verification required"
+}

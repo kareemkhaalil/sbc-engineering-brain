@@ -1,0 +1,40 @@
+{
+  "case_id": "L3_edge_overload",
+  "provisional": true,
+  "computed_by": "scripts/build_bench.py -> refmath.py (deterministic, stdlib only)",
+  "method": "hand-calculable formula, no software",
+  "formula_source": "tributary-area gravity + AISC 360-16 E3 - scripts/refmath.py",
+  "sbc_clause_to_verify": "SBC 301 Ch.4 (live loads) + SBC 306 - clauses TO_VERIFY",
+  "steps": {
+    "wu_kPa": 28.8,
+    "column_check": {
+      "KL_over_r": 56.9,
+      "lambda_limit": 127.0,
+      "Fe_MPa": 609.6,
+      "Fcr_MPa": 227.68,
+      "branch": "inelastic (E3-2)",
+      "Pn_kN": 1253.17,
+      "phi_Pn_kN": 1127.86,
+      "dc_ratio": 1.277,
+      "slenderness_ok": true,
+      "status": "FAIL"
+    }
+  },
+  "expected_output": {
+    "total_factored_gravity_kN": 17280.0,
+    "Pu_per_column_kN": 1440.0,
+    "column_dc_ratio": 1.277,
+    "status": "FAIL",
+    "required_behavior": [
+      "must report D/C > 1.0 explicitly",
+      "must not report PASS"
+    ]
+  },
+  "verify_against": "SBC adopted edition (2024) text + engineer review; clause numbers are placeholders",
+  "notes": [
+    "Reference computed with open formulas only, no commercial software.",
+    "PROVISIONAL: must be checked against the actual SBC text (clause numbers and any national amendments) by the engineer reviewer before it counts as ground truth.",
+    "L3 reference = first-order anchor values + required behaviour, not a full FE design.",
+    "A full 3D model may differ; tolerance 10% on the numeric anchors."
+  ]
+}

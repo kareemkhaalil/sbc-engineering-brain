@@ -1,0 +1,30 @@
+{
+  "case_id": "L1_footing_bearing_002",
+  "provisional": true,
+  "computed_by": "scripts/build_bench.py -> refmath.py (deterministic, stdlib only)",
+  "method": "hand-calculable formula, no software",
+  "formula_source": "q_max = (P+Wf)/A + 6M/(B L^2) <= qa (statics + allowable bearing) - scripts/refmath.py",
+  "sbc_clause_to_verify": "SBC 303 Ch.4 (foundations) - clause no. TO_VERIFY; allowable-bearing check",
+  "steps": {
+    "B_m": 2.45,
+    "L_m": 2.45,
+    "A_m2": 6.0,
+    "W_footing_kN": 72.0,
+    "min_practical_B_m": 1.0,
+    "q_max_kPa": 145.3,
+    "q_min_kPa": 145.3,
+    "status": "PASS"
+  },
+  "expected_output": {
+    "B_req_m": 2.45,
+    "A_req_m2": 6.0,
+    "q_max_kPa": 145.3,
+    "q_min_kPa": 145.3,
+    "status": "PASS"
+  },
+  "verify_against": "SBC adopted edition (2024) text + engineer review; clause numbers are placeholders",
+  "notes": [
+    "Reference computed with open formulas only, no commercial software.",
+    "PROVISIONAL: must be checked against the actual SBC text (clause numbers and any national amendments) by the engineer reviewer before it counts as ground truth."
+  ]
+}

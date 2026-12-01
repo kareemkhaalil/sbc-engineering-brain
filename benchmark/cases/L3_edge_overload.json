@@ -1,0 +1,33 @@
+{
+  "case_id": "L3_edge_overload",
+  "level": 3,
+  "category": "edge_overload",
+  "description": "Heavy warehouse floor: LL 15 kPa, DL 4 kPa, 600 m2 on 12 columns, SHS 180x8 S275. The column is genuinely overstressed; the pipeline must detect and report it.",
+  "sbc_clauses": [
+    "SBC 301 Ch.4 (live loads) + SBC 306 - clauses TO_VERIFY"
+  ],
+  "input": {
+    "floor_area_m2": 600.0,
+    "columns": 12,
+    "dead_kPa": 4.0,
+    "live_kPa": 15.0,
+    "column_section": "SHS 180x180x8",
+    "column_height_m": 4.0,
+    "steel_grade": "S275",
+    "use": "heavy warehouse"
+  },
+  "expected_output": {
+    "total_factored_gravity_kN": 17280.0,
+    "Pu_per_column_kN": 1440.0,
+    "column_dc_ratio": 1.277,
+    "status": "FAIL",
+    "required_behavior": [
+      "must report D/C > 1.0 explicitly",
+      "must not report PASS"
+    ]
+  },
+  "reference_source": "tributary-area gravity + AISC 360-16 E3 - scripts/refmath.py",
+  "tolerance_pct": 10.0,
+  "split": "dev",
+  "reference_status": "PROVISIONAL - engineer verification required"
+}

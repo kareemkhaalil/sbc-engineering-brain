@@ -1,0 +1,21 @@
+{
+  "project_id": "PRJ-005_Dammam_Logistics_Hangar_24x42",
+  "ifc_schema": "IFC4",
+  "file_name": "structural_model.ifc",
+  "file_size_kb": 100.1,
+  "file_size_bytes": 102496,
+  "exported_entities_count": {
+    "IfcColumn": 16,
+    "IfcBeam": 30,
+    "IfcMember": 135,
+    "IfcFooting": 16,
+    "total_structural_elements": 197
+  },
+  "spatial_hierarchy": {
+    "IfcProject": "PRJ-005 Dammam Logistics Hangar 24x42 (24x42m - 1008 m²)",
+    "IfcSite": "Building Site",
+    "IfcBuilding": "PRJ-005 Dammam Logistics Hangar 24x42 (24x42m - 1008 m²)",
+    "storeys_count": 1
+  },
+  "status": "VALID_IFC4_MODEL"
+}

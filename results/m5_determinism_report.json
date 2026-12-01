@@ -1,0 +1,31 @@
+{
+  "runs": 3,
+  "sample_size": 10,
+  "sample_cases": [
+    "L1_beam_flexure_001",
+    "L1_beam_flexure_004",
+    "L1_column_compression_001",
+    "L1_wind_pressure_004",
+    "L2_steel_beam_full_002",
+    "L2_footing_full_003",
+    "L2_rc_beam_full_002",
+    "L3_steel_gable_12col",
+    "L3_rc_3story_12col",
+    "L3_edge_missing_wind"
+  ],
+  "B3": {
+    "exact_matches": 10,
+    "m5_agreement_rate": 1.0,
+    "total_seconds_for_3_runs": 0.973,
+    "avg_seconds_per_case": 0.0324
+  },
+  "B0": {
+    "exact_matches": 7,
+    "m5_agreement_rate": 0.7
+  },
+  "B1": {
+    "exact_matches": 6,
+    "m5_agreement_rate": 0.6
+  },
+  "llm_model": "qwen2.5:7b"
+}

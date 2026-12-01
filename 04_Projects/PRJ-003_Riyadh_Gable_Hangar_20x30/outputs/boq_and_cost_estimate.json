@@ -1,0 +1,115 @@
+{
+  "project_id": "PRJ-003_Riyadh_Gable_Hangar_20x30",
+  "project_name": "Single-Span Industrial Gable Hangar (20x30m - 600 m²)",
+  "location": "2nd Industrial City, Riyadh, KSA",
+  "footprint_area_m2": 600.0,
+  "currency": "SAR",
+  "pricing_basis": "KSA Construction Market Standard Rates 2024 (Riyadh / Jeddah / Qassim Averages)",
+  "quantities_summary": {
+    "structural_steel_base_tonnes": 25.41,
+    "connection_hardware_allowance_tonnes": 2.541,
+    "structural_steel_total_tonnes": 27.951,
+    "steel_consumption_rate_kg_per_m2": 46.59,
+    "protective_coating_category": "ISO 12944 C3 (Inland Standard Alkyd)",
+    "concrete_substructure_rc_c30_m3": 57.834,
+    "concrete_substructure_breakdown_m3": {
+      "isolated_footings_m3": 21.06,
+      "pedestals_m3": 5.184,
+      "tie_beams_m3": 31.59
+    },
+    "concrete_blinding_c15_m3": 16.242,
+    "reinforcing_steel_grade60_tonnes": 5.083,
+    "rebar_density_kg_per_m3": 87.9,
+    "earthworks_excavation_m3": 302.967,
+    "earthworks_backfill_compacted_m3": 229.539,
+    "roof_covering": {
+      "sandwich_panel_75mm_pir_m2": 600.0,
+      "solid_steel_deck_6mm_tonnes": 0.0,
+      "concrete_roof_topping_10cm_m3": 0.0
+    },
+    "columns_anchor_grout_sets_count": 12
+  },
+  "financial_estimate_sar": {
+    "itemized_direct_costs": [
+      {
+        "item_no": "01",
+        "description": "Supply, Fabrication & Erection of Structural Steel Frame",
+        "qty": 27.951,
+        "unit": "Tonne",
+        "unit_rate_sar": 7200.0,
+        "total_amount_sar": 201247.2
+      },
+      {
+        "item_no": "02",
+        "description": "Protective Coating System (ISO 12944 C3 (Inland Standard Alkyd))",
+        "qty": 27.951,
+        "unit": "Tonne",
+        "unit_rate_sar": 450.0,
+        "total_amount_sar": 12577.95
+      },
+      {
+        "item_no": "03",
+        "description": "Substructure Reinforced Concrete C30 (Footings, Pedestals, Tie-Beams)",
+        "qty": 57.834,
+        "unit": "m³",
+        "unit_rate_sar": 420.0,
+        "total_amount_sar": 24290.28
+      },
+      {
+        "item_no": "04",
+        "description": "Plain Blinding Concrete C15 (100mm under footings & tie-beams)",
+        "qty": 16.242,
+        "unit": "m³",
+        "unit_rate_sar": 260.0,
+        "total_amount_sar": 4222.92
+      },
+      {
+        "item_no": "05",
+        "description": "High-Strength Deformed Steel Reinforcement (Grade 60 / 420 MPa)",
+        "qty": 5.083,
+        "unit": "Tonne",
+        "unit_rate_sar": 4100.0,
+        "total_amount_sar": 20840.3
+      },
+      {
+        "item_no": "06",
+        "description": "Pit & Trench Bulk Excavation in Foundation Zones",
+        "qty": 302.967,
+        "unit": "m³",
+        "unit_rate_sar": 35.0,
+        "total_amount_sar": 10603.84
+      },
+      {
+        "item_no": "07",
+        "description": "Backfilling with Clean Granular Material & 95% MDD Compaction",
+        "qty": 229.539,
+        "unit": "m³",
+        "unit_rate_sar": 28.0,
+        "total_amount_sar": 6427.09
+      },
+      {
+        "item_no": "08",
+        "description": "Roof Covering & Waterproof Enclosure System",
+        "qty": 600.0,
+        "unit": "m²",
+        "unit_rate_sar": 110.0,
+        "total_amount_sar": 66000.0
+      },
+      {
+        "item_no": "09",
+        "description": "Anchor Bolts (Grade 8.8 HDG) & 50mm Non-Shrink Grouting Sets",
+        "qty": 12,
+        "unit": "Location",
+        "unit_rate_sar": 220.0,
+        "total_amount_sar": 2640.0
+      }
+    ],
+    "total_direct_cost_sar": 348849.58,
+    "contractor_overheads_sar": 34884.96,
+    "contractor_profit_sar": 34884.96,
+    "subtotal_before_tax_sar": 418619.5,
+    "vat_amount_sar": 62792.92,
+    "grand_tender_total_sar": 481412.42,
+    "tender_price_per_m2_sar": 802.35
+  }
+}

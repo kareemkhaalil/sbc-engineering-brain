@@ -1,0 +1,29 @@
+{
+  "case_id": "L1_rc_beam_flexure_001",
+  "level": 1,
+  "category": "rc_beam_flexure",
+  "description": "RC beam 300x600 mm (d=540), f'c=30 MPa, fy=420 MPa, factored Mu=250 kNm. Required As and tension-controlled check.",
+  "sbc_clauses": [
+    "SBC 304 (RC design) - clause no. TO_VERIFY; aligned with ACI 318-19 Ch.9/22"
+  ],
+  "input": {
+    "b_mm": 300,
+    "h_mm": 600,
+    "d_mm": 540,
+    "fc_MPa": 30,
+    "fy_MPa": 420,
+    "Mu_kNm": 250.0
+  },
+  "expected_output": {
+    "As_req_mm2": 1312.0,
+    "As_min_mm2": 540.0,
+    "rho": 0.0081,
+    "phi_Mn_kNm": 250.0,
+    "tension_controlled": true,
+    "status": "PASS"
+  },
+  "reference_source": "ACI 318-19 22.2 (Mn = As fy (d-a/2), a = As fy/(0.85 fc b), phi = 0.90), 9.6.1.2 (As,min)",
+  "tolerance_pct": 2.0,
+  "split": "test",
+  "reference_status": "PROVISIONAL - engineer verification required"
+}

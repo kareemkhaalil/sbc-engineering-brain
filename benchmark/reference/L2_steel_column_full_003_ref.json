@@ -1,0 +1,83 @@
+{
+  "case_id": "L2_steel_column_full_003",
+  "provisional": true,
+  "computed_by": "scripts/build_bench.py -> refmath.py (deterministic, stdlib only)",
+  "method": "hand-calculable formula, no software",
+  "formula_source": "AISC 360-16 E3, lightest section passing phi Pn >= Pu - scripts/refmath.py",
+  "sbc_clause_to_verify": "SBC 306 (steel) - clause TO_VERIFY; aligned with AISC 360-16 E3",
+  "steps": {
+    "selected": "SHS160x160x8",
+    "check": {
+      "KL_over_r": 112.6,
+      "lambda_limit": 127.0,
+      "Fe_MPa": 155.6,
+      "Fcr_MPa": 131.21,
+      "branch": "inelastic (E3-2)",
+      "Pn_kN": 638.21,
+      "phi_Pn_kN": 574.39,
+      "dc_ratio": 0.696,
+      "slenderness_ok": true,
+      "status": "PASS"
+    },
+    "candidates": [
+      {
+        "section": "SHS150x150x6",
+        "phi_Pn_kN": 374.73,
+        "ok": false
+      },
+      {
+        "section": "SHS160x160x8",
+        "phi_Pn_kN": 574.39,
+        "ok": true
+      },
+      {
+        "section": "SHS180x180x8",
+        "phi_Pn_kN": 764.07,
+        "ok": true
+      },
+      {
+        "section": "SHS200x200x8",
+        "phi_Pn_kN": 955.89,
+        "ok": true
+      },
+      {
+        "section": "SHS200x200x10",
+        "phi_Pn_kN": 1171.43,
+        "ok": true
+      },
+      {
+        "section": "SHS220x220x10",
+        "phi_Pn_kN": 1410.62,
+        "ok": true
+      },
+      {
+        "section": "SHS250x250x10",
+        "phi_Pn_kN": 1765.27,
+        "ok": true
+      },
+      {
+        "section": "SHS250x250x12",
+        "phi_Pn_kN": 2090.67,
+        "ok": true
+      },
+      {
+        "section": "SHS300x300x12",
+        "phi_Pn_kN": 2783.57,
+        "ok": true
+      }
+    ]
+  },
+  "expected_output": {
+    "selected_section": "SHS160x160x8",
+    "A_mm2": 4864,
+    "KL_over_r": 112.6,
+    "phi_Pn_kN": 574.39,
+    "dc_ratio": 0.696,
+    "status": "PASS"
+  },
+  "verify_against": "SBC adopted edition (2024) text + engineer review; clause numbers are placeholders",
+  "notes": [
+    "Reference computed with open formulas only, no commercial software.",
+    "PROVISIONAL: must be checked against the actual SBC text (clause numbers and any national amendments) by the engineer reviewer before it counts as ground truth."
+  ]
+}

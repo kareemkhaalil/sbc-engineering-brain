@@ -1,0 +1,12 @@
+SBC-Bench case data (cases/, reference/, splits.json, review/)
+
+Copyright (c) 2026 Kareem Khalil and the SBC-Bench contributors.
+
+This data is licensed under the Creative Commons Attribution 4.0
+International License (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
+
+The reference values are PROVISIONAL and must be verified by a licensed
+engineer against the official Saudi Building Code text before use as ground
+truth. Code text itself is not reproduced here.
+
+Code in scripts/ and scoring/ is licensed under Apache-2.0.

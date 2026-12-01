@@ -1,0 +1,21 @@
+{
+  "project_id": "PRJ-001_Jeddah_Marina_Room_6x8",
+  "ifc_schema": "IFC4",
+  "file_name": "structural_model.ifc",
+  "file_size_kb": 10.9,
+  "file_size_bytes": 11116,
+  "exported_entities_count": {
+    "IfcColumn": 4,
+    "IfcBeam": 4,
+    "IfcMember": 7,
+    "IfcFooting": 4,
+    "total_structural_elements": 19
+  },
+  "spatial_hierarchy": {
+    "IfcProject": "غرفة منشأ معدني - مارينا اليخوت بجدة",
+    "IfcSite": "Building Site",
+    "IfcBuilding": "غرفة منشأ معدني - مارينا اليخوت بجدة",
+    "storeys_count": 1
+  },
+  "status": "VALID_IFC4_MODEL"
+}

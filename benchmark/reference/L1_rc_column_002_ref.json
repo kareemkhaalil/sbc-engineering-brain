@@ -1,0 +1,24 @@
+{
+  "case_id": "L1_rc_column_002",
+  "provisional": true,
+  "computed_by": "scripts/build_bench.py -> refmath.py (deterministic, stdlib only)",
+  "method": "hand-calculable formula, no software",
+  "formula_source": "ACI 318-19 22.4.2.1 (phi Pn,max = 0.65 x 0.80 Po), 10.6.1.1 (1% <= rho <= 8%)",
+  "sbc_clause_to_verify": "SBC 304 (RC design) - clause no. TO_VERIFY; aligned with ACI 318-19 10.6/22.4",
+  "steps": {
+    "Po_kN": 6335.8,
+    "phi_Pn_max_kN": 3294.6,
+    "rho": 0.014,
+    "rho_ok": true
+  },
+  "expected_output": {
+    "phi_Pn_max_kN": 3294.6,
+    "rho": 0.014,
+    "rho_ok": true
+  },
+  "verify_against": "SBC adopted edition (2024) text + engineer review; clause numbers are placeholders",
+  "notes": [
+    "Reference computed with open formulas only, no commercial software.",
+    "PROVISIONAL: must be checked against the actual SBC text (clause numbers and any national amendments) by the engineer reviewer before it counts as ground truth."
+  ]
+}

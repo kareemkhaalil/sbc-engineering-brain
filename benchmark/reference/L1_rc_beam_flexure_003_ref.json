@@ -1,0 +1,33 @@
+{
+  "case_id": "L1_rc_beam_flexure_003",
+  "provisional": true,
+  "computed_by": "scripts/build_bench.py -> refmath.py (deterministic, stdlib only)",
+  "method": "hand-calculable formula, no software",
+  "formula_source": "ACI 318-19 22.2 (Mn = As fy (d-a/2), a = As fy/(0.85 fc b), phi = 0.90), 9.6.1.2 (As,min)",
+  "sbc_clause_to_verify": "SBC 304 (RC design) - clause no. TO_VERIFY; aligned with ACI 318-19 Ch.9/22",
+  "steps": {
+    "As_req_mm2": 2922.0,
+    "As_min_mm2": 901.0,
+    "As_design_mm2": 2922.0,
+    "rho": 0.01142,
+    "a_mm": 103.1,
+    "c_mm": 128.9,
+    "eps_t": 0.0119,
+    "tension_controlled": true,
+    "phi_Mn_kNm": 650.0,
+    "status": "PASS"
+  },
+  "expected_output": {
+    "As_req_mm2": 2922.0,
+    "As_min_mm2": 901.0,
+    "rho": 0.01142,
+    "phi_Mn_kNm": 650.0,
+    "tension_controlled": true,
+    "status": "PASS"
+  },
+  "verify_against": "SBC adopted edition (2024) text + engineer review; clause numbers are placeholders",
+  "notes": [
+    "Reference computed with open formulas only, no commercial software.",
+    "PROVISIONAL: must be checked against the actual SBC text (clause numbers and any national amendments) by the engineer reviewer before it counts as ground truth."
+  ]
+}

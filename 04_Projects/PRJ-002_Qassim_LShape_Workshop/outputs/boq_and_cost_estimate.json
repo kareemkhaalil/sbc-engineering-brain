@@ -1,0 +1,115 @@
+{
+  "project_id": "PRJ-002_Qassim_LShape_Workshop",
+  "project_name": "Industrial Workshop Building (L-Shaped 132 m²)",
+  "location": "Buraidah Industrial Area, Al-Qassim Region, KSA",
+  "footprint_area_m2": 132.0,
+  "currency": "SAR",
+  "pricing_basis": "KSA Construction Market Standard Rates 2024 (Riyadh / Jeddah / Qassim Averages)",
+  "quantities_summary": {
+    "structural_steel_base_tonnes": 5.87,
+    "connection_hardware_allowance_tonnes": 0.587,
+    "structural_steel_total_tonnes": 6.457,
+    "steel_consumption_rate_kg_per_m2": 48.92,
+    "protective_coating_category": "ISO 12944 C3 (Inland Standard Alkyd)",
+    "concrete_substructure_rc_c30_m3": 21.701,
+    "concrete_substructure_breakdown_m3": {
+      "isolated_footings_m3": 9.801,
+      "pedestals_m3": 2.0,
+      "tie_beams_m3": 9.9
+    },
+    "concrete_blinding_c15_m3": 6.038,
+    "reinforcing_steel_grade60_tonnes": 2.072,
+    "rebar_density_kg_per_m3": 95.5,
+    "earthworks_excavation_m3": 93.042,
+    "earthworks_backfill_compacted_m3": 65.603,
+    "roof_covering": {
+      "sandwich_panel_75mm_pir_m2": 132.0,
+      "solid_steel_deck_6mm_tonnes": 0.0,
+      "concrete_roof_topping_10cm_m3": 0.0
+    },
+    "columns_anchor_grout_sets_count": 8
+  },
+  "financial_estimate_sar": {
+    "itemized_direct_costs": [
+      {
+        "item_no": "01",
+        "description": "Supply, Fabrication & Erection of Structural Steel Frame",
+        "qty": 6.457,
+        "unit": "Tonne",
+        "unit_rate_sar": 7200.0,
+        "total_amount_sar": 46490.4
+      },
+      {
+        "item_no": "02",
+        "description": "Protective Coating System (ISO 12944 C3 (Inland Standard Alkyd))",
+        "qty": 6.457,
+        "unit": "Tonne",
+        "unit_rate_sar": 450.0,
+        "total_amount_sar": 2905.65
+      },
+      {
+        "item_no": "03",
+        "description": "Substructure Reinforced Concrete C30 (Footings, Pedestals, Tie-Beams)",
+        "qty": 21.701,
+        "unit": "m³",
+        "unit_rate_sar": 420.0,
+        "total_amount_sar": 9114.42
+      },
+      {
+        "item_no": "04",
+        "description": "Plain Blinding Concrete C15 (100mm under footings & tie-beams)",
+        "qty": 6.038,
+        "unit": "m³",
+        "unit_rate_sar": 260.0,
+        "total_amount_sar": 1569.88
+      },
+      {
+        "item_no": "05",
+        "description": "High-Strength Deformed Steel Reinforcement (Grade 60 / 420 MPa)",
+        "qty": 2.072,
+        "unit": "Tonne",
+        "unit_rate_sar": 4100.0,
+        "total_amount_sar": 8495.2
+      },
+      {
+        "item_no": "06",
+        "description": "Pit & Trench Bulk Excavation in Foundation Zones",
+        "qty": 93.042,
+        "unit": "m³",
+        "unit_rate_sar": 35.0,
+        "total_amount_sar": 3256.47
+      },
+      {
+        "item_no": "07",
+        "description": "Backfilling with Clean Granular Material & 95% MDD Compaction",
+        "qty": 65.603,
+        "unit": "m³",
+        "unit_rate_sar": 28.0,
+        "total_amount_sar": 1836.88
+      },
+      {
+        "item_no": "08",
+        "description": "Roof Covering & Waterproof Enclosure System",
+        "qty": 132.0,
+        "unit": "m²",
+        "unit_rate_sar": 110.0,
+        "total_amount_sar": 14520.0
+      },
+      {
+        "item_no": "09",
+        "description": "Anchor Bolts (Grade 8.8 HDG) & 50mm Non-Shrink Grouting Sets",
+        "qty": 8,
+        "unit": "Location",
+        "unit_rate_sar": 220.0,
+        "total_amount_sar": 1760.0
+      }
+    ],
+    "total_direct_cost_sar": 89948.9,
+    "contractor_overheads_sar": 8994.89,
+    "contractor_profit_sar": 8994.89,
+    "subtotal_before_tax_sar": 107938.68,
+    "vat_amount_sar": 16190.8,
+    "grand_tender_total_sar": 124129.48,
+    "tender_price_per_m2_sar": 940.37
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "case_id": "L2_base_plate_003",
+  "level": 2,
+  "category": "base_plate",
+  "description": "Uplift case: net uplift 120 kN + moment 60 kNm, bolt gauge 300 mm, 2 M24 grade 8.8 bolts in the tension row. Anchor tension per bolt vs AISC 360-16 J3 tension capacity.",
+  "sbc_clauses": [
+    "SBC 306 (steel) - clause TO_VERIFY; aligned with AISC Design Guide 1 + AISC 360-16 J3"
+  ],
+  "input": {
+    "uplift_kN": 120.0,
+    "Mu_kNm": 60.0,
+    "bolt_gauge_m": 0.3,
+    "bolts_in_tension_row": 2,
+    "bolt": "M24 grade 8.8",
+    "Fu_MPa": 800.0,
+    "Fnt_MPa": 600.0
+  },
+  "expected_output": {
+    "T_total_kN": 320.0,
+    "T_per_bolt_kN": 160.0,
+    "phi_Rn_bolt_kN": 203.6,
+    "status": "PASS"
+  },
+  "reference_source": "AISC DG1 bearing (phi_c 0.65) + plate tp = sqrt(2 fp m^2/(0.9 Fy)) + AISC 360-16 J3 bolts",
+  "tolerance_pct": 5.0,
+  "split": "test",
+  "reference_status": "PROVISIONAL - engineer verification required"
+}

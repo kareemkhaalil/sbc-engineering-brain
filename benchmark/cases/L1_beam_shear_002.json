@@ -1,0 +1,32 @@
+{
+  "case_id": "L1_beam_shear_002",
+  "level": 1,
+  "category": "beam_shear",
+  "description": "Welded I-beam 400x180x12x8, S355, factored shear 220 kN.",
+  "sbc_clauses": [
+    "SBC 306 (steel member design) - clause no. TO_VERIFY; aligned with AISC 360-16 G2"
+  ],
+  "input": {
+    "section": {
+      "h": 400,
+      "bf": 180,
+      "tf": 12,
+      "tw": 8
+    },
+    "section_type": "welded I (plate dimensions, mm)",
+    "steel_grade": "S355",
+    "Fy_MPa": 355,
+    "Vu_kN": 220.0
+  },
+  "expected_output": {
+    "Aw_mm2": 3008.0,
+    "Vn_kN": 640.7,
+    "phi_Vn_kN": 576.63,
+    "dc_ratio": 0.382,
+    "status": "PASS"
+  },
+  "reference_source": "AISC 360-16 G2.1 (Vn = 0.6 Fy Aw Cv, Cv = 1.0, phi_v = 0.90) - scripts/refmath.py",
+  "tolerance_pct": 2.0,
+  "split": "dev",
+  "reference_status": "PROVISIONAL - engineer verification required"
+}

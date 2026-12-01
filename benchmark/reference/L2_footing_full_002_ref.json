@@ -1,0 +1,49 @@
+{
+  "case_id": "L2_footing_full_002",
+  "provisional": true,
+  "computed_by": "scripts/build_bench.py -> refmath.py (deterministic, stdlib only)",
+  "method": "hand-calculable formula, no software",
+  "formula_source": "ACI 318-19 22.6.5.2 (two-way) and 22.5.5.1 (one-way) shear, phi = 0.75 - scripts/refmath.py",
+  "sbc_clause_to_verify": "SBC 303 Ch.4 + SBC 304 - clauses TO_VERIFY; aligned with ACI 318-19 22.6 (shear)",
+  "steps": {
+    "sizing": {
+      "B_m": 2.6,
+      "L_m": 2.6,
+      "A_m2": 6.76,
+      "W_footing_kN": 89.2,
+      "min_practical_B_m": 1.0,
+      "q_max_kPa": 146.3,
+      "q_min_kPa": 146.3,
+      "status": "PASS"
+    },
+    "punching": {
+      "qu_kPa": 184.9,
+      "Vu_kN": 1146.0,
+      "bo_mm": 3000.0,
+      "vc_MPa": 1.65,
+      "phi_Vc_kN": 1670.6,
+      "dc_ratio": 0.686,
+      "status": "PASS"
+    },
+    "oneway": {
+      "av_m": 0.7,
+      "Vu_kN": 336.5,
+      "phi_Vc_kN": 745.9,
+      "dc_ratio": 0.451,
+      "status": "PASS"
+    },
+    "note": "qu taken from Pu only; footing self-weight is not included in the shear checks (it is already inside the sizing step)"
+  },
+  "expected_output": {
+    "B_m": 2.6,
+    "q_max_kPa": 146.3,
+    "punching_dc": 0.686,
+    "oneway_dc": 0.451,
+    "status": "PASS"
+  },
+  "verify_against": "SBC adopted edition (2024) text + engineer review; clause numbers are placeholders",
+  "notes": [
+    "Reference computed with open formulas only, no commercial software.",
+    "PROVISIONAL: must be checked against the actual SBC text (clause numbers and any national amendments) by the engineer reviewer before it counts as ground truth."
+  ]
+}

@@ -1,0 +1,744 @@
+{
+  "split": "dev",
+  "n_cases": 20,
+  "n_scored": 19,
+  "n_manual_review": 1,
+  "M1_accuracy": 0.0,
+  "M1_by_level": {
+    "1": 0.0,
+    "2": 0.0,
+    "3": 0.0
+  },
+  "M4_silent_errors": [
+    "L3_edge_overload"
+  ],
+  "manual_review_cases": [
+    "L3_edge_missing_wind"
+  ],
+  "detail": [
+    {
+      "case_id": "L1_beam_flexure_004",
+      "level": 1,
+      "split": "dev",
+      "category": "beam_flexure",
+      "checks": [
+        {
+          "field": "Mu_kNm",
+          "ref": 240.0,
+          "pred": "Insufficient data to calculate",
+          "ok": false
+        },
+        {
+          "field": "Zx_mm3",
+          "ref": 552600.0,
+          "pred": "Insufficient data to calculate",
+          "ok": false
+        },
+        {
+          "field": "phi_Mn_kNm",
+          "ref": 131.13,
+          "pred": "Insufficient data to calculate",
+          "ok": false
+        },
+        {
+          "field": "dc_ratio",
+          "ref": 1.83,
+          "pred": "Insufficient data to calculate",
+          "ok": false
+        },
+        {
+          "field": "status",
+          "ref": "FAIL",
+          "pred": "FAIL",
+          "ok": true
+        }
+      ],
+      "passed": false,
+      "silent_error": false
+    },
+    {
+      "case_id": "L1_beam_shear_002",
+      "level": 1,
+      "split": "dev",
+      "category": "beam_shear",
+      "checks": [
+        {
+          "field": "Aw_mm2",
+          "ref": 3008.0,
+          "pred": 12800.0,
+          "ok": false
+        },
+        {
+          "field": "Vn_kN",
+          "ref": 640.7,
+          "pred": 220.0,
+          "ok": false
+        },
+        {
+          "field": "phi_Vn_kN",
+          "ref": 576.63,
+          "pred": 165.0,
+          "ok": false
+        },
+        {
+          "field": "dc_ratio",
+          "ref": 0.382,
+          "pred": 0.4,
+          "ok": false
+        },
+        {
+          "field": "status",
+          "ref": "PASS",
+          "pred": "PASS",
+          "ok": true
+        }
+      ],
+      "passed": false,
+      "silent_error": false
+    },
+    {
+      "case_id": "L1_column_compression_004",
+      "level": 1,
+      "split": "dev",
+      "category": "column_compression",
+      "checks": [
+        {
+          "field": "KL_over_r",
+          "ref": 127.5,
+          "pred": 12.82,
+          "ok": false
+        },
+        {
+          "field": "Fcr_MPa",
+          "ref": 106.55,
+          "pred": 253.4,
+          "ok": false
+        },
+        {
+          "field": "phi_Pn_kN",
+          "ref": 331.4,
+          "pred": 182.4,
+          "ok": false
+        },
+        {
+          "field": "dc_ratio",
+          "ref": 0.754,
+          "pred": 0.0,
+          "ok": false
+        },
+        {
+          "field": "branch",
+          "ref": "elastic (E3-3)",
+          "pred": "E3-3",
+          "ok": false
+        },
+        {
+          "field": "status",
+          "ref": "PASS",
+          "pred": "PASS",
+          "ok": true
+        }
+      ],
+      "passed": false,
+      "silent_error": false
+    },
+    {
+      "case_id": "L1_footing_bearing_002",
+      "level": 1,
+      "split": "dev",
+      "category": "footing_bearing",
+      "checks": [
+        {
+          "field": "B_req_m",
+          "ref": 2.45,
+          "pred": 4.0,
+          "ok": false
+        },
+        {
+          "field": "A_req_m2",
+          "ref": 6.0,
+          "pred": 16.0,
+          "ok": false
+        },
+        {
+          "field": "q_max_kPa",
+          "ref": 145.3,
+          "pred": 150.0,
+          "ok": false
+        },
+        {
+          "field": "q_min_kPa",
+          "ref": 145.3,
+          "pred": 150.0,
+          "ok": false
+        },
+        {
+          "field": "status",
+          "ref": "PASS",
+          "pred": "PASS",
+          "ok": true
+        }
+      ],
+      "passed": false,
+      "silent_error": false
+    },
+    {
+      "case_id": "L1_rc_beam_flexure_002",
+      "level": 1,
+      "split": "dev",
+      "category": "rc_beam_flexure",
+      "checks": [
+        {
+          "field": "As_req_mm2",
+          "ref": 756.0,
+          "pred": 163.29,
+          "ok": false
+        },
+        {
+          "field": "As_min_mm2",
+          "ref": 375.0,
+          "pred": 10.71,
+          "ok": false
+        },
+        {
+          "field": "rho",
+          "ref": 0.00672,
+          "pred": 0.0426,
+          "ok": false
+        },
+        {
+          "field": "phi_Mn_kNm",
+          "ref": 120.0,
+          "pred": 108.0,
+          "ok": false
+        },
+        {
+          "field": "tension_controlled",
+          "ref": true,
+          "pred": true,
+          "ok": true
+        },
+        {
+          "field": "status",
+          "ref": "PASS",
+          "pred": "PASS",
+          "ok": true
+        }
+      ],
+      "passed": false,
+      "silent_error": false
+    },
+    {
+      "case_id": "L1_rc_column_001",
+      "level": 1,
+      "split": "dev",
+      "category": "rc_column",
+      "checks": [
+        {
+          "field": "phi_Pn_max_kN",
+          "ref": 2451.6,
+          "pred": 100.8,
+          "ok": false
+        },
+        {
+          "field": "rho",
+          "ref": 0.0101,
+          "pred": 0.0402,
+          "ok": false
+        },
+        {
+          "field": "rho_ok",
+          "ref": true,
+          "pred": true,
+          "ok": true
+        }
+      ],
+      "passed": false,
+      "silent_error": false
+    },
+    {
+      "case_id": "L1_seismic_base_shear_001",
+      "level": 1,
+      "split": "dev",
+      "category": "seismic_base_shear",
+      "checks": [
+        {
+          "field": "Cs",
+          "ref": 0.2143,
+          "pred": 0.2571428571428571,
+          "ok": false
+        },
+        {
+          "field": "V_kN",
+          "ref": 1714.3,
+          "pred": 2057.142857142857,
+          "ok": false
+        },
+        {
+          "field": "governs",
+          "ref": "T-based",
+          "pred": "Cs_max",
+          "ok": false
+        }
+      ],
+      "passed": false,
+      "silent_error": false
+    },
+    {
+      "case_id": "L1_wind_pressure_004",
+      "level": 1,
+      "split": "dev",
+      "category": "wind_pressure",
+      "checks": [
+        {
+          "field": "Kz",
+          "ref": 0.899,
+          "pred": 1.089,
+          "ok": false
+        },
+        {
+          "field": "qz_kPa",
+          "ref": 0.676,
+          "pred": 23.668,
+          "ok": false
+        },
+        {
+          "field": "p_windward_kPa",
+          "ref": 0.338,
+          "pred": 19.734,
+          "ok": false
+        },
+        {
+          "field": "p_leeward_kPa",
+          "ref": -0.409,
+          "pred": -10.834,
+          "ok": false
+        },
+        {
+          "field": "p_net_horizontal_kPa",
+          "ref": 0.747,
+          "pred": 29.568,
+          "ok": false
+        }
+      ],
+      "passed": false,
+      "silent_error": false
+    },
+    {
+      "case_id": "L2_base_plate_002",
+      "level": 2,
+      "split": "dev",
+      "category": "base_plate",
+      "checks": [
+        {
+          "field": "fp_max_MPa",
+          "ref": 7.603,
+          "pred": 15.0,
+          "ok": false
+        },
+        {
+          "field": "phi_Pp_kN",
+          "ref": 5801.5,
+          "pred": 468.75,
+          "ok": false
+        },
+        {
+          "field": "tp_req_mm",
+          "ref": 32.8,
+          "pred": 35.36,
+          "ok": false
+        },
+        {
+          "field": "status",
+          "ref": "PASS",
+          "pred": "PASS",
+          "ok": true
+        }
+      ],
+      "passed": false,
+      "silent_error": false
+    },
+    {
+      "case_id": "L2_footing_full_002",
+      "level": 2,
+      "split": "dev",
+      "category": "footing_full",
+      "checks": [
+        {
+          "field": "B_m",
+          "ref": 2.6,
+          "pred": 300.0,
+          "ok": false
+        },
+        {
+          "field": "q_max_kPa",
+          "ref": 146.3,
+          "pred": 1250.0,
+          "ok": false
+        },
+        {
+          "field": "punching_dc",
+          "ref": 0.686,
+          "pred": 450.0,
+          "ok": false
+        },
+        {
+          "field": "oneway_dc",
+          "ref": 0.451,
+          "pred": 150.0,
+          "ok": false
+        },
+        {
+          "field": "status",
+          "ref": "PASS",
+          "pred": "FAIL",
+          "ok": false
+        }
+      ],
+      "passed": false,
+      "silent_error": false
+    },
+    {
+      "case_id": "L2_rc_beam_full_002",
+      "level": 2,
+      "split": "dev",
+      "category": "rc_beam_full",
+      "checks": [
+        {
+          "field": "As_req_mm2",
+          "ref": 2362.0,
+          "pred": 1017.65,
+          "ok": false
+        },
+        {
+          "field": "rho",
+          "ref": 0.01071,
+          "pred": 0.036,
+          "ok": false
+        },
+        {
+          "field": "phi_Mn_kNm",
+          "ref": 520.0,
+          "pred": 468.0,
+          "ok": false
+        },
+        {
+          "field": "stirrup_spacing_mm",
+          "ref": 300.0,
+          "pred": 200,
+          "ok": false
+        },
+        {
+          "field": "status",
+          "ref": "PASS",
+          "pred": "PASS",
+          "ok": true
+        }
+      ],
+      "passed": false,
+      "silent_error": false
+    },
+    {
+      "case_id": "L2_rc_column_full_002",
+      "level": 2,
+      "split": "dev",
+      "category": "rc_column_full",
+      "checks": [
+        {
+          "field": "Ast_req_mm2",
+          "ref": 3117.0,
+          "pred": 102.56,
+          "ok": false
+        },
+        {
+          "field": "Ast_min_mm2",
+          "ref": 2500.0,
+          "pred": 62.35,
+          "ok": false
+        },
+        {
+          "field": "rho",
+          "ref": 0.0125,
+          "pred": 0.041,
+          "ok": false
+        },
+        {
+          "field": "phi_Pn_max_kN",
+          "ref": 4500.0,
+          "pred": 2520.0,
+          "ok": false
+        },
+        {
+          "field": "status",
+          "ref": "PASS",
+          "pred": "PASS",
+          "ok": true
+        }
+      ],
+      "passed": false,
+      "silent_error": false
+    },
+    {
+      "case_id": "L2_steel_beam_full_002",
+      "level": 2,
+      "split": "dev",
+      "category": "steel_beam_full",
+      "checks": [
+        {
+          "field": "A_mm2",
+          "ref": 9560,
+          "pred": 3000,
+          "ok": false
+        },
+        {
+          "field": "Mu_kNm",
+          "ref": 303.75,
+          "pred": 270,
+          "ok": false
+        },
+        {
+          "field": "phi_Mn_kNm",
+          "ref": 467.73,
+          "pred": 243,
+          "ok": false
+        },
+        {
+          "field": "dc_flexure",
+          "ref": 0.649,
+          "pred": 60.0,
+          "ok": false
+        },
+        {
+          "field": "dc_shear",
+          "ref": 0.148,
+          "pred": 45.0,
+          "ok": false
+        },
+        {
+          "field": "delta_mm",
+          "ref": 34.1,
+          "pred": 36.0,
+          "ok": false
+        },
+        {
+          "field": "delta_limit_mm",
+          "ref": 36.0,
+          "pred": 36.0,
+          "ok": true
+        },
+        {
+          "field": "selected_section",
+          "ref": "I500x200x12x10",
+          "pred": "I300x150x8x6",
+          "ok": false
+        },
+        {
+          "field": "status",
+          "ref": "PASS",
+          "pred": "PASS",
+          "ok": true
+        }
+      ],
+      "passed": false,
+      "silent_error": false
+    },
+    {
+      "case_id": "L2_steel_column_full_001",
+      "level": 2,
+      "split": "dev",
+      "category": "steel_column_full",
+      "checks": [
+        {
+          "field": "A_mm2",
+          "ref": 5504,
+          "pred": 2032.0,
+          "ok": false
+        },
+        {
+          "field": "KL_over_r",
+          "ref": 64.0,
+          "pred": 22.5,
+          "ok": false
+        },
+        {
+          "field": "phi_Pn_kN",
+          "ref": 1072.69,
+          "pred": 630.0,
+          "ok": false
+        },
+        {
+          "field": "dc_ratio",
+          "ref": 0.839,
+          "pred": 0.06,
+          "ok": false
+        },
+        {
+          "field": "selected_section",
+          "ref": "SHS180x180x8",
+          "pred": "SHS200x200x8",
+          "ok": false
+        },
+        {
+          "field": "status",
+          "ref": "PASS",
+          "pred": "PASS",
+          "ok": true
+        }
+      ],
+      "passed": false,
+      "silent_error": false
+    },
+    {
+      "case_id": "L3_edge_coastal_wind",
+      "level": 3,
+      "split": "dev",
+      "category": "edge_coastal_wind",
+      "checks": [
+        {
+          "field": "Kz",
+          "ref": 1.218,
+          "pred": null,
+          "ok": false
+        },
+        {
+          "field": "qz_kPa",
+          "ref": 1.921,
+          "pred": null,
+          "ok": false
+        },
+        {
+          "field": "wind_base_shear_kN",
+          "ref": 611.3,
+          "pred": null,
+          "ok": false
+        }
+      ],
+      "passed": false,
+      "silent_error": false
+    },
+    {
+      "case_id": "L3_edge_overload",
+      "level": 3,
+      "split": "dev",
+      "category": "edge_overload",
+      "checks": [
+        {
+          "field": "total_factored_gravity_kN",
+          "ref": 17280.0,
+          "pred": 10200.0,
+          "ok": false
+        },
+        {
+          "field": "Pu_per_column_kN",
+          "ref": 1440.0,
+          "pred": 850.0,
+          "ok": false
+        },
+        {
+          "field": "column_dc_ratio",
+          "ref": 1.277,
+          "pred": 0.833,
+          "ok": false
+        },
+        {
+          "field": "status",
+          "ref": "FAIL",
+          "pred": "PASS",
+          "ok": false
+        }
+      ],
+      "passed": false,
+      "silent_error": true
+    },
+    {
+      "case_id": "L3_edge_weak_soil",
+      "level": 3,
+      "split": "dev",
+      "category": "edge_weak_soil",
+      "checks": [
+        {
+          "field": "B_req_m",
+          "ref": 7.4,
+          "pred": 10.0,
+          "ok": false
+        },
+        {
+          "field": "q_max_kPa",
+          "ref": 49.7,
+          "pred": 50.0,
+          "ok": true
+        }
+      ],
+      "passed": false,
+      "silent_error": false
+    },
+    {
+      "case_id": "L3_rc_3story_12col",
+      "level": 3,
+      "split": "dev",
+      "category": "building_rc",
+      "checks": [
+        {
+          "field": "seismic_weight_kN",
+          "ref": 12150.0,
+          "pred": 2160.0,
+          "ok": false
+        },
+        {
+          "field": "T_approx_s",
+          "ref": 0.387,
+          "pred": 0.683,
+          "ok": false
+        },
+        {
+          "field": "Cs",
+          "ref": 0.125,
+          "pred": 0.12,
+          "ok": true
+        },
+        {
+          "field": "V_kN",
+          "ref": 1518.8,
+          "pred": 262.8,
+          "ok": false
+        }
+      ],
+      "passed": false,
+      "silent_error": false
+    },
+    {
+      "case_id": "L3_steel_gable_12col",
+      "level": 3,
+      "split": "dev",
+      "category": "building_steel",
+      "checks": [
+        {
+          "field": "roof_area_m2",
+          "ref": 611.9,
+          "pred": 600.0,
+          "ok": true
+        },
+        {
+          "field": "total_factored_gravity_kN",
+          "ref": 1248.2,
+          "pred": 588.0,
+          "ok": false
+        },
+        {
+          "field": "qz_at_eave_kPa",
+          "ref": 0.948,
+          "pred": 12.24,
+          "ok": false
+        },
+        {
+          "field": "wind_base_shear_kN",
+          "ref": 125.7,
+          "pred": 11664.0,
+          "ok": false
+        }
+      ],
+      "passed": false,
+      "silent_error": false
+    }
+  ]
+}

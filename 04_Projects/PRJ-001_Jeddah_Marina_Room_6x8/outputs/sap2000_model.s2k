@@ -1,0 +1,224 @@
+TABLE:  "PROGRAM CONTROL"
+   ProgramName=SAP2000   Version=24.0.0   ProgLevel=Ultimate   LicenseOS=Yes   LicenseNum=0   CurrUnits="KN, m, C"   SteelCode="AISC 360-16"   ConcCode="ACI 318-19"
+
+TABLE:  "ACTIVE DEGREES OF FREEDOM"
+   UX=Yes   UY=Yes   UZ=Yes   RX=Yes   RY=Yes   RZ=Yes
+
+TABLE:  "MATERIAL PROPERTIES 01 - GENERAL"
+   Material="STEEL_S275"   Type=Steel   Color=Blue   Guid=""   Notes="Structural Steel S275 per SBC 306"
+
+TABLE:  "MATERIAL PROPERTIES 02 - BASIC MECHANICAL PROPERTIES"
+   Material="STEEL_S275"   UnitWeight=78.5   UnitMass=8.00   E1=200000000.0   G12=76923077.0   U12=0.3   A1=1.2e-05
+
+TABLE:  "MATERIAL PROPERTIES 03b - STEEL DATA"
+   Material="STEEL_S275"   Fy=275000.0   Fu=430000.0   EffFy=302500.0   EffFu=473000.0   SSMethod="Simple"   SSType="Kinematic"
+
+TABLE:  "FRAME SECTION PROPERTIES 01 - GENERAL"
+   SectionName="HEA200"   Material="STEEL_S275"   Shape="I/Wide Flange"   t3=0.1900   t2=0.2000   tf=0.0100   tw=0.0065   t2b=0.2000   tfb=0.0100   Color=Red   Notes=""
+   SectionName="IPE200"   Material="STEEL_S275"   Shape="I/Wide Flange"   t3=0.2000   t2=0.1000   tf=0.0085   tw=0.0056   t2b=0.1000   tfb=0.0085   Color=Cyan   Notes=""
+   SectionName="IPE300"   Material="STEEL_S275"   Shape="I/Wide Flange"   t3=0.3000   t2=0.1500   tf=0.0107   tw=0.0071   t2b=0.1500   tfb=0.0107   Color=Green   Notes=""
+
+TABLE:  "JOINT COORDINATES"
+   Joint="1"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=0.0   Y=0.0   Z=0.0   SpecialJt=No
+   Joint="2"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=6.000   Y=0.0   Z=0.0   SpecialJt=No
+   Joint="3"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=6.000   Y=8.000   Z=0.0   SpecialJt=No
+   Joint="4"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=0.0   Y=8.000   Z=0.0   SpecialJt=No
+   Joint="5"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=0.0   Y=0.0   Z=5.000   SpecialJt=No
+   Joint="6"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=6.000   Y=0.0   Z=5.000   SpecialJt=No
+   Joint="7"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=6.000   Y=8.000   Z=5.000   SpecialJt=No
+   Joint="8"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=0.0   Y=8.000   Z=5.000   SpecialJt=No
+   Joint="101"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=0.0   Y=1.000   Z=5.000   SpecialJt=No
+   Joint="201"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=6.000   Y=1.000   Z=5.000   SpecialJt=No
+   Joint="102"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=0.0   Y=2.000   Z=5.000   SpecialJt=No
+   Joint="202"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=6.000   Y=2.000   Z=5.000   SpecialJt=No
+   Joint="103"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=0.0   Y=3.000   Z=5.000   SpecialJt=No
+   Joint="203"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=6.000   Y=3.000   Z=5.000   SpecialJt=No
+   Joint="104"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=0.0   Y=4.000   Z=5.000   SpecialJt=No
+   Joint="204"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=6.000   Y=4.000   Z=5.000   SpecialJt=No
+   Joint="105"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=0.0   Y=5.000   Z=5.000   SpecialJt=No
+   Joint="205"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=6.000   Y=5.000   Z=5.000   SpecialJt=No
+   Joint="106"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=0.0   Y=6.000   Z=5.000   SpecialJt=No
+   Joint="206"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=6.000   Y=6.000   Z=5.000   SpecialJt=No
+   Joint="107"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=0.0   Y=7.000   Z=5.000   SpecialJt=No
+   Joint="207"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=6.000   Y=7.000   Z=5.000   SpecialJt=No
+
+TABLE:  "JOINT RESTRAINT ASSIGNMENTS"
+   Joint="1"   U1=Yes   U2=Yes   U3=Yes   R1=Yes   R2=Yes   R3=Yes
+   Joint="2"   U1=Yes   U2=Yes   U3=Yes   R1=Yes   R2=Yes   R3=Yes
+   Joint="3"   U1=Yes   U2=Yes   U3=Yes   R1=Yes   R2=Yes   R3=Yes
+   Joint="4"   U1=Yes   U2=Yes   U3=Yes   R1=Yes   R2=Yes   R3=Yes
+
+TABLE:  "CONNECTIVITY - FRAME"
+   Frame="COL_1"   JointI="1"   JointJ="5"   IsCurved=No
+   Frame="COL_2"   JointI="2"   JointJ="6"   IsCurved=No
+   Frame="COL_3"   JointI="3"   JointJ="7"   IsCurved=No
+   Frame="COL_4"   JointI="4"   JointJ="8"   IsCurved=No
+   Frame="BEAM_X1"   JointI="5"   JointJ="6"   IsCurved=No
+   Frame="BEAM_X2"   JointI="8"   JointJ="7"   IsCurved=No
+   Frame="BEAM_Y_L1"   JointI="5"   JointJ="101"   IsCurved=No
+   Frame="BEAM_Y_R1"   JointI="6"   JointJ="201"   IsCurved=No
+   Frame="BEAM_Y_L2"   JointI="101"   JointJ="102"   IsCurved=No
+   Frame="BEAM_Y_R2"   JointI="201"   JointJ="202"   IsCurved=No
+   Frame="BEAM_Y_L3"   JointI="102"   JointJ="103"   IsCurved=No
+   Frame="BEAM_Y_R3"   JointI="202"   JointJ="203"   IsCurved=No
+   Frame="BEAM_Y_L4"   JointI="103"   JointJ="104"   IsCurved=No
+   Frame="BEAM_Y_R4"   JointI="203"   JointJ="204"   IsCurved=No
+   Frame="BEAM_Y_L5"   JointI="104"   JointJ="105"   IsCurved=No
+   Frame="BEAM_Y_R5"   JointI="204"   JointJ="205"   IsCurved=No
+   Frame="BEAM_Y_L6"   JointI="105"   JointJ="106"   IsCurved=No
+   Frame="BEAM_Y_R6"   JointI="205"   JointJ="206"   IsCurved=No
+   Frame="BEAM_Y_L7"   JointI="106"   JointJ="107"   IsCurved=No
+   Frame="BEAM_Y_R7"   JointI="206"   JointJ="207"   IsCurved=No
+   Frame="BEAM_Y_L8"   JointI="107"   JointJ="8"   IsCurved=No
+   Frame="BEAM_Y_R8"   JointI="207"   JointJ="7"   IsCurved=No
+   Frame="PURLIN_1"   JointI="101"   JointJ="201"   IsCurved=No
+   Frame="PURLIN_2"   JointI="102"   JointJ="202"   IsCurved=No
+   Frame="PURLIN_3"   JointI="103"   JointJ="203"   IsCurved=No
+   Frame="PURLIN_4"   JointI="104"   JointJ="204"   IsCurved=No
+   Frame="PURLIN_5"   JointI="105"   JointJ="205"   IsCurved=No
+   Frame="PURLIN_6"   JointI="106"   JointJ="206"   IsCurved=No
+   Frame="PURLIN_7"   JointI="107"   JointJ="207"   IsCurved=No
+
+TABLE:  "FRAME SECTION ASSIGNMENTS"
+   Frame="COL_1"   SectionName="HEA200"   AutoSelect=No   MatProp=Default
+   Frame="COL_2"   SectionName="HEA200"   AutoSelect=No   MatProp=Default
+   Frame="COL_3"   SectionName="HEA200"   AutoSelect=No   MatProp=Default
+   Frame="COL_4"   SectionName="HEA200"   AutoSelect=No   MatProp=Default
+   Frame="BEAM_X1"   SectionName="IPE300"   AutoSelect=No   MatProp=Default
+   Frame="BEAM_X2"   SectionName="IPE300"   AutoSelect=No   MatProp=Default
+   Frame="BEAM_Y_L1"   SectionName="IPE300"   AutoSelect=No   MatProp=Default
+   Frame="BEAM_Y_R1"   SectionName="IPE300"   AutoSelect=No   MatProp=Default
+   Frame="BEAM_Y_L2"   SectionName="IPE300"   AutoSelect=No   MatProp=Default
+   Frame="BEAM_Y_R2"   SectionName="IPE300"   AutoSelect=No   MatProp=Default
+   Frame="BEAM_Y_L3"   SectionName="IPE300"   AutoSelect=No   MatProp=Default
+   Frame="BEAM_Y_R3"   SectionName="IPE300"   AutoSelect=No   MatProp=Default
+   Frame="BEAM_Y_L4"   SectionName="IPE300"   AutoSelect=No   MatProp=Default
+   Frame="BEAM_Y_R4"   SectionName="IPE300"   AutoSelect=No   MatProp=Default
+   Frame="BEAM_Y_L5"   SectionName="IPE300"   AutoSelect=No   MatProp=Default
+   Frame="BEAM_Y_R5"   SectionName="IPE300"   AutoSelect=No   MatProp=Default
+   Frame="BEAM_Y_L6"   SectionName="IPE300"   AutoSelect=No   MatProp=Default
+   Frame="BEAM_Y_R6"   SectionName="IPE300"   AutoSelect=No   MatProp=Default
+   Frame="BEAM_Y_L7"   SectionName="IPE300"   AutoSelect=No   MatProp=Default
+   Frame="BEAM_Y_R7"   SectionName="IPE300"   AutoSelect=No   MatProp=Default
+   Frame="BEAM_Y_L8"   SectionName="IPE300"   AutoSelect=No   MatProp=Default
+   Frame="BEAM_Y_R8"   SectionName="IPE300"   AutoSelect=No   MatProp=Default
+   Frame="PURLIN_1"   SectionName="IPE200"   AutoSelect=No   MatProp=Default
+   Frame="PURLIN_2"   SectionName="IPE200"   AutoSelect=No   MatProp=Default
+   Frame="PURLIN_3"   SectionName="IPE200"   AutoSelect=No   MatProp=Default
+   Frame="PURLIN_4"   SectionName="IPE200"   AutoSelect=No   MatProp=Default
+   Frame="PURLIN_5"   SectionName="IPE200"   AutoSelect=No   MatProp=Default
+   Frame="PURLIN_6"   SectionName="IPE200"   AutoSelect=No   MatProp=Default
+   Frame="PURLIN_7"   SectionName="IPE200"   AutoSelect=No   MatProp=Default
+
+TABLE:  "FRAME RELEASE ASSIGNMENTS 1 - GENERAL"
+   Frame="PURLIN_1"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PURLIN_2"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PURLIN_3"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PURLIN_4"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PURLIN_5"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PURLIN_6"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PURLIN_7"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+
+TABLE:  "LOAD PATTERN DEFINITIONS"
+   LoadPat="DEAD"   DesignType=Dead   SelfWtMult=1.0
+   LoadPat="LIVE"   DesignType="Roof Live"   SelfWtMult=0.0
+   LoadPat="WIND_X"   DesignType=Wind   SelfWtMult=0.0
+   LoadPat="WIND_Y"   DesignType=Wind   SelfWtMult=0.0
+   LoadPat="SEISMIC_X"   DesignType=Quake   SelfWtMult=0.0
+   LoadPat="SEISMIC_Y"   DesignType=Quake   SelfWtMult=0.0
+
+TABLE:  "LOAD CASE DEFINITIONS"
+   Case="DEAD"   Type=LinStatic   InitialCond=Zero   DesignType=Dead   DesTypeOpt=Program   AutoType=None
+   Case="LIVE"   Type=LinStatic   InitialCond=Zero   DesignType="Roof Live"   DesTypeOpt=Program   AutoType=None
+   Case="WIND_X"   Type=LinStatic   InitialCond=Zero   DesignType=Wind   DesTypeOpt=Program   AutoType=None
+   Case="WIND_Y"   Type=LinStatic   InitialCond=Zero   DesignType=Wind   DesTypeOpt=Program   AutoType=None
+   Case="SEISMIC_X"   Type=LinStatic   InitialCond=Zero   DesignType=Quake   DesTypeOpt=Program   AutoType=None
+   Case="SEISMIC_Y"   Type=LinStatic   InitialCond=Zero   DesignType=Quake   DesTypeOpt=Program   AutoType=None
+
+TABLE:  "CASE - STATIC 1 - LOAD ASSIGNMENTS"
+   Case="DEAD"   LoadType="Load pattern"   LoadName="DEAD"   LoadSF=1.0
+   Case="LIVE"   LoadType="Load pattern"   LoadName="LIVE"   LoadSF=1.0
+   Case="WIND_X"   LoadType="Load pattern"   LoadName="WIND_X"   LoadSF=1.0
+   Case="WIND_Y"   LoadType="Load pattern"   LoadName="WIND_Y"   LoadSF=1.0
+   Case="SEISMIC_X"   LoadType="Load pattern"   LoadName="SEISMIC_X"   LoadSF=1.0
+   Case="SEISMIC_Y"   LoadType="Load pattern"   LoadName="SEISMIC_Y"   LoadSF=1.0
+
+TABLE:  "FRAME LOAD ASSIGNMENTS - DISTRIBUTED"
+   Frame="PURLIN_1"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=3.3700   Val2=3.3700   RelDist=Yes
+   Frame="PURLIN_1"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=1.0000   Val2=1.0000   RelDist=Yes
+   Frame="PURLIN_1"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=0.5690   Val2=0.5690   RelDist=Yes
+   Frame="PURLIN_1"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=0.5690   Val2=0.5690   RelDist=Yes
+   Frame="PURLIN_2"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=3.3700   Val2=3.3700   RelDist=Yes
+   Frame="PURLIN_2"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=1.0000   Val2=1.0000   RelDist=Yes
+   Frame="PURLIN_2"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=0.5690   Val2=0.5690   RelDist=Yes
+   Frame="PURLIN_2"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=0.5690   Val2=0.5690   RelDist=Yes
+   Frame="PURLIN_3"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=3.3700   Val2=3.3700   RelDist=Yes
+   Frame="PURLIN_3"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=1.0000   Val2=1.0000   RelDist=Yes
+   Frame="PURLIN_3"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=0.5690   Val2=0.5690   RelDist=Yes
+   Frame="PURLIN_3"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=0.5690   Val2=0.5690   RelDist=Yes
+   Frame="PURLIN_4"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=3.3700   Val2=3.3700   RelDist=Yes
+   Frame="PURLIN_4"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=1.0000   Val2=1.0000   RelDist=Yes
+   Frame="PURLIN_4"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=0.5690   Val2=0.5690   RelDist=Yes
+   Frame="PURLIN_4"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=0.5690   Val2=0.5690   RelDist=Yes
+   Frame="PURLIN_5"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=3.3700   Val2=3.3700   RelDist=Yes
+   Frame="PURLIN_5"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=1.0000   Val2=1.0000   RelDist=Yes
+   Frame="PURLIN_5"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=0.5690   Val2=0.5690   RelDist=Yes
+   Frame="PURLIN_5"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=0.5690   Val2=0.5690   RelDist=Yes
+   Frame="PURLIN_6"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=3.3700   Val2=3.3700   RelDist=Yes
+   Frame="PURLIN_6"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=1.0000   Val2=1.0000   RelDist=Yes
+   Frame="PURLIN_6"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=0.5690   Val2=0.5690   RelDist=Yes
+   Frame="PURLIN_6"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=0.5690   Val2=0.5690   RelDist=Yes
+   Frame="PURLIN_7"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=3.3700   Val2=3.3700   RelDist=Yes
+   Frame="PURLIN_7"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=1.0000   Val2=1.0000   RelDist=Yes
+   Frame="PURLIN_7"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=0.5690   Val2=0.5690   RelDist=Yes
+   Frame="PURLIN_7"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=0.5690   Val2=0.5690   RelDist=Yes
+   Frame="BEAM_X1"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=1.6850   Val2=1.6850   RelDist=Yes
+   Frame="BEAM_X1"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5000   Val2=0.5000   RelDist=Yes
+   Frame="BEAM_X1"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=0.2845   Val2=0.2845   RelDist=Yes
+   Frame="BEAM_X1"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=0.2845   Val2=0.2845   RelDist=Yes
+   Frame="BEAM_X2"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=1.6850   Val2=1.6850   RelDist=Yes
+   Frame="BEAM_X2"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5000   Val2=0.5000   RelDist=Yes
+   Frame="BEAM_X2"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=0.2845   Val2=0.2845   RelDist=Yes
+   Frame="BEAM_X2"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=0.2845   Val2=0.2845   RelDist=Yes
+   Frame="COL_1"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=X   Dist1=0.0   Dist2=1.0   Val1=2.1120   Val2=2.1120   RelDist=Yes
+   Frame="COL_4"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=X   Dist1=0.0   Dist2=1.0   Val1=2.1120   Val2=2.1120   RelDist=Yes
+   Frame="COL_1"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Y   Dist1=0.0   Dist2=1.0   Val1=1.5840   Val2=1.5840   RelDist=Yes
+   Frame="COL_2"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Y   Dist1=0.0   Dist2=1.0   Val1=1.5840   Val2=1.5840   RelDist=Yes
+
+TABLE:  "JOINT LOAD ASSIGNMENTS"
+   Joint="5"   LoadPat="SEISMIC_X"   CoordSys=GLOBAL   F1=2.5475   F2=0.0   F3=0.0   M1=0.0   M2=0.0   M3=0.0
+   Joint="5"   LoadPat="SEISMIC_Y"   CoordSys=GLOBAL   F1=0.0   F2=2.5475   F3=0.0   M1=0.0   M2=0.0   M3=0.0
+   Joint="6"   LoadPat="SEISMIC_X"   CoordSys=GLOBAL   F1=2.5475   F2=0.0   F3=0.0   M1=0.0   M2=0.0   M3=0.0
+   Joint="6"   LoadPat="SEISMIC_Y"   CoordSys=GLOBAL   F1=0.0   F2=2.5475   F3=0.0   M1=0.0   M2=0.0   M3=0.0
+   Joint="7"   LoadPat="SEISMIC_X"   CoordSys=GLOBAL   F1=2.5475   F2=0.0   F3=0.0   M1=0.0   M2=0.0   M3=0.0
+   Joint="7"   LoadPat="SEISMIC_Y"   CoordSys=GLOBAL   F1=0.0   F2=2.5475   F3=0.0   M1=0.0   M2=0.0   M3=0.0
+   Joint="8"   LoadPat="SEISMIC_X"   CoordSys=GLOBAL   F1=2.5475   F2=0.0   F3=0.0   M1=0.0   M2=0.0   M3=0.0
+   Joint="8"   LoadPat="SEISMIC_Y"   CoordSys=GLOBAL   F1=0.0   F2=2.5475   F3=0.0   M1=0.0   M2=0.0   M3=0.0
+
+TABLE:  "COMBINATION DEFINITIONS"
+   ComboName="COMB_LRFD_1"   ComboType="Linear Add"   LoadName="DEAD"   SF=1.40
+   ComboName="COMB_LRFD_2"   ComboType="Linear Add"   LoadName="DEAD"   SF=1.20
+   ComboName="COMB_LRFD_2"   ComboType="Linear Add"   LoadName="LIVE"   SF=1.60
+   ComboName="COMB_LRFD_3_WX"   ComboType="Linear Add"   LoadName="DEAD"   SF=1.20
+   ComboName="COMB_LRFD_3_WX"   ComboType="Linear Add"   LoadName="LIVE"   SF=0.50
+   ComboName="COMB_LRFD_3_WX"   ComboType="Linear Add"   LoadName="WIND_X"   SF=1.60
+   ComboName="COMB_LRFD_4_WY"   ComboType="Linear Add"   LoadName="DEAD"   SF=1.20
+   ComboName="COMB_LRFD_4_WY"   ComboType="Linear Add"   LoadName="LIVE"   SF=0.50
+   ComboName="COMB_LRFD_4_WY"   ComboType="Linear Add"   LoadName="WIND_Y"   SF=1.60
+   ComboName="COMB_LRFD_5_EQX"   ComboType="Linear Add"   LoadName="DEAD"   SF=1.20
+   ComboName="COMB_LRFD_5_EQX"   ComboType="Linear Add"   LoadName="LIVE"   SF=0.50
+   ComboName="COMB_LRFD_5_EQX"   ComboType="Linear Add"   LoadName="SEISMIC_X"   SF=1.00
+   ComboName="COMB_LRFD_6_EQY"   ComboType="Linear Add"   LoadName="DEAD"   SF=1.20
+   ComboName="COMB_LRFD_6_EQY"   ComboType="Linear Add"   LoadName="LIVE"   SF=0.50
+   ComboName="COMB_LRFD_6_EQY"   ComboType="Linear Add"   LoadName="SEISMIC_Y"   SF=1.00
+   ComboName="COMB_LRFD_7_UPLIFT_WX"   ComboType="Linear Add"   LoadName="DEAD"   SF=0.90
+   ComboName="COMB_LRFD_7_UPLIFT_WX"   ComboType="Linear Add"   LoadName="WIND_X"   SF=1.60
+   ComboName="COMB_LRFD_8_UPLIFT_WY"   ComboType="Linear Add"   LoadName="DEAD"   SF=0.90
+   ComboName="COMB_LRFD_8_UPLIFT_WY"   ComboType="Linear Add"   LoadName="WIND_Y"   SF=1.60
+   ComboName="COMB_SERV_TOTAL"   ComboType="Linear Add"   LoadName="DEAD"   SF=1.00
+   ComboName="COMB_SERV_TOTAL"   ComboType="Linear Add"   LoadName="LIVE"   SF=1.00
+   ComboName="COMB_SERV_LIVE"   ComboType="Linear Add"   LoadName="LIVE"   SF=1.00
+   ComboName="COMB_SERV_WIND_X"   ComboType="Linear Add"   LoadName="WIND_X"   SF=1.00
+   ComboName="COMB_SERV_WIND_Y"   ComboType="Linear Add"   LoadName="WIND_Y"   SF=1.00
+
+END TABLE DATA

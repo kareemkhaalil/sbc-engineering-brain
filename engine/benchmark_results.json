@@ -1,0 +1,93 @@
+{
+  "benchmark_timestamp": "2026-11-21T23:50:14+0200",
+  "hardware_profile": {
+    "os": "Windows 11",
+    "processor": "Intel64 Family 6 Model 165 Stepping 2, GenuineIntel",
+    "physical_cores": 6,
+    "logical_threads": 12,
+    "total_ram_gb": 15.87,
+    "python_version": "3.14.0"
+  },
+  "benchmark_tiers": [
+    {
+      "tier_id": "TIER-01",
+      "name": "Small Room / Pavilion",
+      "grid_bays": "1x1",
+      "elements_breakdown": {
+        "columns": 4,
+        "main_beams": 14,
+        "purlins": 5,
+        "wall_x_bracing": 2,
+        "roof_plan_bracing": 4,
+        "total_members": 29
+      },
+      "single_iteration_fea_solve_seconds": 0.0271,
+      "single_iteration_total_seconds": 0.0276,
+      "optimizer_iterations_with_pruning": 6,
+      "total_optimizer_elapsed_seconds": 0.085,
+      "peak_ram_mb": 91.52,
+      "static_equilibrium_error_percentage": 0.0,
+      "equilibrium_status": "PASS"
+    },
+    {
+      "tier_id": "TIER-02",
+      "name": "Single-Bay / L-Shape Workshop",
+      "grid_bays": "2x2",
+      "elements_breakdown": {
+        "columns": 9,
+        "main_beams": 30,
+        "purlins": 12,
+        "wall_x_bracing": 8,
+        "roof_plan_bracing": 16,
+        "total_members": 75
+      },
+      "single_iteration_fea_solve_seconds": 0.0785,
+      "single_iteration_total_seconds": 0.0789,
+      "optimizer_iterations_with_pruning": 6,
+      "total_optimizer_elapsed_seconds": 0.229,
+      "peak_ram_mb": 93.46,
+      "static_equilibrium_error_percentage": 0.0,
+      "equilibrium_status": "PASS"
+    },
+    {
+      "tier_id": "TIER-03",
+      "name": "Multi-Bay Industrial Warehouse",
+      "grid_bays": "3x3",
+      "elements_breakdown": {
+        "columns": 16,
+        "main_beams": 72,
+        "purlins": 36,
+        "wall_x_bracing": 18,
+        "roof_plan_bracing": 8,
+        "total_members": 150
+      },
+      "single_iteration_fea_solve_seconds": 0.1409,
+      "single_iteration_total_seconds": 0.142,
+      "optimizer_iterations_with_pruning": 6,
+      "total_optimizer_elapsed_seconds": 0.443,
+      "peak_ram_mb": 96.55,
+      "static_equilibrium_error_percentage": 0.0,
+      "equilibrium_status": "PASS"
+    },
+    {
+      "tier_id": "TIER-04",
+      "name": "Complex Multi-Zone Steel Building",
+      "grid_bays": "4x5",
+      "elements_breakdown": {
+        "columns": 30,
+        "main_beams": 124,
+        "purlins": 60,
+        "wall_x_bracing": 40,
+        "roof_plan_bracing": 46,
+        "total_members": 300
+      },
+      "single_iteration_fea_solve_seconds": 0.3107,
+      "single_iteration_total_seconds": 0.3207,
+      "optimizer_iterations_with_pruning": 6,
+      "total_optimizer_elapsed_seconds": 0.949,
+      "peak_ram_mb": 101.77,
+      "static_equilibrium_error_percentage": 0.0,
+      "equilibrium_status": "PASS"
+    }
+  ]
+}

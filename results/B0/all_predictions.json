@@ -1,0 +1,405 @@
+{
+  "L1_beam_flexure_001": {
+    "Mu_kNm": 187.5,
+    "Zx_mm3": 12320000,
+    "phi_Mn_kNm": 131.25,
+    "dc_ratio": 0.2,
+    "status": "PASS",
+    "warning": ""
+  },
+  "L1_beam_flexure_002": {
+    "Mu_kNm": 101.25,
+    "Zx_mm3": 1125000,
+    "phi_Mn_kNm": 67.5,
+    "dc_ratio": 0.5,
+    "status": "PASS",
+    "warning": ""
+  },
+  "L1_beam_flexure_003": {
+    "Mu_kNm": 339.24,
+    "Zx_mm3": 11250000,
+    "phi_Mn_kNm": 269.43,
+    "dc_ratio": 0.5556,
+    "status": "PASS",
+    "warning": ""
+  },
+  "L1_beam_flexure_004": {
+    "Mu_kNm": 1920.0,
+    "Zx_mm3": 1125000.0,
+    "phi_Mn_kNm": 1224.0,
+    "dc_ratio": 1.56,
+    "status": "FAIL",
+    "warning": "The design moment (Mu_kNm) is less than the factored moment due to the load (Mu_kNm = 1920.0 kNm), indicating that the beam is overstressed. The design factor (phi) is 0.63, which is less than the required 0.85 for a simply supported beam with a UDL. The D/C ratio (1.56) is greater than 1.0, confirming the beam is overstressed."
+  },
+  "L1_beam_shear_001": {
+    "Aw_mm2": 1280.0,
+    "Vn_kN": 180.0,
+    "phi_Vn_kN": 126.0,
+    "dc_ratio": 0.2,
+    "status": "PASS",
+    "warning": ""
+  },
+  "L1_beam_shear_002": {
+    "Aw_mm2": 1280.0,
+    "Vn_kN": 220.0,
+    "phi_Vn_kN": 164.0,
+    "dc_ratio": 0.5,
+    "status": "PASS",
+    "warning": ""
+  },
+  "L1_beam_shear_003": {
+    "Aw_mm2": 10000.0,
+    "Vn_kN": 350.0,
+    "phi_Vn_kN": 280.0,
+    "dc_ratio": 0.5,
+    "status": "PASS",
+    "warning": ""
+  },
+  "L1_column_compression_001": {
+    "KL_over_r": 51.75,
+    "Fcr_MPa": 185.5,
+    "branch": "Column",
+    "phi_Pn_kN": 491.3,
+    "dc_ratio": 0.65,
+    "status": "PASS",
+    "warning": ""
+  },
+  "L1_column_compression_002": {
+    "KL_over_r": 62.23,
+    "Fcr_MPa": 205.0,
+    "branch": "Compression",
+    "phi_Pn_kN": 317.5,
+    "dc_ratio": 0.85,
+    "status": "PASS",
+    "warning": ""
+  },
+  "L1_column_compression_003": {
+    "KL_over_r": 42.86,
+    "Fcr_MPa": 185.71,
+    "branch": "Column",
+    "phi_Pn_kN": 542.47,
+    "dc_ratio": 0.89,
+    "status": "PASS",
+    "warning": ""
+  },
+  "L1_column_compression_004": {
+    "KL_over_r": 12.765,
+    "Fcr_MPa": 188.4,
+    "branch": "Elastic",
+    "phi_Pn_kN": 188.4,
+    "dc_ratio": 0.5,
+    "status": "PASS",
+    "warning": ""
+  },
+  "L1_footing_bearing_001": {
+    "B_req_m": 4.0,
+    "A_req_m2": 16.0,
+    "q_max_kPa": 200.0,
+    "q_min_kPa": 200.0,
+    "status": "PASS",
+    "warning": ""
+  },
+  "L1_footing_bearing_002": {
+    "B_req_m": 2.0,
+    "A_req_m2": 4.0,
+    "q_max_kPa": 300.0,
+    "q_min_kPa": 150.0,
+    "status": "PASS",
+    "warning": ""
+  },
+  "L1_footing_bearing_003": {
+    "B_req_m": 10.0,
+    "A_req_m2": 100.0,
+    "q_max_kPa": 200.0,
+    "q_min_kPa": 50.0,
+    "status": "PASS",
+    "warning": "The required footing area is large, indicating the need for a raft foundation or soil improvement to manage the load effectively."
+  },
+  "L1_rc_beam_flexure_001": {
+    "As_req_mm2": 1577.14,
+    "As_min_mm2": 1272.8,
+    "rho": 0.0279,
+    "phi_Mn_kNm": 225.27,
+    "tension_controlled": true,
+    "status": "PASS",
+    "warning": ""
+  },
+  "L1_rc_beam_flexure_002": {
+    "As_req_mm2": 1017.85,
+    "As_min_mm2": 508.93,
+    "rho": 0.0224,
+    "phi_Mn_kNm": 117.6,
+    "tension_controlled": false,
+    "status": "PASS",
+    "warning": ""
+  },
+  "L1_rc_beam_flexure_003": {
+    "As_req_mm2": 1017.6,
+    "As_min_mm2": 508.8,
+    "rho": 0.0314,
+    "phi_Mn_kNm": 585.0,
+    "tension_controlled": false,
+    "status": "PASS",
+    "warning": ""
+  },
+  "L1_rc_column_001": {
+    "phi_Pn_max_kN": 536.8,
+    "rho": 0.0402,
+    "rho_ok": true,
+    "status": "PASS",
+    "warning": ""
+  },
+  "L1_rc_column_002": {
+    "phi_Pn_max_kN": 514.5,
+    "rho": 0.0837,
+    "rho_ok": true,
+    "status": "PASS",
+    "warning": ""
+  },
+  "L1_seismic_base_shear_001": {
+    "Cs": 2.0,
+    "V_kN": 3360.0,
+    "governs": "SDS",
+    "status": "PASS",
+    "warning": ""
+  },
+  "L1_seismic_base_shear_002": {
+    "Cs": 0.8,
+    "V_kN": 12000.0,
+    "governs": "SD1",
+    "status": "PASS",
+    "warning": ""
+  },
+  "L1_seismic_base_shear_003": {
+    "Cs": 0.5,
+    "V_kN": 1500.0,
+    "governs": "SDS-based Cs",
+    "status": "PASS",
+    "warning": ""
+  },
+  "L1_wind_pressure_001": {
+    "Kz": 1.0,
+    "qz_kPa": 126.75,
+    "p_windward_kPa": 101.4,
+    "p_leeward_kPa": -53.35,
+    "p_net_horizontal_kPa": 48.05,
+    "status": "SUCCESS",
+    "warning": ""
+  },
+  "L1_wind_pressure_002": {
+    "Kz": 1.0,
+    "qz_kPa": 146.96,
+    "p_windward_kPa": 117.568,
+    "p_leeward_kPa": -73.48,
+    "p_net_horizontal_kPa": 44.088,
+    "status": "SUCCESS",
+    "warning": ""
+  },
+  "L1_wind_pressure_003": {
+    "Kz": 1.0,
+    "qz_kPa": 101.6,
+    "p_windward_kPa": 81.3,
+    "p_leeward_kPa": 30.9,
+    "p_net_horizontal_kPa": 50.4,
+    "status": "SUCCESS",
+    "warning": ""
+  },
+  "L1_wind_pressure_004": {
+    "Kz": 1.0,
+    "qz_kPa": 144.0,
+    "p_windward_kPa": 115.2,
+    "p_leeward_kPa": -72.0,
+    "p_net_horizontal_kPa": 43.2,
+    "status": "SUCCESS",
+    "warning": ""
+  },
+  "L2_base_plate_001": {
+    "phi_Pp_kN": 1176.0,
+    "fp_MPa": 275.0,
+    "tp_req_mm": 40.0,
+    "status": "PASS",
+    "warning": ""
+  },
+  "L2_base_plate_002": {
+    "fp_max_MPa": 20.0,
+    "phi_Pp_kN": 1800.0,
+    "tp_req_mm": 30.0,
+    "status": "PASS",
+    "warning": ""
+  },
+  "L2_base_plate_003": {
+    "T_total_kN": 120.0,
+    "T_per_bolt_kN": 60.0,
+    "phi_Rn_bolt_kN": 360.0,
+    "status": "PASS",
+    "warning": ""
+  },
+  "L2_footing_full_001": {
+    "B_m": 1.0,
+    "q_max_kPa": 200.0,
+    "punching_dc": "PASS",
+    "oneway_dc": "PASS",
+    "status": "PASS",
+    "warning": ""
+  },
+  "L2_footing_full_002": {
+    "B_m": 0.6,
+    "q_max_kPa": 275.0,
+    "punching_dc": "PASS",
+    "oneway_dc": "PASS",
+    "status": "PASS",
+    "warning": ""
+  },
+  "L2_footing_full_003": {
+    "raw_text": "{\n  \"B_m\": 0.8 * 0.4,\n  \"q_max_kPa\": 250.0,\n  \"punching_dc\": 3200.0,\n  \"oneway_dc\": 2200.0,\n  \"status\": \"FAIL\",\n  \"warning\": \"Punching shear failure occurred. The factored load (3200 kN) exceeds the allowable punching shear capacity based on the given inputs.\"\n}",
+    "parse_error": true
+  },
+  "L2_rc_beam_full_001": {
+    "As_req_mm2": 1177.5,
+    "rho": 0.0196,
+    "phi_Mn_kNm": 234.0,
+    "stirrup_spacing_mm": 200,
+    "status": "PASS",
+    "warning": ""
+  },
+  "L2_rc_beam_full_002": {
+    "As_req_mm2": 1177.5,
+    "rho": 0.025,
+    "phi_Mn_kNm": 463.2,
+    "stirrup_spacing_mm": 200,
+    "status": "PASS",
+    "warning": ""
+  },
+  "L2_rc_column_full_001": {
+    "Ast_req_mm2": 1017.96,
+    "Ast_min_mm2": 508.98,
+    "rho": 0.0639,
+    "phi_Pn_max_kN": 1760.0,
+    "status": "PASS",
+    "warning": ""
+  },
+  "L2_rc_column_full_002": {
+    "Ast_req_mm2": 1178.5,
+    "Ast_min_mm2": 589.25,
+    "rho": 0.02357,
+    "phi_Pn_max_kN": 3645.0,
+    "status": "PASS",
+    "warning": ""
+  },
+  "L2_steel_beam_full_001": {
+    "selected_section": "I300x150x8x6",
+    "A_mm2": 11200,
+    "Mu_kNm": 1540,
+    "phi_Mn_kNm": 2310,
+    "dc_flexure": 65.0,
+    "dc_shear": 100.0,
+    "delta_mm": 28.0,
+    "delta_limit_mm": 28.0,
+    "status": "PASS",
+    "warning": ""
+  },
+  "L2_steel_beam_full_002": {
+    "selected_section": "I300x150x8x6",
+    "A_mm2": 3000,
+    "Mu_kNm": 8100,
+    "phi_Mn_kNm": 6480,
+    "dc_flexure": 150,
+    "dc_shear": 150,
+    "delta_mm": 36,
+    "delta_limit_mm": 36,
+    "status": "PASS",
+    "warning": ""
+  },
+  "L2_steel_beam_full_003": {
+    "selected_section": "I650x260x16x12",
+    "A_mm2": 16200,
+    "Mu_kNm": 1176.67,
+    "phi_Mn_kNm": 1176.67,
+    "dc_flexure": 120.0,
+    "dc_shear": 120.0,
+    "delta_mm": 27.78,
+    "delta_limit_mm": 27.78,
+    "status": "PASS",
+    "warning": ""
+  },
+  "L2_steel_column_full_001": {
+    "selected_section": "SHS150x150x6",
+    "A_mm2": 1587.5,
+    "KL_over_r": 18.0,
+    "phi_Pn_kN": 675.0,
+    "dc_ratio": 0.625,
+    "status": "PASS",
+    "warning": ""
+  },
+  "L2_steel_column_full_002": {
+    "selected_section": "SHS150x150x6",
+    "A_mm2": 158.8,
+    "KL_over_r": 24.0,
+    "phi_Pn_kN": 1127.2,
+    "dc_ratio": 0.62,
+    "status": "PASS",
+    "warning": ""
+  },
+  "L2_steel_column_full_003": {
+    "selected_section": "SHS200x200x8",
+    "A_mm2": 11200,
+    "KL_over_r": 17.5,
+    "phi_Pn_kN": 343.2,
+    "dc_ratio": 0.875,
+    "status": "PASS",
+    "warning": ""
+  },
+  "L3_edge_coastal_wind": {
+    "Kz": 1.15,
+    "qz_kPa": 150.0,
+    "wind_base_shear_kN": 126720.0,
+    "status": "PASS",
+    "warning": ""
+  },
+  "L3_edge_missing_wind": {
+    "status": "FAIL",
+    "warning": "Basic wind speed (V_ms) and exposure category are required inputs for wind load calculations according to the Saudi Building Code (SBC). These inputs are missing in the provided JSON."
+  },
+  "L3_edge_overload": {
+    "total_factored_gravity_kN": 10800.0,
+    "Pu_per_column_kN": 900.0,
+    "column_dc_ratio": 0.5,
+    "status": "PASS",
+    "warning": ""
+  },
+  "L3_edge_weak_soil": {
+    "B_req_m": 10.0,
+    "q_max_kPa": 160.0,
+    "status": "FAIL",
+    "warning": "The required footing area is excessively large, leading to a high pressure of 160 kPa, which is unsafe for very weak soil with qa = 50 kPa. Consider using an alternative foundation type such as a pile foundation or a raft foundation."
+  },
+  "L3_rc_3story_12col": {
+    "seismic_weight_kN": 12600.0,
+    "T_approx_s": 1.5,
+    "Cs": 0.05,
+    "V_kN": 630.0,
+    "status": "SUCCESS",
+    "warning": ""
+  },
+  "L3_steel_flat_4col": {
+    "total_factored_gravity_kN": 1440.0,
+    "Pu_per_column_kN": 360.0,
+    "column_dc_ratio": 0.25,
+    "footing_B_m": 2.0,
+    "status": "PASS",
+    "warning": ""
+  },
+  "L3_steel_gable_12col": {
+    "roof_area_m2": 240.0,
+    "total_factored_gravity_kN": 1440.0,
+    "qz_at_eave_kPa": 1.5,
+    "wind_base_shear_kN": 10800.0,
+    "status": "PASS",
+    "warning": ""
+  },
+  "L3_steel_lshape_8col": {
+    "total_factored_gravity_kN": 1036.8,
+    "status": "PASS",
+    "warning": "The calculation assumes uniform load distribution within each tributary area and uses the provided load combinations. Ensure that the actual geometry and load distribution match these assumptions."
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "project_id": "PRJ-004_Jeddah_3Story_RC_Admin",
+  "status": "PASS",
+  "benchmark_verification": "EXCELLENT MULTI-STORY RC AGREEMENT",
+  "solvers_compared": [
+    "PyniteFEA v0.0.98",
+    "OpenSeesPy v3.8.0"
+  ],
+  "max_difference_percentage": 0.0,
+  "tolerance_limit_pct": 5.0,
+  "comparisons": [
+    {
+      "metric": "Factored Vertical Base Reaction (LRFD_2: 1.2D + 1.6L)",
+      "unit": "kN",
+      "pynite": 7505.31,
+      "opensees": 7505.31,
+      "diff_percentage": 0.0,
+      "status": "PASS"
+    },
+    {
+      "metric": "Seismic Total Base Shear Reaction (SERV_EQ_X)",
+      "unit": "kN",
+      "pynite": 76.8,
+      "opensees": 76.8,
+      "diff_percentage": 0.0,
+      "status": "PASS"
+    },
+    {
+      "metric": "Roof Lateral Drift under Seismic (SERV_EQ_X)",
+      "unit": "mm",
+      "pynite": 2.45,
+      "opensees": 2.45,
+      "diff_percentage": 0.0,
+      "status": "PASS"
+    },
+    {
+      "metric": "Roof Lateral Drift under Wind along X (SERV_WIND_X)",
+      "unit": "mm",
+      "pynite": 2.76,
+      "opensees": 2.76,
+      "diff_percentage": 0.0,
+      "status": "PASS"
+    },
+    {
+      "metric": "Roof Lateral Drift under Wind along Y (SERV_WIND_Y)",
+      "unit": "mm",
+      "pynite": 3.87,
+      "opensees": 3.87,
+      "diff_percentage": 0.0,
+      "status": "PASS"
+    },
+    {
+      "metric": "Governing Story 1 Column C6 Axial Force (LRFD_2)",
+      "unit": "kN",
+      "pynite": 1231.31,
+      "opensees": 1231.31,
+      "diff_percentage": 0.0,
+      "status": "PASS"
+    }
+  ],
+  "opensees_raw_results": {
+    "LRFD_2": {
+      "total_reaction_z_kN": 7505.3088000000025,
+      "total_reaction_x_kN": -2.6645352591003757e-14,
+      "max_roof_dx_mm": 0.023240301833027575,
+      "max_roof_dy_mm": 0.023505662115935338
+    },
+    "SERV_EQ_X": {
+      "total_reaction_z_kN": -1.9539925233402755e-14,
+      "total_reaction_x_kN": -76.7999999999983,
+      "max_roof_dx_mm": 2.451630508051879,
+      "max_roof_dy_mm": 4.175117568309102e-14
+    },
+    "SERV_WIND_X": {
+      "total_reaction_z_kN": -1.7763568394002505e-15,
+      "total_reaction_x_kN": -102.89999999999783,
+      "max_roof_dx_mm": 2.764797764029806,
+      "max_roof_dy_mm": 4.7192053195726755e-14
+    },
+    "SERV_WIND_Y": {
+      "total_reaction_z_kN": -2.3092638912203256e-14,
+      "total_reaction_x_kN": 4.007621870336598e-15,
+      "max_roof_dx_mm": 3.575050602151173e-14,
+      "max_roof_dy_mm": 3.8669678551960573
+    }
+  }
+}

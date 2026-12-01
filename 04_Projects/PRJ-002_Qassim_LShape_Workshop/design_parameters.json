@@ -1,0 +1,181 @@
+{
+  "project_id": "PRJ-002_Qassim_LShape_Workshop",
+  "project_name": "Industrial Workshop Building (L-Shaped 132 m²)",
+  "location": "Buraidah Industrial Area, Al-Qassim Region, KSA",
+  "building_type": "Industrial Workshop",
+  "engineer_approved": true,
+  "mode": "autonomous_benchmark",
+  "date": "2026-11-21",
+  "geometry": {
+    "shape": "L-Shape",
+    "footprint_area_m2": 132.0,
+    "height_m": 6.0,
+    "main_wing": {
+      "length_x_m": 12.0,
+      "width_y_m": 8.0,
+      "area_m2": 96.0
+    },
+    "side_wing": {
+      "length_x_m": 6.0,
+      "width_y_m": 6.0,
+      "area_m2": 36.0
+    },
+    "purlin_spacing_m": 1.333,
+    "column_count": 8,
+    "main_beam_count": 10
+  },
+  "materials": {
+    "steel_grade": "S275JR",
+    "fy_mpa": 275.0,
+    "fu_mpa": 430.0,
+    "E_gpa": 200.0,
+    "G_gpa": 77.0,
+    "density_kg_m3": 7850.0,
+    "concrete_grade": "C30",
+    "fc_prime_mpa": 30.0,
+    "rebar_grade": "Grade 60",
+    "fy_rebar_mpa": 420.0,
+    "footing_depth_m": 1.30,
+    "pedestal_height_above_grade_m": 0.40
+  },
+  "geotechnical": {
+    "soil_class": "Class 3 (Sandy Gravel - GW/GP)",
+    "code_reference": "SBC 303 Table 4.1 Class 3",
+    "allowable_bearing_capacity_kpa": 150.0,
+    "sensitivity_bearing_capacity_kpa": 175.0,
+    "friction_coefficient_mu": 0.35,
+    "water_table_depth_m": 8.0,
+    "min_embedment_depth_m": 1.30,
+    "soil_density_kn_m3": 18.5,
+    "uplift_safety_factor_required": 1.50
+  },
+  "environmental_sbc301": {
+    "region": "Qassim / Buraidah",
+    "basic_wind_speed_km_h": 190.0,
+    "basic_wind_speed_m_s": 52.78,
+    "code_citation": "SBC 301 Section 6.4.1, Figure 6.4-1, Page 70",
+    "wind_exposure_category": "C",
+    "exposure_citation": "SBC 301 Section 6.4.2, Page 66",
+    "wind_directionality_kd": 0.85,
+    "importance_factor_Iw": 1.0,
+    "qz_velocity_pressure_kpa": 1.306,
+    "p_wind_horizontal_net_kpa": 1.443,
+    "p_wind_uplift_net_kpa": -1.050,
+    "lrfd_wind_factor": 1.6,
+    "seismic_zone": "Low Seismicity (Zone 0/1)",
+    "Ss_spectral_accel_g": 0.08,
+    "S1_spectral_accel_g": 0.03,
+    "site_class": "C",
+    "corrosion_environment": "Inland Dry Industrial",
+    "iso12944_category": "C3",
+    "corrosion_protection_system": "Epoxy Primer (75 um) + Polyurethane Topcoat (85 um) = 160 um DFT"
+  },
+  "calculated_roof_loads_kn_m2": {
+    "sandwich_panel_dead_kpa": 0.15,
+    "mep_lighting_dead_kpa": 0.20,
+    "total_dead_excluding_frame": 0.35,
+    "roof_live_load": 0.60
+  },
+  "deflection_limits": {
+    "girder_live_deflection": "L/240",
+    "girder_total_deflection": "L/180",
+    "purlin_total_deflection": "L/180",
+    "story_drift_limit": "H/400"
+  },
+  "bracing_config": {
+    "enabled": true,
+    "type": "X_Bracing",
+    "section": "L60x60x6",
+    "material": "S275JR",
+    "design_method": "Tension_Only_Crossed_Bracing_AISC360",
+    "auto_bracing_on_drift": true,
+    "braced_bays": [
+      {
+        "bay_id": "BR_BAY_X1",
+        "plane": "X",
+        "base_i": 1,
+        "base_j": 2,
+        "top_i": 101,
+        "top_j": 102,
+        "col_i": "C1",
+        "col_j": "C2"
+      },
+      {
+        "bay_id": "BR_BAY_X2",
+        "plane": "X",
+        "base_i": 7,
+        "base_j": 8,
+        "top_i": 107,
+        "top_j": 108,
+        "col_i": "C7",
+        "col_j": "C8"
+      },
+      {
+        "bay_id": "BR_BAY_X3",
+        "plane": "X",
+        "base_i": 4,
+        "base_j": 5,
+        "top_i": 104,
+        "top_j": 105,
+        "col_i": "C4",
+        "col_j": "C5"
+      },
+      {
+        "bay_id": "BR_BAY_Y1",
+        "plane": "Y",
+        "base_i": 1,
+        "base_j": 4,
+        "top_i": 101,
+        "top_j": 104,
+        "col_i": "C1",
+        "col_j": "C4"
+      },
+      {
+        "bay_id": "BR_BAY_Y2",
+        "plane": "Y",
+        "base_i": 3,
+        "base_j": 6,
+        "top_i": 103,
+        "top_j": 106,
+        "col_i": "C3",
+        "col_j": "C6"
+      },
+      {
+        "bay_id": "BR_BAY_Y3",
+        "plane": "Y",
+        "base_i": 2,
+        "base_j": 5,
+        "top_i": 102,
+        "top_j": 105,
+        "col_i": "C2",
+        "col_j": "C5"
+      }
+    ]
+  },
+  "lessons_learned_governance": {
+    "LL-001_Coastal_Corrosion_Jeddah": {
+      "status": "INACTIVE",
+      "reason": "Project is in Buraidah (Qassim inland desert), ISO 12944 C3, not coastal marine C5-M."
+    },
+    "LL-002_Concrete_Over_Steel_Sheet_Deflection": {
+      "status": "INACTIVE",
+      "reason": "Roofing is 75mm insulated sandwich panel (0.15 kPa), no cast-in-place concrete topping."
+    },
+    "LL-003_Marina_High_Water_Table_Foundations": {
+      "status": "INACTIVE",
+      "reason": "Deep dry sandy gravel soil (GW/GP), water table > 8.0 m, no marine saline exposure."
+    },
+    "LL-004_High_Wind_Uplift_Lightweight_Roofs": {
+      "status": "ACTIVE_TRIGGERED",
+      "reason": "Qassim 190 km/h wind creates severe net upward suction (-1.05 kPa) vs light dead load (0.35 kPa). Net uplift tension governs 0.9D + 1.6W."
+    },
+    "LL-005_Drift_Governed_Frames_Use_XBracing": {
+      "status": "ACTIVE_TRIGGERED",
+      "reason": "Wind drift governs column sizing in unbraced frame. Adding perimeter X-Bracing drastically slashes story drift, enabling lighter HEA columns and cutting steel tonnage by ~40%."
+    },
+    "LL-006_Pedestal_BasePlate_Clearance": {
+      "status": "ACTIVE_TRIGGERED",
+      "reason": "Concrete pedestal dimension >= base plate dimension + 100 mm to guarantee >= 50 mm concrete edge distance."
+    }
+  }
+}

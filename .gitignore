@@ -1,0 +1,20 @@
+# Virtual environments & caches
+.venv/
+.venv312/
+engine/.venv/
+engine/.venv312/
+engine/.pdf_cache/
+__pycache__/
+*.pyc
+*.pyo
+
+# Large installers, archives & copyrighted raw code PDFs
+*.exe
+*.msi
+*.rar
+01_Raw_References/SBC_Codes/*.pdf
+
+# Environment & OS
+*.env
+.DS_Store
+Thumbs.db

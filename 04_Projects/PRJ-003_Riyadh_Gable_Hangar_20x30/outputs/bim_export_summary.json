@@ -1,0 +1,21 @@
+{
+  "project_id": "PRJ-003_Riyadh_Gable_Hangar_20x30",
+  "ifc_schema": "IFC4",
+  "file_name": "structural_model.ifc",
+  "file_size_kb": 65.8,
+  "file_size_bytes": 67422,
+  "exported_entities_count": {
+    "IfcColumn": 12,
+    "IfcBeam": 27,
+    "IfcMember": 81,
+    "IfcFooting": 12,
+    "total_structural_elements": 132
+  },
+  "spatial_hierarchy": {
+    "IfcProject": "Single-Span Industrial Gable Hangar (20x30m - 600 m²)",
+    "IfcSite": "Building Site",
+    "IfcBuilding": "Single-Span Industrial Gable Hangar (20x30m - 600 m²)",
+    "storeys_count": 1
+  },
+  "status": "VALID_IFC4_MODEL"
+}

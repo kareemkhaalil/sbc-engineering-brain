@@ -1,0 +1,9 @@
+ضع ملفات PDF الأصلية للكود السعودي هنا، مثل:
+- SBC_301_Loads_and_Forces.pdf
+- SBC_303_Soils_and_Foundations.pdf
+- SBC_304_Concrete_Structures.pdf
+- SBC_306_Steel_Structures.pdf
+
+ملاحظة: لا تقم بكتابة الأرقام يدوياً! بمجرد وضع ملفات الـ PDF هنا، قم بتشغيل:
+python engine/01_ingest_references.py
+وسيقوم Gemini File API بقراءة ملفات الـ PDF بالكامل واستخراج الجداول والاشتراطات في مجلد 02_Extracted_Knowledge مع ذكر رقم الصفحة والبند.

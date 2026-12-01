@@ -1,0 +1,62 @@
+{
+  "project_id": "PRJ-004_Jeddah_3Story_RC_Admin",
+  "soil_bearing_capacity_used_kpa": 150.0,
+  "soil_bearing_sensitivity_kpa": 170.0,
+  "selected_foundation_system": "Continuous Strip / Combined Footings",
+  "selection_rationale": "نسبة تغطية القواعد (48.4%) تتجاوز 30%، تم التحويل لقواعد شريطية/مشتركة طبقاً لـ LL-007.",
+  "footing_geometry": {
+    "type": "Isolated Square Spread Footings (12 locations)",
+    "width_m": 2.2,
+    "length_m": 2.2,
+    "thickness_m": 0.45,
+    "embedment_depth_m": 1.2,
+    "concrete_cover_mm": 75,
+    "coverage_ratio_percentage": 48.4,
+    "max_soil_pressure_kpa": 199.77,
+    "allowable_soil_pressure_with_transient_kpa": 199.95
+  },
+  "footing_reinforcement": {
+    "bottom_mesh": "T16 @ 200 mm c/c (شبكة سفلية بالاتجاهين)",
+    "punching_shear_dc_ratio": 0.539,
+    "concrete_compressive_strength_mpa": 35.0,
+    "cement_type": "Type V / Sulfate Resistant Cement (SRC)"
+  },
+  "concrete_pedestal": {
+    "dimensions_mm": [
+      500,
+      500
+    ],
+    "total_height_mm": 1150,
+    "height_above_finish_grade_mm": 400,
+    "embedment_below_grade_mm": 750,
+    "reinforcement": "8 T16 مع كانات محكمة T10 @ 100 mm c/c",
+    "durability_note": "Pedestal raised >= 300 mm per LL-001 to isolate base plate from salt spray and pooled moisture."
+  },
+  "tie_beams": {
+    "dimensions_mm": [
+      300,
+      500
+    ],
+    "layout": "Continuous closed grid connecting all 12 footings in X and Y directions",
+    "reinforcement": "4 T16 علوي + 4 T16 سفلي مع كانات T8 @ 150 mm c/c",
+    "design_axial_load_kN": 123.13,
+    "mandatory_rule": "Mandatory continuous ties per LL-003 and SBC 303 Section 5.4.2.2 for coastal reclaimed marina soils."
+  },
+  "rc_joint_detailing": {
+    "column_footing_dowels": {
+      "configuration": "12 T16 straight dowels matching column vertical reinforcement",
+      "embedment_length_Ld_mm": 550,
+      "hook_extension_mm": 300,
+      "concrete_cover_bottom_mm": 75,
+      "confinement_ties": "T10 ties @ 100 mm within pedestal/footing joint per LL-008 & SBC 304 Section 18.7.5",
+      "lap_splice_class": "Class B Tension Lap Splice per SBC 304 Section 25.5"
+    },
+    "beam_column_joints": {
+      "joint_type": "Monolithic RC Cast-in-Place Beam-Column Joint",
+      "confinement": "Confined joint with T10 ties @ 100 mm through the joint core per SBC 304 Section 18.8",
+      "top_beam_rebar_anchorage": "3 T16 hooked into exterior columns with 90-degree standard hooks (Ldh = 350 mm)",
+      "shear_strength_Vn_kN": 450.0,
+      "demand_Vjh_kN": 138.74
+    }
+  }
+}

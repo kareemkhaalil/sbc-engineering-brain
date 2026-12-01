@@ -1,0 +1,88 @@
+{
+  "project_id": "PRJ-003_Riyadh_Gable_Hangar_20x30",
+  "soil_bearing_capacity_used_kpa": 200.0,
+  "soil_bearing_sensitivity_kpa": 230.0,
+  "selected_foundation_system": "Isolated Footings with Rigid Tie Beams",
+  "selection_rationale": "نسبة التغطية (7.8%) أقل من 30%، وتم اعتماد قواعد مستطيلة متناسبة الأبعاد مع شدادات ربط جاسئة لمقاومة الشد بالرياح طبقاً لـ LL-007.",
+  "footing_geometry": {
+    "type": "Isolated Square Spread Footings (12 locations)",
+    "width_m": 1.5,
+    "length_m": 2.6,
+    "thickness_m": 0.45,
+    "embedment_depth_m": 1.5,
+    "concrete_cover_mm": 75,
+    "coverage_ratio_percentage": 7.8,
+    "max_soil_pressure_kpa": 57.33,
+    "allowable_soil_pressure_with_transient_kpa": 266.6
+  },
+  "footing_reinforcement": {
+    "bottom_mesh": "T16 @ 200 mm c/c (شبكة سفلية بالاتجاهين)",
+    "punching_shear_dc_ratio": 0.028,
+    "concrete_compressive_strength_mpa": 30.0,
+    "cement_type": "Type I / Ordinary Portland Cement (OPC)"
+  },
+  "concrete_pedestal": {
+    "dimensions_mm": [
+      600,
+      600
+    ],
+    "total_height_mm": 1200,
+    "height_above_finish_grade_mm": 150,
+    "embedment_below_grade_mm": 1050,
+    "reinforcement": "8 T16 مع كانات محكمة T10 @ 100 mm c/c",
+    "durability_note": "Standard +150 mm pedestal projection above finish grade for inland dry industrial environment (LL-001 inactive)."
+  },
+  "tie_beams": {
+    "dimensions_mm": [
+      300,
+      500
+    ],
+    "layout": "Continuous closed grid connecting all 12 footings in X and Y directions",
+    "reinforcement": "4 T16 علوي + 4 T16 سفلي مع كانات T8 @ 150 mm c/c",
+    "design_axial_load_kN": 7.31,
+    "mandatory_rule": "Mandatory continuous ties per LL-003 and SBC 303 Section 5.4.2.2 for coastal reclaimed marina soils."
+  },
+  "steel_connections": {
+    "base_plate_connection": {
+      "plate_dimensions_mm": [
+        470.0,
+        480.0
+      ],
+      "plate_thickness_mm": 20.0,
+      "steel_grade": "S275JR",
+      "concrete_bearing_dc_ratio": 0.015,
+      "anchor_bolts": "4x M24 HDG Anchor Bolts (Grade 8.8) with double nuts and heavy washers, Embedment = 350 mm",
+      "governing_uplift_column": "C9",
+      "net_uplift_tension_kN": 60.13,
+      "anchor_steel_rupture_capacity_kN": 635.4,
+      "anchor_concrete_breakout_capacity_kN": 137.5,
+      "anchor_governing_tension_capacity_kN": 137.5,
+      "anchor_tension_capacity_kN": 137.5,
+      "anchor_tension_dc_ratio": 0.437,
+      "anchor_failure_mode": "Concrete Cone Breakout Governs (ACI 318-19 Ch. 17 / SBC 304)",
+      "grout": "50 mm high-strength non-shrink cementitious grout (min 50 MPa)"
+    },
+    "beam_to_column_moment_connection": {
+      "connection_type": "Extended End-Plate Moment Connection (4E per AISC 358 / SBC 306)",
+      "end_plate_dimensions_mm": [
+        520.0,
+        230.0,
+        20.0
+      ],
+      "governing_design_forces": {
+        "moment_kNm": 205.97,
+        "shear_kN": 68.08,
+        "axial_kN": 0.0
+      },
+      "fasteners": "8x M22 Grade 10.9 High-Strength Bolts in Pre-tensioned configuration",
+      "welds": "8 mm continuous fillet weld on flanges, 6 mm on web",
+      "capacity_summary": "Designed to transfer true FEA governing moment M = 205.97 kN.m and shear V = 68.08 kN without column web stiffeners."
+    },
+    "purlin_to_beam_connection": {
+      "connection_type": "Flexible Web Angle Cleat",
+      "detail": "Angle Cleat L100x100x8 mm (Length = 120 mm) with 2x M16 Grade 8.8 bolts",
+      "shear_capacity_kN": 45.0,
+      "demand_shear_kN": 0.56
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "01_Raw_References\\SBC_Codes\\(SBC 305-AR)_ الكود السعودي للمنشآت الطوبية.pdf": {
+    "sha256": "f7af3fe9328894dd63cf5896c747148abab329d6b9d7fcbb873a574a16f43304",
+    "cache_dir": ".pdf_cache\\_SBC_305-AR___الكود_السعودي_للمنشآت_الطوبية",
+    "total_pages": 76,
+    "indexed_at": "2026-11-20T21:24:48"
+  },
+  "01_Raw_References\\SBC_Codes\\302A.pdf": {
+    "sha256": "49f65604f48ccaa52aa5c218cabd0b5f40fa9d83a1405b6f3f8449ff295cebe4",
+    "cache_dir": ".pdf_cache\\302A",
+    "total_pages": 92,
+    "indexed_at": "2026-11-20T21:24:49"
+  },
+  "01_Raw_References\\SBC_Codes\\SBC301.pdf": {
+    "sha256": "d04d94774e5e5cf58bb27b0de82a9da5a87f0742b183bc99f32eb281753d9f32",
+    "cache_dir": ".pdf_cache\\SBC301",
+    "total_pages": 271,
+    "indexed_at": "2026-11-20T21:24:50"
+  },
+  "01_Raw_References\\SBC_Codes\\SBC303.pdf": {
+    "sha256": "e2cb4e62aa3e2d5776380df8e85b747f176023257f204ea906740ba6cb283fcc",
+    "cache_dir": ".pdf_cache\\SBC303",
+    "total_pages": 138,
+    "indexed_at": "2026-11-20T21:24:50"
+  },
+  "01_Raw_References\\SBC_Codes\\SBC306_AR_250601M.pdf": {
+    "sha256": "bf3eca0c9321f061a1e6e3ebab81e5a8d4fb4fc071adda900d3aad8ce81d1249",
+    "cache_dir": ".pdf_cache\\SBC306_AR_250601M",
+    "total_pages": 106,
+    "indexed_at": "2026-11-20T21:24:51"
+  },
+  "01_Raw_References\\SBC_Codes\\SBC307_AR_250601M.pdf": {
+    "sha256": "c763df54b869a1d06ceb04d734c1b9ff9e68c15d5c0f79f560ec7fdab973a229",
+    "cache_dir": ".pdf_cache\\SBC307_AR_250601M",
+    "total_pages": 119,
+    "indexed_at": "2026-11-20T21:24:51"
+  }
+}

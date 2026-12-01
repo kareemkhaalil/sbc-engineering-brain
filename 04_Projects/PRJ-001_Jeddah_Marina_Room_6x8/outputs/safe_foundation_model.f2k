@@ -1,0 +1,103 @@
+TABLE:  "PROGRAM CONTROL"
+   ProgramName=SAFE   Version=20.3.0   ProgLevel="Post Tensioning"   LicenseOS=Yes   LicenseNum=0   CurrUnits="KN, m, C"
+
+TABLE:  "MATERIAL PROPERTIES 01 - GENERAL"
+   Material="CONC_C35"   Type=Concrete   Color=Gray   Notes="Concrete C35 per SBC 304"
+
+TABLE:  "MATERIAL PROPERTIES 02 - BASIC MECHANICAL PROPERTIES"
+   Material="CONC_C35"   UnitWeight=24.5   UnitMass=2.50   E1=27805575.0   G12=11585656.2   U12=0.2   A1=0.0000099
+
+TABLE:  "MATERIAL PROPERTIES 03a - CONCRETE DATA"
+   Material="CONC_C35"   Fc=35000.0   IsLightwt=No
+
+TABLE:  "SLAB PROPERTY DEFINITIONS"
+   SlabName="FOOTING_450"   SlabType=Footing   MatProp="CONC_C35"   Thickness=0.450   Color=Blue   Notes=""
+   SlabName="TIE_BEAM"      SlabType=Stiff     MatProp="CONC_C35"   Thickness=0.500   Color=Green  Notes=""
+
+TABLE:  "SOIL SUBGRADE PROPERTIES"
+   SoilProp="SOIL_SUBGRADE"   SubModulus=12000.0   Color=Yellow   Notes="Subgrade Modulus for SOIL_SUBGRADE"
+
+TABLE:  "OBJECT GEOMETRY - POINT COORDINATES"
+   Point="1"   CoordSys=GLOBAL   XorR=0.000   Y=0.000   Z=0.000
+   Point="2"   CoordSys=GLOBAL   XorR=6.000   Y=0.000   Z=0.000
+   Point="3"   CoordSys=GLOBAL   XorR=6.000   Y=8.000   Z=0.000
+   Point="4"   CoordSys=GLOBAL   XorR=0.000   Y=8.000   Z=0.000
+   Point="F1_1"   CoordSys=GLOBAL   XorR=-0.700   Y=-0.700   Z=0.000
+   Point="F1_2"   CoordSys=GLOBAL   XorR=0.700   Y=-0.700   Z=0.000
+   Point="F1_3"   CoordSys=GLOBAL   XorR=0.700   Y=0.700   Z=0.000
+   Point="F1_4"   CoordSys=GLOBAL   XorR=-0.700   Y=0.700   Z=0.000
+   Point="F2_1"   CoordSys=GLOBAL   XorR=5.300   Y=-0.700   Z=0.000
+   Point="F2_2"   CoordSys=GLOBAL   XorR=6.700   Y=-0.700   Z=0.000
+   Point="F2_3"   CoordSys=GLOBAL   XorR=6.700   Y=0.700   Z=0.000
+   Point="F2_4"   CoordSys=GLOBAL   XorR=5.300   Y=0.700   Z=0.000
+   Point="F3_1"   CoordSys=GLOBAL   XorR=5.300   Y=7.300   Z=0.000
+   Point="F3_2"   CoordSys=GLOBAL   XorR=6.700   Y=7.300   Z=0.000
+   Point="F3_3"   CoordSys=GLOBAL   XorR=6.700   Y=8.700   Z=0.000
+   Point="F3_4"   CoordSys=GLOBAL   XorR=5.300   Y=8.700   Z=0.000
+   Point="F4_1"   CoordSys=GLOBAL   XorR=-0.700   Y=7.300   Z=0.000
+   Point="F4_2"   CoordSys=GLOBAL   XorR=0.700   Y=7.300   Z=0.000
+   Point="F4_3"   CoordSys=GLOBAL   XorR=0.700   Y=8.700   Z=0.000
+   Point="F4_4"   CoordSys=GLOBAL   XorR=-0.700   Y=8.700   Z=0.000
+
+TABLE:  "OBJECT GEOMETRY - AREAS 01 - GENERAL"
+   Area="F1"   SlabProp="FOOTING_450"   SoilProp="SOIL_SUBGRADE"   NumPts=4   Point1="F1_1"   Point2="F1_2"   Point3="F1_3"   Point4="F1_4"
+   Area="F2"   SlabProp="FOOTING_450"   SoilProp="SOIL_SUBGRADE"   NumPts=4   Point1="F2_1"   Point2="F2_2"   Point3="F2_3"   Point4="F2_4"
+   Area="F3"   SlabProp="FOOTING_450"   SoilProp="SOIL_SUBGRADE"   NumPts=4   Point1="F3_1"   Point2="F3_2"   Point3="F3_3"   Point4="F3_4"
+   Area="F4"   SlabProp="FOOTING_450"   SoilProp="SOIL_SUBGRADE"   NumPts=4   Point1="F4_1"   Point2="F4_2"   Point3="F4_3"   Point4="F4_4"
+
+TABLE:  "LOAD PATTERN DEFINITIONS"
+   LoadPat="DEAD"       DesignType=Dead        SelfWtMult=1.0
+   LoadPat="LIVE"       DesignType="Roof Live" SelfWtMult=0.0
+   LoadPat="WIND_X"     DesignType=Wind        SelfWtMult=0.0
+   LoadPat="WIND_Y"     DesignType=Wind        SelfWtMult=0.0
+   LoadPat="SEISMIC_X"  DesignType=Quake       SelfWtMult=0.0
+   LoadPat="SEISMIC_Y"  DesignType=Quake       SelfWtMult=0.0
+
+TABLE:  "LOAD ASSIGNMENTS - POINT LOADS"
+   Point="1"   LoadPat="DEAD"   CoordSys=GLOBAL   F3=-40.440   F1=-0.780   F2=-5.390   M1=8.970   M2=-1.300
+   Point="1"   LoadPat="LIVE"   CoordSys=GLOBAL   F3=-12.000   F1=-0.230   F2=-1.600   M1=2.660   M2=-0.390
+   Point="1"   LoadPat="WIND_X"   CoordSys=GLOBAL   F3=7.320   F1=8.260   F2=0.910   M1=-1.510   M2=11.930
+   Point="1"   LoadPat="WIND_Y"   CoordSys=GLOBAL   F3=6.770   F1=-0.000   F2=7.020   M1=-10.180   M2=-0.000
+   Point="1"   LoadPat="SEISMIC_X"   CoordSys=GLOBAL   F3=1.950   F1=2.550   F2=-0.000   M1=0.000   M2=6.890
+   Point="1"   LoadPat="SEISMIC_Y"   CoordSys=GLOBAL   F3=1.530   F1=-0.000   F2=2.550   M1=-6.630   M2=-0.000
+   Point="2"   LoadPat="DEAD"   CoordSys=GLOBAL   F3=-40.440   F1=0.780   F2=-5.390   M1=8.970   M2=1.300
+   Point="2"   LoadPat="LIVE"   CoordSys=GLOBAL   F3=-12.000   F1=0.230   F2=-1.600   M1=2.660   M2=0.390
+   Point="2"   LoadPat="WIND_X"   CoordSys=GLOBAL   F3=4.630   F1=2.300   F2=0.910   M1=-1.510   M2=6.390
+   Point="2"   LoadPat="WIND_Y"   CoordSys=GLOBAL   F3=6.770   F1=-0.000   F2=7.020   M1=-10.180   M2=-0.000
+   Point="2"   LoadPat="SEISMIC_X"   CoordSys=GLOBAL   F3=-1.950   F1=2.550   F2=0.000   M1=-0.000   M2=6.890
+   Point="2"   LoadPat="SEISMIC_Y"   CoordSys=GLOBAL   F3=1.530   F1=-0.000   F2=2.550   M1=-6.630   M2=-0.000
+   Point="3"   LoadPat="DEAD"   CoordSys=GLOBAL   F3=-40.440   F1=0.780   F2=5.390   M1=-8.970   M2=1.300
+   Point="3"   LoadPat="LIVE"   CoordSys=GLOBAL   F3=-12.000   F1=0.230   F2=1.600   M1=-2.660   M2=0.390
+   Point="3"   LoadPat="WIND_X"   CoordSys=GLOBAL   F3=4.630   F1=2.300   F2=-0.910   M1=1.510   M2=6.390
+   Point="3"   LoadPat="WIND_Y"   CoordSys=GLOBAL   F3=5.180   F1=0.000   F2=0.900   M1=-3.290   M2=0.000
+   Point="3"   LoadPat="SEISMIC_X"   CoordSys=GLOBAL   F3=-1.950   F1=2.550   F2=0.000   M1=-0.000   M2=6.890
+   Point="3"   LoadPat="SEISMIC_Y"   CoordSys=GLOBAL   F3=-1.530   F1=0.000   F2=2.550   M1=-6.630   M2=0.000
+   Point="4"   LoadPat="DEAD"   CoordSys=GLOBAL   F3=-40.440   F1=-0.780   F2=5.390   M1=-8.970   M2=-1.300
+   Point="4"   LoadPat="LIVE"   CoordSys=GLOBAL   F3=-12.000   F1=-0.230   F2=1.600   M1=-2.660   M2=-0.390
+   Point="4"   LoadPat="WIND_X"   CoordSys=GLOBAL   F3=7.320   F1=8.260   F2=-0.910   M1=1.510   M2=11.930
+   Point="4"   LoadPat="WIND_Y"   CoordSys=GLOBAL   F3=5.180   F1=0.000   F2=0.900   M1=-3.290   M2=0.000
+   Point="4"   LoadPat="SEISMIC_X"   CoordSys=GLOBAL   F3=1.950   F1=2.550   F2=-0.000   M1=0.000   M2=6.890
+   Point="4"   LoadPat="SEISMIC_Y"   CoordSys=GLOBAL   F3=-1.530   F1=0.000   F2=2.550   M1=-6.630   M2=0.000
+
+TABLE:  "COMBINATION DEFINITIONS"
+   ComboName="COMB_SERV_TOTAL"   ComboType="Linear Add"   LoadName="DEAD"   SF=1.00
+   ComboName="COMB_SERV_TOTAL"   ComboType="Linear Add"   LoadName="LIVE"   SF=1.00
+   ComboName="COMB_SERV_WX"   ComboType="Linear Add"   LoadName="DEAD"   SF=1.00
+   ComboName="COMB_SERV_WX"   ComboType="Linear Add"   LoadName="WIND_X"   SF=1.00
+   ComboName="COMB_SERV_WY"   ComboType="Linear Add"   LoadName="DEAD"   SF=1.00
+   ComboName="COMB_SERV_WY"   ComboType="Linear Add"   LoadName="WIND_Y"   SF=1.00
+   ComboName="COMB_LRFD_1"   ComboType="Linear Add"   LoadName="DEAD"   SF=1.40
+   ComboName="COMB_LRFD_2"   ComboType="Linear Add"   LoadName="DEAD"   SF=1.20
+   ComboName="COMB_LRFD_2"   ComboType="Linear Add"   LoadName="LIVE"   SF=1.60
+   ComboName="COMB_LRFD_3_WX"   ComboType="Linear Add"   LoadName="DEAD"   SF=1.20
+   ComboName="COMB_LRFD_3_WX"   ComboType="Linear Add"   LoadName="LIVE"   SF=0.50
+   ComboName="COMB_LRFD_3_WX"   ComboType="Linear Add"   LoadName="WIND_X"   SF=1.60
+   ComboName="COMB_LRFD_4_WY"   ComboType="Linear Add"   LoadName="DEAD"   SF=1.20
+   ComboName="COMB_LRFD_4_WY"   ComboType="Linear Add"   LoadName="LIVE"   SF=0.50
+   ComboName="COMB_LRFD_4_WY"   ComboType="Linear Add"   LoadName="WIND_Y"   SF=1.60
+   ComboName="COMB_LRFD_7_UPLIFT_WX"   ComboType="Linear Add"   LoadName="DEAD"   SF=0.90
+   ComboName="COMB_LRFD_7_UPLIFT_WX"   ComboType="Linear Add"   LoadName="WIND_X"   SF=1.60
+   ComboName="COMB_LRFD_8_UPLIFT_WY"   ComboType="Linear Add"   LoadName="DEAD"   SF=0.90
+   ComboName="COMB_LRFD_8_UPLIFT_WY"   ComboType="Linear Add"   LoadName="WIND_Y"   SF=1.60
+
+END TABLE DATA

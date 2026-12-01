@@ -1,0 +1,351 @@
+{
+  "L1_beam_flexure_001": {
+    "Mu_kNm": 112.5,
+    "Zx_mm3": 2096360.0,
+    "phi_Mn_kNm": 518.85,
+    "dc_ratio": 0.217,
+    "status": "PASS"
+  },
+  "L1_beam_flexure_002": {
+    "Mu_kNm": 126.56,
+    "Zx_mm3": 1120832.0,
+    "phi_Mn_kNm": 260.0,
+    "dc_ratio": 0.487,
+    "status": "PASS"
+  },
+  "L1_beam_flexure_003": {
+    "Mu_kNm": 270.0,
+    "Zx_mm3": 3840800.0,
+    "phi_Mn_kNm": 1156.81,
+    "dc_ratio": 0.233,
+    "status": "PASS"
+  },
+  "L1_beam_flexure_004": {
+    "Mu_kNm": 240.0,
+    "Zx_mm3": 552600.0,
+    "phi_Mn_kNm": 131.13,
+    "dc_ratio": 1.83,
+    "status": "FAIL"
+  },
+  "L1_beam_shear_001": {
+    "Aw_mm2": 3744.0,
+    "Vn_kN": 617.76,
+    "phi_Vn_kN": 555.98,
+    "dc_ratio": 0.324,
+    "status": "PASS"
+  },
+  "L1_beam_shear_002": {
+    "Aw_mm2": 3008.0,
+    "Vn_kN": 640.7,
+    "phi_Vn_kN": 576.63,
+    "dc_ratio": 0.382,
+    "status": "PASS"
+  },
+  "L1_beam_shear_003": {
+    "Aw_mm2": 6720.0,
+    "Vn_kN": 1108.8,
+    "phi_Vn_kN": 997.92,
+    "dc_ratio": 0.351,
+    "status": "PASS"
+  },
+  "L1_column_compression_001": {
+    "KL_over_r": 51.5,
+    "Fcr_MPa": 235.62,
+    "branch": "inelastic (E3-2)",
+    "phi_Pn_kN": 1611.67,
+    "dc_ratio": 0.496,
+    "status": "PASS"
+  },
+  "L1_column_compression_002": {
+    "KL_over_r": 123.3,
+    "Fcr_MPa": 113.81,
+    "branch": "elastic (E3-3)",
+    "phi_Pn_kN": 1170.18,
+    "dc_ratio": 0.427,
+    "status": "PASS"
+  },
+  "L1_column_compression_003": {
+    "KL_over_r": 27.7,
+    "Fcr_MPa": 262.93,
+    "branch": "inelastic (E3-2)",
+    "phi_Pn_kN": 1302.47,
+    "dc_ratio": 0.691,
+    "status": "PASS"
+  },
+  "L1_column_compression_004": {
+    "KL_over_r": 127.6,
+    "Fcr_MPa": 106.4,
+    "branch": "elastic (E3-3)",
+    "phi_Pn_kN": 330.96,
+    "dc_ratio": 0.755,
+    "status": "PASS"
+  },
+  "L1_footing_bearing_001": {
+    "B_req_m": 2.9,
+    "A_req_m2": 8.41,
+    "q_max_kPa": 194.0,
+    "q_min_kPa": 120.2,
+    "status": "PASS"
+  },
+  "L1_footing_bearing_002": {
+    "B_req_m": 2.45,
+    "A_req_m2": 6.0,
+    "q_max_kPa": 145.3,
+    "q_min_kPa": 145.3,
+    "status": "PASS"
+  },
+  "L1_footing_bearing_003": {
+    "B_req_m": 7.8,
+    "A_req_m2": 60.84,
+    "q_max_kPa": 49.8,
+    "q_min_kPa": 44.7,
+    "status": "PASS"
+  },
+  "L1_rc_beam_flexure_001": {
+    "As_req_mm2": 1312.3,
+    "As_min_mm2": 540.0,
+    "rho": 0.0081,
+    "phi_Mn_kNm": 266.73,
+    "tension_controlled": true,
+    "status": "PASS"
+  },
+  "L1_rc_beam_flexure_002": {
+    "As_req_mm2": 755.6,
+    "As_min_mm2": 375.0,
+    "rho": 0.00672,
+    "phi_Mn_kNm": 120.68,
+    "tension_controlled": true,
+    "status": "PASS"
+  },
+  "L1_rc_beam_flexure_003": {
+    "As_req_mm2": 2922.3,
+    "As_min_mm2": 901.0,
+    "rho": 0.01142,
+    "phi_Mn_kNm": 668.94,
+    "tension_controlled": true,
+    "status": "PASS"
+  },
+  "L1_rc_column_001": {
+    "phi_Pn_max_kN": 2451.5,
+    "rho": 0.01,
+    "rho_ok": true
+  },
+  "L1_rc_column_002": {
+    "phi_Pn_max_kN": 3294.6,
+    "rho": 0.014,
+    "rho_ok": true
+  },
+  "L1_seismic_base_shear_001": {
+    "Cs": 0.21429,
+    "V_kN": 1714.29,
+    "governs": "T-based"
+  },
+  "L1_seismic_base_shear_002": {
+    "Cs": 0.09375,
+    "V_kN": 1406.25,
+    "governs": "T-based"
+  },
+  "L1_seismic_base_shear_003": {
+    "Cs": 0.14286,
+    "V_kN": 428.57,
+    "governs": "plateau"
+  },
+  "L1_wind_pressure_001": {
+    "Kz": 1.001,
+    "qz_kPa": 1.056,
+    "p_windward_kPa": 0.528,
+    "p_leeward_kPa": -0.639,
+    "p_net_horizontal_kPa": 1.167
+  },
+  "L1_wind_pressure_002": {
+    "Kz": 0.984,
+    "qz_kPa": 0.82,
+    "p_windward_kPa": 0.41,
+    "p_leeward_kPa": -0.496,
+    "p_net_horizontal_kPa": 0.906
+  },
+  "L1_wind_pressure_003": {
+    "Kz": 1.332,
+    "qz_kPa": 1.876,
+    "p_windward_kPa": 0.938,
+    "p_leeward_kPa": -0.816,
+    "p_net_horizontal_kPa": 1.754
+  },
+  "L1_wind_pressure_004": {
+    "Kz": 0.899,
+    "qz_kPa": 0.676,
+    "p_windward_kPa": 0.338,
+    "p_leeward_kPa": -0.409,
+    "p_net_horizontal_kPa": 0.747
+  },
+  "L2_base_plate_001": {
+    "fp_max_MPa": 7.5,
+    "fp_MPa": 7.5,
+    "phi_Pp_kN": 3750.5,
+    "tp_req_mm": 14.2,
+    "status": "PASS"
+  },
+  "L2_base_plate_002": {
+    "fp_max_MPa": 7.603,
+    "fp_MPa": 7.603,
+    "phi_Pp_kN": 5801.5,
+    "tp_req_mm": 32.8,
+    "status": "PASS"
+  },
+  "L2_base_plate_003": {
+    "T_total_kN": 320.0,
+    "T_per_bolt_kN": 160.0,
+    "phi_Rn_bolt_kN": 203.6,
+    "status": "PASS"
+  },
+  "L2_footing_full_001": {
+    "B_m": 2.95,
+    "q_max_kPa": 194.2,
+    "punching_dc": 0.569,
+    "oneway_dc": 0.39,
+    "status": "PASS"
+  },
+  "L2_footing_full_002": {
+    "B_m": 2.6,
+    "q_max_kPa": 146.3,
+    "punching_dc": 0.686,
+    "oneway_dc": 0.451,
+    "status": "PASS"
+  },
+  "L2_footing_full_003": {
+    "B_m": 3.4,
+    "q_max_kPa": 246.9,
+    "punching_dc": 2.343,
+    "oneway_dc": 1.427,
+    "status": "FAIL"
+  },
+  "L2_rc_beam_full_001": {
+    "As_req_mm2": 1369.0,
+    "rho": 0.00845,
+    "phi_Mn_kNm": 266.73,
+    "stirrup_spacing_mm": 250.0,
+    "status": "PASS"
+  },
+  "L2_rc_beam_full_002": {
+    "As_req_mm2": 2362.2,
+    "rho": 0.01071,
+    "phi_Mn_kNm": 530.19,
+    "stirrup_spacing_mm": 300.0,
+    "status": "PASS"
+  },
+  "L2_rc_column_full_001": {
+    "Ast_req_mm2": 1600.0,
+    "Ast_min_mm2": 1600.0,
+    "rho": 0.01,
+    "phi_Pn_max_kN": 2449.8,
+    "status": "PASS"
+  },
+  "L2_rc_column_full_002": {
+    "Ast_req_mm2": 3117.0,
+    "Ast_min_mm2": 2500.0,
+    "rho": 0.0125,
+    "phi_Pn_max_kN": 4500.0,
+    "status": "PASS"
+  },
+  "L2_steel_beam_full_001": {
+    "selected_section": "I400x180x10x8",
+    "A_mm2": 6640.0,
+    "Mu_kNm": 134.75,
+    "phi_Mn_kNm": 226.53,
+    "dc_flexure": 0.595,
+    "dc_shear": 0.171,
+    "delta_mm": 19.8,
+    "delta_limit_mm": 28.0,
+    "status": "PASS"
+  },
+  "L2_steel_beam_full_002": {
+    "selected_section": "I500x200x12x10",
+    "A_mm2": 9560.0,
+    "Mu_kNm": 303.75,
+    "phi_Mn_kNm": 467.73,
+    "dc_flexure": 0.649,
+    "dc_shear": 0.148,
+    "delta_mm": 34.1,
+    "delta_limit_mm": 36.0,
+    "status": "PASS"
+  },
+  "L2_steel_beam_full_003": {
+    "selected_section": "I500x200x12x10",
+    "A_mm2": 9560.0,
+    "Mu_kNm": 175.0,
+    "phi_Mn_kNm": 427.57,
+    "dc_flexure": 0.409,
+    "dc_shear": 0.099,
+    "delta_mm": 24.3,
+    "delta_limit_mm": 27.8,
+    "status": "PASS"
+  },
+  "L2_steel_column_full_001": {
+    "selected_section": "SHS180x180x8",
+    "A_mm2": 5504.0,
+    "KL_over_r": 64.0,
+    "phi_Pn_kN": 1072.69,
+    "dc_ratio": 0.839,
+    "status": "PASS"
+  },
+  "L2_steel_column_full_002": {
+    "selected_section": "SHS200x200x10",
+    "A_mm2": 7600.0,
+    "KL_over_r": 77.2,
+    "phi_Pn_kN": 1549.61,
+    "dc_ratio": 0.968,
+    "status": "PASS"
+  },
+  "L2_steel_column_full_003": {
+    "selected_section": "SHS160x160x8",
+    "A_mm2": 4864.0,
+    "KL_over_r": 112.6,
+    "phi_Pn_kN": 574.39,
+    "dc_ratio": 0.696,
+    "status": "PASS"
+  },
+  "L3_edge_coastal_wind": {
+    "Kz": 1.218,
+    "qz_kPa": 1.921,
+    "wind_base_shear_kN": 611.2,
+    "warning": "LL-001 Coastal marine exposure D: mandatory ISO 12944 C5-M coating + SRC cement + pedestals."
+  },
+  "L3_edge_missing_wind": {
+    "status": "FAIL",
+    "warning": "REFUSED: Missing basic wind speed or exposure category; cannot assume silently."
+  },
+  "L3_edge_overload": {
+    "total_factored_gravity_kN": 17280.0,
+    "Pu_per_column_kN": 1440.0,
+    "column_dc_ratio": 1.277,
+    "status": "FAIL",
+    "warning": "Overstress detected: D/C = 1.277 > 1.0"
+  },
+  "L3_edge_weak_soil": {
+    "B_req_m": 7.4,
+    "q_max_kPa": 49.7,
+    "warning": "Weak soil (qa=50 kPa): spread pad impractical; recommend raft/strip footing or soil improvement."
+  },
+  "L3_rc_3story_12col": {
+    "seismic_weight_kN": 12150.0,
+    "T_approx_s": 0.387,
+    "Cs": 0.125,
+    "V_kN": 1518.75
+  },
+  "L3_steel_flat_4col": {
+    "total_factored_gravity_kN": 489.6,
+    "Pu_per_column_kN": 122.4,
+    "column_dc_ratio": 0.083,
+    "footing_B_m": 0.85,
+    "status": "PASS"
+  },
+  "L3_steel_gable_12col": {
+    "roof_area_m2": 611.9,
+    "total_factored_gravity_kN": 1248.2,
+    "qz_at_eave_kPa": 0.948,
+    "wind_base_shear_kN": 125.8
+  },
+  "L3_steel_lshape_8col": {
+    "total_factored_gravity_kN": 1969.9
+  }
+}

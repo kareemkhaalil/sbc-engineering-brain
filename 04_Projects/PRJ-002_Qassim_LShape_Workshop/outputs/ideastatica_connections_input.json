@@ -1,0 +1,75 @@
+{
+  "project_info": {
+    "name": "PRJ-002_Qassim_LShape_Workshop",
+    "standard": "AISC 360-16 / SBC 306",
+    "units": "Metric"
+  },
+  "connections": [
+    {
+      "connection_id": "CONN-01_BasePlate_Col_HEA180",
+      "connected_members": [
+        {
+          "id": "Column",
+          "section": "HEA180",
+          "material": "S275JR"
+        }
+      ],
+      "base_plate": {
+        "length": 371.0,
+        "width": 380.0,
+        "thickness": 20.0,
+        "material": "S275JR"
+      },
+      "concrete_block": {
+        "length": 500,
+        "width": 500,
+        "depth": 1000,
+        "material": "C30"
+      },
+      "anchors": {
+        "count": 4,
+        "diameter": 24,
+        "grade": "8.8",
+        "embedment": 350
+      },
+      "design_forces": {
+        "N_axial_kN": 59.35,
+        "Vx_shear_kN": 33.39,
+        "Vy_shear_kN": 36.42,
+        "Mx_kNm": 27.63,
+        "My_kNm": 22.05
+      }
+    },
+    {
+      "connection_id": "CONN-02_Moment_Beam_IPE240_To_Col_HEA180",
+      "column": {
+        "section": "HEA180",
+        "material": "S275JR"
+      },
+      "beam": {
+        "section": "IPE240",
+        "material": "S275JR"
+      },
+      "end_plate": {
+        "height": 360.0,
+        "width": 200.0,
+        "thickness": 20.0,
+        "material": "S275JR"
+      },
+      "bolts": {
+        "count": 8,
+        "size": "M22",
+        "grade": "10.9"
+      },
+      "welds": {
+        "flange_throat_mm": 8.0,
+        "web_throat_mm": 6.0
+      },
+      "design_forces": {
+        "M_moment_kNm": 42.48,
+        "V_shear_kN": 31.25,
+        "N_axial_kN": 0.0
+      }
+    }
+  ]
+}

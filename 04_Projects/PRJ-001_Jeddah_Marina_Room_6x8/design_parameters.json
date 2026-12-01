@@ -1,0 +1,111 @@
+{
+  "project_id": "PRJ-001",
+  "project_name": "غرفة منشأ معدني - مارينا اليخوت بجدة",
+  "geometry": {
+    "width_m": 6.0,
+    "length_m": 8.0,
+    "height_m": 5.0,
+    "columns_count": 4,
+    "columns_layout": "4_corners"
+  },
+  "site_parameters": {
+    "location": "Jeddah Yacht Marina, KSA",
+    "wind_speed_ms": {
+      "value": 42.2,
+      "value_kmh": 152.0,
+      "source_citation": "SBC 301, Chapter 6, Section 6.4.1, Figure 6.4-1, Page 70 (Aramco SAES A-112)",
+      "needs_verification": false
+    },
+    "exposure_category": {
+      "value": "D",
+      "source_citation": "SBC 301, Chapter 6, Section 6.4.2, Page 66 (Coastal open water surface)",
+      "needs_verification": false
+    },
+    "wind_directionality_Kd": {
+      "value": 0.85,
+      "source_citation": "SBC 301, Chapter 6, Section 6.4.1, Table 6.4-1, Page 66",
+      "needs_verification": false
+    },
+    "wind_importance_factor_I": {
+      "value": 1.0,
+      "source_citation": "SBC 301, Chapter 6, Section 6.5, Table 6.5-1, Page 67 (Category II)",
+      "needs_verification": false
+    },
+    "seismic_Ss_g": {
+      "value": 0.18,
+      "source_citation": "SBC 301, Chapter 9, Section 9.4.1, Figure 9.4.1(d), Page 138 (Jeddah Contour Interpolation)",
+      "needs_verification": true
+    },
+    "seismic_S1_g": {
+      "value": 0.06,
+      "source_citation": "SBC 301, Chapter 9, Section 9.4.1, Figure 9.4.1(l), Page 146 (Jeddah Contour Interpolation)",
+      "needs_verification": true
+    },
+    "site_class": {
+      "value": "D",
+      "source_citation": "SBC 301 Section 9.4.2, Page 130 (Default Stiff Soil in absence of geotechnical report)",
+      "needs_verification": true
+    },
+    "bearing_capacity_kpa": {
+      "value": 100.0,
+      "sensitivity_case_kpa": 120.0,
+      "source_citation": "SBC 303, Chapter 4, Table 4.1, Class 4 (Sand/Silty Sand, 100 kPa), Page 42. Evaluated with 120 kPa sensitivity case.",
+      "needs_verification": true
+    },
+    "lrfd_wind_factor": {
+      "value": 1.6,
+      "source_citation": "SBC 301, Chapter 2, Section 2.3.2, Eq. 2.3.2-4, Page 29 (1.2D + 1.6W + f1*L + 0.5Lr)",
+      "needs_verification": false
+    }
+  },
+  "calculated_roof_loads_kn_m2": {
+    "steel_plate_self_weight": 0.47,
+    "plain_concrete_weight": 2.40,
+    "additional_sdl": 0.50,
+    "total_dead_excluding_frame": 3.37,
+    "roof_live_load": 1.00
+  },
+  "design_limits": {
+    "max_dc_ratio": 0.85,
+    "max_live_deflection_ratio": 360,
+    "max_total_deflection_ratio": 240,
+    "max_wind_drift_ratio": 400,
+    "max_seismic_drift_ratio": 40,
+    "max_plastic_strain_ideastatica_pct": 5.0
+  },
+  "material_specifications": {
+    "structural_steel_grade": "S275JR",
+    "steel_yield_strength_mpa": 275.0,
+    "steel_elastic_modulus_gpa": 200.0,
+    "foundation_concrete_fck_mpa": 35.0,
+    "cement_type": "Type V / Sulfate Resistant Cement (SRC)",
+    "corrosion_protection_system": "ISO 12944 C5-M (3-layer marine epoxy/polyurethane >= 300 microns)"
+  },
+  "triggered_lessons_learned": [
+    {
+      "id": "LL-001",
+      "title": "تآكل قواعد الأعمدة والقطاعات النحيفة في جدة",
+      "mandatory_action": "إلزامية رفع الـ Base Plate فوق منسوب الأرضية بـ 30 سم على الأقل بواسطة Concrete Pedestals، واعتماد مسامير HDG ونظام طلاء C5-M."
+    },
+    {
+      "id": "LL-002",
+      "title": "ترخيم الصاج والكمرات تحت الخرسانة العادية 10 سم",
+      "mandatory_action": "تقييد المسافة بين الـ Purlins بـ 1.0 - 1.25 م كحد أقصى لمنع ترخيم الصاج المسطح، وفرض حد ترخيم صارم L/360، وتقديم مقترح بديل هندسة قيمية بصاج معرج Composite Deck."
+    },
+    {
+      "id": "LL-003",
+      "title": "أساسات المناطق الساحلية ومناسيب المياه الجوفية",
+      "mandatory_action": "منع استخدام قواعد منفصلة معزولة بدون شدادات؛ إلزام ربط القواعد الـ 4 بشبكة شدادات خرسانية مسلحة (Tie Beams) في الاتجاهين، وعزل الأساسات بالكامل، واشتراط تقرير الجسات الفعلي."
+    }
+  ],
+  "recommended_structural_strategy": {
+    "primary_frame_direction": "6m span (Shorter direction for maximum frame lateral stiffness and lowest bending moment)",
+    "purlin_spacing_range_m": "1.00 m - 1.20 m",
+    "foundation_logic": "4 Isolated Footings interconnected by rigid Tie Beams (Strap/Tie Beams in both X & Y directions) founded above high water table with SRC concrete.",
+    "value_engineering_notes": [
+      "مقارنة استخدام صاج معرج (Composite Metal Deck 1.0mm + 7.5cm concrete) بدلاً من الصاج المسطح 6 مم + خرسانة 10 سم لتوفير ما يزيد عن 40% من وزن السقف الميت وتقليل مقاطع الكمرات والأعمدة بنسبة تفوق 25%.",
+      "توحيد قطاعات الأعمدة الأربعة على HEA180 أو HEA200 لتقليل هالك التوريد وتوحيد تفاصيل وصلات الـ Base Plate.",
+      "توزيع الكمرات الرئيسية على البحر 6 م والكمرات الثانوية / Purlins على البحر 8 م لتقليل عمق القطاعات والوزن الإجمالي."
+    ]
+  }
+}

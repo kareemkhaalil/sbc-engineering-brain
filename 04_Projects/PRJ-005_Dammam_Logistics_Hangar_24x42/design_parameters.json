@@ -1,0 +1,115 @@
+{
+  "project_id": "PRJ-005_Dammam_Logistics_Hangar_24x42",
+  "project_name": "PRJ-005 Dammam Logistics Hangar 24x42 (24x42m - 1008 m²)",
+  "location": "Dammam, KSA",
+  "building_type": "Industrial Hangar / Warehouse",
+  "structure_type": "STEEL_GABLE",
+  "code_standard": "SBC_2024",
+  "engineer_approved": true,
+  "mode": "autonomous_production",
+  "geometry": {
+    "shape": "Gable_Portal_Frame",
+    "footprint_area_m2": 1008.0,
+    "clear_height_m": 8.0,
+    "eave_height_m": 8.0,
+    "ridge_height_m": 9.2,
+    "roof_slope": "1:10.0",
+    "roof_angle_deg": 5.71,
+    "ridge_axis": "Y",
+    "ridge_coordinate_x": 12.0,
+    "span_x_m": 24.0,
+    "length_y_m": 42.0,
+    "bay_spacing_y_m": 6.0,
+    "column_count": 16,
+    "purlin_spacing_m": 1.5
+  },
+  "materials": {
+    "steel_grade": "S275JR",
+    "fy_mpa": 275.0,
+    "fu_mpa": 430.0,
+    "E_gpa": 200.0,
+    "G_gpa": 77.0,
+    "density_kg_m3": 7850.0,
+    "concrete_grade": "C35",
+    "cement_type": "SRC_Type_V",
+    "fc_prime_mpa": 35.0,
+    "rebar_grade": "Grade 60",
+    "fy_rebar_mpa": 420.0,
+    "footing_depth_m": 1.5,
+    "pedestal_height_above_grade_m": 0.4,
+    "base_fixity": "fixed",
+    "footing_type": "Rectangular_Spread_Footing",
+    "purlin_type": "cold_formed_z"
+  },
+  "geotechnical": {
+    "soil_class": "SBC 303 Site Soil",
+    "allowable_bearing_capacity_kpa": 150.0,
+    "sensitivity_bearing_capacity_kpa": 172.5,
+    "friction_coefficient_mu": 0.4,
+    "water_table_depth_m": 2.0,
+    "min_embedment_depth_m": 1.5,
+    "soil_density_kn_m3": 19.0,
+    "uplift_safety_factor_required": 1.5
+  },
+  "environmental_sbc301": {
+    "region": "Dammam, KSA",
+    "basic_wind_speed_km_h": 175.0,
+    "basic_wind_speed_m_s": 48.61,
+    "wind_exposure_category": "C",
+    "wind_directionality_kd": 0.85,
+    "importance_factor_Iw": 1.0,
+    "iso12944_category": "C5-M"
+  },
+  "calculated_roof_loads_kn_m2": {
+    "total_dead_excluding_frame": 0.35,
+    "roof_live_load": 0.6
+  },
+  "deflection_and_drift_limits": {
+    "rafter_total_deflection_limit": "L/240",
+    "rafter_live_deflection_limit": "L/360",
+    "purlin_total_deflection_limit": "L/200",
+    "lateral_drift_limit": "H/200"
+  },
+  "bracing_config": {
+    "enabled": true,
+    "section": "L70x70x7",
+    "braced_bays": [
+      {
+        "bay_id": "BAY_1_LEFT",
+        "plane": "Y",
+        "wall_x": 0.0,
+        "base_i": 1,
+        "base_j": 3,
+        "top_i": 101,
+        "top_j": 103
+      },
+      {
+        "bay_id": "BAY_1_RIGHT",
+        "plane": "Y",
+        "wall_x": 24.0,
+        "base_i": 2,
+        "base_j": 4,
+        "top_i": 102,
+        "top_j": 104
+      },
+      {
+        "bay_id": "BAY_7_LEFT",
+        "plane": "Y",
+        "wall_x": 0.0,
+        "base_i": 13,
+        "base_j": 15,
+        "top_i": 113,
+        "top_j": 115
+      },
+      {
+        "bay_id": "BAY_7_RIGHT",
+        "plane": "Y",
+        "wall_x": 24.0,
+        "base_i": 14,
+        "base_j": 16,
+        "top_i": 114,
+        "top_j": 116
+      }
+    ]
+  }
+}

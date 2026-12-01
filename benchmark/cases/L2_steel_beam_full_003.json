@@ -1,0 +1,42 @@
+{
+  "case_id": "L2_steel_beam_full_003",
+  "level": 2,
+  "category": "steel_beam_full",
+  "description": "Deflection-governed case: span 10.0 m, factored UDL 14 kN/m, braced at 2.0 m, tight limit L/360.",
+  "sbc_clauses": [
+    "SBC 306 (steel) - clauses TO_VERIFY; aligned with AISC 360-16 F2/G2 + serviceability L/250"
+  ],
+  "input": {
+    "span_m": 10.0,
+    "udl_kn_m": 14.0,
+    "steel_grade": "S275",
+    "Fy_MPa": 275,
+    "Lb_m": 2.0,
+    "deflection_limit": "L/360",
+    "section_candidates": [
+      "I300x150x8x6",
+      "I350x170x10x6",
+      "I400x180x10x8",
+      "I450x190x12x8",
+      "I500x200x12x10",
+      "I550x220x14x10",
+      "I600x250x16x10",
+      "I650x260x16x12"
+    ]
+  },
+  "expected_output": {
+    "selected_section": "I500x200x12x10",
+    "A_mm2": 9560,
+    "Mu_kNm": 175.0,
+    "phi_Mn_kNm": 427.57,
+    "dc_flexure": 0.409,
+    "dc_shear": 0.099,
+    "delta_mm": 24.3,
+    "delta_limit_mm": 27.8,
+    "status": "PASS"
+  },
+  "reference_source": "AISC 360-16 F2 + G2, deflection 5wL^4/(384EI) with L/250 - scripts/refmath.py",
+  "tolerance_pct": 3.0,
+  "split": "test",
+  "reference_status": "PROVISIONAL - engineer verification required"
+}

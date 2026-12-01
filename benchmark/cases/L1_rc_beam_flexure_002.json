@@ -1,0 +1,29 @@
+{
+  "case_id": "L1_rc_beam_flexure_002",
+  "level": 1,
+  "category": "rc_beam_flexure",
+  "description": "RC beam 250x500 mm (d=450), f'c=25 MPa, fy=420 MPa, Mu=120 kNm.",
+  "sbc_clauses": [
+    "SBC 304 (RC design) - clause no. TO_VERIFY; aligned with ACI 318-19 Ch.9/22"
+  ],
+  "input": {
+    "b_mm": 250,
+    "h_mm": 500,
+    "d_mm": 450,
+    "fc_MPa": 25,
+    "fy_MPa": 420,
+    "Mu_kNm": 120.0
+  },
+  "expected_output": {
+    "As_req_mm2": 756.0,
+    "As_min_mm2": 375.0,
+    "rho": 0.00672,
+    "phi_Mn_kNm": 120.0,
+    "tension_controlled": true,
+    "status": "PASS"
+  },
+  "reference_source": "ACI 318-19 22.2 (Mn = As fy (d-a/2), a = As fy/(0.85 fc b), phi = 0.90), 9.6.1.2 (As,min)",
+  "tolerance_pct": 2.0,
+  "split": "dev",
+  "reference_status": "PROVISIONAL - engineer verification required"
+}

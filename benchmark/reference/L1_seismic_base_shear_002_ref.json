@@ -1,0 +1,26 @@
+{
+  "case_id": "L1_seismic_base_shear_002",
+  "provisional": true,
+  "computed_by": "scripts/build_bench.py -> refmath.py (deterministic, stdlib only)",
+  "method": "hand-calculable formula, no software",
+  "formula_source": "ASCE 7-16 12.8.1.1 (Cs), 12.8-2..12.8-6 - scripts/refmath.py",
+  "sbc_clause_to_verify": "SBC 301 Ch.9 (seismic) - clause no. TO_VERIFY; aligned with ASCE 7-16 12.8",
+  "steps": {
+    "Cs_base": 0.125,
+    "Cs_period": 0.0937,
+    "Cs_min": 0.044,
+    "Cs": 0.0937,
+    "governs": "T-based",
+    "V_kN": 1406.2
+  },
+  "expected_output": {
+    "Cs": 0.0937,
+    "V_kN": 1406.2,
+    "governs": "T-based"
+  },
+  "verify_against": "SBC adopted edition (2024) text + engineer review; clause numbers are placeholders",
+  "notes": [
+    "Reference computed with open formulas only, no commercial software.",
+    "PROVISIONAL: must be checked against the actual SBC text (clause numbers and any national amendments) by the engineer reviewer before it counts as ground truth."
+  ]
+}

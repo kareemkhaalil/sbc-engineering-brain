@@ -1,0 +1,34 @@
+{
+  "case_id": "L1_wind_pressure_001",
+  "level": 1,
+  "category": "wind_pressure",
+  "description": "Enclosed rigid building, basic wind speed V=45 m/s, Exposure C, wall evaluated at z=10 m, windward and leeward wall pressures.",
+  "sbc_clauses": [
+    "SBC 301 Ch.6 (wind loads) - clause/table no. TO_VERIFY; aligned with ASCE 7-16 Ch.26-27"
+  ],
+  "input": {
+    "V_ms": 45.0,
+    "exposure": "C",
+    "z_m": 10.0,
+    "Kzt": 1.0,
+    "Kd": 0.85,
+    "Ke": 1.0,
+    "G": 0.85,
+    "Cp_windward": 0.8,
+    "Cp_leeward": -0.5,
+    "GCpi": 0.18,
+    "enclosure": "enclosed",
+    "rigidity": "rigid"
+  },
+  "expected_output": {
+    "Kz": 1.001,
+    "qz_kPa": 1.056,
+    "p_windward_kPa": 0.528,
+    "p_leeward_kPa": -0.639,
+    "p_net_horizontal_kPa": 1.167
+  },
+  "reference_source": "ASCE 7-16 Eq.26.10-1 (qz), Table 26.10-1 Kz, Eq.27.3-1 (p) - scripts/refmath.py",
+  "tolerance_pct": 2.0,
+  "split": "test",
+  "reference_status": "PROVISIONAL - engineer verification required"
+}

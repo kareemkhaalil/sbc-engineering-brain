@@ -1,0 +1,32 @@
+{
+  "case_id": "L2_rc_column_full_002",
+  "provisional": true,
+  "computed_by": "scripts/build_bench.py -> refmath.py (deterministic, stdlib only)",
+  "method": "hand-calculable formula, no software",
+  "formula_source": "ACI 318-19 22.4.2.1 (phi Pn,max) with rho limits 10.6.1.1",
+  "sbc_clause_to_verify": "SBC 304 (RC) - clauses TO_VERIFY; aligned with ACI 318-19 10.6 / 22.4",
+  "steps": {
+    "Po_req_kN": 8653.8,
+    "Ast_req_mm2": 3117.0,
+    "Ast_min_mm2": 2500.0,
+    "Ast_design_mm2": 3117.0,
+    "check": {
+      "Po_kN": 8653.8,
+      "phi_Pn_max_kN": 4500.0,
+      "rho": 0.0125,
+      "rho_ok": true
+    }
+  },
+  "expected_output": {
+    "Ast_req_mm2": 3117.0,
+    "Ast_min_mm2": 2500.0,
+    "rho": 0.0125,
+    "phi_Pn_max_kN": 4500.0,
+    "status": "PASS"
+  },
+  "verify_against": "SBC adopted edition (2024) text + engineer review; clause numbers are placeholders",
+  "notes": [
+    "Reference computed with open formulas only, no commercial software.",
+    "PROVISIONAL: must be checked against the actual SBC text (clause numbers and any national amendments) by the engineer reviewer before it counts as ground truth."
+  ]
+}

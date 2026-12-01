@@ -1,0 +1,33 @@
+{
+  "case_id": "L1_column_compression_004",
+  "provisional": true,
+  "computed_by": "scripts/build_bench.py -> refmath.py (deterministic, stdlib only)",
+  "method": "hand-calculable formula, no software",
+  "formula_source": "AISC 360-16 E3.2/E3.3 (Fcr, phi_c = 0.90) - scripts/refmath.py",
+  "sbc_clause_to_verify": "SBC 306 (steel member design) - clause no. TO_VERIFY; aligned with AISC 360-16 E3",
+  "steps": {
+    "KL_over_r": 127.5,
+    "lambda_limit": 111.8,
+    "Fe_MPa": 121.5,
+    "Fcr_MPa": 106.55,
+    "branch": "elastic (E3-3)",
+    "Pn_kN": 368.22,
+    "phi_Pn_kN": 331.4,
+    "dc_ratio": 0.754,
+    "slenderness_ok": true,
+    "status": "PASS"
+  },
+  "expected_output": {
+    "KL_over_r": 127.5,
+    "Fcr_MPa": 106.55,
+    "branch": "elastic (E3-3)",
+    "phi_Pn_kN": 331.4,
+    "dc_ratio": 0.754,
+    "status": "PASS"
+  },
+  "verify_against": "SBC adopted edition (2024) text + engineer review; clause numbers are placeholders",
+  "notes": [
+    "Reference computed with open formulas only, no commercial software.",
+    "PROVISIONAL: must be checked against the actual SBC text (clause numbers and any national amendments) by the engineer reviewer before it counts as ground truth."
+  ]
+}

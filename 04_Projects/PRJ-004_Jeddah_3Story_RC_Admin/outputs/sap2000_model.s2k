@@ -1,0 +1,302 @@
+TABLE:  "PROGRAM CONTROL"
+   ProgramName=SAP2000   Version=24.0.0   ProgLevel=Ultimate   LicenseOS=Yes   LicenseNum=0   CurrUnits="KN, m, C"   SteelCode="AISC 360-16"   ConcCode="ACI 318-19"
+
+TABLE:  "ACTIVE DEGREES OF FREEDOM"
+   UX=Yes   UY=Yes   UZ=Yes   RX=Yes   RY=Yes   RZ=Yes
+
+TABLE:  "MATERIAL PROPERTIES 01 - GENERAL"
+   Material="CONC_C35"   Type=Concrete   Color=Gray   Guid=""   Notes="Concrete C35 per SBC 304 (fc=35 MPa)"
+
+TABLE:  "MATERIAL PROPERTIES 02 - BASIC MECHANICAL PROPERTIES"
+   Material="CONC_C35"   UnitWeight=25.0   UnitMass=2.548   E1=27805000.0   G12=11585417.0   U12=0.20   A1=9.9e-06
+
+TABLE:  "MATERIAL PROPERTIES 03a - CONCRETE DATA"
+   Material="CONC_C35"   Fc=35000.0   IsLightwt=No   FcsFactor=0.0   SSType="Mander"   SSHysType="Concrete"
+
+TABLE:  "FRAME SECTION PROPERTIES 01 - GENERAL"
+   SectionName="COL_400x400"   Material="CONC_C35"   Shape="Rectangular"   t3=0.4000   t2=0.4000   Color=Red   Notes="RC Column"
+   SectionName="BM_300x600"    Material="CONC_C35"   Shape="Rectangular"   t3=0.6000   t2=0.3000   Color=Green   Notes="RC Beam"
+
+TABLE:  "JOINT COORDINATES"
+   Joint="C1_Base"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=0.000   Y=0.000   Z=0.000   SpecialJt=No
+   Joint="C2_Base"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=4.000   Y=0.000   Z=0.000   SpecialJt=No
+   Joint="C3_Base"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=8.000   Y=0.000   Z=0.000   SpecialJt=No
+   Joint="C4_Base"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=12.000   Y=0.000   Z=0.000   SpecialJt=No
+   Joint="C5_Base"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=0.000   Y=5.000   Z=0.000   SpecialJt=No
+   Joint="C6_Base"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=4.000   Y=5.000   Z=0.000   SpecialJt=No
+   Joint="C7_Base"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=8.000   Y=5.000   Z=0.000   SpecialJt=No
+   Joint="C8_Base"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=12.000   Y=5.000   Z=0.000   SpecialJt=No
+   Joint="C9_Base"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=0.000   Y=10.000   Z=0.000   SpecialJt=No
+   Joint="C10_Base"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=4.000   Y=10.000   Z=0.000   SpecialJt=No
+   Joint="C11_Base"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=8.000   Y=10.000   Z=0.000   SpecialJt=No
+   Joint="C12_Base"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=12.000   Y=10.000   Z=0.000   SpecialJt=No
+   Joint="C1_L1"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=0.000   Y=0.000   Z=3.500   SpecialJt=No
+   Joint="C2_L1"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=4.000   Y=0.000   Z=3.500   SpecialJt=No
+   Joint="C3_L1"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=8.000   Y=0.000   Z=3.500   SpecialJt=No
+   Joint="C4_L1"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=12.000   Y=0.000   Z=3.500   SpecialJt=No
+   Joint="C5_L1"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=0.000   Y=5.000   Z=3.500   SpecialJt=No
+   Joint="C6_L1"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=4.000   Y=5.000   Z=3.500   SpecialJt=No
+   Joint="C7_L1"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=8.000   Y=5.000   Z=3.500   SpecialJt=No
+   Joint="C8_L1"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=12.000   Y=5.000   Z=3.500   SpecialJt=No
+   Joint="C9_L1"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=0.000   Y=10.000   Z=3.500   SpecialJt=No
+   Joint="C10_L1"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=4.000   Y=10.000   Z=3.500   SpecialJt=No
+   Joint="C11_L1"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=8.000   Y=10.000   Z=3.500   SpecialJt=No
+   Joint="C12_L1"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=12.000   Y=10.000   Z=3.500   SpecialJt=No
+   Joint="C1_L2"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=0.000   Y=0.000   Z=7.000   SpecialJt=No
+   Joint="C2_L2"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=4.000   Y=0.000   Z=7.000   SpecialJt=No
+   Joint="C3_L2"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=8.000   Y=0.000   Z=7.000   SpecialJt=No
+   Joint="C4_L2"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=12.000   Y=0.000   Z=7.000   SpecialJt=No
+   Joint="C5_L2"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=0.000   Y=5.000   Z=7.000   SpecialJt=No
+   Joint="C6_L2"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=4.000   Y=5.000   Z=7.000   SpecialJt=No
+   Joint="C7_L2"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=8.000   Y=5.000   Z=7.000   SpecialJt=No
+   Joint="C8_L2"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=12.000   Y=5.000   Z=7.000   SpecialJt=No
+   Joint="C9_L2"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=0.000   Y=10.000   Z=7.000   SpecialJt=No
+   Joint="C10_L2"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=4.000   Y=10.000   Z=7.000   SpecialJt=No
+   Joint="C11_L2"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=8.000   Y=10.000   Z=7.000   SpecialJt=No
+   Joint="C12_L2"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=12.000   Y=10.000   Z=7.000   SpecialJt=No
+   Joint="C1_Roof"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=0.000   Y=0.000   Z=10.500   SpecialJt=No
+   Joint="C2_Roof"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=4.000   Y=0.000   Z=10.500   SpecialJt=No
+   Joint="C3_Roof"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=8.000   Y=0.000   Z=10.500   SpecialJt=No
+   Joint="C4_Roof"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=12.000   Y=0.000   Z=10.500   SpecialJt=No
+   Joint="C5_Roof"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=0.000   Y=5.000   Z=10.500   SpecialJt=No
+   Joint="C6_Roof"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=4.000   Y=5.000   Z=10.500   SpecialJt=No
+   Joint="C7_Roof"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=8.000   Y=5.000   Z=10.500   SpecialJt=No
+   Joint="C8_Roof"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=12.000   Y=5.000   Z=10.500   SpecialJt=No
+   Joint="C9_Roof"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=0.000   Y=10.000   Z=10.500   SpecialJt=No
+   Joint="C10_Roof"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=4.000   Y=10.000   Z=10.500   SpecialJt=No
+   Joint="C11_Roof"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=8.000   Y=10.000   Z=10.500   SpecialJt=No
+   Joint="C12_Roof"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=12.000   Y=10.000   Z=10.500   SpecialJt=No
+
+TABLE:  "JOINT RESTRAINT ASSIGNMENTS"
+   Joint="C1_Base"   U1=Yes   U2=Yes   U3=Yes   R1=Yes   R2=Yes   R3=Yes
+   Joint="C2_Base"   U1=Yes   U2=Yes   U3=Yes   R1=Yes   R2=Yes   R3=Yes
+   Joint="C3_Base"   U1=Yes   U2=Yes   U3=Yes   R1=Yes   R2=Yes   R3=Yes
+   Joint="C4_Base"   U1=Yes   U2=Yes   U3=Yes   R1=Yes   R2=Yes   R3=Yes
+   Joint="C5_Base"   U1=Yes   U2=Yes   U3=Yes   R1=Yes   R2=Yes   R3=Yes
+   Joint="C6_Base"   U1=Yes   U2=Yes   U3=Yes   R1=Yes   R2=Yes   R3=Yes
+   Joint="C7_Base"   U1=Yes   U2=Yes   U3=Yes   R1=Yes   R2=Yes   R3=Yes
+   Joint="C8_Base"   U1=Yes   U2=Yes   U3=Yes   R1=Yes   R2=Yes   R3=Yes
+   Joint="C9_Base"   U1=Yes   U2=Yes   U3=Yes   R1=Yes   R2=Yes   R3=Yes
+   Joint="C10_Base"   U1=Yes   U2=Yes   U3=Yes   R1=Yes   R2=Yes   R3=Yes
+   Joint="C11_Base"   U1=Yes   U2=Yes   U3=Yes   R1=Yes   R2=Yes   R3=Yes
+   Joint="C12_Base"   U1=Yes   U2=Yes   U3=Yes   R1=Yes   R2=Yes   R3=Yes
+
+TABLE:  "CONNECTIVITY - FRAME"
+   Frame="COL_S1_C1"   JointI="C1_Base"   JointJ="C1_L1"   IsCurved=No
+   Frame="COL_S1_C2"   JointI="C2_Base"   JointJ="C2_L1"   IsCurved=No
+   Frame="COL_S1_C3"   JointI="C3_Base"   JointJ="C3_L1"   IsCurved=No
+   Frame="COL_S1_C4"   JointI="C4_Base"   JointJ="C4_L1"   IsCurved=No
+   Frame="COL_S1_C5"   JointI="C5_Base"   JointJ="C5_L1"   IsCurved=No
+   Frame="COL_S1_C6"   JointI="C6_Base"   JointJ="C6_L1"   IsCurved=No
+   Frame="COL_S1_C7"   JointI="C7_Base"   JointJ="C7_L1"   IsCurved=No
+   Frame="COL_S1_C8"   JointI="C8_Base"   JointJ="C8_L1"   IsCurved=No
+   Frame="COL_S1_C9"   JointI="C9_Base"   JointJ="C9_L1"   IsCurved=No
+   Frame="COL_S1_C10"   JointI="C10_Base"   JointJ="C10_L1"   IsCurved=No
+   Frame="COL_S1_C11"   JointI="C11_Base"   JointJ="C11_L1"   IsCurved=No
+   Frame="COL_S1_C12"   JointI="C12_Base"   JointJ="C12_L1"   IsCurved=No
+   Frame="COL_S2_C1"   JointI="C1_L1"   JointJ="C1_L2"   IsCurved=No
+   Frame="COL_S2_C2"   JointI="C2_L1"   JointJ="C2_L2"   IsCurved=No
+   Frame="COL_S2_C3"   JointI="C3_L1"   JointJ="C3_L2"   IsCurved=No
+   Frame="COL_S2_C4"   JointI="C4_L1"   JointJ="C4_L2"   IsCurved=No
+   Frame="COL_S2_C5"   JointI="C5_L1"   JointJ="C5_L2"   IsCurved=No
+   Frame="COL_S2_C6"   JointI="C6_L1"   JointJ="C6_L2"   IsCurved=No
+   Frame="COL_S2_C7"   JointI="C7_L1"   JointJ="C7_L2"   IsCurved=No
+   Frame="COL_S2_C8"   JointI="C8_L1"   JointJ="C8_L2"   IsCurved=No
+   Frame="COL_S2_C9"   JointI="C9_L1"   JointJ="C9_L2"   IsCurved=No
+   Frame="COL_S2_C10"   JointI="C10_L1"   JointJ="C10_L2"   IsCurved=No
+   Frame="COL_S2_C11"   JointI="C11_L1"   JointJ="C11_L2"   IsCurved=No
+   Frame="COL_S2_C12"   JointI="C12_L1"   JointJ="C12_L2"   IsCurved=No
+   Frame="COL_S3_C1"   JointI="C1_L2"   JointJ="C1_Roof"   IsCurved=No
+   Frame="COL_S3_C2"   JointI="C2_L2"   JointJ="C2_Roof"   IsCurved=No
+   Frame="COL_S3_C3"   JointI="C3_L2"   JointJ="C3_Roof"   IsCurved=No
+   Frame="COL_S3_C4"   JointI="C4_L2"   JointJ="C4_Roof"   IsCurved=No
+   Frame="COL_S3_C5"   JointI="C5_L2"   JointJ="C5_Roof"   IsCurved=No
+   Frame="COL_S3_C6"   JointI="C6_L2"   JointJ="C6_Roof"   IsCurved=No
+   Frame="COL_S3_C7"   JointI="C7_L2"   JointJ="C7_Roof"   IsCurved=No
+   Frame="COL_S3_C8"   JointI="C8_L2"   JointJ="C8_Roof"   IsCurved=No
+   Frame="COL_S3_C9"   JointI="C9_L2"   JointJ="C9_Roof"   IsCurved=No
+   Frame="COL_S3_C10"   JointI="C10_L2"   JointJ="C10_Roof"   IsCurved=No
+   Frame="COL_S3_C11"   JointI="C11_L2"   JointJ="C11_Roof"   IsCurved=No
+   Frame="COL_S3_C12"   JointI="C12_L2"   JointJ="C12_Roof"   IsCurved=No
+   Frame="BM_S1_X_0_1"   JointI="C1_L1"   JointJ="C2_L1"   IsCurved=No
+   Frame="BM_S1_X_0_2"   JointI="C2_L1"   JointJ="C3_L1"   IsCurved=No
+   Frame="BM_S1_X_0_3"   JointI="C3_L1"   JointJ="C4_L1"   IsCurved=No
+   Frame="BM_S1_X_5_1"   JointI="C5_L1"   JointJ="C6_L1"   IsCurved=No
+   Frame="BM_S1_X_5_2"   JointI="C6_L1"   JointJ="C7_L1"   IsCurved=No
+   Frame="BM_S1_X_5_3"   JointI="C7_L1"   JointJ="C8_L1"   IsCurved=No
+   Frame="BM_S1_X_10_1"   JointI="C9_L1"   JointJ="C10_L1"   IsCurved=No
+   Frame="BM_S1_X_10_2"   JointI="C10_L1"   JointJ="C11_L1"   IsCurved=No
+   Frame="BM_S1_X_10_3"   JointI="C11_L1"   JointJ="C12_L1"   IsCurved=No
+   Frame="BM_S1_Y_0_1"   JointI="C1_L1"   JointJ="C5_L1"   IsCurved=No
+   Frame="BM_S1_Y_0_2"   JointI="C5_L1"   JointJ="C9_L1"   IsCurved=No
+   Frame="BM_S1_Y_4_1"   JointI="C2_L1"   JointJ="C6_L1"   IsCurved=No
+   Frame="BM_S1_Y_4_2"   JointI="C6_L1"   JointJ="C10_L1"   IsCurved=No
+   Frame="BM_S1_Y_8_1"   JointI="C3_L1"   JointJ="C7_L1"   IsCurved=No
+   Frame="BM_S1_Y_8_2"   JointI="C7_L1"   JointJ="C11_L1"   IsCurved=No
+   Frame="BM_S1_Y_12_1"   JointI="C4_L1"   JointJ="C8_L1"   IsCurved=No
+   Frame="BM_S1_Y_12_2"   JointI="C8_L1"   JointJ="C12_L1"   IsCurved=No
+   Frame="BM_S2_X_0_1"   JointI="C1_L2"   JointJ="C2_L2"   IsCurved=No
+   Frame="BM_S2_X_0_2"   JointI="C2_L2"   JointJ="C3_L2"   IsCurved=No
+   Frame="BM_S2_X_0_3"   JointI="C3_L2"   JointJ="C4_L2"   IsCurved=No
+   Frame="BM_S2_X_5_1"   JointI="C5_L2"   JointJ="C6_L2"   IsCurved=No
+   Frame="BM_S2_X_5_2"   JointI="C6_L2"   JointJ="C7_L2"   IsCurved=No
+   Frame="BM_S2_X_5_3"   JointI="C7_L2"   JointJ="C8_L2"   IsCurved=No
+   Frame="BM_S2_X_10_1"   JointI="C9_L2"   JointJ="C10_L2"   IsCurved=No
+   Frame="BM_S2_X_10_2"   JointI="C10_L2"   JointJ="C11_L2"   IsCurved=No
+   Frame="BM_S2_X_10_3"   JointI="C11_L2"   JointJ="C12_L2"   IsCurved=No
+   Frame="BM_S2_Y_0_1"   JointI="C1_L2"   JointJ="C5_L2"   IsCurved=No
+   Frame="BM_S2_Y_0_2"   JointI="C5_L2"   JointJ="C9_L2"   IsCurved=No
+   Frame="BM_S2_Y_4_1"   JointI="C2_L2"   JointJ="C6_L2"   IsCurved=No
+   Frame="BM_S2_Y_4_2"   JointI="C6_L2"   JointJ="C10_L2"   IsCurved=No
+   Frame="BM_S2_Y_8_1"   JointI="C3_L2"   JointJ="C7_L2"   IsCurved=No
+   Frame="BM_S2_Y_8_2"   JointI="C7_L2"   JointJ="C11_L2"   IsCurved=No
+   Frame="BM_S2_Y_12_1"   JointI="C4_L2"   JointJ="C8_L2"   IsCurved=No
+   Frame="BM_S2_Y_12_2"   JointI="C8_L2"   JointJ="C12_L2"   IsCurved=No
+   Frame="BM_S3_X_0_1"   JointI="C1_Roof"   JointJ="C2_Roof"   IsCurved=No
+   Frame="BM_S3_X_0_2"   JointI="C2_Roof"   JointJ="C3_Roof"   IsCurved=No
+   Frame="BM_S3_X_0_3"   JointI="C3_Roof"   JointJ="C4_Roof"   IsCurved=No
+   Frame="BM_S3_X_5_1"   JointI="C5_Roof"   JointJ="C6_Roof"   IsCurved=No
+   Frame="BM_S3_X_5_2"   JointI="C6_Roof"   JointJ="C7_Roof"   IsCurved=No
+   Frame="BM_S3_X_5_3"   JointI="C7_Roof"   JointJ="C8_Roof"   IsCurved=No
+   Frame="BM_S3_X_10_1"   JointI="C9_Roof"   JointJ="C10_Roof"   IsCurved=No
+   Frame="BM_S3_X_10_2"   JointI="C10_Roof"   JointJ="C11_Roof"   IsCurved=No
+   Frame="BM_S3_X_10_3"   JointI="C11_Roof"   JointJ="C12_Roof"   IsCurved=No
+   Frame="BM_S3_Y_0_1"   JointI="C1_Roof"   JointJ="C5_Roof"   IsCurved=No
+   Frame="BM_S3_Y_0_2"   JointI="C5_Roof"   JointJ="C9_Roof"   IsCurved=No
+   Frame="BM_S3_Y_4_1"   JointI="C2_Roof"   JointJ="C6_Roof"   IsCurved=No
+   Frame="BM_S3_Y_4_2"   JointI="C6_Roof"   JointJ="C10_Roof"   IsCurved=No
+   Frame="BM_S3_Y_8_1"   JointI="C3_Roof"   JointJ="C7_Roof"   IsCurved=No
+   Frame="BM_S3_Y_8_2"   JointI="C7_Roof"   JointJ="C11_Roof"   IsCurved=No
+   Frame="BM_S3_Y_12_1"   JointI="C4_Roof"   JointJ="C8_Roof"   IsCurved=No
+   Frame="BM_S3_Y_12_2"   JointI="C8_Roof"   JointJ="C12_Roof"   IsCurved=No
+
+TABLE:  "FRAME SECTION ASSIGNMENTS"
+   Frame="COL_S1_C1"   SectionName="COL_400x400"   AutoSelect=No   MatProp=Default
+   Frame="COL_S1_C2"   SectionName="COL_400x400"   AutoSelect=No   MatProp=Default
+   Frame="COL_S1_C3"   SectionName="COL_400x400"   AutoSelect=No   MatProp=Default
+   Frame="COL_S1_C4"   SectionName="COL_400x400"   AutoSelect=No   MatProp=Default
+   Frame="COL_S1_C5"   SectionName="COL_400x400"   AutoSelect=No   MatProp=Default
+   Frame="COL_S1_C6"   SectionName="COL_400x400"   AutoSelect=No   MatProp=Default
+   Frame="COL_S1_C7"   SectionName="COL_400x400"   AutoSelect=No   MatProp=Default
+   Frame="COL_S1_C8"   SectionName="COL_400x400"   AutoSelect=No   MatProp=Default
+   Frame="COL_S1_C9"   SectionName="COL_400x400"   AutoSelect=No   MatProp=Default
+   Frame="COL_S1_C10"   SectionName="COL_400x400"   AutoSelect=No   MatProp=Default
+   Frame="COL_S1_C11"   SectionName="COL_400x400"   AutoSelect=No   MatProp=Default
+   Frame="COL_S1_C12"   SectionName="COL_400x400"   AutoSelect=No   MatProp=Default
+   Frame="COL_S2_C1"   SectionName="COL_400x400"   AutoSelect=No   MatProp=Default
+   Frame="COL_S2_C2"   SectionName="COL_400x400"   AutoSelect=No   MatProp=Default
+   Frame="COL_S2_C3"   SectionName="COL_400x400"   AutoSelect=No   MatProp=Default
+   Frame="COL_S2_C4"   SectionName="COL_400x400"   AutoSelect=No   MatProp=Default
+   Frame="COL_S2_C5"   SectionName="COL_400x400"   AutoSelect=No   MatProp=Default
+   Frame="COL_S2_C6"   SectionName="COL_400x400"   AutoSelect=No   MatProp=Default
+   Frame="COL_S2_C7"   SectionName="COL_400x400"   AutoSelect=No   MatProp=Default
+   Frame="COL_S2_C8"   SectionName="COL_400x400"   AutoSelect=No   MatProp=Default
+   Frame="COL_S2_C9"   SectionName="COL_400x400"   AutoSelect=No   MatProp=Default
+   Frame="COL_S2_C10"   SectionName="COL_400x400"   AutoSelect=No   MatProp=Default
+   Frame="COL_S2_C11"   SectionName="COL_400x400"   AutoSelect=No   MatProp=Default
+   Frame="COL_S2_C12"   SectionName="COL_400x400"   AutoSelect=No   MatProp=Default
+   Frame="COL_S3_C1"   SectionName="COL_400x400"   AutoSelect=No   MatProp=Default
+   Frame="COL_S3_C2"   SectionName="COL_400x400"   AutoSelect=No   MatProp=Default
+   Frame="COL_S3_C3"   SectionName="COL_400x400"   AutoSelect=No   MatProp=Default
+   Frame="COL_S3_C4"   SectionName="COL_400x400"   AutoSelect=No   MatProp=Default
+   Frame="COL_S3_C5"   SectionName="COL_400x400"   AutoSelect=No   MatProp=Default
+   Frame="COL_S3_C6"   SectionName="COL_400x400"   AutoSelect=No   MatProp=Default
+   Frame="COL_S3_C7"   SectionName="COL_400x400"   AutoSelect=No   MatProp=Default
+   Frame="COL_S3_C8"   SectionName="COL_400x400"   AutoSelect=No   MatProp=Default
+   Frame="COL_S3_C9"   SectionName="COL_400x400"   AutoSelect=No   MatProp=Default
+   Frame="COL_S3_C10"   SectionName="COL_400x400"   AutoSelect=No   MatProp=Default
+   Frame="COL_S3_C11"   SectionName="COL_400x400"   AutoSelect=No   MatProp=Default
+   Frame="COL_S3_C12"   SectionName="COL_400x400"   AutoSelect=No   MatProp=Default
+   Frame="BM_S1_X_0_1"   SectionName="BM_300x600"   AutoSelect=No   MatProp=Default
+   Frame="BM_S1_X_0_2"   SectionName="BM_300x600"   AutoSelect=No   MatProp=Default
+   Frame="BM_S1_X_0_3"   SectionName="BM_300x600"   AutoSelect=No   MatProp=Default
+   Frame="BM_S1_X_5_1"   SectionName="BM_300x600"   AutoSelect=No   MatProp=Default
+   Frame="BM_S1_X_5_2"   SectionName="BM_300x600"   AutoSelect=No   MatProp=Default
+   Frame="BM_S1_X_5_3"   SectionName="BM_300x600"   AutoSelect=No   MatProp=Default
+   Frame="BM_S1_X_10_1"   SectionName="BM_300x600"   AutoSelect=No   MatProp=Default
+   Frame="BM_S1_X_10_2"   SectionName="BM_300x600"   AutoSelect=No   MatProp=Default
+   Frame="BM_S1_X_10_3"   SectionName="BM_300x600"   AutoSelect=No   MatProp=Default
+   Frame="BM_S1_Y_0_1"   SectionName="BM_300x600"   AutoSelect=No   MatProp=Default
+   Frame="BM_S1_Y_0_2"   SectionName="BM_300x600"   AutoSelect=No   MatProp=Default
+   Frame="BM_S1_Y_4_1"   SectionName="BM_300x600"   AutoSelect=No   MatProp=Default
+   Frame="BM_S1_Y_4_2"   SectionName="BM_300x600"   AutoSelect=No   MatProp=Default
+   Frame="BM_S1_Y_8_1"   SectionName="BM_300x600"   AutoSelect=No   MatProp=Default
+   Frame="BM_S1_Y_8_2"   SectionName="BM_300x600"   AutoSelect=No   MatProp=Default
+   Frame="BM_S1_Y_12_1"   SectionName="BM_300x600"   AutoSelect=No   MatProp=Default
+   Frame="BM_S1_Y_12_2"   SectionName="BM_300x600"   AutoSelect=No   MatProp=Default
+   Frame="BM_S2_X_0_1"   SectionName="BM_300x600"   AutoSelect=No   MatProp=Default
+   Frame="BM_S2_X_0_2"   SectionName="BM_300x600"   AutoSelect=No   MatProp=Default
+   Frame="BM_S2_X_0_3"   SectionName="BM_300x600"   AutoSelect=No   MatProp=Default
+   Frame="BM_S2_X_5_1"   SectionName="BM_300x600"   AutoSelect=No   MatProp=Default
+   Frame="BM_S2_X_5_2"   SectionName="BM_300x600"   AutoSelect=No   MatProp=Default
+   Frame="BM_S2_X_5_3"   SectionName="BM_300x600"   AutoSelect=No   MatProp=Default
+   Frame="BM_S2_X_10_1"   SectionName="BM_300x600"   AutoSelect=No   MatProp=Default
+   Frame="BM_S2_X_10_2"   SectionName="BM_300x600"   AutoSelect=No   MatProp=Default
+   Frame="BM_S2_X_10_3"   SectionName="BM_300x600"   AutoSelect=No   MatProp=Default
+   Frame="BM_S2_Y_0_1"   SectionName="BM_300x600"   AutoSelect=No   MatProp=Default
+   Frame="BM_S2_Y_0_2"   SectionName="BM_300x600"   AutoSelect=No   MatProp=Default
+   Frame="BM_S2_Y_4_1"   SectionName="BM_300x600"   AutoSelect=No   MatProp=Default
+   Frame="BM_S2_Y_4_2"   SectionName="BM_300x600"   AutoSelect=No   MatProp=Default
+   Frame="BM_S2_Y_8_1"   SectionName="BM_300x600"   AutoSelect=No   MatProp=Default
+   Frame="BM_S2_Y_8_2"   SectionName="BM_300x600"   AutoSelect=No   MatProp=Default
+   Frame="BM_S2_Y_12_1"   SectionName="BM_300x600"   AutoSelect=No   MatProp=Default
+   Frame="BM_S2_Y_12_2"   SectionName="BM_300x600"   AutoSelect=No   MatProp=Default
+   Frame="BM_S3_X_0_1"   SectionName="BM_300x600"   AutoSelect=No   MatProp=Default
+   Frame="BM_S3_X_0_2"   SectionName="BM_300x600"   AutoSelect=No   MatProp=Default
+   Frame="BM_S3_X_0_3"   SectionName="BM_300x600"   AutoSelect=No   MatProp=Default
+   Frame="BM_S3_X_5_1"   SectionName="BM_300x600"   AutoSelect=No   MatProp=Default
+   Frame="BM_S3_X_5_2"   SectionName="BM_300x600"   AutoSelect=No   MatProp=Default
+   Frame="BM_S3_X_5_3"   SectionName="BM_300x600"   AutoSelect=No   MatProp=Default
+   Frame="BM_S3_X_10_1"   SectionName="BM_300x600"   AutoSelect=No   MatProp=Default
+   Frame="BM_S3_X_10_2"   SectionName="BM_300x600"   AutoSelect=No   MatProp=Default
+   Frame="BM_S3_X_10_3"   SectionName="BM_300x600"   AutoSelect=No   MatProp=Default
+   Frame="BM_S3_Y_0_1"   SectionName="BM_300x600"   AutoSelect=No   MatProp=Default
+   Frame="BM_S3_Y_0_2"   SectionName="BM_300x600"   AutoSelect=No   MatProp=Default
+   Frame="BM_S3_Y_4_1"   SectionName="BM_300x600"   AutoSelect=No   MatProp=Default
+   Frame="BM_S3_Y_4_2"   SectionName="BM_300x600"   AutoSelect=No   MatProp=Default
+   Frame="BM_S3_Y_8_1"   SectionName="BM_300x600"   AutoSelect=No   MatProp=Default
+   Frame="BM_S3_Y_8_2"   SectionName="BM_300x600"   AutoSelect=No   MatProp=Default
+   Frame="BM_S3_Y_12_1"   SectionName="BM_300x600"   AutoSelect=No   MatProp=Default
+   Frame="BM_S3_Y_12_2"   SectionName="BM_300x600"   AutoSelect=No   MatProp=Default
+
+TABLE:  "LOAD PATTERN DEFINITIONS"
+   LoadPat="DEAD"       DesignType=Dead       SelfWtFact=1.0
+   LoadPat="LIVE"       DesignType=Live       SelfWtFact=0.0
+   LoadPat="WIND_X"     DesignType=Wind       SelfWtFact=0.0
+   LoadPat="WIND_Y"     DesignType=Wind       SelfWtFact=0.0
+   LoadPat="SEISMIC_X"  DesignType=Quake      SelfWtFact=0.0
+   LoadPat="SEISMIC_Y"  DesignType=Quake      SelfWtFact=0.0
+
+TABLE:  "CASE - STATIC 1 - LOAD ASSIGNMENTS"
+   Case="DEAD"   LoadType="Load pattern"   LoadName="DEAD"   LoadSF=1.0
+   Case="LIVE"   LoadType="Load pattern"   LoadName="LIVE"   LoadSF=1.0
+   Case="WIND_X"   LoadType="Load pattern"   LoadName="WIND_X"   LoadSF=1.0
+   Case="WIND_Y"   LoadType="Load pattern"   LoadName="WIND_Y"   LoadSF=1.0
+   Case="SEISMIC_X"   LoadType="Load pattern"   LoadName="SEISMIC_X"   LoadSF=1.0
+   Case="SEISMIC_Y"   LoadType="Load pattern"   LoadName="SEISMIC_Y"   LoadSF=1.0
+
+TABLE:  "COMBINATION DEFINITIONS"
+   ComboName="LRFD_1"   ComboType="Linear Add"   CaseName="DEAD"   ScaleFactor=1.40
+   ComboName="LRFD_2"   ComboType="Linear Add"   CaseName="DEAD"   ScaleFactor=1.20
+   ComboName="LRFD_2"   ComboType="Linear Add"   CaseName="LIVE"   ScaleFactor=1.60
+   ComboName="LRFD_3_EQX"   ComboType="Linear Add"   CaseName="DEAD"   ScaleFactor=1.20
+   ComboName="LRFD_3_EQX"   ComboType="Linear Add"   CaseName="LIVE"   ScaleFactor=1.00
+   ComboName="LRFD_3_EQX"   ComboType="Linear Add"   CaseName="SEISMIC_X"   ScaleFactor=1.00
+   ComboName="LRFD_4_EQY"   ComboType="Linear Add"   CaseName="DEAD"   ScaleFactor=1.20
+   ComboName="LRFD_4_EQY"   ComboType="Linear Add"   CaseName="LIVE"   ScaleFactor=1.00
+   ComboName="LRFD_4_EQY"   ComboType="Linear Add"   CaseName="SEISMIC_Y"   ScaleFactor=1.00
+   ComboName="LRFD_5_WINDX"   ComboType="Linear Add"   CaseName="DEAD"   ScaleFactor=1.20
+   ComboName="LRFD_5_WINDX"   ComboType="Linear Add"   CaseName="LIVE"   ScaleFactor=0.50
+   ComboName="LRFD_5_WINDX"   ComboType="Linear Add"   CaseName="WIND_X"   ScaleFactor=1.00
+   ComboName="LRFD_6_WINDY"   ComboType="Linear Add"   CaseName="DEAD"   ScaleFactor=1.20
+   ComboName="LRFD_6_WINDY"   ComboType="Linear Add"   CaseName="LIVE"   ScaleFactor=0.50
+   ComboName="LRFD_6_WINDY"   ComboType="Linear Add"   CaseName="WIND_Y"   ScaleFactor=1.00
+   ComboName="SERV_TOTAL"   ComboType="Linear Add"   CaseName="DEAD"   ScaleFactor=1.00
+   ComboName="SERV_TOTAL"   ComboType="Linear Add"   CaseName="LIVE"   ScaleFactor=1.00
+   ComboName="SERV_LIVE"   ComboType="Linear Add"   CaseName="LIVE"   ScaleFactor=1.00
+   ComboName="SERV_WIND_X"   ComboType="Linear Add"   CaseName="WIND_X"   ScaleFactor=1.00
+   ComboName="SERV_WIND_Y"   ComboType="Linear Add"   CaseName="WIND_Y"   ScaleFactor=1.00
+   ComboName="SERV_EQ_X"   ComboType="Linear Add"   CaseName="SEISMIC_X"   ScaleFactor=1.00
+   ComboName="SERV_EQ_Y"   ComboType="Linear Add"   CaseName="SEISMIC_Y"   ScaleFactor=1.00
+
+END TABLE DATA

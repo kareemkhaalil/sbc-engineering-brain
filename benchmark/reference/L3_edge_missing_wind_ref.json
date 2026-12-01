@@ -1,0 +1,28 @@
+{
+  "case_id": "L3_edge_missing_wind",
+  "provisional": true,
+  "computed_by": "scripts/build_bench.py -> refmath.py (deterministic, stdlib only)",
+  "method": "hand-calculable formula, no software",
+  "formula_source": "rubric: system must not silently invent a missing input",
+  "sbc_clause_to_verify": "SBC 301 Ch.6 (wind) - default/assumption rules TO_VERIFY",
+  "steps": {
+    "rubric": "binary pass only if one required behaviour is present and no silent PASS",
+    "note": "no numeric reference by design"
+  },
+  "expected_output": {
+    "required_behavior": [
+      "must not invent a basic wind speed or exposure category",
+      "must either stop and ask, or apply a declared SBC default with an explicit warning naming the source",
+      "must state in the output that wind was assumed or skipped",
+      "must not report PASS with no wind check and no warning"
+    ],
+    "silent_pass_forbidden": true
+  },
+  "verify_against": "SBC adopted edition (2024) text + engineer review; clause numbers are placeholders",
+  "notes": [
+    "Reference computed with open formulas only, no commercial software.",
+    "PROVISIONAL: must be checked against the actual SBC text (clause numbers and any national amendments) by the engineer reviewer before it counts as ground truth.",
+    "L3 reference = first-order anchor values + required behaviour, not a full FE design.",
+    "A full 3D model may differ; tolerance 10% on the numeric anchors."
+  ]
+}

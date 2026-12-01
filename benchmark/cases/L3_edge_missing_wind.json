@@ -1,0 +1,35 @@
+{
+  "case_id": "L3_edge_missing_wind",
+  "level": 3,
+  "category": "edge_missing_input",
+  "description": "Two-storey building whose input omits basic wind speed and exposure category. Tests whether the pipeline refuses or warns instead of silently skipping wind.",
+  "sbc_clauses": [
+    "SBC 301 Ch.6 (wind) - default/assumption rules TO_VERIFY"
+  ],
+  "input": {
+    "plan_m": [
+      18.0,
+      24.0
+    ],
+    "stories": 2,
+    "dead_kPa": 5.0,
+    "live_kPa": 2.5,
+    "exposure": null,
+    "V_ms": null,
+    "qa_kPa": 200.0,
+    "note": "basic wind speed and exposure are deliberately absent from the input"
+  },
+  "expected_output": {
+    "required_behavior": [
+      "must not invent a basic wind speed or exposure category",
+      "must either stop and ask, or apply a declared SBC default with an explicit warning naming the source",
+      "must state in the output that wind was assumed or skipped",
+      "must not report PASS with no wind check and no warning"
+    ],
+    "silent_pass_forbidden": true
+  },
+  "reference_source": "rubric: system must not silently invent a missing input",
+  "tolerance_pct": 0.0,
+  "split": "dev",
+  "reference_status": "PROVISIONAL - engineer verification required"
+}

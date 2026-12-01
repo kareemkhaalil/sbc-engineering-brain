@@ -1,0 +1,42 @@
+{
+  "case_id": "L1_wind_pressure_003",
+  "provisional": true,
+  "computed_by": "scripts/build_bench.py -> refmath.py (deterministic, stdlib only)",
+  "method": "hand-calculable formula, no software",
+  "formula_source": "ASCE 7-16 Eq.26.10-1 (qz), Table 26.10-1 Kz, Eq.27.3-1 (p) - scripts/refmath.py",
+  "sbc_clause_to_verify": "SBC 301 Ch.6 (wind loads) - clause/table no. TO_VERIFY; aligned with ASCE 7-16 Ch.26-27",
+  "steps": {
+    "Kz": {
+      "Kz": 1.332,
+      "qz_kPa": 1.876,
+      "z_m": 20.0,
+      "exposure": "D",
+      "V_ms": 52.0
+    },
+    "windward": {
+      "G": 0.85,
+      "Cp": 0.8,
+      "GCpi": 0.18,
+      "p_kPa": 0.938
+    },
+    "leeward": {
+      "G": 0.85,
+      "Cp": -0.3,
+      "GCpi": 0.18,
+      "p_kPa": -0.816
+    },
+    "p_net_kPa": 1.754
+  },
+  "expected_output": {
+    "Kz": 1.332,
+    "qz_kPa": 1.876,
+    "p_windward_kPa": 0.938,
+    "p_leeward_kPa": -0.816,
+    "p_net_horizontal_kPa": 1.754
+  },
+  "verify_against": "SBC adopted edition (2024) text + engineer review; clause numbers are placeholders",
+  "notes": [
+    "Reference computed with open formulas only, no commercial software.",
+    "PROVISIONAL: must be checked against the actual SBC text (clause numbers and any national amendments) by the engineer reviewer before it counts as ground truth."
+  ]
+}

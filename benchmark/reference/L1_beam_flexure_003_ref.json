@@ -1,0 +1,39 @@
+{
+  "case_id": "L1_beam_flexure_003",
+  "provisional": true,
+  "computed_by": "scripts/build_bench.py -> refmath.py (deterministic, stdlib only)",
+  "method": "hand-calculable formula, no software",
+  "formula_source": "AISC 360-16 F2.1 (Mp = Fy Zx, phi_b = 0.90) - computed in scripts/refmath.py",
+  "sbc_clause_to_verify": "SBC 306 (steel member design) - clause no. TO_VERIFY; aligned with AISC 360-16 F2",
+  "steps": {
+    "Lp_mm": 2333.4,
+    "Lr_mm": 6778.9,
+    "Lb_mm": 3000.0,
+    "rts_mm": 66.8,
+    "Cb": 1.0,
+    "lambda_flange": 6.25,
+    "lambda_flange_p": 9.02,
+    "lambda_web": 46.67,
+    "lambda_web_p": 89.25,
+    "compact": true,
+    "Zx_mm3": 3840800.0,
+    "Mp_kNm": 1363.48,
+    "Mn_kNm": 1285.34,
+    "phi_Mn_kNm": 1156.81,
+    "dc_ratio": 0.233,
+    "status": "PASS",
+    "governs": "inelastic LTB (F2-2)"
+  },
+  "expected_output": {
+    "Mu_kNm": 270.0,
+    "Zx_mm3": 3840800.0,
+    "phi_Mn_kNm": 1156.81,
+    "dc_ratio": 0.233,
+    "status": "PASS"
+  },
+  "verify_against": "SBC adopted edition (2024) text + engineer review; clause numbers are placeholders",
+  "notes": [
+    "Reference computed with open formulas only, no commercial software.",
+    "PROVISIONAL: must be checked against the actual SBC text (clause numbers and any national amendments) by the engineer reviewer before it counts as ground truth."
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "project_info": {
+    "name": "PRJ-001_Jeddah_Marina_Room_6x8",
+    "standard": "AISC 360-16 / SBC 306",
+    "units": "Metric"
+  },
+  "connections": [
+    {
+      "connection_id": "CONN-01_BasePlate_Col_HEA200",
+      "connected_members": [
+        {
+          "id": "Column",
+          "section": "HEA200",
+          "material": "S275JR"
+        }
+      ],
+      "base_plate": {
+        "length": 390.0,
+        "width": 400.0,
+        "thickness": 20.0,
+        "material": "S275JR"
+      },
+      "concrete_block": {
+        "length": 500,
+        "width": 500,
+        "depth": 900,
+        "material": "C35"
+      },
+      "anchors": {
+        "count": 4,
+        "diameter": 24,
+        "grade": "8.8",
+        "embedment": 350
+      },
+      "design_forces": {
+        "N_axial_kN": 67.73,
+        "Vx_shear_kN": 12.52,
+        "Vy_shear_kN": 9.81,
+        "Mx_kNm": 18.73,
+        "My_kNm": 17.93
+      }
+    },
+    {
+      "connection_id": "CONN-02_Moment_Beam_IPE300_To_Col_HEA200",
+      "column": {
+        "section": "HEA200",
+        "material": "S275JR"
+      },
+      "beam": {
+        "section": "IPE300",
+        "material": "S275JR"
+      },
+      "end_plate": {
+        "height": 420.0,
+        "width": 200.0,
+        "thickness": 20.0,
+        "material": "S275JR"
+      },
+      "bolts": {
+        "count": 8,
+        "size": "M22",
+        "grade": "10.9"
+      },
+      "welds": {
+        "flange_throat_mm": 8.0,
+        "web_throat_mm": 6.0
+      },
+      "design_forces": {
+        "M_moment_kNm": 30.32,
+        "V_shear_kN": 59.26,
+        "N_axial_kN": 9.02
+      }
+    }
+  ]
+}

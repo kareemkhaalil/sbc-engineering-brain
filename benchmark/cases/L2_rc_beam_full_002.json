@@ -1,0 +1,30 @@
+{
+  "case_id": "L2_rc_beam_full_002",
+  "level": 2,
+  "category": "rc_beam_full",
+  "description": "Design a 350x700 RC beam (d=630): Mu=520 kNm, Vu=260 kN, f'c=35, fy=420, 2-leg dia.12 stirrups.",
+  "sbc_clauses": [
+    "SBC 304 (RC) - clauses TO_VERIFY; aligned with ACI 318-19 9.6 / 22.5"
+  ],
+  "input": {
+    "b_mm": 350,
+    "h_mm": 700,
+    "d_mm": 630,
+    "fc_MPa": 35,
+    "fy_MPa": 420,
+    "Mu_kNm": 520.0,
+    "Vu_kN": 260.0,
+    "stirrup": "2-leg dia.12"
+  },
+  "expected_output": {
+    "As_req_mm2": 2362.0,
+    "rho": 0.01071,
+    "phi_Mn_kNm": 520.0,
+    "stirrup_spacing_mm": 300.0,
+    "status": "PASS"
+  },
+  "reference_source": "ACI 318-19 22.2 flexure + 22.5.5.1 Vc + 9.6.3.3 minimum stirrups",
+  "tolerance_pct": 4.0,
+  "split": "dev",
+  "reference_status": "PROVISIONAL - engineer verification required"
+}

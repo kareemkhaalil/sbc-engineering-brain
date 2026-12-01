@@ -1,0 +1,32 @@
+{
+  "case_id": "L3_rc_3story_12col",
+  "level": 3,
+  "category": "building_rc",
+  "description": "3-storey RC moment frame, 600 m2 per floor, height 10.5 m, DL 6.0 + LL 3.0 kPa, SDS 1.0 / SD1 0.6, R=8, 12 columns. Tests seismic weight, approximate period and ELF base shear.",
+  "sbc_clauses": [
+    "SBC 301 Ch.9 (seismic) + SBC 304 (RC) - clauses TO_VERIFY"
+  ],
+  "input": {
+    "floor_area_m2": 600.0,
+    "stories": 3,
+    "height_m": 10.5,
+    "dead_kPa": 6.0,
+    "live_kPa": 3.0,
+    "SDS": 1.0,
+    "SD1": 0.6,
+    "R": 8.0,
+    "Ie": 1.0,
+    "system": "RC special moment frame",
+    "columns": 12
+  },
+  "expected_output": {
+    "seismic_weight_kN": 12150.0,
+    "T_approx_s": 0.387,
+    "Cs": 0.125,
+    "V_kN": 1518.8
+  },
+  "reference_source": "ASCE 7-16 12.8 ELF with approximate period Table 12.8-2 - scripts/refmath.py",
+  "tolerance_pct": 10.0,
+  "split": "dev",
+  "reference_status": "PROVISIONAL - engineer verification required"
+}

@@ -1,0 +1,28 @@
+{
+  "case_id": "L1_footing_bearing_003",
+  "level": 1,
+  "category": "footing_bearing",
+  "description": "Weak soil: service 2000 kN + 200 kNm, qa = 50 kPa. Expected to need a very large pad (flag: consider raft or soil improvement).",
+  "sbc_clauses": [
+    "SBC 303 Ch.4 (foundations) - clause no. TO_VERIFY; allowable-bearing check"
+  ],
+  "input": {
+    "P_service_kN": 2000.0,
+    "M_service_kNm": 200.0,
+    "qa_kPa": 50.0,
+    "footing_thickness_m": 0.6,
+    "concrete_unit_weight_kN_m3": 24.0,
+    "shape": "square"
+  },
+  "expected_output": {
+    "B_req_m": 7.8,
+    "A_req_m2": 60.84,
+    "q_max_kPa": 49.8,
+    "q_min_kPa": 44.7,
+    "status": "PASS"
+  },
+  "reference_source": "q_max = (P+Wf)/A + 6M/(B L^2) <= qa (statics + allowable bearing) - scripts/refmath.py",
+  "tolerance_pct": 3.0,
+  "split": "test",
+  "reference_status": "PROVISIONAL - engineer verification required"
+}

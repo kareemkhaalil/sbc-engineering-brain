@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Executive Engineering Delivery Dashboard | PRJ-001</title>
+    <style>
+        :root {
+            --primary: #0f172a;
+            --accent: #2563eb;
+            --success: #16a34a;
+            --warning: #d97706;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --border: #e2e8f0;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+        body { background-color: var(--bg); color: var(--text-main); line-height: 1.5; padding: 24px; }
+        .container { max-width: 1280px; margin: 0 auto; }
+        
+        /* Header */
+        .header { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 24px 32px; margin-bottom: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+        .header-title h1 { font-size: 24px; font-weight: 700; color: var(--primary); }
+        .header-title p { color: var(--text-muted); font-size: 14px; margin-top: 4px; }
+        .header-badges { display: flex; gap: 8px; flex-wrap: wrap; }
+        .badge { padding: 6px 12px; border-radius: 9999px; font-size: 12px; font-weight: 600; text-transform: uppercase; }
+        .badge-pass { background: #dcfce7; color: #15803d; border: 1px solid #bbf7d0; }
+        .badge-blue { background: #dbeafe; color: #1d4ed8; border: 1px solid #bfdbfe; }
+        .badge-gray { background: #f1f5f9; color: #64748b; border: 1px solid #e2e8f0; }
+
+        /* KPI Cards Grid */
+        .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-bottom: 24px; }
+        .kpi-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+        .kpi-label { font-size: 13px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+        .kpi-value { font-size: 28px; font-weight: 700; color: var(--primary); margin: 8px 0 4px 0; }
+        .kpi-sub { font-size: 13px; color: var(--text-muted); }
+
+        /* Sections */
+        .section { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+        .section-title { font-size: 18px; font-weight: 700; color: var(--primary); margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; }
+
+        /* Tables */
+        table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+        th { background: #f8fafc; color: var(--text-muted); font-weight: 600; text-align: left; padding: 10px 14px; border-bottom: 2px solid var(--border); }
+        td { padding: 10px 14px; border-bottom: 1px solid var(--border); color: var(--text-main); }
+        tr:last-child td { border-bottom: none; }
+        tr:hover td { background: #f8fafc; }
+
+        /* CAD Gallery */
+        .cad-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 16px; margin-top: 12px; }
+        .cad-card { border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: #000; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .cad-card img { width: 100%; height: auto; display: block; transition: transform 0.2s; }
+        .cad-card:hover img { transform: scale(1.02); }
+        .cad-title { padding: 10px 14px; background: var(--card-bg); font-size: 13px; font-weight: 600; color: var(--primary); border-top: 1px solid var(--border); }
+
+        /* Footer */
+        .footer { text-align: center; color: var(--text-muted); font-size: 12px; margin-top: 32px; padding: 16px; }
+
+        @media print {
+            body { padding: 0; background: #fff; }
+            .container { max-width: 100%; }
+            .section, .header { box-shadow: none; border-color: #cbd5e1; page-break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-title">
+                <h1>غرفة منشأ معدني - مارينا اليخوت بجدة</h1>
+                <p>Project Code: <strong>PRJ-001</strong> | Location: <strong>Jeddah Yacht Marina, KSA</strong> | Footprint: <strong>48.0 m²</strong></p>
+            </div>
+            <div class="header-badges">
+                <span class="badge badge-pass">QA GATEKEEPER 5/5 PASS</span>
+                <span class="badge badge-blue">DUAL-SOLVER VERIFIED (Δ 2.80%)</span>
+                <span class="badge badge-gray">SBC 2024 / AISC 360 LRFD</span>
+            </div>
+        </header>
+
+        <!-- KPI Cards -->
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-label">Structural Steel Frame</div>
+                <div class="kpi-value">3.60 <span style="font-size:16px; font-weight:500;">Tonnes</span></div>
+                <div class="kpi-sub"><strong>74.9 kg/m²</strong> steel consumption rate</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Total Tender Price</div>
+                <div class="kpi-value">87,181 <span style="font-size:16px; font-weight:500;">SAR</span></div>
+                <div class="kpi-sub"><strong>1,816.26 SAR/m²</strong> (Turnkey incl. 15% VAT)</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Lateral Wind Story Drift</div>
+                <div class="kpi-value">8.36 <span style="font-size:16px; font-weight:500;">mm</span></div>
+                <div class="kpi-sub">Allowable: <strong>12.5 mm</strong> (H/400 limit) [PASS]</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Substructure Concrete</div>
+                <div class="kpi-value">8.6 <span style="font-size:16px; font-weight:500;">m³</span></div>
+                <div class="kpi-sub">C30 Concrete + <strong>0.87 t</strong> Rebar</div>
+            </div>
+        </div>
+
+        <!-- Approved Design & Geometry -->
+        <div class="section">
+            <div class="section-title">1. Optimal Structural Specification & Section Schedule</div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Structural Component</th>
+                        <th>Selected Section</th>
+                        <th>Material Grade</th>
+                        <th>Governing Demand / Capacity (D/C)</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Primary Columns</strong></td>
+                        <td>HEA200</td>
+                        <td>S275JR (Fy = 275 MPa)</td>
+                        <td>D/C = 0.683 &le; 0.85</td>
+                        <td><span class="badge badge-pass">PASS</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Primary Girders / Beams</strong></td>
+                        <td>IPE300</td>
+                        <td>S275JR (Fy = 275 MPa)</td>
+                        <td>D/C = 0.678 &le; 0.85</td>
+                        <td><span class="badge badge-pass">PASS</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Secondary Roof Purlins</strong></td>
+                        <td>IPE200</td>
+                        <td>S275JR (Fy = 275 MPa)</td>
+                        <td>Deflection = 19.0 mm &le; L/240</td>
+                        <td><span class="badge badge-pass">PASS</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Vertical Wall X-Bracing</strong></td>
+                        <td>None</td>
+                        <td>S275JR (Tension-Only Diagonals)</td>
+                        <td>phi_Tn = 0.90 * Fy * Ag (D/C = 0.095)</td>
+                        <td><span class="badge badge-pass">PASS</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Base Plate & Anchors (CONN-01)</strong></td>
+                        <td>390.0x400.0x20.0 mm</td>
+                        <td>4x M24 Gr 8.8 (Embedment 350 mm)</td>
+                        <td>Net Uplift Tu = 0.0 kN (D/C = 0.000)</td>
+                        <td><span class="badge badge-pass">PASS</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Lessons Learned Obsidian Integration -->
+        <div class="section">
+            <div class="section-title">2. Lessons Learned & Institutional Memory Governance (Obsidian Vault)</div>
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 100px;">Code</th>
+                        <th style="width: 320px;">Lesson Learned Rule</th>
+                        <th style="width: 180px;">Disposition</th>
+                        <th>Engineering Application & Verification Rationale</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+        <tr>
+            <td><strong>LL-001</strong></td>
+            <td>Coastal C5-M Marine Coating & Raised Pedestal</td>
+            <td><span class="badge badge-gray">SKIPPED / INACTIVE</span></td>
+            <td>Active in marine/coastal zones (Jeddah); skipped inland.</td>
+        </tr>
+        
+        <tr>
+            <td><strong>LL-002</strong></td>
+            <td>Factored Wind Suction 1.6W on Deck & Frame</td>
+            <td><span class="badge badge-pass">ACTIVE / ENFORCED</span></td>
+            <td>Strictly enforced per SBC 301 Table 2.3.2-4 across all bays.</td>
+        </tr>
+        
+        <tr>
+            <td><strong>LL-003</strong></td>
+            <td>Continuous Subgrade Tie-Beams in Reclaimed Soils</td>
+            <td><span class="badge badge-gray">SKIPPED / INACTIVE</span></td>
+            <td>Continuous closed ring ties connecting all footings.</td>
+        </tr>
+        
+        <tr>
+            <td><strong>LL-004</strong></td>
+            <td>Punching Shear Geometry Sizing in Weak Soils</td>
+            <td><span class="badge badge-gray">SKIPPED / INACTIVE</span></td>
+            <td>Punching ratio check per SBC 304 / ACI 318.</td>
+        </tr>
+        
+        <tr>
+            <td><strong>LL-005</strong></td>
+            <td>Vertical Wall X-Bracing for Drift Control</td>
+            <td><span class="badge badge-gray">SKIPPED / INACTIVE</span></td>
+            <td>Cuts steel tonnage by 40% under high lateral wind drift.</td>
+        </tr>
+        
+        <tr>
+            <td><strong>LL-006</strong></td>
+            <td>Pedestal Clearance >= 100 mm Over Base Plate</td>
+            <td><span class="badge badge-pass">ACTIVE / ENFORCED</span></td>
+            <td>Prevents concrete breakout under anchor shear/tension.</td>
+        </tr>
+        
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Bill of Quantities & Pricing Schedule -->
+        <div class="section">
+            <div class="section-title">3. Itemized Bill of Quantities (BOQ) & Tender Pricing Schedule (SAR)</div>
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 60px; text-align:center;">Item</th>
+                        <th>Description</th>
+                        <th style="text-align:right;">Quantity</th>
+                        <th style="text-align:center;">Unit</th>
+                        <th style="text-align:right;">Unit Rate (SAR)</th>
+                        <th style="text-align:right;">Total Amount (SAR)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+        <tr>
+            <td style="text-align:center;"><strong>01</strong></td>
+            <td>Supply, Fabrication & Erection of Structural Steel Frame</td>
+            <td style="text-align:right;">3.60</td>
+            <td style="text-align:center;">Tonne</td>
+            <td style="text-align:right;">7,200.00</td>
+            <td style="text-align:right;"><strong>25,898.40</strong></td>
+        </tr>
+        
+        <tr>
+            <td style="text-align:center;"><strong>02</strong></td>
+            <td>Protective Coating System (ISO 12944 C5-M (Marine Heavy))</td>
+            <td style="text-align:right;">3.60</td>
+            <td style="text-align:center;">Tonne</td>
+            <td style="text-align:right;">1,600.00</td>
+            <td style="text-align:right;"><strong>5,755.20</strong></td>
+        </tr>
+        
+        <tr>
+            <td style="text-align:center;"><strong>03</strong></td>
+            <td>Substructure Reinforced Concrete C30 (Footings, Pedestals, Tie-Beams)</td>
+            <td style="text-align:right;">8.63</td>
+            <td style="text-align:center;">m³</td>
+            <td style="text-align:right;">420.00</td>
+            <td style="text-align:right;"><strong>3,623.76</strong></td>
+        </tr>
+        
+        <tr>
+            <td style="text-align:center;"><strong>04</strong></td>
+            <td>Plain Blinding Concrete C15 (100mm under footings & tie-beams)</td>
+            <td style="text-align:right;">2.42</td>
+            <td style="text-align:center;">m³</td>
+            <td style="text-align:right;">260.00</td>
+            <td style="text-align:right;"><strong>630.24</strong></td>
+        </tr>
+        
+        <tr>
+            <td style="text-align:center;"><strong>05</strong></td>
+            <td>High-Strength Deformed Steel Reinforcement (Grade 60 / 420 MPa)</td>
+            <td style="text-align:right;">0.87</td>
+            <td style="text-align:center;">Tonne</td>
+            <td style="text-align:right;">4,100.00</td>
+            <td style="text-align:right;"><strong>3,583.40</strong></td>
+        </tr>
+        
+        <tr>
+            <td style="text-align:center;"><strong>06</strong></td>
+            <td>Pit & Trench Bulk Excavation in Foundation Zones</td>
+            <td style="text-align:right;">34.32</td>
+            <td style="text-align:center;">m³</td>
+            <td style="text-align:right;">35.00</td>
+            <td style="text-align:right;"><strong>1,201.20</strong></td>
+        </tr>
+        
+        <tr>
+            <td style="text-align:center;"><strong>07</strong></td>
+            <td>Backfilling with Clean Granular Material & 95% MDD Compaction</td>
+            <td style="text-align:right;">23.42</td>
+            <td style="text-align:center;">m³</td>
+            <td style="text-align:right;">28.00</td>
+            <td style="text-align:right;"><strong>655.70</strong></td>
+        </tr>
+        
+        <tr>
+            <td style="text-align:center;"><strong>08</strong></td>
+            <td>Roof Covering & Waterproof Enclosure System</td>
+            <td style="text-align:right;">48.00</td>
+            <td style="text-align:center;">m²</td>
+            <td style="text-align:right;">436.39</td>
+            <td style="text-align:right;"><strong>20,946.50</strong></td>
+        </tr>
+        
+        <tr>
+            <td style="text-align:center;"><strong>09</strong></td>
+            <td>Anchor Bolts (Grade 8.8 HDG) & 50mm Non-Shrink Grouting Sets</td>
+            <td style="text-align:right;">4.00</td>
+            <td style="text-align:center;">Location</td>
+            <td style="text-align:right;">220.00</td>
+            <td style="text-align:right;"><strong>880.00</strong></td>
+        </tr>
+        
+                    <tr style="background:#f1f5f9; font-weight:700;">
+                        <td colspan="5" style="text-align:right;">Subtotal Direct Construction Works:</td>
+                        <td style="text-align:right;">63,174.40 SAR</td>
+                    </tr>
+                    <tr>
+                        <td colspan="5" style="text-align:right;">Contractor Site Overheads & Management (10.0%):</td>
+                        <td style="text-align:right;">6,317.44 SAR</td>
+                    </tr>
+                    <tr>
+                        <td colspan="5" style="text-align:right;">Contractor Profit Margin (10.0%):</td>
+                        <td style="text-align:right;">6,317.44 SAR</td>
+                    </tr>
+                    <tr>
+                        <td colspan="5" style="text-align:right;">Value Added Tax (VAT 15.0% - ZATCA):</td>
+                        <td style="text-align:right;">11,371.39 SAR</td>
+                    </tr>
+                    <tr style="background:#e2e8f0; font-size:15px; font-weight:700; color:var(--primary);">
+                        <td colspan="5" style="text-align:right;">GRAND TENDER TOTAL (Turnkey Delivery):</td>
+                        <td style="text-align:right; color:#16a34a;">87,180.67 SAR</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Independent Dual-Solver Benchmark -->
+        <div class="section">
+            <div class="section-title">4. Independent Dual-Solver Cross-Verification (PyniteFEA vs OpenSeesPy)</div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Structural Verification Metric</th>
+                        <th style="text-align:center;">Unit</th>
+                        <th style="text-align:right;">PyniteFEA</th>
+                        <th style="text-align:right;">OpenSeesPy (UC Berkeley)</th>
+                        <th style="text-align:right;">% Difference</th>
+                        <th style="text-align:center;">Tolerance (&le; 5%)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+        <tr>
+            <td>Total Vertical Base Reaction (LRFD_2 1.2D+1.6Lr)</td>
+            <td style="text-align:center;">kN</td>
+            <td style="text-align:right;">270.91</td>
+            <td style="text-align:right;">270.91</td>
+            <td style="text-align:right;"><strong>0.00%</strong></td>
+            <td style="text-align:center;"><span class="badge badge-pass">PASS</span></td>
+        </tr>
+        
+        <tr>
+            <td>Governing Column Axial Reaction P (C1 Base)</td>
+            <td style="text-align:center;">kN</td>
+            <td style="text-align:right;">67.73</td>
+            <td style="text-align:right;">67.73</td>
+            <td style="text-align:right;"><strong>0.00%</strong></td>
+            <td style="text-align:center;"><span class="badge badge-pass">PASS</span></td>
+        </tr>
+        
+        <tr>
+            <td>Governing Girder End Shear (CONN-02 Joint)</td>
+            <td style="text-align:center;">kN</td>
+            <td style="text-align:right;">59.26</td>
+            <td style="text-align:right;">59.26</td>
+            <td style="text-align:right;"><strong>0.00%</strong></td>
+            <td style="text-align:center;"><span class="badge badge-pass">PASS</span></td>
+        </tr>
+        
+        <tr>
+            <td>Governing Column Lateral Shear Vx (Wind LRFD_3)</td>
+            <td style="text-align:center;">kN</td>
+            <td style="text-align:right;">12.52</td>
+            <td style="text-align:right;">12.17</td>
+            <td style="text-align:right;"><strong>2.80%</strong></td>
+            <td style="text-align:center;"><span class="badge badge-pass">PASS</span></td>
+        </tr>
+        
+        <tr>
+            <td>Governing Column Lateral Shear Vy (Governing LRFD)</td>
+            <td style="text-align:center;">kN</td>
+            <td style="text-align:right;">9.02</td>
+            <td style="text-align:right;">9.02</td>
+            <td style="text-align:right;"><strong>0.00%</strong></td>
+            <td style="text-align:center;"><span class="badge badge-pass">PASS</span></td>
+        </tr>
+        
+        <tr>
+            <td>Max Girder Vertical Total Deflection (SERV_TOTAL)</td>
+            <td style="text-align:center;">mm</td>
+            <td style="text-align:right;">30.41</td>
+            <td style="text-align:right;">30.41</td>
+            <td style="text-align:right;"><strong>0.00%</strong></td>
+            <td style="text-align:center;"><span class="badge badge-pass">PASS</span></td>
+        </tr>
+        
+        <tr>
+            <td>Max Purlin Mid-Span Total Deflection (SERV_TOTAL)</td>
+            <td style="text-align:center;">mm</td>
+            <td style="text-align:right;">18.98</td>
+            <td style="text-align:right;">18.98</td>
+            <td style="text-align:right;"><strong>0.00%</strong></td>
+            <td style="text-align:center;"><span class="badge badge-pass">PASS</span></td>
+        </tr>
+        
+        <tr>
+            <td>Lateral Story Drift along X (SERV_WIND_X)</td>
+            <td style="text-align:center;">mm</td>
+            <td style="text-align:right;">4.34</td>
+            <td style="text-align:right;">4.34</td>
+            <td style="text-align:right;"><strong>0.00%</strong></td>
+            <td style="text-align:center;"><span class="badge badge-pass">PASS</span></td>
+        </tr>
+        
+        <tr>
+            <td>Governing Lateral Story Drift along Y (SERV_WIND_Y)</td>
+            <td style="text-align:center;">mm</td>
+            <td style="text-align:right;">8.36</td>
+            <td style="text-align:right;">8.36</td>
+            <td style="text-align:right;"><strong>0.00%</strong></td>
+            <td style="text-align:center;"><span class="badge badge-pass">PASS</span></td>
+        </tr>
+        
+                </tbody>
+            </table>
+        </div>
+
+        <!-- CAD Previews Gallery -->
+        <div class="section">
+            <div class="section-title">5. Production AutoCAD Drawings Gallery (Click any sheet for full view)</div>
+            <div class="cad-grid">
+                
+            <div class="cad-card">
+                <a href="cad_previews/01_Axes_And_Columns.png" target="_blank">
+                    <img src="cad_previews/01_Axes_And_Columns.png" alt="Sheet 01: Axes, Grid & Columns Plan" loading="lazy"/>
+                </a>
+                <div class="cad-title">Sheet 01: Axes, Grid & Columns Plan</div>
+            </div>
+            
+            <div class="cad-card">
+                <a href="cad_previews/02_Foundations_And_TieBeams.png" target="_blank">
+                    <img src="cad_previews/02_Foundations_And_TieBeams.png" alt="Sheet 02: Foundations & Tie-Beams Plan" loading="lazy"/>
+                </a>
+                <div class="cad-title">Sheet 02: Foundations & Tie-Beams Plan</div>
+            </div>
+            
+            <div class="cad-card">
+                <a href="cad_previews/03_Roof_Framing_Plan.png" target="_blank">
+                    <img src="cad_previews/03_Roof_Framing_Plan.png" alt="Sheet 03: Roof Framing & Purlins Plan" loading="lazy"/>
+                </a>
+                <div class="cad-title">Sheet 03: Roof Framing & Purlins Plan</div>
+            </div>
+            
+            <div class="cad-card">
+                <a href="cad_previews/04_Vertical_Section.png" target="_blank">
+                    <img src="cad_previews/04_Vertical_Section.png" alt="Sheet 04: Vertical Section & X-Bracing Elevation" loading="lazy"/>
+                </a>
+                <div class="cad-title">Sheet 04: Vertical Section & X-Bracing Elevation</div>
+            </div>
+            
+            <div class="cad-card">
+                <a href="cad_previews/05_Steel_Connection_Details.png" target="_blank">
+                    <img src="cad_previews/05_Steel_Connection_Details.png" alt="Sheet 05: Steel Connections & Base Plate Details" loading="lazy"/>
+                </a>
+                <div class="cad-title">Sheet 05: Steel Connections & Base Plate Details</div>
+            </div>
+            
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Generated autonomously by <strong>SBC Engineering Brain</strong> &bull; Saudi Building Code 2024 (SBC 301, 303, 304, 306) &bull; AISC 360-16 LRFD Specification</p>
+        </footer>
+    </div>
+</body>
+</html>

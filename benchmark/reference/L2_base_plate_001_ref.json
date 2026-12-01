@@ -1,0 +1,27 @@
+{
+  "case_id": "L2_base_plate_001",
+  "provisional": true,
+  "computed_by": "scripts/build_bench.py -> refmath.py (deterministic, stdlib only)",
+  "method": "hand-calculable formula, no software",
+  "formula_source": "AISC DG1 bearing (phi_c 0.65) + plate tp = sqrt(2 fp m^2/(0.9 Fy)) + AISC 360-16 J3 bolts",
+  "sbc_clause_to_verify": "SBC 306 (steel) - clause TO_VERIFY; aligned with AISC Design Guide 1 + AISC 360-16 J3",
+  "steps": {
+    "A1_mm2": 160000.0,
+    "phi_Pp_kN": 3750.5,
+    "fp_MPa": 7.5,
+    "m_mm": 57.5,
+    "tp_req_mm": 14.2,
+    "status": "PASS"
+  },
+  "expected_output": {
+    "phi_Pp_kN": 3750.5,
+    "fp_MPa": 7.5,
+    "tp_req_mm": 14.2,
+    "status": "PASS"
+  },
+  "verify_against": "SBC adopted edition (2024) text + engineer review; clause numbers are placeholders",
+  "notes": [
+    "Reference computed with open formulas only, no commercial software.",
+    "PROVISIONAL: must be checked against the actual SBC text (clause numbers and any national amendments) by the engineer reviewer before it counts as ground truth."
+  ]
+}

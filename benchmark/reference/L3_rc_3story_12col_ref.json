@@ -1,0 +1,34 @@
+{
+  "case_id": "L3_rc_3story_12col",
+  "provisional": true,
+  "computed_by": "scripts/build_bench.py -> refmath.py (deterministic, stdlib only)",
+  "method": "hand-calculable formula, no software",
+  "formula_source": "ASCE 7-16 12.8 ELF with approximate period Table 12.8-2 - scripts/refmath.py",
+  "sbc_clause_to_verify": "SBC 301 Ch.9 (seismic) + SBC 304 (RC) - clauses TO_VERIFY",
+  "steps": {
+    "W_kN": 12150.0,
+    "T_s": 0.387,
+    "elf": {
+      "Cs_base": 0.125,
+      "Cs_period": 0.1939,
+      "Cs_min": 0.044,
+      "Cs": 0.125,
+      "governs": "SDS-based",
+      "V_kN": 1518.8
+    },
+    "note": "T from Table 12.8-2 Ct=0.0466, x=0.9; W = D + 0.25L per 12.7.2"
+  },
+  "expected_output": {
+    "seismic_weight_kN": 12150.0,
+    "T_approx_s": 0.387,
+    "Cs": 0.125,
+    "V_kN": 1518.8
+  },
+  "verify_against": "SBC adopted edition (2024) text + engineer review; clause numbers are placeholders",
+  "notes": [
+    "Reference computed with open formulas only, no commercial software.",
+    "PROVISIONAL: must be checked against the actual SBC text (clause numbers and any national amendments) by the engineer reviewer before it counts as ground truth.",
+    "L3 reference = first-order anchor values + required behaviour, not a full FE design.",
+    "A full 3D model may differ; tolerance 10% on the numeric anchors."
+  ]
+}

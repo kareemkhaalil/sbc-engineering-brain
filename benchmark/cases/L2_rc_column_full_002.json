@@ -1,0 +1,28 @@
+{
+  "case_id": "L2_rc_column_full_002",
+  "level": 2,
+  "category": "rc_column_full",
+  "description": "Design the longitudinal steel for a tied column 500x500, f'c=35, fy=420, factored axial 4500 kN.",
+  "sbc_clauses": [
+    "SBC 304 (RC) - clauses TO_VERIFY; aligned with ACI 318-19 10.6 / 22.4"
+  ],
+  "input": {
+    "b_mm": 500,
+    "h_mm": 500,
+    "fc_MPa": 35,
+    "fy_MPa": 420,
+    "Pu_kN": 4500.0,
+    "ties": true
+  },
+  "expected_output": {
+    "Ast_req_mm2": 3117.0,
+    "Ast_min_mm2": 2500.0,
+    "rho": 0.0125,
+    "phi_Pn_max_kN": 4500.0,
+    "status": "PASS"
+  },
+  "reference_source": "ACI 318-19 22.4.2.1 (phi Pn,max) with rho limits 10.6.1.1",
+  "tolerance_pct": 4.0,
+  "split": "dev",
+  "reference_status": "PROVISIONAL - engineer verification required"
+}

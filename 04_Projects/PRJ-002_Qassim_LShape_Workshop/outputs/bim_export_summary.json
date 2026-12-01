@@ -1,0 +1,21 @@
+{
+  "project_id": "PRJ-002_Qassim_LShape_Workshop",
+  "ifc_schema": "IFC4",
+  "file_name": "structural_model.ifc",
+  "file_size_kb": 26.5,
+  "file_size_bytes": 27184,
+  "exported_entities_count": {
+    "IfcColumn": 8,
+    "IfcBeam": 10,
+    "IfcMember": 37,
+    "IfcFooting": 8,
+    "total_structural_elements": 63
+  },
+  "spatial_hierarchy": {
+    "IfcProject": "Industrial Workshop Building (L-Shaped 132 m²)",
+    "IfcSite": "Building Site",
+    "IfcBuilding": "Industrial Workshop Building (L-Shaped 132 m²)",
+    "storeys_count": 1
+  },
+  "status": "VALID_IFC4_MODEL"
+}

@@ -1,0 +1,30 @@
+{
+  "case_id": "L2_rc_beam_full_001",
+  "level": 2,
+  "category": "rc_beam_full",
+  "description": "Design a 300x600 RC beam (d=540): Mu=260 kNm, Vu=180 kN, f'c=30, fy=420. Required As and stirrup spacing with 2-leg dia.10 stirrups.",
+  "sbc_clauses": [
+    "SBC 304 (RC) - clauses TO_VERIFY; aligned with ACI 318-19 9.6 / 22.5"
+  ],
+  "input": {
+    "b_mm": 300,
+    "h_mm": 600,
+    "d_mm": 540,
+    "fc_MPa": 30,
+    "fy_MPa": 420,
+    "Mu_kNm": 260.0,
+    "Vu_kN": 180.0,
+    "stirrup": "2-leg dia.10"
+  },
+  "expected_output": {
+    "As_req_mm2": 1369.0,
+    "rho": 0.00845,
+    "phi_Mn_kNm": 260.0,
+    "stirrup_spacing_mm": 250.0,
+    "status": "PASS"
+  },
+  "reference_source": "ACI 318-19 22.2 flexure + 22.5.5.1 Vc + 9.6.3.3 minimum stirrups",
+  "tolerance_pct": 4.0,
+  "split": "test",
+  "reference_status": "PROVISIONAL - engineer verification required"
+}

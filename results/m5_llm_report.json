@@ -1,0 +1,13 @@
+{
+  "model": "qwen2.5:7b",
+  "runs": 3,
+  "sample_size": 10,
+  "B0": {
+    "exact_matches": 7,
+    "m5_agreement_rate": 0.7
+  },
+  "B1": {
+    "exact_matches": 6,
+    "m5_agreement_rate": 0.6
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "case_id": "L1_seismic_base_shear_003",
+  "level": 1,
+  "category": "seismic_base_shear",
+  "description": "Stiff low-rise frame, SDS=0.50, SD1=0.20, R=3.5, Ie=1.0, T=0.15 s, W=3000 kN. Short period, SDS-based Cs governs.",
+  "sbc_clauses": [
+    "SBC 301 Ch.9 (seismic) - clause no. TO_VERIFY; aligned with ASCE 7-16 12.8"
+  ],
+  "input": {
+    "SDS": 0.5,
+    "SD1": 0.2,
+    "R": 3.5,
+    "Ie": 1.0,
+    "T_s": 0.15,
+    "W_kN": 3000.0
+  },
+  "expected_output": {
+    "Cs": 0.1429,
+    "V_kN": 428.6,
+    "governs": "SDS-based"
+  },
+  "reference_source": "ASCE 7-16 12.8.1.1 (Cs), 12.8-2..12.8-6 - scripts/refmath.py",
+  "tolerance_pct": 2.0,
+  "split": "test",
+  "reference_status": "PROVISIONAL - engineer verification required"
+}

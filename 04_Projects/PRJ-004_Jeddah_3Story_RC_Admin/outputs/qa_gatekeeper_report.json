@@ -1,0 +1,111 @@
+{
+  "project_id": "PRJ-004_Jeddah_3Story_RC_Admin",
+  "overall_status": "PASS",
+  "passed_gates_count": 6,
+  "total_gates_count": 6,
+  "gates": [
+    {
+      "gate_id": "GATE-01",
+      "name": "Static Equilibrium Gate",
+      "status": "PASS",
+      "metrics": {
+        "applied_vertical_kN": 7505.31,
+        "total_reaction_kN": 7505.31,
+        "error_percentage": 0.0,
+        "target_limit_pct": 0.5,
+        "equilibrium_check_passed": true
+      },
+      "description": "Verifies sum of vertical applied loads equals support reactions with error <= 0.50%."
+    },
+    {
+      "gate_id": "GATE-02",
+      "name": "RC Column Detailing & P-M-M Gate (LL-008)",
+      "status": "PASS",
+      "metrics": {
+        "structure_type": "REINFORCED_CONCRETE",
+        "tie_diameter_mm": 10.0,
+        "required_min_tie_diameter_mm": 10.0,
+        "tie_diameter_compliant": true,
+        "confinement_spacing_mm": 100.0,
+        "confinement_compliant": true,
+        "mid_zone_spacing_mm": 200.0,
+        "rebar_ratio_pct": 1.51,
+        "rebar_ratio_limits_pct": [
+          1.0,
+          4.0
+        ],
+        "rebar_ratio_compliant": true,
+        "governing_pmm_dc": 0.604,
+        "max_allowed_dc": 0.85,
+        "pmm_compliant": true,
+        "column_ties_callout": "T10 @ 100 mm (ends 583 mm) / 200 mm (mid) c/c"
+      },
+      "description": "Verifies RC column ties >= T10 with seismic confinement <= 100 mm (LL-008), 1.0% <= rho_g <= 4.0%, and P-M-M D/C <= 0.85."
+    },
+    {
+      "gate_id": "GATE-03",
+      "name": "SAFE Completeness & Material Gate",
+      "status": "PASS",
+      "metrics": {
+        "columns_count_model": 12,
+        "safe_loaded_points_count": 12,
+        "all_columns_loaded_in_safe": true,
+        "safe_total_dead_f3_kN": 4334.44,
+        "dead_load_non_zero": true,
+        "concrete_material_name": "CONC_C35",
+        "concrete_fc_kpa": 35000.0,
+        "material_name_matches_fc": true
+      },
+      "description": "Verifies all column points receive 6 unfactored loads in SAFE, total DEAD load |F3| > 0, and concrete material matches actual Fc."
+    },
+    {
+      "gate_id": "GATE-04",
+      "name": "RC Superstructure Consistency & Material Gate",
+      "status": "PASS",
+      "metrics": {
+        "structure_type": "REINFORCED_CONCRETE",
+        "column_section_verified_in_sap": true,
+        "beam_section_verified_in_sap": true,
+        "concrete_material_verified_in_sap": true,
+        "sap2000_model_consistent": true,
+        "sap2000_frame_joints_verified": true,
+        "sap2000_defined_joints_count": 48,
+        "environmental_leakage_detected": false,
+        "leakage_details": []
+      },
+      "description": "Verifies RC columns, beams, and concrete material match between structural results and SAP2000 model, with all frame joints fully defined and zero environmental leakage."
+    },
+    {
+      "gate_id": "GATE-05",
+      "name": "Dual-Solver Cross-Verification Gate",
+      "status": "PASS",
+      "metrics": {
+        "opensees_status": "PASS",
+        "max_difference_percentage": 0.0,
+        "tolerance_limit_pct": 5.0,
+        "compared_cases_count": 6
+      },
+      "description": "Verifies mathematical agreement between PyniteFEA and OpenSeesPy within <= 5.0% tolerance."
+    },
+    {
+      "gate_id": "GATE-06",
+      "name": "Footing Proportions & Coverage Sanity Gate",
+      "status": "PASS",
+      "metrics": {
+        "selected_foundation_system": "Continuous Strip / Combined Footings",
+        "coverage_ratio_percentage": 48.4,
+        "max_allowed_coverage_isolated_pct": 30.0,
+        "coverage_compliant": true,
+        "footing_width_m": 2.2,
+        "footing_length_m": 2.2,
+        "governing_max_dimension_m": 2.2,
+        "footing_thickness_m": 0.45,
+        "cantilever_arm_m": 0.85,
+        "cantilever_to_thickness_ratio": 1.89,
+        "max_allowed_cantilever_ratio": 3.5,
+        "proportions_compliant": true
+      },
+      "description": "Verifies isolated footings do not exceed 30% building coverage without converting to Strip/Mat, and enforces Cantilever / t_footing <= 3.5."
+    }
+  ]
+}

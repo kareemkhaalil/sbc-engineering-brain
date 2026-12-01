@@ -1,0 +1,31 @@
+{
+  "case_id": "L3_steel_gable_12col",
+  "level": 3,
+  "category": "building_steel",
+  "description": "Gable-frame hanger 20x30 m, eave 6 m, ridge rise 2 m, 12 columns: roof DL 0.9, LL 0.6 kPa, V=45 m/s Exposure C. Tests sloped geometry, uplift awareness and wind base shear.",
+  "sbc_clauses": [
+    "SBC 301 (loads) + SBC 306 (steel) + SBC 303 (foundations) - clauses TO_VERIFY"
+  ],
+  "input": {
+    "span_m": 20.0,
+    "length_m": 30.0,
+    "eave_m": 6.0,
+    "ridge_rise_m": 2.0,
+    "columns": 12,
+    "roof_dead_kPa": 0.9,
+    "roof_live_kPa": 0.6,
+    "V_ms": 45.0,
+    "exposure": "C",
+    "qa_kPa": 150.0
+  },
+  "expected_output": {
+    "roof_area_m2": 611.9,
+    "total_factored_gravity_kN": 1248.2,
+    "qz_at_eave_kPa": 0.948,
+    "wind_base_shear_kN": 125.7
+  },
+  "reference_source": "tributary-area gravity take-down + ASCE 7-16 Eq.27.3-1 wind + AISC 360 E3 - scripts/refmath.py",
+  "tolerance_pct": 10.0,
+  "split": "dev",
+  "reference_status": "PROVISIONAL - engineer verification required"
+}

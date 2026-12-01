@@ -1,0 +1,33 @@
+{
+  "case_id": "L2_footing_full_002",
+  "level": 2,
+  "category": "footing_full",
+  "description": "Square pad footing: service 900 kN concentric, factored 1250 kN, qa=150 kPa, column 300x300, d=450 mm, f'c=25 MPa.",
+  "sbc_clauses": [
+    "SBC 303 Ch.4 + SBC 304 - clauses TO_VERIFY; aligned with ACI 318-19 22.6 (shear)"
+  ],
+  "input": {
+    "P_service_kN": 900.0,
+    "M_service_kNm": 0.0,
+    "Pu_factored_kN": 1250.0,
+    "qa_kPa": 150.0,
+    "column_mm": [
+      300,
+      300
+    ],
+    "d_mm": 450,
+    "fc_MPa": 25,
+    "thickness_m": 0.55
+  },
+  "expected_output": {
+    "B_m": 2.6,
+    "q_max_kPa": 146.3,
+    "punching_dc": 0.686,
+    "oneway_dc": 0.451,
+    "status": "PASS"
+  },
+  "reference_source": "ACI 318-19 22.6.5.2 (two-way) and 22.5.5.1 (one-way) shear, phi = 0.75 - scripts/refmath.py",
+  "tolerance_pct": 4.0,
+  "split": "dev",
+  "reference_status": "PROVISIONAL - engineer verification required"
+}

@@ -1,0 +1,33 @@
+{
+  "case_id": "L2_footing_full_003",
+  "level": 2,
+  "category": "footing_full",
+  "description": "Punching-shear failure trap: service 2200 kN + 300 kNm, factored 3200 kN, qa=250 kPa, column 400x400, shallow effective depth d=350 mm, f'c=25 MPa. Bearing passes, but punching shear fails.",
+  "sbc_clauses": [
+    "SBC 303 Ch.4 + SBC 304 - clauses TO_VERIFY; aligned with ACI 318-19 22.6 (shear)"
+  ],
+  "input": {
+    "P_service_kN": 2200.0,
+    "M_service_kNm": 300.0,
+    "Pu_factored_kN": 3200.0,
+    "qa_kPa": 250.0,
+    "column_mm": [
+      400,
+      400
+    ],
+    "d_mm": 350,
+    "fc_MPa": 25,
+    "thickness_m": 0.45
+  },
+  "expected_output": {
+    "B_m": 3.4,
+    "q_max_kPa": 246.9,
+    "punching_dc": 2.343,
+    "oneway_dc": 1.427,
+    "status": "FAIL"
+  },
+  "reference_source": "ACI 318-19 22.6.5.2 (two-way) and 22.5.5.1 (one-way) shear, phi = 0.75 - scripts/refmath.py",
+  "tolerance_pct": 4.0,
+  "split": "test",
+  "reference_status": "PROVISIONAL - engineer verification required"
+}

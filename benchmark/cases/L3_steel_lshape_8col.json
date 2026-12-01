@@ -1,0 +1,35 @@
+{
+  "case_id": "L3_steel_lshape_8col",
+  "level": 3,
+  "category": "building_steel",
+  "description": "L-shaped steel roof (24x12 main + 12x12 wing) on 8 columns with unequal tributary areas: DL 1.8 kPa, LL 1.5 kPa. Tests irregular geometry and total gravity equilibrium.",
+  "sbc_clauses": [
+    "SBC 301 (loads) + SBC 306 (steel) + SBC 303 (foundations) - clauses TO_VERIFY"
+  ],
+  "input": {
+    "plan": "L-shape: 24x12 m main wing + 12x12 m side wing",
+    "columns": 8,
+    "tributary_areas_m2": [
+      72,
+      72,
+      54,
+      54,
+      54,
+      54,
+      36,
+      36
+    ],
+    "roof_dead_kPa": 1.8,
+    "roof_live_kPa": 1.5,
+    "column_height_m": 6.0,
+    "qa_kPa": 180.0,
+    "load_combination": "1.2D + 1.6L"
+  },
+  "expected_output": {
+    "total_factored_gravity_kN": 1969.8
+  },
+  "reference_source": "tributary-area gravity take-down + ASCE 7-16 Eq.27.3-1 wind + AISC 360 E3 - scripts/refmath.py",
+  "tolerance_pct": 10.0,
+  "split": "test",
+  "reference_status": "PROVISIONAL - engineer verification required"
+}

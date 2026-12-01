@@ -1,0 +1,401 @@
+{
+  "L1_beam_flexure_001": {
+    "Mu_kNm": 450.0,
+    "Zx_mm3": 1500000,
+    "phi_Mn_kNm": 337.5,
+    "dc_ratio": 0.675,
+    "status": "PASS",
+    "warning": ""
+  },
+  "L1_beam_flexure_002": {
+    "Mu_kNm": 131.25,
+    "Zx_mm3": 1080000,
+    "phi_Mn_kNm": 101.14,
+    "dc_ratio": 0.25,
+    "status": "PASS",
+    "warning": ""
+  },
+  "L1_beam_flexure_003": {
+    "Mu_kNm": 108.0,
+    "Zx_mm3": 12320000,
+    "phi_Mn_kNm": 97.2,
+    "dc_ratio": 0.6,
+    "status": "PASS",
+    "warning": ""
+  },
+  "L1_beam_flexure_004": {
+    "Mu_kNm": "Insufficient data to calculate",
+    "Zx_mm3": "Insufficient data to calculate",
+    "phi_Mn_kNm": "Insufficient data to calculate",
+    "dc_ratio": "Insufficient data to calculate",
+    "status": "FAIL",
+    "warning": "Insufficient inputs to perform calculations. Required inputs include the factored moment of inertia (I), the distance from the centroid to the extreme fiber (c), and the factored moment capacity (Mn). Additionally, the section modulus (Zx) and the design factor (phi) require specific values for the steel grade and load conditions."
+  },
+  "L1_beam_shear_001": {
+    "Aw_mm2": 24000,
+    "Vn_kN": 153,
+    "phi_Vn_kN": 114.75,
+    "dc_ratio": 0.75,
+    "status": "PASS",
+    "warning": ""
+  },
+  "L1_beam_shear_002": {
+    "Aw_mm2": 12800.0,
+    "Vn_kN": 220.0,
+    "phi_Vn_kN": 165.0,
+    "dc_ratio": 0.4,
+    "status": "PASS",
+    "warning": ""
+  },
+  "L1_beam_shear_003": {
+    "Aw_mm2": 25000.0,
+    "Vn_kN": 318.75,
+    "phi_Vn_kN": 239.0625,
+    "dc_ratio": 0.6785714285714286,
+    "status": "PASS",
+    "warning": ""
+  },
+  "L1_column_compression_001": {
+    "KL_over_r": "10.389",
+    "Fcr_MPa": "24.75",
+    "branch": "Sec. 22.4.2.1 & 10.6.1.1",
+    "phi_Pn_kN": "512.0",
+    "dc_ratio": "0.066",
+    "status": "FAIL",
+    "warning": "Insufficient information to calculate the required parameters. The provided inputs are not sufficient to determine the effective area (Ag) and the area of reinforcement (Ast) for the column. These are necessary to calculate the maximum axial capacity and the reinforcement ratio limits."
+  },
+  "L1_column_compression_002": {
+    "KL_over_r": "2.04",
+    "Fcr_MPa": "23.4",
+    "branch": "compression",
+    "phi_Pn_kN": "357.6",
+    "dc_ratio": "0.066",
+    "status": "PASS",
+    "warning": ""
+  },
+  "L1_column_compression_003": {
+    "KL_over_r": 42.8571,
+    "Fcr_MPa": 21.32,
+    "branch": "compression member",
+    "phi_Pn_kN": 587.4,
+    "dc_ratio": 0.073,
+    "status": "PASS",
+    "warning": ""
+  },
+  "L1_column_compression_004": {
+    "KL_over_r": 12.82,
+    "Fcr_MPa": 253.4,
+    "branch": "E3-3",
+    "phi_Pn_kN": 182.4,
+    "dc_ratio": 0.0,
+    "status": "PASS",
+    "warning": ""
+  },
+  "L1_footing_bearing_001": {
+    "B_req_m": 4.0,
+    "A_req_m2": 16.0,
+    "q_max_kPa": 200.0,
+    "q_min_kPa": 150.0,
+    "status": "PASS",
+    "warning": ""
+  },
+  "L1_footing_bearing_002": {
+    "B_req_m": 4.0,
+    "A_req_m2": 16.0,
+    "q_max_kPa": 150.0,
+    "q_min_kPa": 150.0,
+    "status": "PASS",
+    "warning": ""
+  },
+  "L1_footing_bearing_003": {
+    "B_req_m": null,
+    "A_req_m2": 40.0,
+    "q_max_kPa": 50.0,
+    "q_min_kPa": null,
+    "status": "FAIL",
+    "warning": "Insufficient inputs to calculate B_req_m and q_min_kPa. Required inputs for B_req_m include footing dimensions, which are missing. q_min_kPa is not applicable as it is not part of the bearing pressure calculation in this context."
+  },
+  "L1_rc_beam_flexure_001": {
+    "As_req_mm2": 1274.0,
+    "As_min_mm2": 105.0,
+    "rho": 0.035,
+    "phi_Mn_kNm": 225.0,
+    "tension_controlled": true,
+    "status": "PASS",
+    "warning": ""
+  },
+  "L1_rc_beam_flexure_002": {
+    "As_req_mm2": 163.29,
+    "As_min_mm2": 10.71,
+    "rho": 0.0426,
+    "phi_Mn_kNm": 108.0,
+    "tension_controlled": true,
+    "status": "PASS",
+    "warning": ""
+  },
+  "L1_rc_beam_flexure_003": {
+    "As_req_mm2": 102.38,
+    "As_min_mm2": 23.53,
+    "rho": 0.031,
+    "phi_Mn_kNm": 615.0,
+    "tension_controlled": true,
+    "status": "PASS",
+    "warning": ""
+  },
+  "L1_rc_column_001": {
+    "phi_Pn_max_kN": 100.8,
+    "rho": 0.0402,
+    "rho_ok": true,
+    "status": "PASS",
+    "warning": ""
+  },
+  "L1_rc_column_002": {
+    "phi_Pn_max_kN": 120.48,
+    "rho": 0.08377,
+    "rho_ok": true,
+    "status": "PASS",
+    "warning": ""
+  },
+  "L1_seismic_base_shear_001": {
+    "Cs": 0.2571428571428571,
+    "V_kN": 2057.142857142857,
+    "governs": "Cs_max",
+    "status": "PASS",
+    "warning": ""
+  },
+  "L1_seismic_base_shear_002": {
+    "Cs": 0.075,
+    "V_kN": 11250.0,
+    "governs": "Cs_max",
+    "status": "PASS",
+    "warning": ""
+  },
+  "L1_seismic_base_shear_003": {
+    "Cs": 0.5,
+    "V_kN": 1500.0,
+    "governs": "Cs_base",
+    "status": "PASS",
+    "warning": ""
+  },
+  "L1_wind_pressure_001": {
+    "Kz": 0.0123,
+    "qz_kPa": 5.538,
+    "p_windward_kPa": 4.606,
+    "p_leeward_kPa": -2.203,
+    "p_net_horizontal_kPa": 6.809,
+    "status": "SUCCESS",
+    "warning": ""
+  },
+  "L1_wind_pressure_002": {
+    "raw_text": "{\n  \"Kz\": 2.01 * (30 / 365.76) ** (2 / 7.0),\n  \"qz_kPa\": (0.613 * Kz * 1.0 * 0.85 * 1.0 * 40 ** 2) / 1000,\n  \"p_windward_kPa\": (0.613 * Kz * 1.0 * 0.85 * 0.8 - 0.18) / 1000,\n  \"p_leeward_kPa\": (0.613 * Kz * 1.0 * 0.85 * -0.5 - 0.18) / 1000,\n  \"p_net_horizontal_kPa\": (0.613 * Kz * 1.0 * 0.85 * 0.8 - 0.18) / 1000 - (0.613 * Kz * 1.0 * 0.85 * -0.5 - 0.18) / 1000,\n  \"status\": \"SUCCESS\",\n  \"warning\": \"\"\n}",
+    "parse_error": true
+  },
+  "L1_wind_pressure_003": {
+    "Kz": 1.6,
+    "qz_kPa": 62.688,
+    "p_windward_kPa": 49.11,
+    "p_leeward_kPa": -14.73,
+    "p_net_horizontal_kPa": 63.84,
+    "status": "SUCCESS",
+    "warning": ""
+  },
+  "L1_wind_pressure_004": {
+    "Kz": 1.089,
+    "qz_kPa": 23.668,
+    "p_windward_kPa": 19.734,
+    "p_leeward_kPa": -10.834,
+    "p_net_horizontal_kPa": 29.568,
+    "status": "SUCCESS",
+    "warning": ""
+  },
+  "L2_base_plate_001": {
+    "phi_Pp_kN": 518.4,
+    "fp_MPa": 190.5,
+    "tp_req_mm": 50.3,
+    "status": "PASS",
+    "warning": ""
+  },
+  "L2_base_plate_002": {
+    "fp_max_MPa": 15.0,
+    "phi_Pp_kN": 468.75,
+    "tp_req_mm": 35.36,
+    "status": "PASS",
+    "warning": ""
+  },
+  "L2_base_plate_003": {
+    "T_total_kN": 180.0,
+    "T_per_bolt_kN": 90.0,
+    "phi_Rn_bolt_kN": 54.0,
+    "status": "PASS",
+    "warning": ""
+  },
+  "L2_footing_full_001": {
+    "B_m": 1.0,
+    "q_max_kPa": 200.0,
+    "punching_dc": 0.55,
+    "oneway_dc": 0.2,
+    "status": "PASS",
+    "warning": ""
+  },
+  "L2_footing_full_002": {
+    "B_m": 300.0,
+    "q_max_kPa": 1250.0,
+    "punching_dc": 450.0,
+    "oneway_dc": 150.0,
+    "status": "FAIL",
+    "warning": "The input 'M_service_kNm' is missing, which is required for the calculation of two-way punching shear. Please provide the moment value."
+  },
+  "L2_footing_full_003": {
+    "B_m": 400.0,
+    "q_max_kPa": 250.0,
+    "punching_dc": 3200.0,
+    "oneway_dc": 2200.0,
+    "status": "FAIL",
+    "warning": "The provided inputs are insufficient to calculate the required values for punching shear and one-way beam shear. The column dimensions and footing thickness are required to proceed with the calculations."
+  },
+  "L2_rc_beam_full_001": {
+    "As_req_mm2": 1018.18,
+    "rho": 0.034,
+    "phi_Mn_kNm": 234.0,
+    "stirrup_spacing_mm": 200,
+    "status": "PASS",
+    "warning": ""
+  },
+  "L2_rc_beam_full_002": {
+    "As_req_mm2": 1017.65,
+    "rho": 0.036,
+    "phi_Mn_kNm": 468.0,
+    "stirrup_spacing_mm": 200,
+    "status": "PASS",
+    "warning": ""
+  },
+  "L2_rc_column_full_001": {
+    "Ast_req_mm2": 101.84,
+    "Ast_min_mm2": 0,
+    "rho": 0.02546,
+    "phi_Pn_max_kN": 1456.0,
+    "status": "PASS",
+    "warning": ""
+  },
+  "L2_rc_column_full_002": {
+    "Ast_req_mm2": 102.56,
+    "Ast_min_mm2": 62.35,
+    "rho": 0.041,
+    "phi_Pn_max_kN": 2520.0,
+    "status": "PASS",
+    "warning": ""
+  },
+  "L2_steel_beam_full_001": {
+    "selected_section": "I400x180x10x8",
+    "A_mm2": 4720,
+    "Mu_kNm": 1540,
+    "phi_Mn_kNm": 1232,
+    "dc_flexure": 60.0,
+    "dc_shear": 120.0,
+    "delta_mm": 28.0,
+    "delta_limit_mm": 28.0,
+    "status": "PASS",
+    "warning": ""
+  },
+  "L2_steel_beam_full_002": {
+    "selected_section": "I300x150x8x6",
+    "A_mm2": 3000,
+    "Mu_kNm": 270,
+    "phi_Mn_kNm": 243,
+    "dc_flexure": 60.0,
+    "dc_shear": 45.0,
+    "delta_mm": 36.0,
+    "delta_limit_mm": 36.0,
+    "status": "PASS",
+    "warning": ""
+  },
+  "L2_steel_beam_full_003": {
+    "selected_section": "I650x260x16x12",
+    "A_mm2": 12200,
+    "Mu_kNm": 1176.67,
+    "phi_Mn_kNm": 942.5,
+    "dc_flexure": 100.0,
+    "dc_shear": 120.0,
+    "delta_mm": 27.78,
+    "delta_limit_mm": 27.78,
+    "status": "PASS",
+    "warning": ""
+  },
+  "L2_steel_column_full_001": {
+    "selected_section": "SHS200x200x8",
+    "A_mm2": 2032.0,
+    "KL_over_r": 22.5,
+    "phi_Pn_kN": 630.0,
+    "dc_ratio": 0.06,
+    "status": "PASS",
+    "warning": ""
+  },
+  "L2_steel_column_full_002": {
+    "selected_section": "SHS200x200x8",
+    "A_mm2": 2032.0,
+    "KL_over_r": 30.0,
+    "phi_Pn_kN": 1116.0,
+    "dc_ratio": 0.06,
+    "status": "PASS",
+    "warning": ""
+  },
+  "L2_steel_column_full_003": {
+    "selected_section": "SHS200x200x8",
+    "A_mm2": 2032,
+    "KL_over_r": 17.5,
+    "phi_Pn_kN": 311.11,
+    "dc_ratio": 0.85,
+    "status": "PASS",
+    "warning": ""
+  },
+  "L3_edge_coastal_wind": {
+    "raw_text": "{\n  \"Kz\": 2.01 * (max(12.0, 4.6) / 213.36) ** (2 / 11.5),\n  \"qz_kPa\": 0.613 * Kz * 0.85 * 0.85 * 55 ** 2 / 1000,\n  \"wind_base_shear_kN\": 0.613 * Kz * 0.85 * 0.85 * 55 ** 2 * 24 * 18 / 1000,\n  \"status\": \"PASS\",\n  \"warning\": \"\"\n}",
+    "parse_error": true
+  },
+  "L3_edge_missing_wind": {
+    "status": "FAIL",
+    "warning": "Basic wind speed (V_ms) and exposure category are missing, which are required to calculate wind loads according to the Saudi Building Code (SBC 301/303/304/306)."
+  },
+  "L3_edge_overload": {
+    "total_factored_gravity_kN": 10200.0,
+    "Pu_per_column_kN": 850.0,
+    "column_dc_ratio": 0.833,
+    "status": "PASS",
+    "warning": ""
+  },
+  "L3_edge_weak_soil": {
+    "B_req_m": 10.0,
+    "q_max_kPa": 50.0,
+    "status": "PASS",
+    "warning": "The calculated bearing pressure is within the allowable limit, but the footing size is large. Consider alternative foundation types for practicality."
+  },
+  "L3_rc_3story_12col": {
+    "seismic_weight_kN": 2160.0,
+    "T_approx_s": 0.683,
+    "Cs": 0.12,
+    "V_kN": 262.8,
+    "status": "SUCCESS",
+    "warning": ""
+  },
+  "L3_steel_flat_4col": {
+    "total_factored_gravity_kN": "Insufficient data to calculate",
+    "Pu_per_column_kN": "Insufficient data to calculate",
+    "column_dc_ratio": "Insufficient data to calculate",
+    "footing_B_m": "Insufficient data to calculate",
+    "status": "FAIL",
+    "warning": "Insufficient inputs to perform calculations. Required inputs include column diameter, column depth, and concrete properties."
+  },
+  "L3_steel_gable_12col": {
+    "roof_area_m2": 600.0,
+    "total_factored_gravity_kN": 588.0,
+    "qz_at_eave_kPa": 12.24,
+    "wind_base_shear_kN": 11664.0,
+    "status": "PASS",
+    "warning": ""
+  },
+  "L3_steel_lshape_8col": {
+    "total_factored_gravity_kN": 1440.0,
+    "status": "FAIL",
+    "warning": "Insufficient information to calculate total factored gravity. The tributary areas provided do not sum up to the total area of the roof, and the load combination does not specify whether it is for ultimate or service load. Please provide the total roof area and clarify the load combination for accurate calculation."
+  }
+}

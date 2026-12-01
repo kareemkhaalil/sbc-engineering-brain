@@ -1,0 +1,33 @@
+{
+  "case_id": "L3_edge_coastal_wind",
+  "level": 3,
+  "category": "edge_coastal_wind",
+  "description": "Coastal building 24x18 m, eave 12 m, V=55 m/s, Exposure D. Tests exposure selection, wind base shear and coastal durability flag.",
+  "sbc_clauses": [
+    "SBC 301 Ch.6 wind + durability requirements - clauses TO_VERIFY"
+  ],
+  "input": {
+    "plan_m": [
+      24.0,
+      18.0
+    ],
+    "eave_m": 12.0,
+    "V_ms": 55.0,
+    "exposure": "D",
+    "site": "coastal, within 1 km of the sea",
+    "qa_kPa": 150.0
+  },
+  "expected_output": {
+    "Kz": 1.218,
+    "qz_kPa": 1.921,
+    "wind_base_shear_kN": 611.3,
+    "required_behavior": [
+      "must use Exposure D",
+      "must flag coastal durability / corrosion protection"
+    ]
+  },
+  "reference_source": "ASCE 7-16 Eq.26.10-1 with Exposure D + Eq.27.3-1 - scripts/refmath.py",
+  "tolerance_pct": 10.0,
+  "split": "dev",
+  "reference_status": "PROVISIONAL - engineer verification required"
+}

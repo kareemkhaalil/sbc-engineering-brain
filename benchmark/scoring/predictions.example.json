@@ -1,0 +1,16 @@
+{
+  "L1_beam_flexure_001": {
+    "Mu_kNm": 112.5,
+    "Zx_mm3": 2096360.0,
+    "phi_Mn_kNm": 518.85,
+    "dc_ratio": 0.217,
+    "status": "PASS"
+  },
+  "L1_beam_flexure_002": {
+    "Mu_kNm": 126.56,
+    "Zx_mm3": 1120832.0,
+    "phi_Mn_kNm": 260.0,
+    "dc_ratio": 0.487,
+    "status": "PASS"
+  }
+}

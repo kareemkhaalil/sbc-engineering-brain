@@ -1,0 +1,896 @@
+{
+  "project_id": "PRJ-002_Qassim_LShape_Workshop",
+  "project_name": "Industrial Workshop Building (L-Shaped 132 m²)",
+  "geometry": {
+    "shape": "L-Shape",
+    "footprint_area_m2": 132.0,
+    "clear_height_m": 6.0,
+    "columns_count": 8,
+    "main_beams_count": 10,
+    "purlins_count": 13
+  },
+  "environmental_loads_sbc301": {
+    "basic_wind_speed_m_s": 52.78,
+    "qz_kpa": 1.306,
+    "p_net_wind_kpa": 1.444,
+    "p_roof_uplift_kpa": -1.012,
+    "Cs": 0.0244,
+    "W_seismic_kn": 112.2,
+    "Base_Shear_V_kn": 2.74
+  },
+  "optimal_sections": {
+    "columns": "HEA180",
+    "main_beams": "IPE240",
+    "purlins": "IPE140",
+    "purlins_count": 13,
+    "bracing": "L60x60x6",
+    "bracing_count": 12
+  },
+  "performance_metrics": {
+    "total_steel_weight_tonnes": 5.87,
+    "bracing_weight_tonnes": 0.66,
+    "max_bracing_dc_ratio": 0.095,
+    "max_column_dc_ratio": 0.745,
+    "max_beam_dc_ratio": 0.475,
+    "max_purlin_dc_ratio": 0.378,
+    "max_purlin_live_deflection_mm": 12.44,
+    "allowable_purlin_live_deflection_mm": 25.0,
+    "max_purlin_total_deflection_mm": 19.7,
+    "allowable_purlin_total_deflection_mm": 33.33,
+    "max_girder_live_deflection_mm": 11.84,
+    "allowable_girder_live_deflection_mm": 33.33,
+    "max_girder_total_deflection_mm": 18.75,
+    "allowable_girder_total_deflection_mm": 44.44,
+    "max_lateral_wind_drift_mm": 0.98,
+    "allowable_lateral_wind_drift_mm": 15.0
+  },
+  "net_wind_uplift_governance": {
+    "occurred": true,
+    "governing_combination": "0.9D + 1.6W (SBC 301 Eq. 2.3.2-6)",
+    "uplift_summary_per_column": {
+      "C1": {
+        "Rz_LRFD_7_kN": -29.04,
+        "Rz_LRFD_8_kN": -23.82,
+        "net_uplift_tension_kN": 29.04,
+        "has_net_uplift": true
+      },
+      "C2": {
+        "Rz_LRFD_7_kN": 2.13,
+        "Rz_LRFD_8_kN": -35.94,
+        "net_uplift_tension_kN": 35.94,
+        "has_net_uplift": true
+      },
+      "C3": {
+        "Rz_LRFD_7_kN": -12.82,
+        "Rz_LRFD_8_kN": -26.6,
+        "net_uplift_tension_kN": 26.6,
+        "has_net_uplift": true
+      },
+      "C4": {
+        "Rz_LRFD_7_kN": -48.47,
+        "Rz_LRFD_8_kN": -10.21,
+        "net_uplift_tension_kN": 48.47,
+        "has_net_uplift": true
+      },
+      "C5": {
+        "Rz_LRFD_7_kN": -17.7,
+        "Rz_LRFD_8_kN": -22.92,
+        "net_uplift_tension_kN": 22.92,
+        "has_net_uplift": true
+      },
+      "C6": {
+        "Rz_LRFD_7_kN": -12.73,
+        "Rz_LRFD_8_kN": 2.65,
+        "net_uplift_tension_kN": 12.73,
+        "has_net_uplift": true
+      },
+      "C7": {
+        "Rz_LRFD_7_kN": -19.85,
+        "Rz_LRFD_8_kN": -4.3,
+        "net_uplift_tension_kN": 19.85,
+        "has_net_uplift": true
+      },
+      "C8": {
+        "Rz_LRFD_7_kN": 15.75,
+        "Rz_LRFD_8_kN": -1.59,
+        "net_uplift_tension_kN": 1.59,
+        "has_net_uplift": true
+      }
+    }
+  },
+  "governing_beam_end_forces": {
+    "longitudinal_girder": {
+      "governing_moment_kNm": 42.48,
+      "governing_shear_kN": 31.25
+    }
+  },
+  "equilibrium_check": {
+    "applied_vertical_kN": 198.22,
+    "total_reaction_kN": 198.22,
+    "error_percentage": 0.0,
+    "passed": true
+  },
+  "support_reactions_governing_lrfd": {
+    "C1_Base": {
+      "axial_force_kN": 29.04,
+      "shear_x_kN": 25.87,
+      "shear_y_kN": 26.46,
+      "moment_x_kNm": 18.16,
+      "moment_y_kNm": 16.73,
+      "net_uplift_tension_kN": 29.04,
+      "has_net_uplift": true
+    },
+    "C2_Base": {
+      "axial_force_kN": 35.94,
+      "shear_x_kN": 10.06,
+      "shear_y_kN": 36.42,
+      "moment_x_kNm": 27.63,
+      "moment_y_kNm": 0.07,
+      "net_uplift_tension_kN": 35.94,
+      "has_net_uplift": true
+    },
+    "C3_Base": {
+      "axial_force_kN": 26.6,
+      "shear_x_kN": 12.58,
+      "shear_y_kN": 27.79,
+      "moment_x_kNm": 18.76,
+      "moment_y_kNm": 14.75,
+      "net_uplift_tension_kN": 26.6,
+      "has_net_uplift": true
+    },
+    "C4_Base": {
+      "axial_force_kN": 48.47,
+      "shear_x_kN": 33.39,
+      "shear_y_kN": 9.42,
+      "moment_x_kNm": 1.32,
+      "moment_y_kNm": 22.05,
+      "net_uplift_tension_kN": 48.47,
+      "has_net_uplift": true
+    },
+    "C5_Base": {
+      "axial_force_kN": 59.35,
+      "shear_x_kN": 11.29,
+      "shear_y_kN": 10.71,
+      "moment_x_kNm": 3.43,
+      "moment_y_kNm": 0.09,
+      "net_uplift_tension_kN": 22.92,
+      "has_net_uplift": true
+    },
+    "C6_Base": {
+      "axial_force_kN": 18.51,
+      "shear_x_kN": 12.64,
+      "shear_y_kN": 21.04,
+      "moment_x_kNm": 9.26,
+      "moment_y_kNm": 14.93,
+      "net_uplift_tension_kN": 12.73,
+      "has_net_uplift": true
+    },
+    "C7_Base": {
+      "axial_force_kN": 19.85,
+      "shear_x_kN": 21.88,
+      "shear_y_kN": 9.86,
+      "moment_x_kNm": 10.5,
+      "moment_y_kNm": 13.78,
+      "net_uplift_tension_kN": 19.85,
+      "has_net_uplift": true
+    },
+    "C8_Base": {
+      "axial_force_kN": 18.0,
+      "shear_x_kN": 20.08,
+      "shear_y_kN": 10.23,
+      "moment_x_kNm": 11.25,
+      "moment_y_kNm": 12.27,
+      "net_uplift_tension_kN": 1.59,
+      "has_net_uplift": true
+    }
+  },
+  "support_reactions_unfactored_cases": {
+    "C1_Base": {
+      "D": {
+        "FZ_kN": 4.0,
+        "FX_kN": 0.46,
+        "FY_kN": 0.54,
+        "MX_kNm": -0.76,
+        "MY_kNm": 0.27
+      },
+      "Lr": {
+        "FZ_kN": 6.85,
+        "FX_kN": 0.79,
+        "FY_kN": 0.93,
+        "MX_kNm": -1.3,
+        "MY_kNm": 0.47
+      },
+      "Wx": {
+        "FZ_kN": -20.39,
+        "FX_kN": -16.43,
+        "FY_kN": -1.69,
+        "MX_kNm": 2.19,
+        "MY_kNm": -10.61
+      },
+      "Wy": {
+        "FZ_kN": -17.13,
+        "FX_kN": -0.83,
+        "FY_kN": -16.84,
+        "MX_kNm": 11.78,
+        "MY_kNm": 0.0
+      },
+      "Ex": {
+        "FZ_kN": -0.99,
+        "FX_kN": -0.51,
+        "FY_kN": -0.02,
+        "MX_kNm": 0.0,
+        "MY_kNm": -0.04
+      },
+      "Ey": {
+        "FZ_kN": -0.76,
+        "FX_kN": -0.02,
+        "FY_kN": -0.52,
+        "MX_kNm": 0.02,
+        "MY_kNm": -0.0
+      }
+    },
+    "C2_Base": {
+      "D": {
+        "FZ_kN": 8.92,
+        "FX_kN": -0.32,
+        "FY_kN": 1.09,
+        "MX_kNm": -1.61,
+        "MY_kNm": -0.01
+      },
+      "Lr": {
+        "FZ_kN": 15.29,
+        "FX_kN": -0.54,
+        "FY_kN": 1.87,
+        "MX_kNm": -2.76,
+        "MY_kNm": -0.02
+      },
+      "Wx": {
+        "FZ_kN": -3.69,
+        "FX_kN": -5.88,
+        "FY_kN": -2.52,
+        "MX_kNm": 4.65,
+        "MY_kNm": -0.01
+      },
+      "Wy": {
+        "FZ_kN": -27.48,
+        "FX_kN": 0.82,
+        "FY_kN": -23.38,
+        "MX_kNm": 18.18,
+        "MY_kNm": 0.02
+      },
+      "Ex": {
+        "FZ_kN": 0.98,
+        "FX_kN": -0.5,
+        "FY_kN": 0.02,
+        "MX_kNm": -0.0,
+        "MY_kNm": -0.05
+      },
+      "Ey": {
+        "FZ_kN": -0.76,
+        "FX_kN": 0.02,
+        "FY_kN": -0.52,
+        "MX_kNm": 0.02,
+        "MY_kNm": 0.0
+      }
+    },
+    "C3_Base": {
+      "D": {
+        "FZ_kN": 4.68,
+        "FX_kN": -0.14,
+        "FY_kN": 0.74,
+        "MX_kNm": -1.05,
+        "MY_kNm": -0.29
+      },
+      "Lr": {
+        "FZ_kN": 8.03,
+        "FX_kN": -0.25,
+        "FY_kN": 1.27,
+        "MX_kNm": -1.8,
+        "MY_kNm": -0.5
+      },
+      "Wx": {
+        "FZ_kN": -10.65,
+        "FX_kN": -7.68,
+        "FY_kN": -2.02,
+        "MX_kNm": 3.04,
+        "MY_kNm": -8.85
+      },
+      "Wy": {
+        "FZ_kN": -19.26,
+        "FX_kN": 0.01,
+        "FY_kN": -17.78,
+        "MX_kNm": 12.32,
+        "MY_kNm": 0.03
+      },
+      "Ex": {
+        "FZ_kN": 0.01,
+        "FX_kN": -0.01,
+        "FY_kN": 0.0,
+        "MX_kNm": 0.0,
+        "MY_kNm": -0.05
+      },
+      "Ey": {
+        "FZ_kN": -0.51,
+        "FX_kN": 0.0,
+        "FY_kN": -0.34,
+        "MX_kNm": 0.01,
+        "MY_kNm": 0.0
+      }
+    },
+    "C4_Base": {
+      "D": {
+        "FZ_kN": 8.36,
+        "FX_kN": 0.71,
+        "FY_kN": -0.47,
+        "MX_kNm": 0.28,
+        "MY_kNm": 0.27
+      },
+      "Lr": {
+        "FZ_kN": 14.33,
+        "FX_kN": 1.23,
+        "FY_kN": -0.81,
+        "MX_kNm": 0.48,
+        "MY_kNm": 0.47
+      },
+      "Wx": {
+        "FZ_kN": -35.0,
+        "FX_kN": -21.27,
+        "FY_kN": 1.49,
+        "MX_kNm": -0.82,
+        "MY_kNm": -13.94
+      },
+      "Wy": {
+        "FZ_kN": -11.08,
+        "FX_kN": -1.1,
+        "FY_kN": -5.28,
+        "MX_kNm": -0.98,
+        "MY_kNm": 0.0
+      },
+      "Ex": {
+        "FZ_kN": -0.99,
+        "FX_kN": -0.51,
+        "FY_kN": 0.02,
+        "MX_kNm": -0.0,
+        "MY_kNm": -0.04
+      },
+      "Ey": {
+        "FZ_kN": 0.76,
+        "FX_kN": 0.02,
+        "FY_kN": -0.5,
+        "MX_kNm": 0.02,
+        "MY_kNm": 0.0
+      }
+    },
+    "C5_Base": {
+      "D": {
+        "FZ_kN": 15.05,
+        "FX_kN": -0.57,
+        "FY_kN": -1.12,
+        "MX_kNm": 0.83,
+        "MY_kNm": -0.02
+      },
+      "Lr": {
+        "FZ_kN": 25.81,
+        "FX_kN": -0.97,
+        "FY_kN": -1.92,
+        "MX_kNm": 1.43,
+        "MY_kNm": -0.03
+      },
+      "Wx": {
+        "FZ_kN": -19.53,
+        "FX_kN": -6.33,
+        "FY_kN": 2.6,
+        "MX_kNm": -2.4,
+        "MY_kNm": 0.01
+      },
+      "Wy": {
+        "FZ_kN": -22.79,
+        "FX_kN": 1.07,
+        "FY_kN": -5.25,
+        "MX_kNm": -2.61,
+        "MY_kNm": 0.04
+      },
+      "Ex": {
+        "FZ_kN": 0.98,
+        "FX_kN": -0.5,
+        "FY_kN": -0.02,
+        "MX_kNm": 0.0,
+        "MY_kNm": -0.05
+      },
+      "Ey": {
+        "FZ_kN": 0.76,
+        "FX_kN": -0.02,
+        "FY_kN": -0.5,
+        "MX_kNm": 0.02,
+        "MY_kNm": -0.0
+      }
+    },
+    "C6_Base": {
+      "D": {
+        "FZ_kN": 4.69,
+        "FX_kN": -0.15,
+        "FY_kN": -0.74,
+        "MX_kNm": 1.05,
+        "MY_kNm": -0.3
+      },
+      "Lr": {
+        "FZ_kN": 8.05,
+        "FX_kN": -0.25,
+        "FY_kN": -1.27,
+        "MX_kNm": 1.8,
+        "MY_kNm": -0.52
+      },
+      "Wx": {
+        "FZ_kN": -10.6,
+        "FX_kN": -7.71,
+        "FY_kN": 2.02,
+        "MX_kNm": -3.04,
+        "MY_kNm": -8.94
+      },
+      "Wy": {
+        "FZ_kN": -0.98,
+        "FX_kN": 0.03,
+        "FY_kN": -12.2,
+        "MX_kNm": 4.44,
+        "MY_kNm": 0.06
+      },
+      "Ex": {
+        "FZ_kN": 0.01,
+        "FX_kN": -0.01,
+        "FY_kN": -0.0,
+        "MX_kNm": 0.0,
+        "MY_kNm": -0.05
+      },
+      "Ey": {
+        "FZ_kN": 0.51,
+        "FX_kN": -0.0,
+        "FY_kN": -0.34,
+        "MX_kNm": 0.01,
+        "MY_kNm": -0.0
+      }
+    },
+    "C7_Base": {
+      "D": {
+        "FZ_kN": 2.62,
+        "FX_kN": 0.32,
+        "FY_kN": -0.07,
+        "MX_kNm": 0.15,
+        "MY_kNm": 0.39
+      },
+      "Lr": {
+        "FZ_kN": 4.49,
+        "FX_kN": 0.54,
+        "FY_kN": -0.13,
+        "MX_kNm": 0.25,
+        "MY_kNm": 0.68
+      },
+      "Wx": {
+        "FZ_kN": -13.88,
+        "FX_kN": -13.85,
+        "FY_kN": 0.21,
+        "MX_kNm": -0.43,
+        "MY_kNm": -8.83
+      },
+      "Wy": {
+        "FZ_kN": -4.16,
+        "FX_kN": -0.15,
+        "FY_kN": -6.07,
+        "MX_kNm": 6.37,
+        "MY_kNm": -0.0
+      },
+      "Ex": {
+        "FZ_kN": -0.68,
+        "FX_kN": -0.34,
+        "FY_kN": 0.0,
+        "MX_kNm": -0.0,
+        "MY_kNm": -0.03
+      },
+      "Ey": {
+        "FZ_kN": 0.0,
+        "FX_kN": 0.0,
+        "FY_kN": -0.01,
+        "MX_kNm": 0.02,
+        "MY_kNm": -0.0
+      }
+    },
+    "C8_Base": {
+      "D": {
+        "FZ_kN": 1.95,
+        "FX_kN": -0.32,
+        "FY_kN": 0.03,
+        "MX_kNm": -0.06,
+        "MY_kNm": -0.39
+      },
+      "Lr": {
+        "FZ_kN": 3.34,
+        "FX_kN": -0.54,
+        "FY_kN": 0.05,
+        "MX_kNm": -0.1,
+        "MY_kNm": -0.67
+      },
+      "Wx": {
+        "FZ_kN": 8.75,
+        "FX_kN": -12.15,
+        "FY_kN": -0.09,
+        "MX_kNm": 0.18,
+        "MY_kNm": -7.16
+      },
+      "Wy": {
+        "FZ_kN": -2.09,
+        "FX_kN": 0.16,
+        "FY_kN": -6.41,
+        "MX_kNm": 7.06,
+        "MY_kNm": -0.0
+      },
+      "Ex": {
+        "FZ_kN": 0.68,
+        "FX_kN": -0.34,
+        "FY_kN": -0.0,
+        "MX_kNm": 0.0,
+        "MY_kNm": -0.03
+      },
+      "Ey": {
+        "FZ_kN": 0.0,
+        "FX_kN": -0.0,
+        "FY_kN": -0.01,
+        "MX_kNm": 0.02,
+        "MY_kNm": -0.0
+      }
+    }
+  },
+  "optimizer_iterations_count": 32,
+  "optimizer_iteration_log": [
+    {
+      "iteration": 1,
+      "sections": "HEA160/IPE240/IPE140",
+      "weight_tonnes": 5.6,
+      "col_dc": 0.914,
+      "beam_dc": 0.495,
+      "purlin_dc": 0.378,
+      "drift_mm": 1.01,
+      "passed": false,
+      "fail_reason": "Col D/C 0.914 > 0.85"
+    },
+    {
+      "iteration": 2,
+      "sections": "HEA160/IPE270/IPE140",
+      "weight_tonnes": 5.99,
+      "col_dc": 0.854,
+      "beam_dc": 0.394,
+      "purlin_dc": 0.378,
+      "drift_mm": 1.03,
+      "passed": false,
+      "fail_reason": "Col D/C 0.854 > 0.85"
+    },
+    {
+      "iteration": 3,
+      "sections": "HEA160/IPE300/IPE140",
+      "weight_tonnes": 6.44,
+      "col_dc": 0.811,
+      "beam_dc": 0.314,
+      "purlin_dc": 0.378,
+      "drift_mm": 1.03,
+      "passed": true,
+      "fail_reason": ""
+    },
+    {
+      "iteration": 4,
+      "sections": "HEA160/IPE330/IPE140",
+      "weight_tonnes": 6.94,
+      "col_dc": 0.781,
+      "beam_dc": 0.251,
+      "purlin_dc": 0.378,
+      "drift_mm": 1.04,
+      "passed": true,
+      "fail_reason": ""
+    },
+    {
+      "iteration": 5,
+      "sections": "HEA180/IPE240/IPE140",
+      "weight_tonnes": 5.87,
+      "col_dc": 0.745,
+      "beam_dc": 0.475,
+      "purlin_dc": 0.378,
+      "drift_mm": 0.98,
+      "passed": true,
+      "fail_reason": ""
+    },
+    {
+      "iteration": 6,
+      "sections": "HEA180/IPE270/IPE140",
+      "weight_tonnes": 6.26,
+      "col_dc": 0.688,
+      "beam_dc": 0.374,
+      "purlin_dc": 0.378,
+      "drift_mm": 0.99,
+      "passed": true,
+      "fail_reason": ""
+    },
+    {
+      "iteration": 7,
+      "sections": "HEA180/IPE300/IPE140",
+      "weight_tonnes": 6.71,
+      "col_dc": 0.646,
+      "beam_dc": 0.301,
+      "purlin_dc": 0.378,
+      "drift_mm": 1.0,
+      "passed": true,
+      "fail_reason": ""
+    },
+    {
+      "iteration": 8,
+      "sections": "HEA180/IPE330/IPE140",
+      "weight_tonnes": 7.21,
+      "col_dc": 0.615,
+      "beam_dc": 0.243,
+      "purlin_dc": 0.378,
+      "drift_mm": 1.01,
+      "passed": true,
+      "fail_reason": ""
+    },
+    {
+      "iteration": 9,
+      "sections": "HEA200/IPE240/IPE140",
+      "weight_tonnes": 6.23,
+      "col_dc": 0.621,
+      "beam_dc": 0.47,
+      "purlin_dc": 0.378,
+      "drift_mm": 0.95,
+      "passed": true,
+      "fail_reason": ""
+    },
+    {
+      "iteration": 10,
+      "sections": "HEA200/IPE270/IPE140",
+      "weight_tonnes": 6.62,
+      "col_dc": 0.57,
+      "beam_dc": 0.359,
+      "purlin_dc": 0.378,
+      "drift_mm": 0.96,
+      "passed": true,
+      "fail_reason": ""
+    },
+    {
+      "iteration": 11,
+      "sections": "HEA200/IPE300/IPE140",
+      "weight_tonnes": 7.07,
+      "col_dc": 0.53,
+      "beam_dc": 0.287,
+      "purlin_dc": 0.378,
+      "drift_mm": 0.97,
+      "passed": true,
+      "fail_reason": ""
+    },
+    {
+      "iteration": 12,
+      "sections": "HEA200/IPE330/IPE140",
+      "weight_tonnes": 7.57,
+      "col_dc": 0.5,
+      "beam_dc": 0.235,
+      "purlin_dc": 0.378,
+      "drift_mm": 0.98,
+      "passed": true,
+      "fail_reason": ""
+    },
+    {
+      "iteration": 13,
+      "sections": "HEA220/IPE240/IPE140",
+      "weight_tonnes": 6.66,
+      "col_dc": 0.51,
+      "beam_dc": 0.465,
+      "purlin_dc": 0.378,
+      "drift_mm": 0.91,
+      "passed": true,
+      "fail_reason": ""
+    },
+    {
+      "iteration": 14,
+      "sections": "HEA220/IPE270/IPE140",
+      "weight_tonnes": 7.06,
+      "col_dc": 0.468,
+      "beam_dc": 0.355,
+      "purlin_dc": 0.378,
+      "drift_mm": 0.92,
+      "passed": true,
+      "fail_reason": ""
+    },
+    {
+      "iteration": 15,
+      "sections": "HEA220/IPE300/IPE140",
+      "weight_tonnes": 7.5,
+      "col_dc": 0.434,
+      "beam_dc": 0.275,
+      "purlin_dc": 0.378,
+      "drift_mm": 0.93,
+      "passed": true,
+      "fail_reason": ""
+    },
+    {
+      "iteration": 16,
+      "sections": "HEA220/IPE330/IPE140",
+      "weight_tonnes": 8.0,
+      "col_dc": 0.405,
+      "beam_dc": 0.223,
+      "purlin_dc": 0.378,
+      "drift_mm": 0.94,
+      "passed": true,
+      "fail_reason": ""
+    },
+    {
+      "iteration": 17,
+      "sections": "HEA240/IPE240/IPE140",
+      "weight_tonnes": 7.18,
+      "col_dc": 0.425,
+      "beam_dc": 0.461,
+      "purlin_dc": 0.378,
+      "drift_mm": 0.87,
+      "passed": true,
+      "fail_reason": ""
+    },
+    {
+      "iteration": 18,
+      "sections": "HEA240/IPE270/IPE140",
+      "weight_tonnes": 7.57,
+      "col_dc": 0.392,
+      "beam_dc": 0.351,
+      "purlin_dc": 0.378,
+      "drift_mm": 0.88,
+      "passed": true,
+      "fail_reason": ""
+    },
+    {
+      "iteration": 19,
+      "sections": "HEA240/IPE300/IPE140",
+      "weight_tonnes": 8.02,
+      "col_dc": 0.362,
+      "beam_dc": 0.273,
+      "purlin_dc": 0.378,
+      "drift_mm": 0.88,
+      "passed": true,
+      "fail_reason": ""
+    },
+    {
+      "iteration": 20,
+      "sections": "HEA240/IPE330/IPE140",
+      "weight_tonnes": 8.52,
+      "col_dc": 0.337,
+      "beam_dc": 0.214,
+      "purlin_dc": 0.378,
+      "drift_mm": 0.89,
+      "passed": true,
+      "fail_reason": ""
+    },
+    {
+      "iteration": 21,
+      "sections": "HEB160/IPE240/IPE140",
+      "weight_tonnes": 6.25,
+      "col_dc": 0.684,
+      "beam_dc": 0.475,
+      "purlin_dc": 0.378,
+      "drift_mm": 0.98,
+      "passed": true,
+      "fail_reason": ""
+    },
+    {
+      "iteration": 22,
+      "sections": "HEB160/IPE270/IPE140",
+      "weight_tonnes": 6.64,
+      "col_dc": 0.633,
+      "beam_dc": 0.376,
+      "purlin_dc": 0.378,
+      "drift_mm": 1.0,
+      "passed": true,
+      "fail_reason": ""
+    },
+    {
+      "iteration": 23,
+      "sections": "HEB160/IPE300/IPE140",
+      "weight_tonnes": 7.08,
+      "col_dc": 0.595,
+      "beam_dc": 0.303,
+      "purlin_dc": 0.378,
+      "drift_mm": 1.01,
+      "passed": true,
+      "fail_reason": ""
+    },
+    {
+      "iteration": 24,
+      "sections": "HEB160/IPE330/IPE140",
+      "weight_tonnes": 7.58,
+      "col_dc": 0.567,
+      "beam_dc": 0.244,
+      "purlin_dc": 0.378,
+      "drift_mm": 1.01,
+      "passed": true,
+      "fail_reason": ""
+    },
+    {
+      "iteration": 25,
+      "sections": "HEB180/IPE240/IPE140",
+      "weight_tonnes": 6.7,
+      "col_dc": 0.552,
+      "beam_dc": 0.47,
+      "purlin_dc": 0.378,
+      "drift_mm": 0.94,
+      "passed": true,
+      "fail_reason": ""
+    },
+    {
+      "iteration": 26,
+      "sections": "HEB180/IPE270/IPE140",
+      "weight_tonnes": 7.09,
+      "col_dc": 0.507,
+      "beam_dc": 0.359,
+      "purlin_dc": 0.378,
+      "drift_mm": 0.96,
+      "passed": true,
+      "fail_reason": ""
+    },
+    {
+      "iteration": 27,
+      "sections": "HEB180/IPE300/IPE140",
+      "weight_tonnes": 7.54,
+      "col_dc": 0.472,
+      "beam_dc": 0.286,
+      "purlin_dc": 0.378,
+      "drift_mm": 0.97,
+      "passed": true,
+      "fail_reason": ""
+    },
+    {
+      "iteration": 28,
+      "sections": "HEB180/IPE330/IPE140",
+      "weight_tonnes": 8.04,
+      "col_dc": 0.445,
+      "beam_dc": 0.234,
+      "purlin_dc": 0.378,
+      "drift_mm": 0.98,
+      "passed": true,
+      "fail_reason": ""
+    },
+    {
+      "iteration": 29,
+      "sections": "HEB200/IPE240/IPE140",
+      "weight_tonnes": 7.23,
+      "col_dc": 0.455,
+      "beam_dc": 0.465,
+      "purlin_dc": 0.378,
+      "drift_mm": 0.9,
+      "passed": true,
+      "fail_reason": ""
+    },
+    {
+      "iteration": 30,
+      "sections": "HEB200/IPE270/IPE140",
+      "weight_tonnes": 7.63,
+      "col_dc": 0.418,
+      "beam_dc": 0.355,
+      "purlin_dc": 0.378,
+      "drift_mm": 0.91,
+      "passed": true,
+      "fail_reason": ""
+    },
+    {
+      "iteration": 31,
+      "sections": "HEB200/IPE300/IPE140",
+      "weight_tonnes": 8.07,
+      "col_dc": 0.387,
+      "beam_dc": 0.275,
+      "purlin_dc": 0.378,
+      "drift_mm": 0.92,
+      "passed": true,
+      "fail_reason": ""
+    },
+    {
+      "iteration": 32,
+      "sections": "HEB200/IPE330/IPE140",
+      "weight_tonnes": 8.57,
+      "col_dc": 0.361,
+      "beam_dc": 0.222,
+      "purlin_dc": 0.378,
+      "drift_mm": 0.93,
+      "passed": true,
+      "fail_reason": ""
+    }
+  ]
+}

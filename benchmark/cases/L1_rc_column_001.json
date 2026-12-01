@@ -1,0 +1,32 @@
+{
+  "case_id": "L1_rc_column_001",
+  "level": 1,
+  "category": "rc_column",
+  "description": "Tied RC column 400x400 mm, 8 dia.16 bars, f'c=30 MPa, fy=420 MPa. Maximum concentric phi Pn.",
+  "sbc_clauses": [
+    "SBC 304 (RC design) - clause no. TO_VERIFY; aligned with ACI 318-19 10.6/22.4"
+  ],
+  "input": {
+    "b_mm": 400,
+    "h_mm": 400,
+    "bars": [
+      {
+        "dia_mm": 16,
+        "count": 8
+      }
+    ],
+    "Ast_mm2": 1608.0,
+    "fc_MPa": 30,
+    "fy_MPa": 420,
+    "ties": true
+  },
+  "expected_output": {
+    "phi_Pn_max_kN": 2451.6,
+    "rho": 0.0101,
+    "rho_ok": true
+  },
+  "reference_source": "ACI 318-19 22.4.2.1 (phi Pn,max = 0.65 x 0.80 Po), 10.6.1.1 (1% <= rho <= 8%)",
+  "tolerance_pct": 2.0,
+  "split": "dev",
+  "reference_status": "PROVISIONAL - engineer verification required"
+}

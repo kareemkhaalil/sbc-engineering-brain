@@ -1,0 +1,31 @@
+{
+  "case_id": "L2_base_plate_001",
+  "level": 2,
+  "category": "base_plate",
+  "description": "Base plate 400x400 mm under a 300 mm deep column, factored axial 1200 kN, f'c=30 MPa, S275 plate, concrete pedestal A2/A1=2. Check bearing and required plate thickness.",
+  "sbc_clauses": [
+    "SBC 306 (steel) - clause TO_VERIFY; aligned with AISC Design Guide 1 + AISC 360-16 J3"
+  ],
+  "input": {
+    "Pu_kN": 1200.0,
+    "plate_mm": [
+      400,
+      400
+    ],
+    "fc_MPa": 30.0,
+    "Fy_MPa": 275.0,
+    "column_depth_mm": 300.0,
+    "A2_over_A1": 2.0,
+    "condition": "axial only"
+  },
+  "expected_output": {
+    "phi_Pp_kN": 3750.5,
+    "fp_MPa": 7.5,
+    "tp_req_mm": 14.2,
+    "status": "PASS"
+  },
+  "reference_source": "AISC DG1 bearing (phi_c 0.65) + plate tp = sqrt(2 fp m^2/(0.9 Fy)) + AISC 360-16 J3 bolts",
+  "tolerance_pct": 3.0,
+  "split": "test",
+  "reference_status": "PROVISIONAL - engineer verification required"
+}

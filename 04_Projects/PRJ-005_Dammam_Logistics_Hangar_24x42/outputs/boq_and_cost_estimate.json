@@ -1,0 +1,115 @@
+{
+  "project_id": "PRJ-005_Dammam_Logistics_Hangar_24x42",
+  "project_name": "PRJ-005 Dammam Logistics Hangar 24x42 (24x42m - 1008 m²)",
+  "location": "Dammam, KSA",
+  "footprint_area_m2": 1008.0,
+  "currency": "SAR",
+  "pricing_basis": "KSA Construction Market Standard Rates 2024 (Riyadh / Jeddah / Qassim Averages)",
+  "quantities_summary": {
+    "structural_steel_base_tonnes": 42.42,
+    "connection_hardware_allowance_tonnes": 4.242,
+    "structural_steel_total_tonnes": 46.662,
+    "steel_consumption_rate_kg_per_m2": 46.29,
+    "protective_coating_category": "ISO 12944 C5-M (Marine Heavy)",
+    "concrete_substructure_rc_c30_m3": 94.278,
+    "concrete_substructure_breakdown_m3": {
+      "isolated_footings_m3": 44.622,
+      "pedestals_m3": 8.112,
+      "tie_beams_m3": 41.544
+    },
+    "concrete_blinding_c15_m3": 25.492,
+    "reinforcing_steel_grade60_tonnes": 7.274,
+    "rebar_density_kg_per_m3": 77.2,
+    "earthworks_excavation_m3": 466.014,
+    "earthworks_backfill_compacted_m3": 347.258,
+    "roof_covering": {
+      "sandwich_panel_75mm_pir_m2": 1008.0,
+      "solid_steel_deck_6mm_tonnes": 0.0,
+      "concrete_roof_topping_10cm_m3": 0.0
+    },
+    "columns_anchor_grout_sets_count": 16
+  },
+  "financial_estimate_sar": {
+    "itemized_direct_costs": [
+      {
+        "item_no": "01",
+        "description": "Supply, Fabrication & Erection of Structural Steel Frame",
+        "qty": 46.662,
+        "unit": "Tonne",
+        "unit_rate_sar": 7200.0,
+        "total_amount_sar": 335966.4
+      },
+      {
+        "item_no": "02",
+        "description": "Protective Coating System (ISO 12944 C5-M (Marine Heavy))",
+        "qty": 46.662,
+        "unit": "Tonne",
+        "unit_rate_sar": 1600.0,
+        "total_amount_sar": 74659.2
+      },
+      {
+        "item_no": "03",
+        "description": "Substructure Reinforced Concrete C30 (Footings, Pedestals, Tie-Beams)",
+        "qty": 94.278,
+        "unit": "m³",
+        "unit_rate_sar": 420.0,
+        "total_amount_sar": 39596.76
+      },
+      {
+        "item_no": "04",
+        "description": "Plain Blinding Concrete C15 (100mm under footings & tie-beams)",
+        "qty": 25.492,
+        "unit": "m³",
+        "unit_rate_sar": 260.0,
+        "total_amount_sar": 6627.92
+      },
+      {
+        "item_no": "05",
+        "description": "High-Strength Deformed Steel Reinforcement (Grade 60 / 420 MPa)",
+        "qty": 7.274,
+        "unit": "Tonne",
+        "unit_rate_sar": 4100.0,
+        "total_amount_sar": 29823.4
+      },
+      {
+        "item_no": "06",
+        "description": "Pit & Trench Bulk Excavation in Foundation Zones",
+        "qty": 466.014,
+        "unit": "m³",
+        "unit_rate_sar": 35.0,
+        "total_amount_sar": 16310.49
+      },
+      {
+        "item_no": "07",
+        "description": "Backfilling with Clean Granular Material & 95% MDD Compaction",
+        "qty": 347.258,
+        "unit": "m³",
+        "unit_rate_sar": 28.0,
+        "total_amount_sar": 9723.22
+      },
+      {
+        "item_no": "08",
+        "description": "Roof Covering & Waterproof Enclosure System",
+        "qty": 1008.0,
+        "unit": "m²",
+        "unit_rate_sar": 110.0,
+        "total_amount_sar": 110880.0
+      },
+      {
+        "item_no": "09",
+        "description": "Anchor Bolts (Grade 8.8 HDG) & 50mm Non-Shrink Grouting Sets",
+        "qty": 16,
+        "unit": "Location",
+        "unit_rate_sar": 220.0,
+        "total_amount_sar": 3520.0
+      }
+    ],
+    "total_direct_cost_sar": 627107.39,
+    "contractor_overheads_sar": 62710.74,
+    "contractor_profit_sar": 62710.74,
+    "subtotal_before_tax_sar": 752528.87,
+    "vat_amount_sar": 112879.33,
+    "grand_tender_total_sar": 865408.2,
+    "tender_price_per_m2_sar": 858.54
+  }
+}

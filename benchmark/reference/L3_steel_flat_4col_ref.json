@@ -1,0 +1,48 @@
+{
+  "case_id": "L3_steel_flat_4col",
+  "provisional": true,
+  "computed_by": "scripts/build_bench.py -> refmath.py (deterministic, stdlib only)",
+  "method": "hand-calculable formula, no software",
+  "formula_source": "tributary-area gravity take-down + ASCE 7-16 Eq.27.3-1 wind + AISC 360 E3 - scripts/refmath.py",
+  "sbc_clause_to_verify": "SBC 301 (loads) + SBC 306 (steel) + SBC 303 (foundations) - clauses TO_VERIFY",
+  "steps": {
+    "wu_kPa": 3.4,
+    "tributary_m2": 36.0,
+    "column_check": {
+      "KL_over_r": 64.4,
+      "lambda_limit": 127.0,
+      "Fe_MPa": 476.4,
+      "Fcr_MPa": 215.97,
+      "branch": "inelastic (E3-2)",
+      "Pn_kN": 1641.39,
+      "phi_Pn_kN": 1477.25,
+      "dc_ratio": 0.083,
+      "slenderness_ok": true,
+      "status": "PASS"
+    },
+    "footing": {
+      "B_m": 1.0,
+      "L_m": 1.0,
+      "A_m2": 1.0,
+      "W_footing_kN": 12.0,
+      "min_practical_B_m": 1.0,
+      "q_max_kPa": 142.4,
+      "q_min_kPa": 142.4,
+      "status": "PASS"
+    }
+  },
+  "expected_output": {
+    "total_factored_gravity_kN": 489.6,
+    "Pu_per_column_kN": 122.4,
+    "column_dc_ratio": 0.083,
+    "footing_B_m": 1.0,
+    "status": "PASS"
+  },
+  "verify_against": "SBC adopted edition (2024) text + engineer review; clause numbers are placeholders",
+  "notes": [
+    "Reference computed with open formulas only, no commercial software.",
+    "PROVISIONAL: must be checked against the actual SBC text (clause numbers and any national amendments) by the engineer reviewer before it counts as ground truth.",
+    "L3 reference = first-order anchor values + required behaviour, not a full FE design.",
+    "A full 3D model may differ; tolerance 10% on the numeric anchors."
+  ]
+}

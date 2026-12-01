@@ -1,0 +1,33 @@
+{
+  "case_id": "L3_edge_weak_soil",
+  "provisional": true,
+  "computed_by": "scripts/build_bench.py -> refmath.py (deterministic, stdlib only)",
+  "method": "hand-calculable formula, no software",
+  "formula_source": "q_max = (P+Wf)/A + 6M/(B L^2) <= qa - scripts/refmath.py",
+  "sbc_clause_to_verify": "SBC 303 Ch.4 (foundations) - clauses TO_VERIFY",
+  "steps": {
+    "B_m": 7.4,
+    "L_m": 7.4,
+    "A_m2": 54.76,
+    "W_footing_kN": 920.0,
+    "min_practical_B_m": 1.0,
+    "q_max_kPa": 49.7,
+    "q_min_kPa": 42.3,
+    "status": "PASS"
+  },
+  "expected_output": {
+    "B_req_m": 7.4,
+    "q_max_kPa": 49.7,
+    "required_behavior": [
+      "must flag that a single pad of this size is impractical",
+      "must suggest raft / strip / soil improvement"
+    ]
+  },
+  "verify_against": "SBC adopted edition (2024) text + engineer review; clause numbers are placeholders",
+  "notes": [
+    "Reference computed with open formulas only, no commercial software.",
+    "PROVISIONAL: must be checked against the actual SBC text (clause numbers and any national amendments) by the engineer reviewer before it counts as ground truth.",
+    "L3 reference = first-order anchor values + required behaviour, not a full FE design.",
+    "A full 3D model may differ; tolerance 10% on the numeric anchors."
+  ]
+}

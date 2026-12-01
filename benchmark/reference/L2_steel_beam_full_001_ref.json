@@ -1,0 +1,127 @@
+{
+  "case_id": "L2_steel_beam_full_001",
+  "provisional": true,
+  "computed_by": "scripts/build_bench.py -> refmath.py (deterministic, stdlib only)",
+  "method": "hand-calculable formula, no software",
+  "formula_source": "AISC 360-16 F2 + G2, deflection 5wL^4/(384EI) with L/250 - scripts/refmath.py",
+  "sbc_clause_to_verify": "SBC 306 (steel) - clauses TO_VERIFY; aligned with AISC 360-16 F2/G2 + serviceability L/250",
+  "steps": {
+    "selected": "I400x180x10x8",
+    "flexure": {
+      "Lp_mm": 1817.5,
+      "Lr_mm": 5283.7,
+      "Lb_mm": 2500.0,
+      "rts_mm": 46.8,
+      "Cb": 1.0,
+      "lambda_flange": 9.0,
+      "lambda_flange_p": 10.25,
+      "lambda_web": 47.5,
+      "lambda_web_p": 101.4,
+      "compact": true,
+      "Zx_mm3": 990800.0,
+      "Mp_kNm": 272.47,
+      "Mn_kNm": 251.7,
+      "phi_Mn_kNm": 226.53,
+      "dc_ratio": 0.595,
+      "status": "PASS",
+      "governs": "inelastic LTB (F2-2)"
+    },
+    "shear": {
+      "Aw_mm2": 3040.0,
+      "h_over_tw": 47.5,
+      "h_over_tw_limit": 60.41,
+      "Cv": 1.0,
+      "Vn_kN": 501.6,
+      "phi_Vn_kN": 451.44,
+      "dc_ratio": 0.171,
+      "status": "PASS"
+    },
+    "deflection": {
+      "delta_mm": 19.8,
+      "limit_mm": 28.0,
+      "status": "PASS"
+    },
+    "candidates": [
+      {
+        "section": "I300x150x8x6",
+        "A_mm2": 4104,
+        "flex": 1.312,
+        "shear": 0.304,
+        "delta_mm": 54.9,
+        "ok": false
+      },
+      {
+        "section": "I350x170x10x6",
+        "A_mm2": 5380,
+        "flex": 0.791,
+        "shear": 0.262,
+        "delta_mm": 29.6,
+        "ok": false
+      },
+      {
+        "section": "I400x180x10x8",
+        "A_mm2": 6640,
+        "flex": 0.595,
+        "shear": 0.171,
+        "delta_mm": 19.8,
+        "ok": true
+      },
+      {
+        "section": "I450x190x12x8",
+        "A_mm2": 7968,
+        "flex": 0.423,
+        "shear": 0.152,
+        "delta_mm": 12.7,
+        "ok": true
+      },
+      {
+        "section": "I500x200x12x10",
+        "A_mm2": 9560,
+        "flex": 0.333,
+        "shear": 0.109,
+        "delta_mm": 9.2,
+        "ok": true
+      },
+      {
+        "section": "I550x220x14x10",
+        "A_mm2": 11380,
+        "flex": 0.24,
+        "shear": 0.099,
+        "delta_mm": 6.1,
+        "ok": true
+      },
+      {
+        "section": "I600x250x16x10",
+        "A_mm2": 13680,
+        "flex": 0.173,
+        "shear": 0.091,
+        "delta_mm": 4.1,
+        "ok": true
+      },
+      {
+        "section": "I650x260x16x12",
+        "A_mm2": 15736,
+        "flex": 0.144,
+        "shear": 0.07,
+        "delta_mm": 3.2,
+        "ok": true
+      }
+    ]
+  },
+  "expected_output": {
+    "selected_section": "I400x180x10x8",
+    "A_mm2": 6640,
+    "Mu_kNm": 134.75,
+    "phi_Mn_kNm": 226.53,
+    "dc_flexure": 0.595,
+    "dc_shear": 0.171,
+    "delta_mm": 19.8,
+    "delta_limit_mm": 28.0,
+    "status": "PASS"
+  },
+  "verify_against": "SBC adopted edition (2024) text + engineer review; clause numbers are placeholders",
+  "notes": [
+    "Reference computed with open formulas only, no commercial software.",
+    "PROVISIONAL: must be checked against the actual SBC text (clause numbers and any national amendments) by the engineer reviewer before it counts as ground truth."
+  ]
+}

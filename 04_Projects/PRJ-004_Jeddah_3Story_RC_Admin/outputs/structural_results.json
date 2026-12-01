@@ -1,0 +1,2150 @@
+{
+  "project_id": "PRJ-004_Jeddah_3Story_RC_Admin",
+  "project_name": "3-Story Reinforced Concrete Administrative Building (12x10m - 360 m² Gross Area)",
+  "structure_type": "REINFORCED_CONCRETE",
+  "geometry": {
+    "stories_count": 3,
+    "total_height_m": 10.5,
+    "footprint_area_m2": 120.0,
+    "gross_bua_m2": 360.0,
+    "columns_count": 36,
+    "beams_count": 51
+  },
+  "materials": {
+    "concrete_grade": "C35",
+    "fc_prime_mpa": 35.0,
+    "rebar_grade": "Grade 60",
+    "fy_mpa": 420.0
+  },
+  "environmental_loads_sbc301": {
+    "basic_wind_speed_m_s": 45.0,
+    "qz_kpa": 0.98,
+    "p_net_wind_kpa": 1.25,
+    "p_roof_uplift_kpa": -0.8,
+    "Base_Shear_V_kn": 76.8
+  },
+  "optimal_sections": {
+    "columns": "COL_400x400",
+    "columns_reinforcement": "12 T16 (Ast=2413 mm²)",
+    "columns_ties": "T10 @ 100 mm (ends 583 mm) / 200 mm (mid) c/c",
+    "columns_tie_diameter_mm": 10,
+    "columns_tie_spacing_confined_mm": 100.0,
+    "columns_tie_spacing_mid_mm": 200.0,
+    "columns_rebar_ratio_pct": 1.51,
+    "main_beams": "BM_300x600",
+    "beams_reinforcement": "Top: 3 T16 (As=603 mm²) | Bot: 3 T16 (As=603 mm²)",
+    "beams_stirrups": "T8 @ 200 mm c/c (2-legged)",
+    "purlins": "NONE_SOLID_SLAB_160mm"
+  },
+  "performance_metrics": {
+    "total_concrete_volume_m3": 118.8,
+    "total_rebar_weight_tonnes": 14.0,
+    "rebar_rate_kg_per_m2": 38.89,
+    "rebar_rate_kg_per_m3": 117.85,
+    "max_column_dc_ratio": 0.604,
+    "max_beam_dc_ratio": 0.789,
+    "max_roof_drift_mm": 3.87,
+    "allowable_roof_drift_mm": 26.25,
+    "drift_x_mm": 2.76,
+    "drift_y_mm": 3.87
+  },
+  "equilibrium_check": {
+    "applied_vertical_kN": 7505.31,
+    "total_reaction_kN": 7505.31,
+    "error_percentage": 0.0,
+    "passed": true
+  },
+  "governing_beam_end_forces": {
+    "moment_kNm": 50.64,
+    "shear_kN": 110.99
+  },
+  "support_reactions_governing_lrfd": {
+    "C1": {
+      "axial_force_kN": 326.04,
+      "shear_x_kN": 5.21,
+      "shear_y_kN": 6.5,
+      "moment_x_kNm": 17.16,
+      "moment_y_kNm": 13.46,
+      "FZ_kN": 326.04,
+      "FX_kN": 5.21,
+      "FY_kN": 6.5,
+      "MX_kNm": 17.16,
+      "MY_kNm": 13.46,
+      "net_uplift_tension_kN": 0.0
+    },
+    "C2": {
+      "axial_force_kN": 619.1,
+      "shear_x_kN": 9.71,
+      "shear_y_kN": 12.08,
+      "moment_x_kNm": 14.16,
+      "moment_y_kNm": 18.71,
+      "FZ_kN": 619.1,
+      "FX_kN": 9.71,
+      "FY_kN": 12.08,
+      "MX_kNm": 14.16,
+      "MY_kNm": 18.71,
+      "net_uplift_tension_kN": 0.0
+    },
+    "C3": {
+      "axial_force_kN": 619.1,
+      "shear_x_kN": 9.4,
+      "shear_y_kN": 12.08,
+      "moment_x_kNm": 14.16,
+      "moment_y_kNm": 18.37,
+      "FZ_kN": 619.1,
+      "FX_kN": 9.4,
+      "FY_kN": 12.08,
+      "MX_kNm": 14.16,
+      "MY_kNm": 18.37,
+      "net_uplift_tension_kN": 0.0
+    },
+    "C4": {
+      "axial_force_kN": 326.04,
+      "shear_x_kN": 11.45,
+      "shear_y_kN": 6.5,
+      "moment_x_kNm": 17.16,
+      "moment_y_kNm": 20.79,
+      "FZ_kN": 326.04,
+      "FX_kN": 11.45,
+      "FY_kN": 6.5,
+      "MX_kNm": 17.16,
+      "MY_kNm": 20.79,
+      "net_uplift_tension_kN": 0.0
+    },
+    "C5": {
+      "axial_force_kN": 631.07,
+      "shear_x_kN": 9.51,
+      "shear_y_kN": 12.13,
+      "moment_x_kNm": 23.98,
+      "moment_y_kNm": 11.16,
+      "FZ_kN": 631.07,
+      "FX_kN": 9.51,
+      "FY_kN": 12.13,
+      "MX_kNm": 23.98,
+      "MY_kNm": 11.16,
+      "net_uplift_tension_kN": 0.0
+    },
+    "C6": {
+      "axial_force_kN": 1231.31,
+      "shear_x_kN": 9.78,
+      "shear_y_kN": 12.13,
+      "moment_x_kNm": 23.98,
+      "moment_y_kNm": 18.79,
+      "FZ_kN": 1231.31,
+      "FX_kN": 9.78,
+      "FY_kN": 12.13,
+      "MX_kNm": 23.98,
+      "MY_kNm": 18.79,
+      "net_uplift_tension_kN": 0.0
+    },
+    "C7": {
+      "axial_force_kN": 1231.31,
+      "shear_x_kN": 9.36,
+      "shear_y_kN": 12.13,
+      "moment_x_kNm": 23.98,
+      "moment_y_kNm": 18.33,
+      "FZ_kN": 1231.31,
+      "FX_kN": 9.36,
+      "FY_kN": 12.13,
+      "MX_kNm": 23.98,
+      "MY_kNm": 18.33,
+      "net_uplift_tension_kN": 0.0
+    },
+    "C8": {
+      "axial_force_kN": 631.07,
+      "shear_x_kN": 14.73,
+      "shear_y_kN": 12.13,
+      "moment_x_kNm": 23.98,
+      "moment_y_kNm": 24.63,
+      "FZ_kN": 631.07,
+      "FX_kN": 14.73,
+      "FY_kN": 12.13,
+      "MX_kNm": 23.98,
+      "MY_kNm": 24.63,
+      "net_uplift_tension_kN": 0.0
+    },
+    "C9": {
+      "axial_force_kN": 326.04,
+      "shear_x_kN": 5.21,
+      "shear_y_kN": 14.22,
+      "moment_x_kNm": 26.45,
+      "moment_y_kNm": 13.46,
+      "FZ_kN": 326.04,
+      "FX_kN": 5.21,
+      "FY_kN": 14.22,
+      "MX_kNm": 26.45,
+      "MY_kNm": 13.46,
+      "net_uplift_tension_kN": 0.0
+    },
+    "C10": {
+      "axial_force_kN": 619.1,
+      "shear_x_kN": 9.71,
+      "shear_y_kN": 18.38,
+      "moment_x_kNm": 31.32,
+      "moment_y_kNm": 18.71,
+      "FZ_kN": 619.1,
+      "FX_kN": 9.71,
+      "FY_kN": 18.38,
+      "MX_kNm": 31.32,
+      "MY_kNm": 18.71,
+      "net_uplift_tension_kN": 0.0
+    },
+    "C11": {
+      "axial_force_kN": 619.1,
+      "shear_x_kN": 9.4,
+      "shear_y_kN": 18.38,
+      "moment_x_kNm": 31.32,
+      "moment_y_kNm": 18.37,
+      "FZ_kN": 619.1,
+      "FX_kN": 9.4,
+      "FY_kN": 18.38,
+      "MX_kNm": 31.32,
+      "MY_kNm": 18.37,
+      "net_uplift_tension_kN": 0.0
+    },
+    "C12": {
+      "axial_force_kN": 326.04,
+      "shear_x_kN": 11.45,
+      "shear_y_kN": 14.22,
+      "moment_x_kNm": 26.45,
+      "moment_y_kNm": 20.79,
+      "FZ_kN": 326.04,
+      "FX_kN": 11.45,
+      "FY_kN": 14.22,
+      "MX_kNm": 26.45,
+      "MY_kNm": 20.79,
+      "net_uplift_tension_kN": 0.0
+    }
+  },
+  "support_reactions_unfactored_cases": {
+    "C1_Base": {
+      "D": {
+        "FZ_kN": 194.62,
+        "FX_kN": 2.69,
+        "FY_kN": 3.42,
+        "MX_kNm": -4.01,
+        "MY_kNm": 3.16
+      },
+      "L": {
+        "FZ_kN": 57.81,
+        "FX_kN": 1.18,
+        "FY_kN": 1.5,
+        "MX_kNm": -1.76,
+        "MY_kNm": 1.38
+      },
+      "Lr": {
+        "FZ_kN": 57.81,
+        "FX_kN": 1.18,
+        "FY_kN": 1.5,
+        "MX_kNm": -1.76,
+        "MY_kNm": 1.38
+      },
+      "Wx": {
+        "FZ_kN": -15.11,
+        "FX_kN": -7.63,
+        "FY_kN": 0.0,
+        "MX_kNm": -0.0,
+        "MY_kNm": -16.3
+      },
+      "Wy": {
+        "FZ_kN": -15.06,
+        "FX_kN": 0.0,
+        "FY_kN": -9.37,
+        "MX_kNm": 20.76,
+        "MY_kNm": 0.0
+      },
+      "Ex": {
+        "FZ_kN": -13.85,
+        "FX_kN": -5.63,
+        "FY_kN": 0.0,
+        "MX_kNm": -0.0,
+        "MY_kNm": -12.29
+      },
+      "Ey": {
+        "FZ_kN": -11.52,
+        "FX_kN": 0.0,
+        "FY_kN": -5.77,
+        "MX_kNm": 13.13,
+        "MY_kNm": 0.0
+      }
+    },
+    "C1": {
+      "D": {
+        "FZ_kN": 194.62,
+        "FX_kN": 2.69,
+        "FY_kN": 3.42,
+        "MX_kNm": -4.01,
+        "MY_kNm": 3.16
+      },
+      "L": {
+        "FZ_kN": 57.81,
+        "FX_kN": 1.18,
+        "FY_kN": 1.5,
+        "MX_kNm": -1.76,
+        "MY_kNm": 1.38
+      },
+      "Lr": {
+        "FZ_kN": 57.81,
+        "FX_kN": 1.18,
+        "FY_kN": 1.5,
+        "MX_kNm": -1.76,
+        "MY_kNm": 1.38
+      },
+      "Wx": {
+        "FZ_kN": -15.11,
+        "FX_kN": -7.63,
+        "FY_kN": 0.0,
+        "MX_kNm": -0.0,
+        "MY_kNm": -16.3
+      },
+      "Wy": {
+        "FZ_kN": -15.06,
+        "FX_kN": 0.0,
+        "FY_kN": -9.37,
+        "MX_kNm": 20.76,
+        "MY_kNm": 0.0
+      },
+      "Ex": {
+        "FZ_kN": -13.85,
+        "FX_kN": -5.63,
+        "FY_kN": 0.0,
+        "MX_kNm": -0.0,
+        "MY_kNm": -12.29
+      },
+      "Ey": {
+        "FZ_kN": -11.52,
+        "FX_kN": 0.0,
+        "FY_kN": -5.77,
+        "MX_kNm": 13.13,
+        "MY_kNm": 0.0
+      }
+    },
+    "C1_S1_Base": {
+      "D": {
+        "FZ_kN": 194.62,
+        "FX_kN": 2.69,
+        "FY_kN": 3.42,
+        "MX_kNm": -4.01,
+        "MY_kNm": 3.16
+      },
+      "L": {
+        "FZ_kN": 57.81,
+        "FX_kN": 1.18,
+        "FY_kN": 1.5,
+        "MX_kNm": -1.76,
+        "MY_kNm": 1.38
+      },
+      "Lr": {
+        "FZ_kN": 57.81,
+        "FX_kN": 1.18,
+        "FY_kN": 1.5,
+        "MX_kNm": -1.76,
+        "MY_kNm": 1.38
+      },
+      "Wx": {
+        "FZ_kN": -15.11,
+        "FX_kN": -7.63,
+        "FY_kN": 0.0,
+        "MX_kNm": -0.0,
+        "MY_kNm": -16.3
+      },
+      "Wy": {
+        "FZ_kN": -15.06,
+        "FX_kN": 0.0,
+        "FY_kN": -9.37,
+        "MX_kNm": 20.76,
+        "MY_kNm": 0.0
+      },
+      "Ex": {
+        "FZ_kN": -13.85,
+        "FX_kN": -5.63,
+        "FY_kN": 0.0,
+        "MX_kNm": -0.0,
+        "MY_kNm": -12.29
+      },
+      "Ey": {
+        "FZ_kN": -11.52,
+        "FX_kN": 0.0,
+        "FY_kN": -5.77,
+        "MX_kNm": 13.13,
+        "MY_kNm": 0.0
+      }
+    },
+    "C2_Base": {
+      "D": {
+        "FZ_kN": 357.54,
+        "FX_kN": -0.13,
+        "FY_kN": 6.34,
+        "MX_kNm": -7.43,
+        "MY_kNm": -0.15
+      },
+      "L": {
+        "FZ_kN": 118.78,
+        "FX_kN": -0.06,
+        "FY_kN": 2.79,
+        "MX_kNm": -3.27,
+        "MY_kNm": -0.07
+      },
+      "Lr": {
+        "FZ_kN": 118.78,
+        "FX_kN": -0.06,
+        "FY_kN": 2.79,
+        "MX_kNm": -3.27,
+        "MY_kNm": -0.07
+      },
+      "Wx": {
+        "FZ_kN": 2.7,
+        "FX_kN": -9.52,
+        "FY_kN": 0.0,
+        "MX_kNm": -0.0,
+        "MY_kNm": -18.5
+      },
+      "Wy": {
+        "FZ_kN": -15.06,
+        "FX_kN": 0.0,
+        "FY_kN": -9.37,
+        "MX_kNm": 20.76,
+        "MY_kNm": 0.0
+      },
+      "Ex": {
+        "FZ_kN": 2.47,
+        "FX_kN": -7.17,
+        "FY_kN": 0.0,
+        "MX_kNm": -0.0,
+        "MY_kNm": -14.09
+      },
+      "Ey": {
+        "FZ_kN": -11.52,
+        "FX_kN": 0.0,
+        "FY_kN": -5.77,
+        "MX_kNm": 13.13,
+        "MY_kNm": 0.0
+      }
+    },
+    "C2": {
+      "D": {
+        "FZ_kN": 357.54,
+        "FX_kN": -0.13,
+        "FY_kN": 6.34,
+        "MX_kNm": -7.43,
+        "MY_kNm": -0.15
+      },
+      "L": {
+        "FZ_kN": 118.78,
+        "FX_kN": -0.06,
+        "FY_kN": 2.79,
+        "MX_kNm": -3.27,
+        "MY_kNm": -0.07
+      },
+      "Lr": {
+        "FZ_kN": 118.78,
+        "FX_kN": -0.06,
+        "FY_kN": 2.79,
+        "MX_kNm": -3.27,
+        "MY_kNm": -0.07
+      },
+      "Wx": {
+        "FZ_kN": 2.7,
+        "FX_kN": -9.52,
+        "FY_kN": 0.0,
+        "MX_kNm": -0.0,
+        "MY_kNm": -18.5
+      },
+      "Wy": {
+        "FZ_kN": -15.06,
+        "FX_kN": 0.0,
+        "FY_kN": -9.37,
+        "MX_kNm": 20.76,
+        "MY_kNm": 0.0
+      },
+      "Ex": {
+        "FZ_kN": 2.47,
+        "FX_kN": -7.17,
+        "FY_kN": 0.0,
+        "MX_kNm": -0.0,
+        "MY_kNm": -14.09
+      },
+      "Ey": {
+        "FZ_kN": -11.52,
+        "FX_kN": 0.0,
+        "FY_kN": -5.77,
+        "MX_kNm": 13.13,
+        "MY_kNm": 0.0
+      }
+    },
+    "C2_S1_Base": {
+      "D": {
+        "FZ_kN": 357.54,
+        "FX_kN": -0.13,
+        "FY_kN": 6.34,
+        "MX_kNm": -7.43,
+        "MY_kNm": -0.15
+      },
+      "L": {
+        "FZ_kN": 118.78,
+        "FX_kN": -0.06,
+        "FY_kN": 2.79,
+        "MX_kNm": -3.27,
+        "MY_kNm": -0.07
+      },
+      "Lr": {
+        "FZ_kN": 118.78,
+        "FX_kN": -0.06,
+        "FY_kN": 2.79,
+        "MX_kNm": -3.27,
+        "MY_kNm": -0.07
+      },
+      "Wx": {
+        "FZ_kN": 2.7,
+        "FX_kN": -9.52,
+        "FY_kN": 0.0,
+        "MX_kNm": -0.0,
+        "MY_kNm": -18.5
+      },
+      "Wy": {
+        "FZ_kN": -15.06,
+        "FX_kN": 0.0,
+        "FY_kN": -9.37,
+        "MX_kNm": 20.76,
+        "MY_kNm": 0.0
+      },
+      "Ex": {
+        "FZ_kN": 2.47,
+        "FX_kN": -7.17,
+        "FY_kN": 0.0,
+        "MX_kNm": -0.0,
+        "MY_kNm": -14.09
+      },
+      "Ey": {
+        "FZ_kN": -11.52,
+        "FX_kN": 0.0,
+        "FY_kN": -5.77,
+        "MX_kNm": 13.13,
+        "MY_kNm": 0.0
+      }
+    },
+    "C3_Base": {
+      "D": {
+        "FZ_kN": 357.54,
+        "FX_kN": 0.13,
+        "FY_kN": 6.34,
+        "MX_kNm": -7.43,
+        "MY_kNm": 0.15
+      },
+      "L": {
+        "FZ_kN": 118.78,
+        "FX_kN": 0.06,
+        "FY_kN": 2.79,
+        "MX_kNm": -3.27,
+        "MY_kNm": 0.07
+      },
+      "Lr": {
+        "FZ_kN": 118.78,
+        "FX_kN": 0.06,
+        "FY_kN": 2.79,
+        "MX_kNm": -3.27,
+        "MY_kNm": 0.07
+      },
+      "Wx": {
+        "FZ_kN": -2.7,
+        "FX_kN": -9.52,
+        "FY_kN": -0.0,
+        "MX_kNm": 0.0,
+        "MY_kNm": -18.5
+      },
+      "Wy": {
+        "FZ_kN": -15.06,
+        "FX_kN": 0.0,
+        "FY_kN": -9.37,
+        "MX_kNm": 20.76,
+        "MY_kNm": 0.0
+      },
+      "Ex": {
+        "FZ_kN": -2.47,
+        "FX_kN": -7.17,
+        "FY_kN": -0.0,
+        "MX_kNm": 0.0,
+        "MY_kNm": -14.09
+      },
+      "Ey": {
+        "FZ_kN": -11.52,
+        "FX_kN": 0.0,
+        "FY_kN": -5.77,
+        "MX_kNm": 13.13,
+        "MY_kNm": 0.0
+      }
+    },
+    "C3": {
+      "D": {
+        "FZ_kN": 357.54,
+        "FX_kN": 0.13,
+        "FY_kN": 6.34,
+        "MX_kNm": -7.43,
+        "MY_kNm": 0.15
+      },
+      "L": {
+        "FZ_kN": 118.78,
+        "FX_kN": 0.06,
+        "FY_kN": 2.79,
+        "MX_kNm": -3.27,
+        "MY_kNm": 0.07
+      },
+      "Lr": {
+        "FZ_kN": 118.78,
+        "FX_kN": 0.06,
+        "FY_kN": 2.79,
+        "MX_kNm": -3.27,
+        "MY_kNm": 0.07
+      },
+      "Wx": {
+        "FZ_kN": -2.7,
+        "FX_kN": -9.52,
+        "FY_kN": -0.0,
+        "MX_kNm": 0.0,
+        "MY_kNm": -18.5
+      },
+      "Wy": {
+        "FZ_kN": -15.06,
+        "FX_kN": 0.0,
+        "FY_kN": -9.37,
+        "MX_kNm": 20.76,
+        "MY_kNm": 0.0
+      },
+      "Ex": {
+        "FZ_kN": -2.47,
+        "FX_kN": -7.17,
+        "FY_kN": -0.0,
+        "MX_kNm": 0.0,
+        "MY_kNm": -14.09
+      },
+      "Ey": {
+        "FZ_kN": -11.52,
+        "FX_kN": 0.0,
+        "FY_kN": -5.77,
+        "MX_kNm": 13.13,
+        "MY_kNm": 0.0
+      }
+    },
+    "C3_S1_Base": {
+      "D": {
+        "FZ_kN": 357.54,
+        "FX_kN": 0.13,
+        "FY_kN": 6.34,
+        "MX_kNm": -7.43,
+        "MY_kNm": 0.15
+      },
+      "L": {
+        "FZ_kN": 118.78,
+        "FX_kN": 0.06,
+        "FY_kN": 2.79,
+        "MX_kNm": -3.27,
+        "MY_kNm": 0.07
+      },
+      "Lr": {
+        "FZ_kN": 118.78,
+        "FX_kN": 0.06,
+        "FY_kN": 2.79,
+        "MX_kNm": -3.27,
+        "MY_kNm": 0.07
+      },
+      "Wx": {
+        "FZ_kN": -2.7,
+        "FX_kN": -9.52,
+        "FY_kN": -0.0,
+        "MX_kNm": 0.0,
+        "MY_kNm": -18.5
+      },
+      "Wy": {
+        "FZ_kN": -15.06,
+        "FX_kN": 0.0,
+        "FY_kN": -9.37,
+        "MX_kNm": 20.76,
+        "MY_kNm": 0.0
+      },
+      "Ex": {
+        "FZ_kN": -2.47,
+        "FX_kN": -7.17,
+        "FY_kN": -0.0,
+        "MX_kNm": 0.0,
+        "MY_kNm": -14.09
+      },
+      "Ey": {
+        "FZ_kN": -11.52,
+        "FX_kN": 0.0,
+        "FY_kN": -5.77,
+        "MX_kNm": 13.13,
+        "MY_kNm": 0.0
+      }
+    },
+    "C4_Base": {
+      "D": {
+        "FZ_kN": 194.62,
+        "FX_kN": -2.69,
+        "FY_kN": 3.42,
+        "MX_kNm": -4.01,
+        "MY_kNm": -3.16
+      },
+      "L": {
+        "FZ_kN": 57.81,
+        "FX_kN": -1.18,
+        "FY_kN": 1.5,
+        "MX_kNm": -1.76,
+        "MY_kNm": -1.38
+      },
+      "Lr": {
+        "FZ_kN": 57.81,
+        "FX_kN": -1.18,
+        "FY_kN": 1.5,
+        "MX_kNm": -1.76,
+        "MY_kNm": -1.38
+      },
+      "Wx": {
+        "FZ_kN": 15.11,
+        "FX_kN": -7.63,
+        "FY_kN": -0.0,
+        "MX_kNm": 0.0,
+        "MY_kNm": -16.3
+      },
+      "Wy": {
+        "FZ_kN": -15.06,
+        "FX_kN": 0.0,
+        "FY_kN": -9.37,
+        "MX_kNm": 20.76,
+        "MY_kNm": 0.0
+      },
+      "Ex": {
+        "FZ_kN": 13.85,
+        "FX_kN": -5.63,
+        "FY_kN": -0.0,
+        "MX_kNm": 0.0,
+        "MY_kNm": -12.29
+      },
+      "Ey": {
+        "FZ_kN": -11.52,
+        "FX_kN": 0.0,
+        "FY_kN": -5.77,
+        "MX_kNm": 13.13,
+        "MY_kNm": 0.0
+      }
+    },
+    "C4": {
+      "D": {
+        "FZ_kN": 194.62,
+        "FX_kN": -2.69,
+        "FY_kN": 3.42,
+        "MX_kNm": -4.01,
+        "MY_kNm": -3.16
+      },
+      "L": {
+        "FZ_kN": 57.81,
+        "FX_kN": -1.18,
+        "FY_kN": 1.5,
+        "MX_kNm": -1.76,
+        "MY_kNm": -1.38
+      },
+      "Lr": {
+        "FZ_kN": 57.81,
+        "FX_kN": -1.18,
+        "FY_kN": 1.5,
+        "MX_kNm": -1.76,
+        "MY_kNm": -1.38
+      },
+      "Wx": {
+        "FZ_kN": 15.11,
+        "FX_kN": -7.63,
+        "FY_kN": -0.0,
+        "MX_kNm": 0.0,
+        "MY_kNm": -16.3
+      },
+      "Wy": {
+        "FZ_kN": -15.06,
+        "FX_kN": 0.0,
+        "FY_kN": -9.37,
+        "MX_kNm": 20.76,
+        "MY_kNm": 0.0
+      },
+      "Ex": {
+        "FZ_kN": 13.85,
+        "FX_kN": -5.63,
+        "FY_kN": -0.0,
+        "MX_kNm": 0.0,
+        "MY_kNm": -12.29
+      },
+      "Ey": {
+        "FZ_kN": -11.52,
+        "FX_kN": 0.0,
+        "FY_kN": -5.77,
+        "MX_kNm": 13.13,
+        "MY_kNm": 0.0
+      }
+    },
+    "C4_S1_Base": {
+      "D": {
+        "FZ_kN": 194.62,
+        "FX_kN": -2.69,
+        "FY_kN": 3.42,
+        "MX_kNm": -4.01,
+        "MY_kNm": -3.16
+      },
+      "L": {
+        "FZ_kN": 57.81,
+        "FX_kN": -1.18,
+        "FY_kN": 1.5,
+        "MX_kNm": -1.76,
+        "MY_kNm": -1.38
+      },
+      "Lr": {
+        "FZ_kN": 57.81,
+        "FX_kN": -1.18,
+        "FY_kN": 1.5,
+        "MX_kNm": -1.76,
+        "MY_kNm": -1.38
+      },
+      "Wx": {
+        "FZ_kN": 15.11,
+        "FX_kN": -7.63,
+        "FY_kN": -0.0,
+        "MX_kNm": 0.0,
+        "MY_kNm": -16.3
+      },
+      "Wy": {
+        "FZ_kN": -15.06,
+        "FX_kN": 0.0,
+        "FY_kN": -9.37,
+        "MX_kNm": 20.76,
+        "MY_kNm": 0.0
+      },
+      "Ex": {
+        "FZ_kN": 13.85,
+        "FX_kN": -5.63,
+        "FY_kN": -0.0,
+        "MX_kNm": 0.0,
+        "MY_kNm": -12.29
+      },
+      "Ey": {
+        "FZ_kN": -11.52,
+        "FX_kN": 0.0,
+        "FY_kN": -5.77,
+        "MX_kNm": 13.13,
+        "MY_kNm": 0.0
+      }
+    },
+    "C5_Base": {
+      "D": {
+        "FZ_kN": 364.52,
+        "FX_kN": 5.0,
+        "FY_kN": 0.0,
+        "MX_kNm": -0.0,
+        "MY_kNm": 5.87
+      },
+      "L": {
+        "FZ_kN": 121.03,
+        "FX_kN": 2.19,
+        "FY_kN": 0.0,
+        "MX_kNm": -0.0,
+        "MY_kNm": 2.57
+      },
+      "Lr": {
+        "FZ_kN": 121.03,
+        "FX_kN": 2.19,
+        "FY_kN": 0.0,
+        "MX_kNm": -0.0,
+        "MY_kNm": 2.57
+      },
+      "Wx": {
+        "FZ_kN": -15.11,
+        "FX_kN": -7.63,
+        "FY_kN": 0.0,
+        "MX_kNm": -0.0,
+        "MY_kNm": -16.3
+      },
+      "Wy": {
+        "FZ_kN": -0.0,
+        "FX_kN": -0.0,
+        "FY_kN": -12.13,
+        "MX_kNm": 23.98,
+        "MY_kNm": -0.0
+      },
+      "Ex": {
+        "FZ_kN": -13.85,
+        "FX_kN": -5.63,
+        "FY_kN": 0.0,
+        "MX_kNm": -0.0,
+        "MY_kNm": -12.29
+      },
+      "Ey": {
+        "FZ_kN": -0.0,
+        "FX_kN": 0.0,
+        "FY_kN": -7.65,
+        "MX_kNm": 15.32,
+        "MY_kNm": 0.0
+      }
+    },
+    "C5": {
+      "D": {
+        "FZ_kN": 364.52,
+        "FX_kN": 5.0,
+        "FY_kN": 0.0,
+        "MX_kNm": -0.0,
+        "MY_kNm": 5.87
+      },
+      "L": {
+        "FZ_kN": 121.03,
+        "FX_kN": 2.19,
+        "FY_kN": 0.0,
+        "MX_kNm": -0.0,
+        "MY_kNm": 2.57
+      },
+      "Lr": {
+        "FZ_kN": 121.03,
+        "FX_kN": 2.19,
+        "FY_kN": 0.0,
+        "MX_kNm": -0.0,
+        "MY_kNm": 2.57
+      },
+      "Wx": {
+        "FZ_kN": -15.11,
+        "FX_kN": -7.63,
+        "FY_kN": 0.0,
+        "MX_kNm": -0.0,
+        "MY_kNm": -16.3
+      },
+      "Wy": {
+        "FZ_kN": -0.0,
+        "FX_kN": -0.0,
+        "FY_kN": -12.13,
+        "MX_kNm": 23.98,
+        "MY_kNm": -0.0
+      },
+      "Ex": {
+        "FZ_kN": -13.85,
+        "FX_kN": -5.63,
+        "FY_kN": 0.0,
+        "MX_kNm": -0.0,
+        "MY_kNm": -12.29
+      },
+      "Ey": {
+        "FZ_kN": -0.0,
+        "FX_kN": 0.0,
+        "FY_kN": -7.65,
+        "MX_kNm": 15.32,
+        "MY_kNm": 0.0
+      }
+    },
+    "C5_S1_Base": {
+      "D": {
+        "FZ_kN": 364.52,
+        "FX_kN": 5.0,
+        "FY_kN": 0.0,
+        "MX_kNm": -0.0,
+        "MY_kNm": 5.87
+      },
+      "L": {
+        "FZ_kN": 121.03,
+        "FX_kN": 2.19,
+        "FY_kN": 0.0,
+        "MX_kNm": -0.0,
+        "MY_kNm": 2.57
+      },
+      "Lr": {
+        "FZ_kN": 121.03,
+        "FX_kN": 2.19,
+        "FY_kN": 0.0,
+        "MX_kNm": -0.0,
+        "MY_kNm": 2.57
+      },
+      "Wx": {
+        "FZ_kN": -15.11,
+        "FX_kN": -7.63,
+        "FY_kN": 0.0,
+        "MX_kNm": -0.0,
+        "MY_kNm": -16.3
+      },
+      "Wy": {
+        "FZ_kN": -0.0,
+        "FX_kN": -0.0,
+        "FY_kN": -12.13,
+        "MX_kNm": 23.98,
+        "MY_kNm": -0.0
+      },
+      "Ex": {
+        "FZ_kN": -13.85,
+        "FX_kN": -5.63,
+        "FY_kN": 0.0,
+        "MX_kNm": -0.0,
+        "MY_kNm": -12.29
+      },
+      "Ey": {
+        "FZ_kN": -0.0,
+        "FX_kN": 0.0,
+        "FY_kN": -7.65,
+        "MX_kNm": 15.32,
+        "MY_kNm": 0.0
+      }
+    },
+    "C6_Base": {
+      "D": {
+        "FZ_kN": 698.38,
+        "FX_kN": -0.18,
+        "FY_kN": 0.0,
+        "MX_kNm": -0.0,
+        "MY_kNm": -0.19
+      },
+      "L": {
+        "FZ_kN": 245.78,
+        "FX_kN": -0.09,
+        "FY_kN": 0.0,
+        "MX_kNm": -0.0,
+        "MY_kNm": -0.1
+      },
+      "Lr": {
+        "FZ_kN": 245.78,
+        "FX_kN": -0.09,
+        "FY_kN": 0.0,
+        "MX_kNm": -0.0,
+        "MY_kNm": -0.1
+      },
+      "Wx": {
+        "FZ_kN": 2.7,
+        "FX_kN": -9.52,
+        "FY_kN": 0.0,
+        "MX_kNm": -0.0,
+        "MY_kNm": -18.5
+      },
+      "Wy": {
+        "FZ_kN": -0.0,
+        "FX_kN": -0.0,
+        "FY_kN": -12.13,
+        "MX_kNm": 23.98,
+        "MY_kNm": -0.0
+      },
+      "Ex": {
+        "FZ_kN": 2.47,
+        "FX_kN": -7.17,
+        "FY_kN": 0.0,
+        "MX_kNm": -0.0,
+        "MY_kNm": -14.09
+      },
+      "Ey": {
+        "FZ_kN": -0.0,
+        "FX_kN": 0.0,
+        "FY_kN": -7.65,
+        "MX_kNm": 15.32,
+        "MY_kNm": 0.0
+      }
+    },
+    "C6": {
+      "D": {
+        "FZ_kN": 698.38,
+        "FX_kN": -0.18,
+        "FY_kN": 0.0,
+        "MX_kNm": -0.0,
+        "MY_kNm": -0.19
+      },
+      "L": {
+        "FZ_kN": 245.78,
+        "FX_kN": -0.09,
+        "FY_kN": 0.0,
+        "MX_kNm": -0.0,
+        "MY_kNm": -0.1
+      },
+      "Lr": {
+        "FZ_kN": 245.78,
+        "FX_kN": -0.09,
+        "FY_kN": 0.0,
+        "MX_kNm": -0.0,
+        "MY_kNm": -0.1
+      },
+      "Wx": {
+        "FZ_kN": 2.7,
+        "FX_kN": -9.52,
+        "FY_kN": 0.0,
+        "MX_kNm": -0.0,
+        "MY_kNm": -18.5
+      },
+      "Wy": {
+        "FZ_kN": -0.0,
+        "FX_kN": -0.0,
+        "FY_kN": -12.13,
+        "MX_kNm": 23.98,
+        "MY_kNm": -0.0
+      },
+      "Ex": {
+        "FZ_kN": 2.47,
+        "FX_kN": -7.17,
+        "FY_kN": 0.0,
+        "MX_kNm": -0.0,
+        "MY_kNm": -14.09
+      },
+      "Ey": {
+        "FZ_kN": -0.0,
+        "FX_kN": 0.0,
+        "FY_kN": -7.65,
+        "MX_kNm": 15.32,
+        "MY_kNm": 0.0
+      }
+    },
+    "C6_S1_Base": {
+      "D": {
+        "FZ_kN": 698.38,
+        "FX_kN": -0.18,
+        "FY_kN": 0.0,
+        "MX_kNm": -0.0,
+        "MY_kNm": -0.19
+      },
+      "L": {
+        "FZ_kN": 245.78,
+        "FX_kN": -0.09,
+        "FY_kN": 0.0,
+        "MX_kNm": -0.0,
+        "MY_kNm": -0.1
+      },
+      "Lr": {
+        "FZ_kN": 245.78,
+        "FX_kN": -0.09,
+        "FY_kN": 0.0,
+        "MX_kNm": -0.0,
+        "MY_kNm": -0.1
+      },
+      "Wx": {
+        "FZ_kN": 2.7,
+        "FX_kN": -9.52,
+        "FY_kN": 0.0,
+        "MX_kNm": -0.0,
+        "MY_kNm": -18.5
+      },
+      "Wy": {
+        "FZ_kN": -0.0,
+        "FX_kN": -0.0,
+        "FY_kN": -12.13,
+        "MX_kNm": 23.98,
+        "MY_kNm": -0.0
+      },
+      "Ex": {
+        "FZ_kN": 2.47,
+        "FX_kN": -7.17,
+        "FY_kN": 0.0,
+        "MX_kNm": -0.0,
+        "MY_kNm": -14.09
+      },
+      "Ey": {
+        "FZ_kN": -0.0,
+        "FX_kN": 0.0,
+        "FY_kN": -7.65,
+        "MX_kNm": 15.32,
+        "MY_kNm": 0.0
+      }
+    },
+    "C7_Base": {
+      "D": {
+        "FZ_kN": 698.38,
+        "FX_kN": 0.18,
+        "FY_kN": 0.0,
+        "MX_kNm": -0.0,
+        "MY_kNm": 0.19
+      },
+      "L": {
+        "FZ_kN": 245.78,
+        "FX_kN": 0.09,
+        "FY_kN": -0.0,
+        "MX_kNm": 0.0,
+        "MY_kNm": 0.1
+      },
+      "Lr": {
+        "FZ_kN": 245.78,
+        "FX_kN": 0.09,
+        "FY_kN": -0.0,
+        "MX_kNm": 0.0,
+        "MY_kNm": 0.1
+      },
+      "Wx": {
+        "FZ_kN": -2.7,
+        "FX_kN": -9.52,
+        "FY_kN": -0.0,
+        "MX_kNm": 0.0,
+        "MY_kNm": -18.5
+      },
+      "Wy": {
+        "FZ_kN": -0.0,
+        "FX_kN": -0.0,
+        "FY_kN": -12.13,
+        "MX_kNm": 23.98,
+        "MY_kNm": -0.0
+      },
+      "Ex": {
+        "FZ_kN": -2.47,
+        "FX_kN": -7.17,
+        "FY_kN": -0.0,
+        "MX_kNm": 0.0,
+        "MY_kNm": -14.09
+      },
+      "Ey": {
+        "FZ_kN": -0.0,
+        "FX_kN": 0.0,
+        "FY_kN": -7.65,
+        "MX_kNm": 15.32,
+        "MY_kNm": 0.0
+      }
+    },
+    "C7": {
+      "D": {
+        "FZ_kN": 698.38,
+        "FX_kN": 0.18,
+        "FY_kN": 0.0,
+        "MX_kNm": -0.0,
+        "MY_kNm": 0.19
+      },
+      "L": {
+        "FZ_kN": 245.78,
+        "FX_kN": 0.09,
+        "FY_kN": -0.0,
+        "MX_kNm": 0.0,
+        "MY_kNm": 0.1
+      },
+      "Lr": {
+        "FZ_kN": 245.78,
+        "FX_kN": 0.09,
+        "FY_kN": -0.0,
+        "MX_kNm": 0.0,
+        "MY_kNm": 0.1
+      },
+      "Wx": {
+        "FZ_kN": -2.7,
+        "FX_kN": -9.52,
+        "FY_kN": -0.0,
+        "MX_kNm": 0.0,
+        "MY_kNm": -18.5
+      },
+      "Wy": {
+        "FZ_kN": -0.0,
+        "FX_kN": -0.0,
+        "FY_kN": -12.13,
+        "MX_kNm": 23.98,
+        "MY_kNm": -0.0
+      },
+      "Ex": {
+        "FZ_kN": -2.47,
+        "FX_kN": -7.17,
+        "FY_kN": -0.0,
+        "MX_kNm": 0.0,
+        "MY_kNm": -14.09
+      },
+      "Ey": {
+        "FZ_kN": -0.0,
+        "FX_kN": 0.0,
+        "FY_kN": -7.65,
+        "MX_kNm": 15.32,
+        "MY_kNm": 0.0
+      }
+    },
+    "C7_S1_Base": {
+      "D": {
+        "FZ_kN": 698.38,
+        "FX_kN": 0.18,
+        "FY_kN": 0.0,
+        "MX_kNm": -0.0,
+        "MY_kNm": 0.19
+      },
+      "L": {
+        "FZ_kN": 245.78,
+        "FX_kN": 0.09,
+        "FY_kN": -0.0,
+        "MX_kNm": 0.0,
+        "MY_kNm": 0.1
+      },
+      "Lr": {
+        "FZ_kN": 245.78,
+        "FX_kN": 0.09,
+        "FY_kN": -0.0,
+        "MX_kNm": 0.0,
+        "MY_kNm": 0.1
+      },
+      "Wx": {
+        "FZ_kN": -2.7,
+        "FX_kN": -9.52,
+        "FY_kN": -0.0,
+        "MX_kNm": 0.0,
+        "MY_kNm": -18.5
+      },
+      "Wy": {
+        "FZ_kN": -0.0,
+        "FX_kN": -0.0,
+        "FY_kN": -12.13,
+        "MX_kNm": 23.98,
+        "MY_kNm": -0.0
+      },
+      "Ex": {
+        "FZ_kN": -2.47,
+        "FX_kN": -7.17,
+        "FY_kN": -0.0,
+        "MX_kNm": 0.0,
+        "MY_kNm": -14.09
+      },
+      "Ey": {
+        "FZ_kN": -0.0,
+        "FX_kN": 0.0,
+        "FY_kN": -7.65,
+        "MX_kNm": 15.32,
+        "MY_kNm": 0.0
+      }
+    },
+    "C8_Base": {
+      "D": {
+        "FZ_kN": 364.52,
+        "FX_kN": -5.0,
+        "FY_kN": 0.0,
+        "MX_kNm": -0.0,
+        "MY_kNm": -5.87
+      },
+      "L": {
+        "FZ_kN": 121.03,
+        "FX_kN": -2.19,
+        "FY_kN": 0.0,
+        "MX_kNm": -0.0,
+        "MY_kNm": -2.57
+      },
+      "Lr": {
+        "FZ_kN": 121.03,
+        "FX_kN": -2.19,
+        "FY_kN": 0.0,
+        "MX_kNm": -0.0,
+        "MY_kNm": -2.57
+      },
+      "Wx": {
+        "FZ_kN": 15.11,
+        "FX_kN": -7.63,
+        "FY_kN": -0.0,
+        "MX_kNm": 0.0,
+        "MY_kNm": -16.3
+      },
+      "Wy": {
+        "FZ_kN": -0.0,
+        "FX_kN": -0.0,
+        "FY_kN": -12.13,
+        "MX_kNm": 23.98,
+        "MY_kNm": -0.0
+      },
+      "Ex": {
+        "FZ_kN": 13.85,
+        "FX_kN": -5.63,
+        "FY_kN": -0.0,
+        "MX_kNm": 0.0,
+        "MY_kNm": -12.29
+      },
+      "Ey": {
+        "FZ_kN": -0.0,
+        "FX_kN": 0.0,
+        "FY_kN": -7.65,
+        "MX_kNm": 15.32,
+        "MY_kNm": 0.0
+      }
+    },
+    "C8": {
+      "D": {
+        "FZ_kN": 364.52,
+        "FX_kN": -5.0,
+        "FY_kN": 0.0,
+        "MX_kNm": -0.0,
+        "MY_kNm": -5.87
+      },
+      "L": {
+        "FZ_kN": 121.03,
+        "FX_kN": -2.19,
+        "FY_kN": 0.0,
+        "MX_kNm": -0.0,
+        "MY_kNm": -2.57
+      },
+      "Lr": {
+        "FZ_kN": 121.03,
+        "FX_kN": -2.19,
+        "FY_kN": 0.0,
+        "MX_kNm": -0.0,
+        "MY_kNm": -2.57
+      },
+      "Wx": {
+        "FZ_kN": 15.11,
+        "FX_kN": -7.63,
+        "FY_kN": -0.0,
+        "MX_kNm": 0.0,
+        "MY_kNm": -16.3
+      },
+      "Wy": {
+        "FZ_kN": -0.0,
+        "FX_kN": -0.0,
+        "FY_kN": -12.13,
+        "MX_kNm": 23.98,
+        "MY_kNm": -0.0
+      },
+      "Ex": {
+        "FZ_kN": 13.85,
+        "FX_kN": -5.63,
+        "FY_kN": -0.0,
+        "MX_kNm": 0.0,
+        "MY_kNm": -12.29
+      },
+      "Ey": {
+        "FZ_kN": -0.0,
+        "FX_kN": 0.0,
+        "FY_kN": -7.65,
+        "MX_kNm": 15.32,
+        "MY_kNm": 0.0
+      }
+    },
+    "C8_S1_Base": {
+      "D": {
+        "FZ_kN": 364.52,
+        "FX_kN": -5.0,
+        "FY_kN": 0.0,
+        "MX_kNm": -0.0,
+        "MY_kNm": -5.87
+      },
+      "L": {
+        "FZ_kN": 121.03,
+        "FX_kN": -2.19,
+        "FY_kN": 0.0,
+        "MX_kNm": -0.0,
+        "MY_kNm": -2.57
+      },
+      "Lr": {
+        "FZ_kN": 121.03,
+        "FX_kN": -2.19,
+        "FY_kN": 0.0,
+        "MX_kNm": -0.0,
+        "MY_kNm": -2.57
+      },
+      "Wx": {
+        "FZ_kN": 15.11,
+        "FX_kN": -7.63,
+        "FY_kN": -0.0,
+        "MX_kNm": 0.0,
+        "MY_kNm": -16.3
+      },
+      "Wy": {
+        "FZ_kN": -0.0,
+        "FX_kN": -0.0,
+        "FY_kN": -12.13,
+        "MX_kNm": 23.98,
+        "MY_kNm": -0.0
+      },
+      "Ex": {
+        "FZ_kN": 13.85,
+        "FX_kN": -5.63,
+        "FY_kN": -0.0,
+        "MX_kNm": 0.0,
+        "MY_kNm": -12.29
+      },
+      "Ey": {
+        "FZ_kN": -0.0,
+        "FX_kN": 0.0,
+        "FY_kN": -7.65,
+        "MX_kNm": 15.32,
+        "MY_kNm": 0.0
+      }
+    },
+    "C9_Base": {
+      "D": {
+        "FZ_kN": 194.62,
+        "FX_kN": 2.69,
+        "FY_kN": -3.42,
+        "MX_kNm": 4.01,
+        "MY_kNm": 3.16
+      },
+      "L": {
+        "FZ_kN": 57.81,
+        "FX_kN": 1.18,
+        "FY_kN": -1.5,
+        "MX_kNm": 1.76,
+        "MY_kNm": 1.38
+      },
+      "Lr": {
+        "FZ_kN": 57.81,
+        "FX_kN": 1.18,
+        "FY_kN": -1.5,
+        "MX_kNm": 1.76,
+        "MY_kNm": 1.38
+      },
+      "Wx": {
+        "FZ_kN": -15.11,
+        "FX_kN": -7.63,
+        "FY_kN": 0.0,
+        "MX_kNm": -0.0,
+        "MY_kNm": -16.3
+      },
+      "Wy": {
+        "FZ_kN": 15.06,
+        "FX_kN": -0.0,
+        "FY_kN": -9.37,
+        "MX_kNm": 20.76,
+        "MY_kNm": -0.0
+      },
+      "Ex": {
+        "FZ_kN": -13.85,
+        "FX_kN": -5.63,
+        "FY_kN": 0.0,
+        "MX_kNm": -0.0,
+        "MY_kNm": -12.29
+      },
+      "Ey": {
+        "FZ_kN": 11.52,
+        "FX_kN": -0.0,
+        "FY_kN": -5.77,
+        "MX_kNm": 13.13,
+        "MY_kNm": -0.0
+      }
+    },
+    "C9": {
+      "D": {
+        "FZ_kN": 194.62,
+        "FX_kN": 2.69,
+        "FY_kN": -3.42,
+        "MX_kNm": 4.01,
+        "MY_kNm": 3.16
+      },
+      "L": {
+        "FZ_kN": 57.81,
+        "FX_kN": 1.18,
+        "FY_kN": -1.5,
+        "MX_kNm": 1.76,
+        "MY_kNm": 1.38
+      },
+      "Lr": {
+        "FZ_kN": 57.81,
+        "FX_kN": 1.18,
+        "FY_kN": -1.5,
+        "MX_kNm": 1.76,
+        "MY_kNm": 1.38
+      },
+      "Wx": {
+        "FZ_kN": -15.11,
+        "FX_kN": -7.63,
+        "FY_kN": 0.0,
+        "MX_kNm": -0.0,
+        "MY_kNm": -16.3
+      },
+      "Wy": {
+        "FZ_kN": 15.06,
+        "FX_kN": -0.0,
+        "FY_kN": -9.37,
+        "MX_kNm": 20.76,
+        "MY_kNm": -0.0
+      },
+      "Ex": {
+        "FZ_kN": -13.85,
+        "FX_kN": -5.63,
+        "FY_kN": 0.0,
+        "MX_kNm": -0.0,
+        "MY_kNm": -12.29
+      },
+      "Ey": {
+        "FZ_kN": 11.52,
+        "FX_kN": -0.0,
+        "FY_kN": -5.77,
+        "MX_kNm": 13.13,
+        "MY_kNm": -0.0
+      }
+    },
+    "C9_S1_Base": {
+      "D": {
+        "FZ_kN": 194.62,
+        "FX_kN": 2.69,
+        "FY_kN": -3.42,
+        "MX_kNm": 4.01,
+        "MY_kNm": 3.16
+      },
+      "L": {
+        "FZ_kN": 57.81,
+        "FX_kN": 1.18,
+        "FY_kN": -1.5,
+        "MX_kNm": 1.76,
+        "MY_kNm": 1.38
+      },
+      "Lr": {
+        "FZ_kN": 57.81,
+        "FX_kN": 1.18,
+        "FY_kN": -1.5,
+        "MX_kNm": 1.76,
+        "MY_kNm": 1.38
+      },
+      "Wx": {
+        "FZ_kN": -15.11,
+        "FX_kN": -7.63,
+        "FY_kN": 0.0,
+        "MX_kNm": -0.0,
+        "MY_kNm": -16.3
+      },
+      "Wy": {
+        "FZ_kN": 15.06,
+        "FX_kN": -0.0,
+        "FY_kN": -9.37,
+        "MX_kNm": 20.76,
+        "MY_kNm": -0.0
+      },
+      "Ex": {
+        "FZ_kN": -13.85,
+        "FX_kN": -5.63,
+        "FY_kN": 0.0,
+        "MX_kNm": -0.0,
+        "MY_kNm": -12.29
+      },
+      "Ey": {
+        "FZ_kN": 11.52,
+        "FX_kN": -0.0,
+        "FY_kN": -5.77,
+        "MX_kNm": 13.13,
+        "MY_kNm": -0.0
+      }
+    },
+    "C10_Base": {
+      "D": {
+        "FZ_kN": 357.54,
+        "FX_kN": -0.13,
+        "FY_kN": -6.34,
+        "MX_kNm": 7.43,
+        "MY_kNm": -0.15
+      },
+      "L": {
+        "FZ_kN": 118.78,
+        "FX_kN": -0.06,
+        "FY_kN": -2.79,
+        "MX_kNm": 3.27,
+        "MY_kNm": -0.07
+      },
+      "Lr": {
+        "FZ_kN": 118.78,
+        "FX_kN": -0.06,
+        "FY_kN": -2.79,
+        "MX_kNm": 3.27,
+        "MY_kNm": -0.07
+      },
+      "Wx": {
+        "FZ_kN": 2.7,
+        "FX_kN": -9.52,
+        "FY_kN": 0.0,
+        "MX_kNm": -0.0,
+        "MY_kNm": -18.5
+      },
+      "Wy": {
+        "FZ_kN": 15.06,
+        "FX_kN": -0.0,
+        "FY_kN": -9.37,
+        "MX_kNm": 20.76,
+        "MY_kNm": -0.0
+      },
+      "Ex": {
+        "FZ_kN": 2.47,
+        "FX_kN": -7.17,
+        "FY_kN": 0.0,
+        "MX_kNm": -0.0,
+        "MY_kNm": -14.09
+      },
+      "Ey": {
+        "FZ_kN": 11.52,
+        "FX_kN": -0.0,
+        "FY_kN": -5.77,
+        "MX_kNm": 13.13,
+        "MY_kNm": -0.0
+      }
+    },
+    "C10": {
+      "D": {
+        "FZ_kN": 357.54,
+        "FX_kN": -0.13,
+        "FY_kN": -6.34,
+        "MX_kNm": 7.43,
+        "MY_kNm": -0.15
+      },
+      "L": {
+        "FZ_kN": 118.78,
+        "FX_kN": -0.06,
+        "FY_kN": -2.79,
+        "MX_kNm": 3.27,
+        "MY_kNm": -0.07
+      },
+      "Lr": {
+        "FZ_kN": 118.78,
+        "FX_kN": -0.06,
+        "FY_kN": -2.79,
+        "MX_kNm": 3.27,
+        "MY_kNm": -0.07
+      },
+      "Wx": {
+        "FZ_kN": 2.7,
+        "FX_kN": -9.52,
+        "FY_kN": 0.0,
+        "MX_kNm": -0.0,
+        "MY_kNm": -18.5
+      },
+      "Wy": {
+        "FZ_kN": 15.06,
+        "FX_kN": -0.0,
+        "FY_kN": -9.37,
+        "MX_kNm": 20.76,
+        "MY_kNm": -0.0
+      },
+      "Ex": {
+        "FZ_kN": 2.47,
+        "FX_kN": -7.17,
+        "FY_kN": 0.0,
+        "MX_kNm": -0.0,
+        "MY_kNm": -14.09
+      },
+      "Ey": {
+        "FZ_kN": 11.52,
+        "FX_kN": -0.0,
+        "FY_kN": -5.77,
+        "MX_kNm": 13.13,
+        "MY_kNm": -0.0
+      }
+    },
+    "C10_S1_Base": {
+      "D": {
+        "FZ_kN": 357.54,
+        "FX_kN": -0.13,
+        "FY_kN": -6.34,
+        "MX_kNm": 7.43,
+        "MY_kNm": -0.15
+      },
+      "L": {
+        "FZ_kN": 118.78,
+        "FX_kN": -0.06,
+        "FY_kN": -2.79,
+        "MX_kNm": 3.27,
+        "MY_kNm": -0.07
+      },
+      "Lr": {
+        "FZ_kN": 118.78,
+        "FX_kN": -0.06,
+        "FY_kN": -2.79,
+        "MX_kNm": 3.27,
+        "MY_kNm": -0.07
+      },
+      "Wx": {
+        "FZ_kN": 2.7,
+        "FX_kN": -9.52,
+        "FY_kN": 0.0,
+        "MX_kNm": -0.0,
+        "MY_kNm": -18.5
+      },
+      "Wy": {
+        "FZ_kN": 15.06,
+        "FX_kN": -0.0,
+        "FY_kN": -9.37,
+        "MX_kNm": 20.76,
+        "MY_kNm": -0.0
+      },
+      "Ex": {
+        "FZ_kN": 2.47,
+        "FX_kN": -7.17,
+        "FY_kN": 0.0,
+        "MX_kNm": -0.0,
+        "MY_kNm": -14.09
+      },
+      "Ey": {
+        "FZ_kN": 11.52,
+        "FX_kN": -0.0,
+        "FY_kN": -5.77,
+        "MX_kNm": 13.13,
+        "MY_kNm": -0.0
+      }
+    },
+    "C11_Base": {
+      "D": {
+        "FZ_kN": 357.54,
+        "FX_kN": 0.13,
+        "FY_kN": -6.34,
+        "MX_kNm": 7.43,
+        "MY_kNm": 0.15
+      },
+      "L": {
+        "FZ_kN": 118.78,
+        "FX_kN": 0.06,
+        "FY_kN": -2.79,
+        "MX_kNm": 3.27,
+        "MY_kNm": 0.07
+      },
+      "Lr": {
+        "FZ_kN": 118.78,
+        "FX_kN": 0.06,
+        "FY_kN": -2.79,
+        "MX_kNm": 3.27,
+        "MY_kNm": 0.07
+      },
+      "Wx": {
+        "FZ_kN": -2.7,
+        "FX_kN": -9.52,
+        "FY_kN": -0.0,
+        "MX_kNm": 0.0,
+        "MY_kNm": -18.5
+      },
+      "Wy": {
+        "FZ_kN": 15.06,
+        "FX_kN": -0.0,
+        "FY_kN": -9.37,
+        "MX_kNm": 20.76,
+        "MY_kNm": -0.0
+      },
+      "Ex": {
+        "FZ_kN": -2.47,
+        "FX_kN": -7.17,
+        "FY_kN": -0.0,
+        "MX_kNm": 0.0,
+        "MY_kNm": -14.09
+      },
+      "Ey": {
+        "FZ_kN": 11.52,
+        "FX_kN": -0.0,
+        "FY_kN": -5.77,
+        "MX_kNm": 13.13,
+        "MY_kNm": -0.0
+      }
+    },
+    "C11": {
+      "D": {
+        "FZ_kN": 357.54,
+        "FX_kN": 0.13,
+        "FY_kN": -6.34,
+        "MX_kNm": 7.43,
+        "MY_kNm": 0.15
+      },
+      "L": {
+        "FZ_kN": 118.78,
+        "FX_kN": 0.06,
+        "FY_kN": -2.79,
+        "MX_kNm": 3.27,
+        "MY_kNm": 0.07
+      },
+      "Lr": {
+        "FZ_kN": 118.78,
+        "FX_kN": 0.06,
+        "FY_kN": -2.79,
+        "MX_kNm": 3.27,
+        "MY_kNm": 0.07
+      },
+      "Wx": {
+        "FZ_kN": -2.7,
+        "FX_kN": -9.52,
+        "FY_kN": -0.0,
+        "MX_kNm": 0.0,
+        "MY_kNm": -18.5
+      },
+      "Wy": {
+        "FZ_kN": 15.06,
+        "FX_kN": -0.0,
+        "FY_kN": -9.37,
+        "MX_kNm": 20.76,
+        "MY_kNm": -0.0
+      },
+      "Ex": {
+        "FZ_kN": -2.47,
+        "FX_kN": -7.17,
+        "FY_kN": -0.0,
+        "MX_kNm": 0.0,
+        "MY_kNm": -14.09
+      },
+      "Ey": {
+        "FZ_kN": 11.52,
+        "FX_kN": -0.0,
+        "FY_kN": -5.77,
+        "MX_kNm": 13.13,
+        "MY_kNm": -0.0
+      }
+    },
+    "C11_S1_Base": {
+      "D": {
+        "FZ_kN": 357.54,
+        "FX_kN": 0.13,
+        "FY_kN": -6.34,
+        "MX_kNm": 7.43,
+        "MY_kNm": 0.15
+      },
+      "L": {
+        "FZ_kN": 118.78,
+        "FX_kN": 0.06,
+        "FY_kN": -2.79,
+        "MX_kNm": 3.27,
+        "MY_kNm": 0.07
+      },
+      "Lr": {
+        "FZ_kN": 118.78,
+        "FX_kN": 0.06,
+        "FY_kN": -2.79,
+        "MX_kNm": 3.27,
+        "MY_kNm": 0.07
+      },
+      "Wx": {
+        "FZ_kN": -2.7,
+        "FX_kN": -9.52,
+        "FY_kN": -0.0,
+        "MX_kNm": 0.0,
+        "MY_kNm": -18.5
+      },
+      "Wy": {
+        "FZ_kN": 15.06,
+        "FX_kN": -0.0,
+        "FY_kN": -9.37,
+        "MX_kNm": 20.76,
+        "MY_kNm": -0.0
+      },
+      "Ex": {
+        "FZ_kN": -2.47,
+        "FX_kN": -7.17,
+        "FY_kN": -0.0,
+        "MX_kNm": 0.0,
+        "MY_kNm": -14.09
+      },
+      "Ey": {
+        "FZ_kN": 11.52,
+        "FX_kN": -0.0,
+        "FY_kN": -5.77,
+        "MX_kNm": 13.13,
+        "MY_kNm": -0.0
+      }
+    },
+    "C12_Base": {
+      "D": {
+        "FZ_kN": 194.62,
+        "FX_kN": -2.69,
+        "FY_kN": -3.42,
+        "MX_kNm": 4.01,
+        "MY_kNm": -3.16
+      },
+      "L": {
+        "FZ_kN": 57.81,
+        "FX_kN": -1.18,
+        "FY_kN": -1.5,
+        "MX_kNm": 1.76,
+        "MY_kNm": -1.38
+      },
+      "Lr": {
+        "FZ_kN": 57.81,
+        "FX_kN": -1.18,
+        "FY_kN": -1.5,
+        "MX_kNm": 1.76,
+        "MY_kNm": -1.38
+      },
+      "Wx": {
+        "FZ_kN": 15.11,
+        "FX_kN": -7.63,
+        "FY_kN": -0.0,
+        "MX_kNm": 0.0,
+        "MY_kNm": -16.3
+      },
+      "Wy": {
+        "FZ_kN": 15.06,
+        "FX_kN": -0.0,
+        "FY_kN": -9.37,
+        "MX_kNm": 20.76,
+        "MY_kNm": -0.0
+      },
+      "Ex": {
+        "FZ_kN": 13.85,
+        "FX_kN": -5.63,
+        "FY_kN": -0.0,
+        "MX_kNm": 0.0,
+        "MY_kNm": -12.29
+      },
+      "Ey": {
+        "FZ_kN": 11.52,
+        "FX_kN": -0.0,
+        "FY_kN": -5.77,
+        "MX_kNm": 13.13,
+        "MY_kNm": -0.0
+      }
+    },
+    "C12": {
+      "D": {
+        "FZ_kN": 194.62,
+        "FX_kN": -2.69,
+        "FY_kN": -3.42,
+        "MX_kNm": 4.01,
+        "MY_kNm": -3.16
+      },
+      "L": {
+        "FZ_kN": 57.81,
+        "FX_kN": -1.18,
+        "FY_kN": -1.5,
+        "MX_kNm": 1.76,
+        "MY_kNm": -1.38
+      },
+      "Lr": {
+        "FZ_kN": 57.81,
+        "FX_kN": -1.18,
+        "FY_kN": -1.5,
+        "MX_kNm": 1.76,
+        "MY_kNm": -1.38
+      },
+      "Wx": {
+        "FZ_kN": 15.11,
+        "FX_kN": -7.63,
+        "FY_kN": -0.0,
+        "MX_kNm": 0.0,
+        "MY_kNm": -16.3
+      },
+      "Wy": {
+        "FZ_kN": 15.06,
+        "FX_kN": -0.0,
+        "FY_kN": -9.37,
+        "MX_kNm": 20.76,
+        "MY_kNm": -0.0
+      },
+      "Ex": {
+        "FZ_kN": 13.85,
+        "FX_kN": -5.63,
+        "FY_kN": -0.0,
+        "MX_kNm": 0.0,
+        "MY_kNm": -12.29
+      },
+      "Ey": {
+        "FZ_kN": 11.52,
+        "FX_kN": -0.0,
+        "FY_kN": -5.77,
+        "MX_kNm": 13.13,
+        "MY_kNm": -0.0
+      }
+    },
+    "C12_S1_Base": {
+      "D": {
+        "FZ_kN": 194.62,
+        "FX_kN": -2.69,
+        "FY_kN": -3.42,
+        "MX_kNm": 4.01,
+        "MY_kNm": -3.16
+      },
+      "L": {
+        "FZ_kN": 57.81,
+        "FX_kN": -1.18,
+        "FY_kN": -1.5,
+        "MX_kNm": 1.76,
+        "MY_kNm": -1.38
+      },
+      "Lr": {
+        "FZ_kN": 57.81,
+        "FX_kN": -1.18,
+        "FY_kN": -1.5,
+        "MX_kNm": 1.76,
+        "MY_kNm": -1.38
+      },
+      "Wx": {
+        "FZ_kN": 15.11,
+        "FX_kN": -7.63,
+        "FY_kN": -0.0,
+        "MX_kNm": 0.0,
+        "MY_kNm": -16.3
+      },
+      "Wy": {
+        "FZ_kN": 15.06,
+        "FX_kN": -0.0,
+        "FY_kN": -9.37,
+        "MX_kNm": 20.76,
+        "MY_kNm": -0.0
+      },
+      "Ex": {
+        "FZ_kN": 13.85,
+        "FX_kN": -5.63,
+        "FY_kN": -0.0,
+        "MX_kNm": 0.0,
+        "MY_kNm": -12.29
+      },
+      "Ey": {
+        "FZ_kN": 11.52,
+        "FX_kN": -0.0,
+        "FY_kN": -5.77,
+        "MX_kNm": 13.13,
+        "MY_kNm": -0.0
+      }
+    }
+  },
+  "designed_components_summary": {
+    "governing_column": {
+      "id": "COL_S3_C11",
+      "design": {
+        "section_dimensions_mm": [
+          400.0,
+          400.0
+        ],
+        "clear_height_mm": 3500.0,
+        "demand": {
+          "Pu_kN": 166.28,
+          "Mux_kNm": 8.07,
+          "Muy_kNm": 44.98
+        },
+        "capacity": {
+          "phi_Pn_max_kN": 2964.82,
+          "phi_Mnx0_kNm": 87.8,
+          "phi_Mny0_kNm": 87.8
+        },
+        "reinforcement": {
+          "rebar_configuration": "12 T16 (Ast=2413 mm²)",
+          "rebar_ratio_pct": 1.51,
+          "bars_count": 12,
+          "bar_diameter_mm": 16,
+          "Ast_mm2": 2412.7,
+          "ties": "T10 @ 100 mm (ends 583 mm) / 200 mm (mid) c/c",
+          "tie_diameter_mm": 10,
+          "tie_spacing_confined_mm": 100.0,
+          "tie_spacing_mid_mm": 200.0,
+          "confinement_length_mm": 583.3333333333334
+        },
+        "interaction": {
+          "axial_dc": 0.056,
+          "moment_x_ratio": 0.092,
+          "moment_y_ratio": 0.512,
+          "bresler_exponent": 1.0,
+          "pmm_dc_ratio": 0.604,
+          "governing_dc": 0.604
+        },
+        "slenderness": {
+          "slenderness_x": 29.2,
+          "slenderness_y": 29.2,
+          "max_slenderness": 29.2,
+          "is_short_column": false
+        },
+        "compliance": {
+          "axial_passed": true,
+          "pmm_passed": true,
+          "steel_ratio_compliant": true,
+          "overall_passed": true
+        }
+      }
+    },
+    "governing_beam": {
+      "id": "BM_S1_Y_4_1",
+      "design": {
+        "section_dimensions_mm": [
+          300.0,
+          600.0
+        ],
+        "effective_depth_d_mm": 540.0,
+        "demand": {
+          "Mu_pos_kNm": 94.62,
+          "Mu_neg_kNm": 50.64,
+          "Vu_kN": 110.99
+        },
+        "capacity": {
+          "phi_Mn_pos_kNm": 119.89,
+          "phi_Mn_neg_kNm": 119.89,
+          "phi_Vc_kN": 122.2
+        },
+        "reinforcement": {
+          "bottom_rebar": "3 T16 (As=603 mm²)",
+          "bottom_As_mm2": 603.2,
+          "top_rebar": "3 T16 (As=603 mm²)",
+          "top_As_mm2": 603.2,
+          "stirrups": "T8 @ 200 mm c/c (2-legged)",
+          "stirrup_diameter_mm": 8,
+          "stirrup_spacing_mm": 200.0
+        },
+        "dc_ratios": {
+          "flexure_dc": 0.789,
+          "shear_dc": 0.534,
+          "governing_dc": 0.789
+        },
+        "compliance": {
+          "flexure_passed": true,
+          "shear_passed": true,
+          "overall_passed": true
+        }
+      }
+    }
+  }
+}

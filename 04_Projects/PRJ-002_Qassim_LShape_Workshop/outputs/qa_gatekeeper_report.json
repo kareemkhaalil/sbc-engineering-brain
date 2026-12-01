@@ -1,0 +1,107 @@
+{
+  "project_id": "PRJ-002_Qassim_LShape_Workshop",
+  "overall_status": "PASS",
+  "passed_gates_count": 6,
+  "total_gates_count": 6,
+  "gates": [
+    {
+      "gate_id": "GATE-01",
+      "name": "Static Equilibrium Gate",
+      "status": "PASS",
+      "metrics": {
+        "applied_vertical_kN": 198.22,
+        "total_reaction_kN": 198.22,
+        "error_percentage": 0.0,
+        "target_limit_pct": 0.5,
+        "equilibrium_check_passed": true
+      },
+      "description": "Verifies sum of vertical applied loads equals support reactions with error <= 0.50%."
+    },
+    {
+      "gate_id": "GATE-02",
+      "name": "Pedestal-to-BasePlate Clearance Gate (LL-006)",
+      "status": "PASS",
+      "metrics": {
+        "pedestal_dimensions_mm": [
+          500,
+          500
+        ],
+        "base_plate_dimensions_mm": [
+          371.0,
+          380.0
+        ],
+        "total_clearance_mm": 120.0,
+        "edge_distance_each_side_mm": 60.0,
+        "required_min_total_clearance_mm": 100.0,
+        "required_min_edge_distance_mm": 50.0,
+        "ideastatica_matched": true
+      },
+      "description": "Verifies concrete pedestal exceeds steel base plate by >= 100 mm (>= 50 mm all around)."
+    },
+    {
+      "gate_id": "GATE-03",
+      "name": "SAFE Completeness & Material Gate",
+      "status": "PASS",
+      "metrics": {
+        "columns_count_model": 8,
+        "safe_loaded_points_count": 8,
+        "all_columns_loaded_in_safe": true,
+        "safe_total_dead_f3_kN": 50.27,
+        "dead_load_non_zero": true,
+        "concrete_material_name": "CONC_C30",
+        "concrete_fc_kpa": 30000.0,
+        "material_name_matches_fc": true
+      },
+      "description": "Verifies all column points receive 6 unfactored loads in SAFE, total DEAD load |F3| > 0, and concrete material matches actual Fc."
+    },
+    {
+      "gate_id": "GATE-04",
+      "name": "Cross-File Consistency & Environmental Leakage Gate",
+      "status": "PASS",
+      "metrics": {
+        "sap2000_sections_verified": true,
+        "sap2000_frame_joints_verified": true,
+        "sap2000_defined_joints_count": 37,
+        "ideastatica_sections_verified": true,
+        "conn02_forces_matched": true,
+        "struct_moment_kNm": 42.48,
+        "fdn_moment_kNm": 42.48,
+        "environmental_leakage_detected": false,
+        "leakage_details": []
+      },
+      "description": "Verifies sections and joint forces match across all files, all SAP2000 frame joints are fully defined, and ensures zero environmental leakage."
+    },
+    {
+      "gate_id": "GATE-05",
+      "name": "Dual-Solver Cross-Verification Gate",
+      "status": "PASS",
+      "metrics": {
+        "opensees_status": "PASS",
+        "max_difference_percentage": 4.76,
+        "tolerance_limit_pct": 5.0,
+        "compared_cases_count": 6
+      },
+      "description": "Verifies mathematical agreement between PyniteFEA and OpenSeesPy within <= 5.0% tolerance."
+    },
+    {
+      "gate_id": "GATE-06",
+      "name": "Footing Proportions & Coverage Sanity Gate",
+      "status": "PASS",
+      "metrics": {
+        "selected_foundation_system": "Isolated Footings with Rigid Tie Beams",
+        "coverage_ratio_percentage": 16.5,
+        "max_allowed_coverage_isolated_pct": 30.0,
+        "coverage_compliant": true,
+        "footing_width_m": 1.65,
+        "footing_length_m": 1.65,
+        "governing_max_dimension_m": 1.65,
+        "footing_thickness_m": 0.45,
+        "cantilever_arm_m": 0.575,
+        "cantilever_to_thickness_ratio": 1.28,
+        "max_allowed_cantilever_ratio": 3.5,
+        "proportions_compliant": true
+      },
+      "description": "Verifies isolated footings do not exceed 30% building coverage without converting to Strip/Mat, and enforces Cantilever / t_footing <= 3.5."
+    }
+  ]
+}

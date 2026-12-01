@@ -1,0 +1,121 @@
+{
+  "project_id": "PRJ-004_Jeddah_3Story_RC_Admin",
+  "project_name": "3-Story Reinforced Concrete Administrative Building (12x10m - 360 m² Gross Area)",
+  "location": "Corniche District, Jeddah, KSA",
+  "building_type": "Reinforced Concrete Multi-Story Administrative Building",
+  "structure_type": "REINFORCED_CONCRETE",
+  "code_standard": "SBC_2024",
+  "engineer_approved": true,
+  "mode": "autonomous_production",
+  "date": "2026-11-22",
+  "geometry": {
+    "shape": "Multi_Story_RC_Moment_Frame",
+    "footprint_area_m2": 120.0,
+    "gross_bua_m2": 360.0,
+    "stories_count": 3,
+    "story_height_m": 3.50,
+    "total_height_m": 10.50,
+    "length_x_m": 12.0,
+    "width_y_m": 10.0,
+    "span_x_m": 4.0,
+    "span_y_m": 5.0,
+    "bays_x_count": 3,
+    "bays_y_count": 2,
+    "columns_per_floor": 12,
+    "total_columns_count": 36,
+    "beams_per_floor": 17,
+    "total_beams_count": 51,
+    "slab_thickness_mm": 160.0
+  },
+  "stories": [
+    {
+      "level": 1,
+      "name": "Ground Floor",
+      "elevation_m": 3.50,
+      "height_m": 3.50,
+      "occupancy": "Administrative Office",
+      "dead_load_kpa": 5.50,
+      "live_load_kpa": 2.50
+    },
+    {
+      "level": 2,
+      "name": "First Floor",
+      "elevation_m": 7.00,
+      "height_m": 3.50,
+      "occupancy": "Executive Office",
+      "dead_load_kpa": 5.50,
+      "live_load_kpa": 2.50
+    },
+    {
+      "level": 3,
+      "name": "Roof Level",
+      "elevation_m": 10.50,
+      "height_m": 3.50,
+      "occupancy": "Maintenance / Flat Roof",
+      "dead_load_kpa": 5.00,
+      "live_load_kpa": 1.00
+    }
+  ],
+  "materials": {
+    "material_type": "REINFORCED_CONCRETE",
+    "concrete_grade": "C35",
+    "fc_prime_mpa": 35.0,
+    "rebar_grade": "Grade 60",
+    "fy_rebar_mpa": 420.0,
+    "fyt_stirrup_mpa": 420.0,
+    "cement_type": "SRC_Type_V",
+    "aggregate_max_size_mm": 20.0,
+    "water_cement_ratio": 0.40,
+    "clear_cover_beams_mm": 40.0,
+    "clear_cover_columns_mm": 40.0,
+    "clear_cover_footings_mm": 75.0,
+    "density_kg_m3": 2500.0,
+    "base_fixity": "fixed",
+    "footing_type": "Isolated_Spread_Footing"
+  },
+  "cracked_section_modifiers": {
+    "columns": 0.70,
+    "beams": 0.35,
+    "slabs": 0.25
+  },
+  "calculated_floor_loads_kn_m2": {
+    "slab_self_weight": 4.00,
+    "superimposed_dead": 1.50,
+    "total_dead_typical": 5.50,
+    "live_load_office": 2.50,
+    "roof_dead": 5.00,
+    "roof_live": 1.00
+  },
+  "environmental_sbc301": {
+    "location": "Jeddah, KSA",
+    "basic_wind_speed_m_s": 45.0,
+    "wind_exposure_category": "C",
+    "wind_directionality_kd": 0.85,
+    "importance_factor_Iw": 1.0,
+    "gust_effect_factor_G": 0.85,
+    "seismic_design_category": "C",
+    "ss_acceleration_g": 0.15,
+    "s1_acceleration_g": 0.05,
+    "site_class": "D",
+    "fa_coefficient": 1.60,
+    "fv_coefficient": 2.40,
+    "sds_acceleration_g": 0.160,
+    "sd1_acceleration_g": 0.080,
+    "response_modification_R": 5.0,
+    "importance_factor_Ie": 1.0,
+    "base_shear_V_kN": 76.80
+  },
+  "geotechnical": {
+    "soil_class": "Class 4 (Marine Sandy Gravel / Reclaimed Soil)",
+    "code_reference": "SBC 303 Table 4.1 Class 4",
+    "allowable_bearing_capacity_kpa": 150.0,
+    "sensitivity_bearing_capacity_kpa": 170.0,
+    "ground_water_level_m": -1.20,
+    "subgrade_modulus_ks_kn_m3": 24000.0
+  },
+  "target_rc_sections": {
+    "columns_ground_mm": [400, 400],
+    "columns_upper_mm": [400, 400],
+    "beams_all_floors_mm": [300, 600]
+  }
+}

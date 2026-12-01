@@ -1,0 +1,42 @@
+{
+  "case_id": "L2_steel_beam_full_001",
+  "level": 2,
+  "category": "steel_beam_full",
+  "description": "Select the lightest welded I-section for a simply supported floor beam: span 7.0 m, factored UDL 22 kN/m, braced at 2.5 m, deflection limit L/250.",
+  "sbc_clauses": [
+    "SBC 306 (steel) - clauses TO_VERIFY; aligned with AISC 360-16 F2/G2 + serviceability L/250"
+  ],
+  "input": {
+    "span_m": 7.0,
+    "udl_kn_m": 22.0,
+    "steel_grade": "S275",
+    "Fy_MPa": 275,
+    "Lb_m": 2.5,
+    "deflection_limit": "L/250",
+    "section_candidates": [
+      "I300x150x8x6",
+      "I350x170x10x6",
+      "I400x180x10x8",
+      "I450x190x12x8",
+      "I500x200x12x10",
+      "I550x220x14x10",
+      "I600x250x16x10",
+      "I650x260x16x12"
+    ]
+  },
+  "expected_output": {
+    "selected_section": "I400x180x10x8",
+    "A_mm2": 6640,
+    "Mu_kNm": 134.75,
+    "phi_Mn_kNm": 226.53,
+    "dc_flexure": 0.595,
+    "dc_shear": 0.171,
+    "delta_mm": 19.8,
+    "delta_limit_mm": 28.0,
+    "status": "PASS"
+  },
+  "reference_source": "AISC 360-16 F2 + G2, deflection 5wL^4/(384EI) with L/250 - scripts/refmath.py",
+  "tolerance_pct": 3.0,
+  "split": "test",
+  "reference_status": "PROVISIONAL - engineer verification required"
+}

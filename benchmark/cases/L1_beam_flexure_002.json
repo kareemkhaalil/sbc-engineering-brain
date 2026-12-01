@@ -1,0 +1,36 @@
+{
+  "case_id": "L1_beam_flexure_002",
+  "level": 1,
+  "category": "beam_flexure",
+  "description": "Simply supported welded I-beam 400x180x12x8, span 7.5 m, factored UDL 18 kN/m, braced at 2.5 m.",
+  "sbc_clauses": [
+    "SBC 306 (steel member design) - clause no. TO_VERIFY; aligned with AISC 360-16 F2"
+  ],
+  "input": {
+    "span_m": 7.5,
+    "section": {
+      "h": 400,
+      "bf": 180,
+      "tf": 12,
+      "tw": 8
+    },
+    "section_type": "welded I (plate dimensions, mm)",
+    "steel_grade": "S275",
+    "Fy_MPa": 275,
+    "load_type": "udl",
+    "udl_kn_m": 18.0,
+    "Lb_m": 2.5,
+    "support_conditions": "simply_supported"
+  },
+  "expected_output": {
+    "Mu_kNm": 126.56,
+    "Zx_mm3": 1120832.0,
+    "phi_Mn_kNm": 260.0,
+    "dc_ratio": 0.487,
+    "status": "PASS"
+  },
+  "reference_source": "AISC 360-16 F2.1 (Mp = Fy Zx, phi_b = 0.90) - computed in scripts/refmath.py",
+  "tolerance_pct": 2.0,
+  "split": "test",
+  "reference_status": "PROVISIONAL - engineer verification required"
+}

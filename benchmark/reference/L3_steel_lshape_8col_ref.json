@@ -1,0 +1,42 @@
+{
+  "case_id": "L3_steel_lshape_8col",
+  "provisional": true,
+  "computed_by": "scripts/build_bench.py -> refmath.py (deterministic, stdlib only)",
+  "method": "hand-calculable formula, no software",
+  "formula_source": "tributary-area gravity take-down + ASCE 7-16 Eq.27.3-1 wind + AISC 360 E3 - scripts/refmath.py",
+  "sbc_clause_to_verify": "SBC 301 (loads) + SBC 306 (steel) + SBC 303 (foundations) - clauses TO_VERIFY",
+  "steps": {
+    "wu_kPa": 4.5600000000000005,
+    "areas_m2": [
+      72,
+      72,
+      54,
+      54,
+      54,
+      54,
+      36,
+      36
+    ],
+    "tributary_Pu_list_kN": [
+      328.3,
+      328.3,
+      246.2,
+      246.2,
+      246.2,
+      246.2,
+      164.2,
+      164.2
+    ],
+    "note": "expected_output checks exact global gravity equilibrium; 3D FEA redistributes individual column forces"
+  },
+  "expected_output": {
+    "total_factored_gravity_kN": 1969.8
+  },
+  "verify_against": "SBC adopted edition (2024) text + engineer review; clause numbers are placeholders",
+  "notes": [
+    "Reference computed with open formulas only, no commercial software.",
+    "PROVISIONAL: must be checked against the actual SBC text (clause numbers and any national amendments) by the engineer reviewer before it counts as ground truth.",
+    "L3 reference = first-order anchor values + required behaviour, not a full FE design.",
+    "A full 3D model may differ; tolerance 10% on the numeric anchors."
+  ]
+}

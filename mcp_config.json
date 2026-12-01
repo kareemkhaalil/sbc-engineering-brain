@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "sbc-structural-engineering-brain": {
+      "command": "f:/canopy rebrand/ai/system/SBC_Engineering_Brain/SBC_Engineering_Brain/engine/.venv/Scripts/python.exe",
+      "args": [
+        "f:/canopy rebrand/ai/system/SBC_Engineering_Brain/SBC_Engineering_Brain/engine/mcp_structural_server.py"
+      ],
+      "env": {
+        "PYTHONIOENCODING": "utf-8",
+        "PYTHONPATH": "f:/canopy rebrand/ai/system/SBC_Engineering_Brain/SBC_Engineering_Brain"
+      }
+    }
+  }
+}
