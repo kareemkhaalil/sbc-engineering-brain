@@ -3,6 +3,8 @@
   "project_name": "3-Story Reinforced Concrete Administrative Building (12x10m - 360 m² Gross Area)",
   "location": "Corniche District, Jeddah, KSA",
   "footprint_area_m2": 120.0,
+  "gross_bua_m2": 360.0,
+  "structure_type": "REINFORCED_CONCRETE",
   "currency": "SAR",
   "pricing_basis": "KSA Construction Market Standard Rates 2024 (Riyadh / Jeddah / Qassim Averages)",
   "quantities_summary": {
@@ -10,7 +12,9 @@
     "connection_hardware_allowance_tonnes": 0.0,
     "structural_steel_total_tonnes": 0.0,
     "steel_consumption_rate_kg_per_m2": 0.0,
-    "protective_coating_category": "ISO 12944 C5-M (Marine Heavy)",
+    "protective_coating_category": "Concrete SRC Type V (No Steel Frame)",
+    "concrete_superstructure_rc_c35_m3": 118.8,
+    "formwork_superstructure_m2": 792.0,
     "concrete_substructure_rc_c30_m3": 63.786,
     "concrete_substructure_breakdown_m3": {
       "isolated_footings_m3": 26.136,
@@ -18,45 +22,38 @@
       "tie_beams_m3": 34.2
     },
     "concrete_blinding_c15_m3": 18.312,
-    "reinforcing_steel_grade60_tonnes": 6.148,
+    "reinforcing_steel_grade60_tonnes": 20.148,
     "rebar_density_kg_per_m3": 96.4,
     "earthworks_excavation_m3": 248.976,
     "earthworks_backfill_compacted_m3": 168.078,
     "roof_covering": {
-      "sandwich_panel_75mm_pir_m2": 120.0,
+      "rc_waterproofing_membrane_m2": 120.0,
+      "sandwich_panel_75mm_pir_m2": 0.0,
       "solid_steel_deck_6mm_tonnes": 0.0,
       "concrete_roof_topping_10cm_m3": 0.0
     },
-    "columns_anchor_grout_sets_count": 12
+    "columns_anchor_grout_sets_count": 0
   },
   "financial_estimate_sar": {
     "itemized_direct_costs": [
       {
         "item_no": "01",
-        "description": "Supply, Fabrication & Erection of Structural Steel Frame",
-        "qty": 0.0,
-        "unit": "Tonne",
-        "unit_rate_sar": 7200.0,
-        "total_amount_sar": 0.0
+        "description": "Superstructure Reinforced Concrete C35 SRC (Columns, Beams, 160mm Slabs)",
+        "qty": 118.8,
+        "unit": "m³",
+        "unit_rate_sar": 480.0,
+        "total_amount_sar": 57024.0
       },
       {
         "item_no": "02",
-        "description": "Protective Coating System (ISO 12944 C5-M (Marine Heavy))",
-        "qty": 0.0,
-        "unit": "Tonne",
-        "unit_rate_sar": 1600.0,
-        "total_amount_sar": 0.0
-      },
-      {
-        "item_no": "03",
-        "description": "Substructure Reinforced Concrete C30 (Footings, Pedestals, Tie-Beams)",
+        "description": "Substructure Reinforced Concrete C30/C35 (Footings, Pedestals, Tie-Beams)",
         "qty": 63.786,
         "unit": "m³",
         "unit_rate_sar": 420.0,
         "total_amount_sar": 26790.12
       },
       {
-        "item_no": "04",
+        "item_no": "03",
         "description": "Plain Blinding Concrete C15 (100mm under footings & tie-beams)",
         "qty": 18.312,
         "unit": "m³",
@@ -64,12 +61,20 @@
         "total_amount_sar": 4761.12
       },
       {
-        "item_no": "05",
-        "description": "High-Strength Deformed Steel Reinforcement (Grade 60 / 420 MPa)",
-        "qty": 6.148,
+        "item_no": "04",
+        "description": "High-Strength Deformed Rebar Grade 60 (Superstructure + Substructure)",
+        "qty": 20.148,
         "unit": "Tonne",
         "unit_rate_sar": 4100.0,
-        "total_amount_sar": 25206.8
+        "total_amount_sar": 82606.8
+      },
+      {
+        "item_no": "05",
+        "description": "Shuttering, Formwork & Falsework Shoring (Columns, Beams & Slabs)",
+        "qty": 792.0,
+        "unit": "m²",
+        "unit_rate_sar": 75.0,
+        "total_amount_sar": 59400.0
       },
       {
         "item_no": "06",
@@ -89,27 +94,19 @@
       },
       {
         "item_no": "08",
-        "description": "Roof Covering & Waterproof Enclosure System",
+        "description": "RC Roof Thermal Insulation & Bituminous Waterproofing Membrane",
         "qty": 120.0,
         "unit": "m²",
-        "unit_rate_sar": 110.0,
-        "total_amount_sar": 13200.0
-      },
-      {
-        "item_no": "09",
-        "description": "Anchor Bolts (Grade 8.8 HDG) & 50mm Non-Shrink Grouting Sets",
-        "qty": 12,
-        "unit": "Location",
-        "unit_rate_sar": 220.0,
-        "total_amount_sar": 2640.0
+        "unit_rate_sar": 95.0,
+        "total_amount_sar": 11400.0
       }
     ],
-    "total_direct_cost_sar": 86018.38,
-    "contractor_overheads_sar": 8601.84,
-    "contractor_profit_sar": 8601.84,
-    "subtotal_before_tax_sar": 103222.06,
-    "vat_amount_sar": 15483.31,
-    "grand_tender_total_sar": 118705.37,
-    "tender_price_per_m2_sar": 989.21
+    "total_direct_cost_sar": 255402.38,
+    "contractor_overheads_sar": 25540.24,
+    "contractor_profit_sar": 25540.24,
+    "subtotal_before_tax_sar": 306482.86,
+    "vat_amount_sar": 45972.43,
+    "grand_tender_total_sar": 352455.29,
+    "tender_price_per_m2_sar": 979.04
   }
 }

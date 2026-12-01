@@ -252,12 +252,52 @@ def calculate_boq_and_cost(project_folder: str):
 
     cost_anchors_grout_sar = round(num_cols * spec_rates.get("anchor_bolts_and_grouting_sar_per_col", 220.0), 2)
 
-    # Direct Cost Sum
-    direct_cost_sar = round(
-        cost_steel_fab_erect_sar + cost_steel_coating_sar + cost_rc_c30_sar +
-        cost_blinding_c15_sar + cost_rebar_sar + cost_excavation_sar +
-        cost_backfill_sar + cost_roofing_sar + cost_anchors_grout_sar, 2
-    )
+    is_rc_project = str(params.get("structure_type", "")).upper() in ("REINFORCED_CONCRETE", "RC")
+    gross_bua_m2 = float(params.get("geometry", {}).get("gross_bua_m2", footprint_area_m2))
+
+    # Direct Cost Sum & Itemized BOQ
+    if is_rc_project:
+        super_conc_m3 = round(float(perf.get("total_concrete_volume_m3", 0.0)), 2)
+        super_rebar_t = round(float(perf.get("total_rebar_weight_tonnes", 0.0)), 3)
+        total_rebar_rc_t = round(super_rebar_t + rebar_detailed_tonnes, 3)
+        formwork_m2 = round(gross_bua_m2 * 2.2, 2)
+        roof_waterproof_m2 = round(footprint_area_m2, 2)
+
+        cost_super_conc_sar = round(super_conc_m3 * 480.0, 2)
+        cost_rc_c30_sar = round(total_rc_c30_m3 * conc_rates.get("reinforced_concrete_c30_sar_per_m3", 420.0), 2)
+        cost_blinding_c15_sar = round(total_blinding_c15_m3 * conc_rates.get("plain_blinding_concrete_c15_sar_per_m3", 260.0), 2)
+        cost_rebar_sar = round(total_rebar_rc_t * conc_rates.get("rebar_grade60_supply_and_fix_sar_per_tonne", 4100.0), 2)
+        cost_formwork_sar = round(formwork_m2 * 75.0, 2)
+        cost_excavation_sar = round(total_excavation_m3 * ew_rates.get("excavation_sar_per_m3", 35.0), 2)
+        cost_backfill_sar = round(total_backfill_m3 * ew_rates.get("backfilling_and_compaction_sar_per_m3", 28.0), 2)
+        cost_roof_wp_sar = round(roof_waterproof_m2 * 95.0, 2)
+
+        direct_cost_sar = round(
+            cost_super_conc_sar + cost_rc_c30_sar + cost_blinding_c15_sar +
+            cost_rebar_sar + cost_formwork_sar + cost_excavation_sar +
+            cost_backfill_sar + cost_roof_wp_sar, 2
+        )
+        itemized_direct_costs = [
+            {"item_no": "01", "description": "Superstructure Reinforced Concrete C35 SRC (Columns, Beams, 160mm Slabs)", "qty": super_conc_m3, "unit": "m³", "unit_rate_sar": 480.0, "total_amount_sar": cost_super_conc_sar},
+            {"item_no": "02", "description": "Substructure Reinforced Concrete C30/C35 (Footings, Pedestals, Tie-Beams)", "qty": total_rc_c30_m3, "unit": "m³", "unit_rate_sar": conc_rates.get("reinforced_concrete_c30_sar_per_m3", 420.0), "total_amount_sar": cost_rc_c30_sar},
+            {"item_no": "03", "description": "Plain Blinding Concrete C15 (100mm under footings & tie-beams)", "qty": total_blinding_c15_m3, "unit": "m³", "unit_rate_sar": conc_rates.get("plain_blinding_concrete_c15_sar_per_m3", 260.0), "total_amount_sar": cost_blinding_c15_sar},
+            {"item_no": "04", "description": "High-Strength Deformed Rebar Grade 60 (Superstructure + Substructure)", "qty": total_rebar_rc_t, "unit": "Tonne", "unit_rate_sar": conc_rates.get("rebar_grade60_supply_and_fix_sar_per_tonne", 4100.0), "total_amount_sar": cost_rebar_sar},
+            {"item_no": "05", "description": "Shuttering, Formwork & Falsework Shoring (Columns, Beams & Slabs)", "qty": formwork_m2, "unit": "m²", "unit_rate_sar": 75.0, "total_amount_sar": cost_formwork_sar},
+            {"item_no": "06", "description": "Pit & Trench Bulk Excavation in Foundation Zones", "qty": total_excavation_m3, "unit": "m³", "unit_rate_sar": ew_rates.get("excavation_sar_per_m3", 35.0), "total_amount_sar": cost_excavation_sar},
+            {"item_no": "07", "description": "Backfilling with Clean Granular Material & 95% MDD Compaction", "qty": total_backfill_m3, "unit": "m³", "unit_rate_sar": ew_rates.get("backfilling_and_compaction_sar_per_m3", 28.0), "total_amount_sar": cost_backfill_sar},
+            {"item_no": "08", "description": "RC Roof Thermal Insulation & Bituminous Waterproofing Membrane", "qty": roof_waterproof_m2, "unit": "m²", "unit_rate_sar": 95.0, "total_amount_sar": cost_roof_wp_sar},
+        ]
+        rebar_detailed_tonnes = total_rebar_rc_t
+        roof_sandwich_panel_m2 = 0.0
+        num_cols_anchors = 0
+    else:
+        direct_cost_sar = round(
+            cost_steel_fab_erect_sar + cost_steel_coating_sar + cost_rc_c30_sar +
+            cost_blinding_c15_sar + cost_rebar_sar + cost_excavation_sar +
+            cost_backfill_sar + cost_roofing_sar + cost_anchors_grout_sar, 2
+        )
+        num_cols_anchors = num_cols
+        itemized_direct_costs = None
 
     overhead_pct = markups.get("overheads_and_management_percentage", 10.0)
     profit_pct = markups.get("profit_margin_percentage", 10.0)
@@ -269,44 +309,12 @@ def calculate_boq_and_cost(project_folder: str):
     vat_sar = round(subtotal_before_tax_sar * (vat_pct / 100.0), 2)
     grand_total_sar = round(subtotal_before_tax_sar + vat_sar, 2)
 
-    cost_per_m2_sar = round(grand_total_sar / max(footprint_area_m2, 1e-4), 2)
+    cost_per_m2_sar = round(grand_total_sar / max(gross_bua_m2 if is_rc_project else footprint_area_m2, 1e-4), 2)
 
     # ---------------------------------------------------------
     # 8. Assemble Output Dictionary
     # ---------------------------------------------------------
-    boq_output = {
-        "project_id": project_id,
-        "project_name": project_name,
-        "location": location,
-        "footprint_area_m2": footprint_area_m2,
-        "currency": "SAR",
-        "pricing_basis": rates_data.get("pricing_basis", "KSA Standard 2024"),
-        "quantities_summary": {
-            "structural_steel_base_tonnes": base_steel_tonnes,
-            "connection_hardware_allowance_tonnes": connection_plates_tonnes,
-            "structural_steel_total_tonnes": total_structural_steel_tonnes,
-            "steel_consumption_rate_kg_per_m2": round((total_structural_steel_tonnes * 1000.0) / footprint_area_m2, 2),
-            "protective_coating_category": coating_category,
-            "concrete_substructure_rc_c30_m3": total_rc_c30_m3,
-            "concrete_substructure_breakdown_m3": {
-                "isolated_footings_m3": v_total_footings_m3,
-                "pedestals_m3": v_total_pedestals_m3,
-                "tie_beams_m3": v_total_tie_beams_m3
-            },
-            "concrete_blinding_c15_m3": total_blinding_c15_m3,
-            "reinforcing_steel_grade60_tonnes": rebar_detailed_tonnes,
-            "rebar_density_kg_per_m3": rebar_density_kg_per_m3,
-            "earthworks_excavation_m3": total_excavation_m3,
-            "earthworks_backfill_compacted_m3": total_backfill_m3,
-            "roof_covering": {
-                "sandwich_panel_75mm_pir_m2": roof_sandwich_panel_m2,
-                "solid_steel_deck_6mm_tonnes": roof_steel_deck_tonnes,
-                "concrete_roof_topping_10cm_m3": roof_concrete_topping_m3
-            },
-            "columns_anchor_grout_sets_count": num_cols
-        },
-        "financial_estimate_sar": {
-            "itemized_direct_costs": [
+    steel_items = [
                 {
                     "item_no": "01",
                     "description": "Supply, Fabrication & Erection of Structural Steel Frame",
@@ -379,7 +387,46 @@ def calculate_boq_and_cost(project_folder: str):
                     "unit_rate_sar": spec_rates.get("anchor_bolts_and_grouting_sar_per_col", 220.0),
                     "total_amount_sar": cost_anchors_grout_sar
                 }
-            ],
+            ]
+
+    boq_output = {
+        "project_id": project_id,
+        "project_name": project_name,
+        "location": location,
+        "footprint_area_m2": footprint_area_m2,
+        "gross_bua_m2": gross_bua_m2,
+        "structure_type": "REINFORCED_CONCRETE" if is_rc_project else "STRUCTURAL_STEEL",
+        "currency": "SAR",
+        "pricing_basis": rates_data.get("pricing_basis", "KSA Standard 2024"),
+        "quantities_summary": {
+            "structural_steel_base_tonnes": base_steel_tonnes,
+            "connection_hardware_allowance_tonnes": connection_plates_tonnes,
+            "structural_steel_total_tonnes": total_structural_steel_tonnes,
+            "steel_consumption_rate_kg_per_m2": round((total_structural_steel_tonnes * 1000.0) / footprint_area_m2, 2),
+            "protective_coating_category": "Concrete SRC Type V (No Steel Frame)" if is_rc_project else coating_category,
+            "concrete_superstructure_rc_c35_m3": round(float(perf.get("total_concrete_volume_m3", 0.0)), 2) if is_rc_project else 0.0,
+            "formwork_superstructure_m2": round(gross_bua_m2 * 2.2, 2) if is_rc_project else 0.0,
+            "concrete_substructure_rc_c30_m3": total_rc_c30_m3,
+            "concrete_substructure_breakdown_m3": {
+                "isolated_footings_m3": v_total_footings_m3,
+                "pedestals_m3": v_total_pedestals_m3,
+                "tie_beams_m3": v_total_tie_beams_m3
+            },
+            "concrete_blinding_c15_m3": total_blinding_c15_m3,
+            "reinforcing_steel_grade60_tonnes": rebar_detailed_tonnes,
+            "rebar_density_kg_per_m3": rebar_density_kg_per_m3,
+            "earthworks_excavation_m3": total_excavation_m3,
+            "earthworks_backfill_compacted_m3": total_backfill_m3,
+            "roof_covering": {
+                "rc_waterproofing_membrane_m2": round(footprint_area_m2, 2) if is_rc_project else 0.0,
+                "sandwich_panel_75mm_pir_m2": roof_sandwich_panel_m2,
+                "solid_steel_deck_6mm_tonnes": roof_steel_deck_tonnes,
+                "concrete_roof_topping_10cm_m3": roof_concrete_topping_m3
+            },
+            "columns_anchor_grout_sets_count": num_cols_anchors
+        },
+        "financial_estimate_sar": {
+            "itemized_direct_costs": itemized_direct_costs if itemized_direct_costs is not None else steel_items,
             "total_direct_cost_sar": direct_cost_sar,
             "contractor_overheads_sar": overheads_sar,
             "contractor_profit_sar": profit_sar,

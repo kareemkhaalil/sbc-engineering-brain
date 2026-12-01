@@ -3,6 +3,8 @@
   "project_name": "Single-Span Industrial Gable Hangar (20x30m - 600 m²)",
   "location": "2nd Industrial City, Riyadh, KSA",
   "footprint_area_m2": 600.0,
+  "gross_bua_m2": 600.0,
+  "structure_type": "STRUCTURAL_STEEL",
   "currency": "SAR",
   "pricing_basis": "KSA Construction Market Standard Rates 2024 (Riyadh / Jeddah / Qassim Averages)",
   "quantities_summary": {
@@ -11,6 +13,8 @@
     "structural_steel_total_tonnes": 27.951,
     "steel_consumption_rate_kg_per_m2": 46.59,
     "protective_coating_category": "ISO 12944 C3 (Inland Standard Alkyd)",
+    "concrete_superstructure_rc_c35_m3": 0.0,
+    "formwork_superstructure_m2": 0.0,
     "concrete_substructure_rc_c30_m3": 57.834,
     "concrete_substructure_breakdown_m3": {
       "isolated_footings_m3": 21.06,
@@ -23,6 +27,7 @@
     "earthworks_excavation_m3": 302.967,
     "earthworks_backfill_compacted_m3": 229.539,
     "roof_covering": {
+      "rc_waterproofing_membrane_m2": 0.0,
       "sandwich_panel_75mm_pir_m2": 600.0,
       "solid_steel_deck_6mm_tonnes": 0.0,
       "concrete_roof_topping_10cm_m3": 0.0

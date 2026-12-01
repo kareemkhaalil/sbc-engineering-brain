@@ -110,10 +110,19 @@ def run_pareto_optimizer(project_folder: str = "PRJ-003_Riyadh_Gable_Hangar_20x3
     else:
         calib_factor = 1.1207
 
-    # Candidates Pools
-    col_candidates = ["HEA240", "HEA260", "HEA280", "HEB220", "HEB240", "HEB260", "HEB280", "HEB300"]
-    rafter_candidates = ["IPE330", "IPE360", "IPE400", "IPE450", "IPE500", "HEA260", "HEA280"]
-    purlin_candidates = ["Z150x2.0", "Z200x2.0", "Z200x2.5", "Z250x2.5"]
+    # Candidates Pools (include baseline + larger profiles for tall/wide-span hangars)
+    col_pool = ["HEA240", "HEA260", "HEA280", "HEA300", "HEA320", "HEA340",
+                "HEB220", "HEB240", "HEB260", "HEB280", "HEB300", "HEB320", "HEB340"]
+    if col_base_name not in col_pool:
+        col_pool.append(col_base_name)
+    col_candidates = [c for c in col_pool if c in sections_db]
+
+    raf_pool = ["IPE330", "IPE360", "IPE400", "IPE450", "IPE500", "IPE550", "IPE600", "HEA260", "HEA280"]
+    if raf_base_name not in raf_pool:
+        raf_pool.append(raf_base_name)
+    rafter_candidates = [r for r in raf_pool if r in sections_db]
+
+    purlin_candidates = [p for p in ["Z150x2.0", "Z200x2.0", "Z200x2.5", "Z250x2.5"] if p in sections_db]
 
     all_solutions = []
 
@@ -295,7 +304,7 @@ def run_pareto_optimizer(project_folder: str = "PRJ-003_Riyadh_Gable_Hangar_20x3
         ],
         "constraints": {
             "max_member_stress_dc_limit": 0.85,
-            "max_wind_drift_limit_mm": 35.0,
+            "max_wind_drift_limit_mm": allowable_drift_mm,
             "pedestal_clearance_min_mm": 100.0,
             "footing_cantilever_ratio_max": 3.5
         },

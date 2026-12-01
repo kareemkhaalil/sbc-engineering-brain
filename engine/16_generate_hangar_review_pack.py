@@ -95,7 +95,7 @@ def generate_review_pack(project_folder: str) -> Path:
             pareto_rows.append(
                 f"<tr><td><strong>{o['name']}</strong></td>"
                 f"<td>{d['columns_section']} / {d['rafter_section']} / {d['purlin_section']}</td>"
-                f"<td>{d['steel_tonnage_base']:.2f} t</td>"
+                f"<td>{d['steel_tonnage_total']:.2f} t (incl. 10%)</td>"
                 f"<td><strong>{d['grand_tender_total_sar']:,.0f} SAR</strong> ({d['tender_price_per_m2_sar']:,.1f}/m²)</td>"
                 f"<td>{d['max_drift_mm']:.2f} mm</td>"
                 f"<td>{d['governing_dc']:.3f}</td></tr>"
