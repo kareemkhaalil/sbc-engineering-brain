@@ -1,6 +1,6 @@
 # 30-Second Engineer Sign-Off: Industrial Workshop Building (L-Shaped 132 m²)
 
-**Verdict:** ✅ APPROVED FOR ISSUE
+**Verdict:** ❌ PENDING_LICENSED_ENGINEER_REVIEW
 
 | Check | Measured | Limit | Status |
 | :--- | :---: | :---: | :---: |
@@ -8,4 +8,4 @@
 | **Static Equilibrium Error** | `0.000%` | `<= 0.50%` | ✅ |
 | **Dual-Solver Diff (Pynite vs OpenSeesPy)** | `4.76%` | `<= 5.00%` | ✅ |
 | **QA Gatekeeper** | `6/6` | `All PASS` | ✅ |
-| **Estimated Cost** | `N/A` | — | ℹ️ |
+| **Estimated Cost** | `124,129.48 SAR` | — | ℹ️ |

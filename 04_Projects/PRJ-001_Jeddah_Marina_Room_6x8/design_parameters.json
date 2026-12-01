@@ -1,6 +1,9 @@
 {
   "project_id": "PRJ-001",
   "project_name": "غرفة منشأ معدني - مارينا اليخوت بجدة",
+  "engineer_approved": false,
+  "review_status": "PENDING_LICENSED_ENGINEER_REVIEW",
+  "mode": "preliminary_sizing_pending_review",
   "geometry": {
     "width_m": 6.0,
     "length_m": 8.0,

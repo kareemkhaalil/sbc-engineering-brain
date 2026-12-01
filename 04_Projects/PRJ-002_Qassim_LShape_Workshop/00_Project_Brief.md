@@ -6,8 +6,9 @@ building_type: "Industrial Workshop / Equipment Maintenance Facility"
 clear_height_m: 6.0
 footprint_area_m2: 132.0
 structural_system: "L-Shaped 3D Steel Frame with Isolated Reinforced Concrete Footings"
-mode: "autonomous_benchmark"
-engineer_approved: true
+mode: "preliminary_sizing_pending_review"
+engineer_approved: false
+review_status: "PENDING_LICENSED_ENGINEER_REVIEW"
 date: "2026-11-21"
 governing_codes:
   - "SBC 301 (2024/2018) - Structural Loading and Wind Criteria"

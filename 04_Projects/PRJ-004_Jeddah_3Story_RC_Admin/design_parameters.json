@@ -5,8 +5,9 @@
   "building_type": "Reinforced Concrete Multi-Story Administrative Building",
   "structure_type": "REINFORCED_CONCRETE",
   "code_standard": "SBC_2024",
-  "engineer_approved": true,
-  "mode": "autonomous_production",
+  "engineer_approved": false,
+  "review_status": "PENDING_LICENSED_ENGINEER_REVIEW",
+  "mode": "preliminary_sizing_pending_review",
   "date": "2026-11-22",
   "geometry": {
     "shape": "Multi_Story_RC_Moment_Frame",

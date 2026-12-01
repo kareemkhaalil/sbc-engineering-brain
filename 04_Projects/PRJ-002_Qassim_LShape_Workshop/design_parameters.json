@@ -3,8 +3,9 @@
   "project_name": "Industrial Workshop Building (L-Shaped 132 m²)",
   "location": "Buraidah Industrial Area, Al-Qassim Region, KSA",
   "building_type": "Industrial Workshop",
-  "engineer_approved": true,
-  "mode": "autonomous_benchmark",
+  "engineer_approved": false,
+  "review_status": "PENDING_LICENSED_ENGINEER_REVIEW",
+  "mode": "preliminary_sizing_pending_review",
   "date": "2026-11-21",
   "geometry": {
     "shape": "L-Shape",
