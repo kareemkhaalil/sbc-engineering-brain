@@ -15,6 +15,10 @@
       "rebar_grade60_supply_and_fix_sar_per_tonne": 4100.0,
       "rebar_density_assumption_kg_per_m3": 95.0
     },
+    "superstructure_concrete": {
+      "reinforced_concrete_c35_src_sar_per_m3": 480.0,
+      "formwork_and_shoring_sar_per_m2": 75.0
+    },
     "earthworks": {
       "excavation_sar_per_m3": 35.0,
       "backfilling_and_compaction_sar_per_m3": 28.0,
@@ -23,7 +27,8 @@
     "roofing_and_cladding": {
       "sandwich_panel_75mm_pir_sar_per_m2": 110.0,
       "solid_steel_deck_6mm_sar_per_tonne": 8500.0,
-      "concrete_roof_topping_10cm_sar_per_m3": 360.0
+      "concrete_roof_topping_10cm_sar_per_m3": 360.0,
+      "rc_roof_waterproofing_sar_per_m2": 95.0
     },
     "special_items": {
       "anchor_bolts_and_grouting_sar_per_col": 220.0

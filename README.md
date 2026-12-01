@@ -145,7 +145,7 @@ SBC_Engineering_Brain/
 
 ## 🧪 Benchmark & Baselines
 
-Evaluation baselines in `benchmark/` and `results/` follow the progression `B0` (raw LLM, no retrieval) → `B1` (standard dense RAG + single FEA pass) → `B3` (full SBC Engineering Brain: deterministic graph parsing, institutional lessons `LL-001..LL-006`, dual-solver verification, and 6-gate QA). `B2` is reserved for an intermediate single-solver RAG+lessons ablation; see [benchmark/README.md](benchmark/README.md) for details.
+Evaluation baselines in `benchmark/` and `results/` follow the progression: `B0` (Direct LLM) → `B1` (LLM + BM25 RAG `top_k=3`) → `B2` (Planned Ablation: LLM + Python/FEA Tools without QA Gatekeeper) → `B3` (Full Deterministic Engine + `PyniteFEA` + 6 QA Gates). See [benchmark/README.md](benchmark/README.md) for details.
 
 ---
 

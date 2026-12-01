@@ -2,6 +2,10 @@
 
 هذا المجلد مخصص لتجربة وتجهيز **PLE Competition Kit** باستخدام `agy-gemini` بشكل معزول تماماً عن باقي ملفات المشروع.
 
+> **التمييز عن `benchmark/`:**
+> - `benchmark/` (`SBC-Bench v0.2`): معيار التحقق الداخلي للمشروع المكوّن من **50 حالة هندسية** (L1/L2/L3) وفق أكواد SBC/AISC/ACI مع مقاييس M1–M6.
+> - `ple_bench/`: بيئة تجهيز وتشغيل تحدي **Physical Engineering's Last Exam (PLE)** الخارجي من Google (`google/physical-engineerings-last-exam`) داخل WSL2 + Docker.
+
 ## حالة الجهاز الحالية (تم فحصها)
 - **الرام (RAM):** 15.87 GB (مناسب لتشغيل Task واحدة في المرة `--tasks <id>`).
 - **WSL2:** مفعّل (`Default Version: 2`)، لكن **لا يوجد أي توزيعة Linux مثبتة حتى الآن**.

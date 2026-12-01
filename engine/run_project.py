@@ -567,9 +567,12 @@ def orchestrate_project(project_folder: str):
     return total_pipeline_time, timings, dash_file
 
 
-if __name__ == "__main__":
+def main():
     parser = argparse.ArgumentParser(description="1-Click Master Orchestrator")
     parser.add_argument("--project", default="PRJ-002_Qassim_LShape_Workshop", help="Project folder name")
     args = parser.parse_args()
-
     orchestrate_project(args.project)
+
+
+if __name__ == "__main__":
+    main()

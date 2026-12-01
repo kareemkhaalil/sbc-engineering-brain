@@ -62,7 +62,12 @@ def generate_review_pack(project_folder: str) -> Path:
     p_id = params.get("project_id", project_folder)
     p_name = params.get("project_name", project_folder)
     loc = params.get("location", "Dammam, KSA")
-    area_m2 = boq.get("footprint_area_m2", 1008.0)
+    geom_p = params.get("geometry", {})
+    span_x_m = float(geom_p.get("span_x_m", 24.0))
+    length_y_m = float(geom_p.get("length_y_m", 42.0))
+    num_cols = int(geom_p.get("column_count") or q_sum.get("columns_anchor_grout_sets_count") or 16)
+    allow_kpa = float(params.get("geotechnical", {}).get("allowable_bearing_capacity_kpa", 150.0))
+    area_m2 = boq.get("footprint_area_m2", span_x_m * length_y_m)
     perf = struct.get("performance_metrics", {})
     opt = struct.get("optimal_sections", {})
     q_sum = boq.get("quantities_summary", {})
@@ -198,7 +203,7 @@ def generate_review_pack(project_folder: str) -> Path:
 
   <h2>1. Project Card &amp; Key Performance Indicators (KPIs)</h2>
   <div class="kpis">
-    <div class="kpi"><div class="lbl">Footprint Area</div><div class="val">{area_m2:,.0f} m²</div><div class="sub">24.0 × 42.0 m (16 Cols)</div></div>
+    <div class="kpi"><div class="lbl">Footprint Area</div><div class="val">{area_m2:,.0f} m²</div><div class="sub">{span_x_m:.1f} × {length_y_m:.1f} m ({num_cols} Cols)</div></div>
     <div class="kpi"><div class="lbl">Structural Steel</div><div class="val">{steel_t:.2f} t</div><div class="sub">{steel_rate:.1f} kg/m² (incl. 10% conn)</div></div>
     <div class="kpi"><div class="lbl">Est. Tender Total</div><div class="val">{tender_sar:,.0f} SAR</div><div class="sub">{sar_m2:,.1f} SAR/m² (incl. VAT)</div></div>
     <div class="kpi"><div class="lbl">Max Wind Drift</div><div class="val">{drift_mm:.2f} mm</div><div class="sub">Limit H/200 = {allow_drift:.1f} mm</div></div>
@@ -233,7 +238,7 @@ def generate_review_pack(project_folder: str) -> Path:
     <thead><tr><th>Component</th><th>Specification / Sizing</th><th>Governing Ratio / Criteria</th></tr></thead>
     <tbody>
       <tr><td><strong>Primary Frame</strong></td><td>Cols: {opt.get('columns')} | Rafters: {opt.get('main_beams')} | Purlins: {opt.get('purlins')} | Bracing: {opt.get('bracing')}</td><td>Col D/C={perf.get('max_column_dc_ratio')}, Beam D/C={perf.get('max_beam_dc_ratio')} &le; 0.85</td></tr>
-      <tr><td><strong>Spread Footings (16 Nos.)</strong></td><td>{fg.get('width_m')} × {fg.get('length_m')} × {fg.get('thickness_m')} m ({q_sum.get('concrete_substructure_breakdown_m3',{}).get('isolated_footings_m3',0):.1f} m³)</td><td>q_max={fg.get('max_soil_pressure_kpa')} &le; 150 kPa | Punching D/C={fdn.get('footing_reinforcement',{}).get('punching_shear_dc_ratio')}</td></tr>
+      <tr><td><strong>Spread Footings ({num_cols} Nos.)</strong></td><td>{fg.get('width_m')} × {fg.get('length_m')} × {fg.get('thickness_m')} m ({q_sum.get('concrete_substructure_breakdown_m3',{}).get('isolated_footings_m3',0):.1f} m³)</td><td>q_max={fg.get('max_soil_pressure_kpa')} &le; {allow_kpa:.0f} kPa | Punching D/C={fdn.get('footing_reinforcement',{}).get('punching_shear_dc_ratio')}</td></tr>
       <tr><td><strong>Pedestals &amp; Tie-Beams (LL-001)</strong></td><td>Pedestal: {ped.get('dimensions_mm')} mm (SRC C35, +{ped.get('height_above_finish_grade_mm')} mm) | Tie-Beams: {tb.get('dimensions_mm')} mm</td><td>ISO 12944 C5-M Coastal Marine Protection</td></tr>
       <tr><td><strong>Connections (CONN-01 / 02)</strong></td><td>Base Plate: {bp.get('plate_dimensions_mm')}×{bp.get('plate_thickness_mm')} mm | Haunched End-Plate: {mc.get('end_plate_dimensions_mm')}</td><td>Full Moment Transfer &amp; Uplift Anchors PASS</td></tr>
     </tbody>
@@ -254,7 +259,7 @@ def generate_review_pack(project_folder: str) -> Path:
     <thead><tr><th>Attached File (<code>models/</code>)</th><th>Software</th><th>How to Open &amp; Purpose</th></tr></thead>
     <tbody>
       <tr><td><code>sap2000_model.s2k</code></td><td>CSI SAP2000</td><td>File &rarr; Import &rarr; SAP2000 .s2k Text File (3D frame, sections, 12 load combos).</td></tr>
-      <tr><td><code>safe_foundation_model.f2k</code></td><td>CSI SAFE</td><td>File &rarr; Import &rarr; SAFE .f2k (16 isolated footings with unfactored column loads).</td></tr>
+      <tr><td><code>safe_foundation_model.f2k</code></td><td>CSI SAFE</td><td>File &rarr; Import &rarr; SAFE .f2k ({num_cols} isolated footings with unfactored column loads).</td></tr>
       <tr><td><code>ideastatica_connections_input.json</code></td><td>IDEA StatiCa</td><td>Connection bolt/plate/weld forces &amp; geometry for CBFEM verification.</td></tr>
       <tr><td><code>structural_model.ifc</code></td><td>Revit / Tekla</td><td>OpenBIM IFC4 model (real HEA/IPE/Z/L profiles + footings).</td></tr>
       <tr><td><code>01..05_*.dxf</code></td><td>AutoCAD / BricsCAD</td><td>5 production engineering drawing sheets (Axes, Foundations, Roof, Section, Details).</td></tr>

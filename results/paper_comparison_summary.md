@@ -12,4 +12,4 @@
 | **B3** | `test` | 30 | **83.3%** | 96.7% | 83.3% | 90.0% | 50.0% | **0** | - |
 | **B3** | `all` | 49 | **89.8%** | 97.9% | 88.5% | 93.8% | 85.7% | **0** | 100% |
 
-> **Baseline Naming Note (`B2`):** `B0` = Direct LLM, `B1` = LLM + BM25 RAG (`top_k=3`), `B2` = Planned Ablation (LLM + Python/FEA Tools without QA Gatekeeper / Dual-Solver; omitted from initial `qwen2.5:7b` run), `B3` = Full Deterministic Engine + `PyniteFEA` + 6 QA Gates.
+> **Baseline Naming Note (`B2`):** `B0` = Direct LLM, `B1` = LLM + BM25 RAG (`top_k=3`), `B2` = Planned Ablation: LLM + Python/FEA Tools without QA Gatekeeper, `B3` = Full Deterministic Engine + `PyniteFEA` + 6 QA Gates.

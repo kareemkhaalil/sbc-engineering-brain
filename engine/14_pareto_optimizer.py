@@ -23,10 +23,16 @@ import math
 import argparse
 from pathlib import Path
 
+ENGINE_DIR = Path(__file__).resolve().parent
+if str(ENGINE_DIR) not in sys.path:
+    sys.path.insert(0, str(ENGINE_DIR))
+
+from core import WORKSPACE_ROOT, PROJECTS_DIR, calculate_tender_totals, get_footprint_area_m2
+
 
 def run_pareto_optimizer(project_folder: str = "PRJ-003_Riyadh_Gable_Hangar_20x30"):
-    workspace_root = Path(__file__).resolve().parent.parent
-    project_dir = workspace_root / "04_Projects" / project_folder
+    workspace_root = WORKSPACE_ROOT
+    project_dir = PROJECTS_DIR / project_folder
     outputs_dir = project_dir / "outputs"
     outputs_dir.mkdir(parents=True, exist_ok=True)
 
@@ -65,7 +71,7 @@ def run_pareto_optimizer(project_folder: str = "PRJ-003_Riyadh_Gable_Hangar_20x3
     bracing_list = geom.get("bracing", [])
     brace_len_total = sum(br.get("length_m", 0.0) for br in bracing_list)
     brace_sec_kg_m = 7.38  # L70x70x7
-    footprint_area_m2 = float(geom.get("footprint", {}).get("footprint_area_m2", 600.0))
+    footprint_area_m2 = get_footprint_area_m2(geom, struct_res=baseline_struct, default=600.0)
 
     # Pricing Unit Rates & Civil Baseline (SAR) dynamically aligned with 10_boq_and_cost_estimator.py
     fin_items = baseline_boq.get("financial_estimate_sar", {}).get("itemized_direct_costs", [])
@@ -153,7 +159,7 @@ def run_pareto_optimizer(project_folder: str = "PRJ-003_Riyadh_Gable_Hangar_20x3
                 )
                 base_steel_tonnes = round(steel_net_kg * calib_factor / 1000.0, 2)
                 total_steel_tonnes = round(base_steel_tonnes * 1.10, 3)
-                steel_rate_kg_m2 = round((base_steel_tonnes * 1000.0) / footprint_area_m2, 2)
+                steel_rate_kg_m2 = round((total_steel_tonnes * 1000.0) / footprint_area_m2, 2)
 
                 # 2. Structural Frame Drift Calculation (Portal Frame Flexibility)
                 # Portal frame drift proportionality: Delta ~ 1 / [k_col * I_col + k_raf * I_raf]
@@ -189,16 +195,9 @@ def run_pareto_optimizer(project_folder: str = "PRJ-003_Riyadh_Gable_Hangar_20x3
                 # 4. Financial Costing (Grand Tender Total SAR) matching 10_boq_and_cost_estimator.py
                 direct_steel_cost = total_steel_tonnes * (rate_steel_fab_sar_t + rate_coating_sar_t)
                 total_direct_sar = round(direct_steel_cost + fixed_civil_cost_sar, 2)
-
-                overheads_sar = round(total_direct_sar * 0.10, 2)
-                profit_sar = round(total_direct_sar * 0.10, 2)
-                subtotal_sar = round(total_direct_sar + overheads_sar + profit_sar, 2)
-                vat_sar = round(subtotal_sar * 0.15, 2)
-                grand_tender_total_sar = round(subtotal_sar + vat_sar, 2)
-                price_per_m2_sar = round(grand_tender_total_sar / footprint_area_m2, 2)
-                vat_sar = subtotal_sar * 0.15
-                grand_tender_total_sar = subtotal_sar + vat_sar
-                price_per_m2_sar = grand_tender_total_sar / footprint_area_m2
+                totals = calculate_tender_totals(total_direct_sar, footprint_area_m2)
+                grand_tender_total_sar = totals["grand_tender_total_sar"]
+                price_per_m2_sar = totals["tender_price_per_m2_sar"]
 
                 sol = {
                     "columns_section": c_name,
@@ -280,7 +279,7 @@ def run_pareto_optimizer(project_folder: str = "PRJ-003_Riyadh_Gable_Hangar_20x3
 
     # Display Table
     print("\n" + "=" * 115)
-    print(f"{'Option ID & Strategy':<26} | {'Columns':<8} | {'Rafter':<8} | {'Purlins':<9} | {'Steel (t)':<9} | {'Tender (SAR)':<13} | {'SAR/m²':<8} | {'Drift (mm)':<10} | {'Gov D/C'}")
+    print(f"{'Option ID & Strategy':<26} | {'Columns':<8} | {'Rafter':<8} | {'Purlins':<9} | {'Steel Tot':<9} | {'Tender (SAR)':<13} | {'SAR/m²':<8} | {'Drift (mm)':<10} | {'Gov D/C'}")
     print("=" * 115)
 
     options_summary = [
@@ -290,7 +289,7 @@ def run_pareto_optimizer(project_folder: str = "PRJ-003_Riyadh_Gable_Hangar_20x3
     ]
 
     for label, opt_key, opt_data in options_summary:
-        print(f"{label:<26} | {opt_data['columns_section']:<8} | {opt_data['rafter_section']:<8} | {opt_data['purlin_section']:<9} | {opt_data['steel_tonnage_base']:<9.2f} | {opt_data['grand_tender_total_sar']:<13,.2f} | {opt_data['tender_price_per_m2_sar']:<8.2f} | {opt_data['max_drift_mm']:<10.2f} | {opt_data['governing_dc']:<7.3f}")
+        print(f"{label:<26} | {opt_data['columns_section']:<8} | {opt_data['rafter_section']:<8} | {opt_data['purlin_section']:<9} | {opt_data['steel_tonnage_total']:<9.2f} | {opt_data['grand_tender_total_sar']:<13,.2f} | {opt_data['tender_price_per_m2_sar']:<8.2f} | {opt_data['max_drift_mm']:<10.2f} | {opt_data['governing_dc']:<7.3f}")
 
     print("=" * 115)
 

@@ -28,9 +28,18 @@ import json
 import argparse
 from pathlib import Path
 
-WORKSPACE_ROOT = Path(__file__).resolve().parent.parent
-PROJECTS_DIR = WORKSPACE_ROOT / "04_Projects"
-CONFIG_PATH = WORKSPACE_ROOT / "config" / "ksa_unit_rates_sar.json"
+ENGINE_DIR = Path(__file__).resolve().parent
+if str(ENGINE_DIR) not in sys.path:
+    sys.path.insert(0, str(ENGINE_DIR))
+
+from core import (
+    WORKSPACE_ROOT,
+    PROJECTS_DIR,
+    CONFIG_PATH,
+    calculate_tender_totals,
+    get_footprint_area_m2,
+    load_ksa_unit_rates,
+)
 
 BAR_WEIGHTS_KG_PER_M = {
     8: 0.395,
@@ -256,6 +265,11 @@ def calculate_boq_and_cost(project_folder: str):
     gross_bua_m2 = float(params.get("geometry", {}).get("gross_bua_m2", footprint_area_m2))
 
     # Direct Cost Sum & Itemized BOQ
+    super_conc_rates = rates.get("superstructure_concrete", {})
+    c35_src_rate = super_conc_rates.get("reinforced_concrete_c35_src_sar_per_m3", 480.0)
+    formwork_rate = super_conc_rates.get("formwork_and_shoring_sar_per_m2", 75.0)
+    rc_wp_rate = roof_rates.get("rc_roof_waterproofing_sar_per_m2", 95.0)
+
     if is_rc_project:
         super_conc_m3 = round(float(perf.get("total_concrete_volume_m3", 0.0)), 2)
         super_rebar_t = round(float(perf.get("total_rebar_weight_tonnes", 0.0)), 3)
@@ -263,14 +277,14 @@ def calculate_boq_and_cost(project_folder: str):
         formwork_m2 = round(gross_bua_m2 * 2.2, 2)
         roof_waterproof_m2 = round(footprint_area_m2, 2)
 
-        cost_super_conc_sar = round(super_conc_m3 * 480.0, 2)
+        cost_super_conc_sar = round(super_conc_m3 * c35_src_rate, 2)
         cost_rc_c30_sar = round(total_rc_c30_m3 * conc_rates.get("reinforced_concrete_c30_sar_per_m3", 420.0), 2)
         cost_blinding_c15_sar = round(total_blinding_c15_m3 * conc_rates.get("plain_blinding_concrete_c15_sar_per_m3", 260.0), 2)
         cost_rebar_sar = round(total_rebar_rc_t * conc_rates.get("rebar_grade60_supply_and_fix_sar_per_tonne", 4100.0), 2)
-        cost_formwork_sar = round(formwork_m2 * 75.0, 2)
+        cost_formwork_sar = round(formwork_m2 * formwork_rate, 2)
         cost_excavation_sar = round(total_excavation_m3 * ew_rates.get("excavation_sar_per_m3", 35.0), 2)
         cost_backfill_sar = round(total_backfill_m3 * ew_rates.get("backfilling_and_compaction_sar_per_m3", 28.0), 2)
-        cost_roof_wp_sar = round(roof_waterproof_m2 * 95.0, 2)
+        cost_roof_wp_sar = round(roof_waterproof_m2 * rc_wp_rate, 2)
 
         direct_cost_sar = round(
             cost_super_conc_sar + cost_rc_c30_sar + cost_blinding_c15_sar +
@@ -278,16 +292,17 @@ def calculate_boq_and_cost(project_folder: str):
             cost_backfill_sar + cost_roof_wp_sar, 2
         )
         itemized_direct_costs = [
-            {"item_no": "01", "description": "Superstructure Reinforced Concrete C35 SRC (Columns, Beams, 160mm Slabs)", "qty": super_conc_m3, "unit": "m³", "unit_rate_sar": 480.0, "total_amount_sar": cost_super_conc_sar},
+            {"item_no": "01", "description": "Superstructure Reinforced Concrete C35 SRC (Columns, Beams, 160mm Slabs)", "qty": super_conc_m3, "unit": "m³", "unit_rate_sar": c35_src_rate, "total_amount_sar": cost_super_conc_sar},
             {"item_no": "02", "description": "Substructure Reinforced Concrete C30/C35 (Footings, Pedestals, Tie-Beams)", "qty": total_rc_c30_m3, "unit": "m³", "unit_rate_sar": conc_rates.get("reinforced_concrete_c30_sar_per_m3", 420.0), "total_amount_sar": cost_rc_c30_sar},
             {"item_no": "03", "description": "Plain Blinding Concrete C15 (100mm under footings & tie-beams)", "qty": total_blinding_c15_m3, "unit": "m³", "unit_rate_sar": conc_rates.get("plain_blinding_concrete_c15_sar_per_m3", 260.0), "total_amount_sar": cost_blinding_c15_sar},
             {"item_no": "04", "description": "High-Strength Deformed Rebar Grade 60 (Superstructure + Substructure)", "qty": total_rebar_rc_t, "unit": "Tonne", "unit_rate_sar": conc_rates.get("rebar_grade60_supply_and_fix_sar_per_tonne", 4100.0), "total_amount_sar": cost_rebar_sar},
-            {"item_no": "05", "description": "Shuttering, Formwork & Falsework Shoring (Columns, Beams & Slabs)", "qty": formwork_m2, "unit": "m²", "unit_rate_sar": 75.0, "total_amount_sar": cost_formwork_sar},
+            {"item_no": "05", "description": "Shuttering, Formwork & Falsework Shoring (Columns, Beams & Slabs)", "qty": formwork_m2, "unit": "m²", "unit_rate_sar": formwork_rate, "total_amount_sar": cost_formwork_sar},
             {"item_no": "06", "description": "Pit & Trench Bulk Excavation in Foundation Zones", "qty": total_excavation_m3, "unit": "m³", "unit_rate_sar": ew_rates.get("excavation_sar_per_m3", 35.0), "total_amount_sar": cost_excavation_sar},
             {"item_no": "07", "description": "Backfilling with Clean Granular Material & 95% MDD Compaction", "qty": total_backfill_m3, "unit": "m³", "unit_rate_sar": ew_rates.get("backfilling_and_compaction_sar_per_m3", 28.0), "total_amount_sar": cost_backfill_sar},
-            {"item_no": "08", "description": "RC Roof Thermal Insulation & Bituminous Waterproofing Membrane", "qty": roof_waterproof_m2, "unit": "m²", "unit_rate_sar": 95.0, "total_amount_sar": cost_roof_wp_sar},
+            {"item_no": "08", "description": "RC Roof Thermal Insulation & Bituminous Waterproofing Membrane", "qty": roof_waterproof_m2, "unit": "m²", "unit_rate_sar": rc_wp_rate, "total_amount_sar": cost_roof_wp_sar},
         ]
         rebar_detailed_tonnes = total_rebar_rc_t
+        rebar_density_kg_per_m3 = round((total_rebar_rc_t * 1000.0) / max(super_conc_m3 + total_rc_c30_m3, 1e-4), 1)
         roof_sandwich_panel_m2 = 0.0
         num_cols_anchors = 0
     else:
@@ -303,13 +318,19 @@ def calculate_boq_and_cost(project_folder: str):
     profit_pct = markups.get("profit_margin_percentage", 10.0)
     vat_pct = markups.get("vat_percentage", 15.0)
 
-    overheads_sar = round(direct_cost_sar * (overhead_pct / 100.0), 2)
-    profit_sar = round(direct_cost_sar * (profit_pct / 100.0), 2)
-    subtotal_before_tax_sar = round(direct_cost_sar + overheads_sar + profit_sar, 2)
-    vat_sar = round(subtotal_before_tax_sar * (vat_pct / 100.0), 2)
-    grand_total_sar = round(subtotal_before_tax_sar + vat_sar, 2)
-
-    cost_per_m2_sar = round(grand_total_sar / max(gross_bua_m2 if is_rc_project else footprint_area_m2, 1e-4), 2)
+    tender_totals = calculate_tender_totals(
+        direct_cost_sar=direct_cost_sar,
+        area_m2=gross_bua_m2 if is_rc_project else footprint_area_m2,
+        overhead_pct=overhead_pct,
+        profit_pct=profit_pct,
+        vat_pct=vat_pct,
+    )
+    overheads_sar = tender_totals["contractor_overheads_sar"]
+    profit_sar = tender_totals["contractor_profit_sar"]
+    subtotal_before_tax_sar = tender_totals["subtotal_before_tax_sar"]
+    vat_sar = tender_totals["vat_amount_sar"]
+    grand_total_sar = tender_totals["grand_tender_total_sar"]
+    cost_per_m2_sar = tender_totals["tender_price_per_m2_sar"]
 
     # ---------------------------------------------------------
     # 8. Assemble Output Dictionary
@@ -444,18 +465,36 @@ def calculate_boq_and_cost(project_folder: str):
     print(f"✅ تم حفظ تقرير حصر الكميات والتسعير (JSON) في: {json_path}")
 
     # Generate Markdown Summary
+    if is_rc_project:
+        exec_summary_lines = [
+            f"- **Superstructure Concrete C35 SRC**: **{super_conc_m3:.2f} m³** (Columns, Beams, 160mm Slabs)",
+            f"- **Substructure Concrete**: **{total_rc_c30_m3:.2f} m³** C30/C35 + **{total_blinding_c15_m3:.2f} m³** Blinding C15",
+            f"- **Formwork & Shoring**: **{formwork_m2:.2f} m²** (Columns, Beams & Slabs)",
+            f"- **Reinforcing Steel**: **{rebar_detailed_tonnes:.2f} Tonnes** ({rebar_density_kg_per_m3:.1f} kg/m³ combined RC density)",
+        ]
+        items_span_label = "Sum of Items 01 through 08"
+        rate_basis_label = f"Total Price / {gross_bua_m2:.1f} m² BUA"
+        area_header = f"**Footprint Area**: {footprint_area_m2:.2f} m² | **Gross BUA**: {gross_bua_m2:.2f} m²"
+    else:
+        exec_summary_lines = [
+            f"- **Total Steelwork**: **{total_structural_steel_tonnes:.2f} Tonnes** ({boq_output['quantities_summary']['steel_consumption_rate_kg_per_m2']:.2f} kg/m²)",
+            f"- **Substructure Concrete**: **{total_rc_c30_m3:.2f} m³** C30 + **{total_blinding_c15_m3:.2f} m³** Blinding C15",
+            f"- **Reinforcing Steel**: **{rebar_detailed_tonnes:.2f} Tonnes** ({rebar_density_kg_per_m3:.1f} kg/m³ RC density)",
+        ]
+        items_span_label = "Sum of Items 01 through 09"
+        rate_basis_label = f"Total Price / {footprint_area_m2:.1f} m²"
+        area_header = f"**Footprint Area**: {footprint_area_m2:.2f} m²"
+
     md_lines = [
         f"# Bill of Quantities (BOQ) & Tender Cost Estimate",
         f"**Project**: {project_id} - {project_name}  ",
-        f"**Location**: {location} | **Footprint Area**: {footprint_area_m2:.2f} m²  ",
+        f"**Location**: {location} | {area_header}  ",
         f"**Pricing Standard**: {rates_data.get('pricing_basis', 'KSA Standard 2024')}  ",
         "",
         "---",
         "",
         "## 1. Executive Summary",
-        f"- **Total Steelwork**: **{total_structural_steel_tonnes:.2f} Tonnes** ({boq_output['quantities_summary']['steel_consumption_rate_kg_per_m2']:.2f} kg/m²)",
-        f"- **Substructure Concrete**: **{total_rc_c30_m3:.2f} m³** C30 + **{total_blinding_c15_m3:.2f} m³** Blinding C15",
-        f"- **Reinforcing Steel**: **{rebar_detailed_tonnes:.2f} Tonnes** ({rebar_density_kg_per_m3:.1f} kg/m³ RC density)",
+        *exec_summary_lines,
         f"- **Total Direct Construction Cost**: **{direct_cost_sar:,.2f} SAR**",
         f"- **Contractor Overheads (10%) & Profit (10%)**: **{overheads_sar + profit_sar:,.2f} SAR**",
         f"- **Grand Tender Total (incl. 15% VAT)**: **{grand_total_sar:,.2f} SAR**",
@@ -478,13 +517,13 @@ def calculate_boq_and_cost(project_folder: str):
         "",
         "| Cost Element | Basis | Amount (SAR) |",
         "| :--- | :--- | :---: |",
-        f"| **Subtotal Direct Works** | Sum of Items 01 through 09 | **{direct_cost_sar:,.2f} SAR** |",
+        f"| **Subtotal Direct Works** | {items_span_label} | **{direct_cost_sar:,.2f} SAR** |",
         f"| **Site Overheads & Management** | {overhead_pct:.1f}% on Direct Cost | **{overheads_sar:,.2f} SAR** |",
         f"| **Contractor Profit Margin** | {profit_pct:.1f}% on Direct Cost | **{profit_sar:,.2f} SAR** |",
         f"| **Subtotal before Tax** | Direct + Overheads + Profit | **{subtotal_before_tax_sar:,.2f} SAR** |",
         f"| **Value Added Tax (VAT)** | {vat_pct:.1f}% per ZATCA Regulations | **{vat_sar:,.2f} SAR** |",
         f"| **GRAND TENDER TOTAL** | **Turnkey Supply & Installation** | **{grand_total_sar:,.2f} SAR** |",
-        f"| **Tender Rate per m²** | **Total Price / {footprint_area_m2:.1f} m²** | **{cost_per_m2_sar:,.2f} SAR / m²** |",
+        f"| **Tender Rate per m²** | **{rate_basis_label}** | **{cost_per_m2_sar:,.2f} SAR / m²** |",
         "",
         "---",
         "*Report auto-generated by SBC Engineering Brain Module 10.*"

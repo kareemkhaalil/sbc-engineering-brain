@@ -3,13 +3,13 @@
 SBC Engineering Brain - CI/CD Benchmark & Quality Verification Suite
 ====================================================================
 Comprehensive single-command automated test and verification suite:
-1. QA Gatekeeper Verification across ALL 4 Projects (24/24 Gates PASS).
+1. QA Gatekeeper Verification across ALL 5 Projects (30/30 Gates PASS).
 2. Multi-Code Structural Proof (SBC 2024 vs ECP 201/205 LRFD).
 3. OpenBIM IFC4 Schema & Entity Validation (ifcopenshell).
 4. Model Context Protocol (MCP) Server Smoke Test (JSON-RPC 2.0 stdio).
 
 Outputs:
-- engine/ci_verification_report.json
+- ci_verification_report.json (repository root)
 - Returns Exit Code 0 ONLY if 100% of checks pass.
 """
 
@@ -28,6 +28,7 @@ PROJECTS = [
     "PRJ-002_Qassim_LShape_Workshop",
     "PRJ-003_Riyadh_Gable_Hangar_20x30",
     "PRJ-004_Jeddah_3Story_RC_Admin",
+    "PRJ-005_Dammam_Logistics_Hangar_24x42",
 ]
 
 
@@ -68,7 +69,7 @@ def main():
     # -------------------------------------------------------------
     # STAGE 1: QA Gatekeeper Suite (All 4 Projects)
     # -------------------------------------------------------------
-    print("\n▶ [STAGE 1/4] Running Quality Gatekeeper on all 4 benchmark projects...")
+    print(f"\n▶ [STAGE 1/4] Running Quality Gatekeeper on all {len(PROJECTS)} benchmark projects...")
     ret, out, err, t_elapsed = run_cmd([PYTHON_EXE, "engine/09_qa_gatekeeper.py"])
 
     stage1_data = {
@@ -102,14 +103,15 @@ def main():
             stage1_data["projects"][prj] = {"status": "MISSING_REPORT"}
             print(f"   * {prj:<38}: MISSING REPORT ❌")
 
-    stage1_pass = (ret == 0) and (total_gates_pass == 24) and (total_gates_checked == 24)
+    expected_gates = len(PROJECTS) * 6
+    stage1_pass = (ret == 0) and (total_gates_pass == expected_gates) and (total_gates_checked == expected_gates)
     stage1_data["passed"] = stage1_pass
     stage1_data["total_gates_passed"] = f"{total_gates_pass}/{total_gates_checked}"
     ci_results["stages"]["stage_1_qa_gatekeeper"] = stage1_data
 
     if stage1_pass:
         ci_results["summary"]["passed_stages"] += 1
-        print(f"   >>> STAGE 1 PASSED: 24/24 QA Gates Compliant (100% PASS) ✅")
+        print(f"   >>> STAGE 1 PASSED: {len(PROJECTS) * 6}/{len(PROJECTS) * 6} QA Gates Compliant (100% PASS) ✅")
     else:
         ci_results["summary"]["failed_stages"] += 1
         all_passed = False
@@ -158,7 +160,7 @@ def main():
     # -------------------------------------------------------------
     # STAGE 3: OpenBIM IFC4 Schema & Entity Validation
     # -------------------------------------------------------------
-    print("\n▶ [STAGE 3/4] Validating OpenBIM IFC4 Models across all 4 benchmark projects...")
+    print(f"\n▶ [STAGE 3/4] Validating OpenBIM IFC4 Models across all {len(PROJECTS)} benchmark projects...")
     import ifcopenshell
 
     stage3_data = {"name": "OPENBIM_IFC4_VALIDATION", "projects": {}, "passed": True}
@@ -210,7 +212,7 @@ def main():
 
     if stage3_pass:
         ci_results["summary"]["passed_stages"] += 1
-        print(f"   >>> STAGE 3 PASSED: 4/4 IFC4 Models Valid & Revit/Tekla Ready ✅")
+        print(f"   >>> STAGE 3 PASSED: {len(PROJECTS)}/{len(PROJECTS)} IFC4 Models Valid & Revit/Tekla Ready ✅")
     else:
         ci_results["summary"]["failed_stages"] += 1
         all_passed = False

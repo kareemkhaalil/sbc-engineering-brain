@@ -1,11 +1,11 @@
 {
-  "timestamp": "2026-12-01T01:34:55Z",
+  "timestamp": "2026-12-01T01:46:10Z",
   "suite_version": "v4.0.0",
   "python_runtime": "3.14.0",
   "stages": {
     "stage_1_qa_gatekeeper": {
       "name": "QA_GATEKEEPER_REGRESSION",
-      "elapsed_seconds": 0.48,
+      "elapsed_seconds": 0.14,
       "exit_code": 0,
       "projects": {
         "PRJ-001_Jeddah_Marina_Room_6x8": {
@@ -27,14 +27,19 @@
           "passed_gates": 6,
           "total_gates": 6,
           "status": "PASS"
+        },
+        "PRJ-005_Dammam_Logistics_Hangar_24x42": {
+          "passed_gates": 6,
+          "total_gates": 6,
+          "status": "PASS"
         }
       },
       "passed": true,
-      "total_gates_passed": "24/24"
+      "total_gates_passed": "30/30"
     },
     "stage_2_multicode_benchmark": {
       "name": "MULTI_CODE_SBC_VS_ECP",
-      "elapsed_seconds": 14.68,
+      "elapsed_seconds": 4.46,
       "exit_code": 0,
       "metrics": {
         "sbc_2024_qassim_steel_tonnes": 6.62,
@@ -84,6 +89,16 @@
           "members": 0,
           "footings": 7,
           "total_structural_elements": 94,
+          "valid": true
+        },
+        "PRJ-005_Dammam_Logistics_Hangar_24x42": {
+          "schema": "IFC4",
+          "file_size_kb": 100.1,
+          "columns": 16,
+          "beams": 30,
+          "members": 127,
+          "footings": 16,
+          "total_structural_elements": 189,
           "valid": true
         }
       },

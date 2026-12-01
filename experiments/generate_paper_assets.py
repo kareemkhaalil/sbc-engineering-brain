@@ -81,7 +81,7 @@ def main():
 
     if "B0" not in baselines or "B1" not in baselines:
         md += ["", "> **Note:** `B0` and `B1` require a live LLM API key or local Ollama instance (`run_baseline_b0.py` / `run_baseline_b1_rag.py`)."]
-    md += ["", "> **Baseline Naming Note (`B2`):** `B0` = Direct LLM, `B1` = LLM + BM25 RAG (`top_k=3`), `B2` = Planned Ablation (LLM + Python/FEA Tools without QA Gatekeeper / Dual-Solver; omitted from initial `qwen2.5:7b` run), `B3` = Full Deterministic Engine + `PyniteFEA` + 6 QA Gates."]
+    md += ["", "> **Baseline Naming Note (`B2`):** `B0` = Direct LLM, `B1` = LLM + BM25 RAG (`top_k=3`), `B2` = Planned Ablation: LLM + Python/FEA Tools without QA Gatekeeper, `B3` = Full Deterministic Engine + `PyniteFEA` + 6 QA Gates."]
 
     tex += [r"\hline", r"\end{tabular}", r"\end{table}"]
     (RES / "paper_comparison_summary.md").write_text("\n".join(md) + "\n", encoding="utf-8")
