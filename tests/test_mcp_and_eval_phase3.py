@@ -351,3 +351,30 @@ def test_b2_self_debug_b3_live_mcp_loop_and_zero_leakage():
     assert b3_res["_meta"]["saw_validator_fail"] is True
     assert b3_res["_meta"]["validator_self_corrected"] is True
     assert b3_res["_meta"]["tokens"] == 340
+
+
+def test_scoring_hygiene_error_not_refusal_and_empty_mre_none():
+    """status='ERROR' must NEVER count as REFUSED, and 0 matched numeric fields must give MRE=None."""
+    from benchmark.eval_harness import score_predictions
+
+    cases = load_combined_benchmark(include_topology_traps=True)[:5]
+    # Include a refusal trap explicitly
+    trap = next(c for c in load_combined_benchmark() if c.case_id == "L3_edge_missing_wind")
+    sample = [cases[0], trap]
+    err_preds = {
+        cases[0].case_id: {"status": "ERROR", "error": "max_turns_exceeded"},
+        trap.case_id: {"status": "ERROR", "error": "max_turns_exceeded"},
+    }
+    m = score_predictions(sample, [err_preds])
+    assert m["refusal_recall_pct"] == 0.0
+    assert m["full_case_pass_pct"] == 0.0
+    assert m["mean_rel_error_pct"] is None
+
+    # Component & batch MCP tools smoke check
+    srv = AtomicStructuralMCPServer()
+    assert len(srv.list_tools()) == 20
+    bp = srv.call_tool("check_base_plate_aisc", {"Pu_kN": 1200.0, "B_mm": 400.0, "N_mm": 400.0, "fc_MPa": 30.0, "Fy_MPa": 275.0, "d_col_mm": 300.0, "bf_col_mm": 300.0})
+    assert bp["review_status"] == "PENDING_LICENSED_ENGINEER_REVIEW"
+    assert abs(bp["tp_req_mm"] - 19.68) < 0.2
+    w_ref = srv.call_tool("compute_wind_pressure_sbc301", {"V_ms": None, "exposure": None})
+    assert w_ref["status"] == "REFUSED" and w_ref["refused"] is True

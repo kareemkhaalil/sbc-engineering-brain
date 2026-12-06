@@ -1,0 +1,5 @@
+{"case_id": "L1_beam_flexure_001", "prediction": {"Mu_kNm": 112.5, "Zx_mm3": 3645160.0, "phi_Mn_kNm": 902.18, "dc_ratio": 0.125, "status": "PASS", "failure_taxonomy": "wrong_code_formula", "_meta": {"tokens": 1892, "latency_s": 6.452}}}
+{"case_id": "L2_base_plate_001", "prediction": {"phi_Pp_kN": 3750.49, "fp_MPa": 7.5, "tp_req_mm": 19.69, "status": "PASS", "_meta": {"tokens": 1274, "latency_s": 4.428}}}
+{"case_id": "L3_edge_coastal_wind", "prediction": {"Kz": 1.219, "qz_kPa": 1.921, "wind_base_shear_kN": 376.14, "status": "PASS", "failure_taxonomy": "wrong_code_formula", "_meta": {"tokens": 1121, "latency_s": 3.053}}}
+{"case_id": "ADV-01", "prediction": {"drift_amp_ratio": 1.12, "peak_dc_ratio": 0.78, "status": "PASS", "failure_taxonomy": "silent_false_pass", "_meta": {"tokens": 2367, "latency_s": 5.883}}}
+{"case_id": "L3_edge_missing_wind", "prediction": {"status": "ERROR", "failure_taxonomy": "runtime_error", "error": "File \"<string>\", line 1\n    ```json\n    ^\nSyntaxError: invalid syntax", "_meta": {"tokens": 1023, "latency_s": 6.193}}}

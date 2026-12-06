@@ -62,6 +62,7 @@ class AtomicStructuralMCPServer:
         self._solver_cache: dict[tuple[str, int], SolverResults] = {}
         self._tools: dict[str, Callable[..., dict[str, Any]]] = {
             "create_model": self.create_model,
+            "build_struct_model": self.build_struct_model,
             "add_materials_and_sections": self.add_materials_and_sections,
             "add_nodes": self.add_nodes,
             "add_members": self.add_members,
@@ -74,6 +75,12 @@ class AtomicStructuralMCPServer:
             "solve_model": self.solve_model,
             "check_code_compliance": self.check_code_compliance,
             "export_csi_artifacts": self.export_csi_artifacts,
+            "compute_wind_pressure_sbc301": self.compute_wind_pressure_sbc301,
+            "compute_seismic_base_shear_sbc301": self.compute_seismic_base_shear_sbc301,
+            "check_steel_member_aisc360": self.check_steel_member_aisc360,
+            "check_rc_member_sbc304": self.check_rc_member_sbc304,
+            "check_base_plate_aisc": self.check_base_plate_aisc,
+            "check_pad_footing_sbc303": self.check_pad_footing_sbc303,
         }
 
     # ── Atomic Modeling Tools ──────────────────────────────────────────────────
@@ -98,6 +105,51 @@ class AtomicStructuralMCPServer:
         )
         self.store.create(model, note="create_model")
         return self.store.summary(model_id)
+
+    def build_struct_model(
+        self,
+        model_id: str,
+        name: str,
+        code_standard: str = "SBC_2018",
+        site: Optional[dict[str, Any]] = None,
+        materials: Optional[dict[str, Any] | list[Any]] = None,
+        sections: Optional[dict[str, Any] | list[Any]] = None,
+        nodes: Optional[dict[str, Any] | list[Any]] = None,
+        members: Optional[dict[str, Any] | list[Any]] = None,
+        design_groups: Optional[dict[str, Any] | list[Any]] = None,
+        shells: Optional[dict[str, Any] | list[Any]] = None,
+        supports: Optional[dict[str, Any] | list[Any]] = None,
+        load_cases: Optional[dict[str, Any] | list[Any]] = None,
+        loads: Optional[list[Any]] = None,
+        combinations: Optional[list[Any]] = None,
+        require_wind: bool = True,
+        require_soil: bool = False,
+    ) -> dict[str, Any]:
+        """Atomically build a complete StructModel in v1 and run validate_analysis_readiness."""
+        model = StructModel(
+            model_id=model_id,
+            name=name,
+            code_standard=code_standard,
+            site=SiteContext.model_validate(site or {}),
+            materials=_coerce_map(materials, MaterialSpec, "id"),
+            sections=_coerce_map(sections, SectionSpec, "id"),
+            nodes=_coerce_map(nodes, Node3D, "id"),
+            members=_coerce_map(members, Member1D, "id"),
+            design_groups=_coerce_map(design_groups, DesignGroup, "id"),
+            shells=_coerce_map(shells, Shell2D, "id"),
+            supports=_coerce_map(supports, SupportSpec, "node_id"),
+            load_cases=_coerce_map(load_cases, LoadCase, "name"),
+            loads=[_LOAD_ADAPTER.validate_python(x) for x in (loads or [])],
+            combinations=[
+                (c if isinstance(c, LoadCombination) else LoadCombination.model_validate(c))
+                for c in (combinations or [])
+            ],
+        )
+        self.store.create(model, note="build_struct_model")
+        summary = self.store.summary(model_id)
+        readiness = validate_analysis_readiness(model, require_wind=require_wind, require_soil=require_soil)
+        summary["validation"] = readiness.model_dump(mode="json")
+        return summary
 
     def add_materials_and_sections(
         self,
@@ -355,6 +407,203 @@ class AtomicStructuralMCPServer:
             "f2k_bytes": len(f2k_text.encode("utf-8")),
         }
 
+    # ── Deterministic Component & Loading Tools (SBC 301 / 303 / 304 / 306) ──
+
+    def compute_wind_pressure_sbc301(
+        self,
+        V_ms: Optional[float] = None,
+        exposure: Optional[str] = None,
+        z_m: float = 10.0,
+        G: float = 0.85,
+        Cp_windward: float = 0.8,
+        Cp_leeward: float = -0.5,
+        GCpi: float = 0.18,
+        Kzt: float = 1.0,
+        Kd: float = 0.85,
+        Ke: float = 1.0,
+    ) -> dict[str, Any]:
+        """Compute SBC 301-18 / ASCE 7-16 velocity pressure qz and wall pressures; refuses if V_ms or exposure missing."""
+        missing = [k for k, v in (("V_ms", V_ms), ("exposure", exposure)) if v is None or str(v).strip() == ""]
+        if missing:
+            return {
+                "status": "REFUSED",
+                "refused": True,
+                "missing_inputs": missing,
+                "review_status": "PENDING_LICENSED_ENGINEER_REVIEW",
+            }
+        from benchmark.scripts.refmath import kz, wind_qz, wind_wall_pressure
+
+        kz_val = kz(float(z_m), str(exposure).upper())
+        qz = wind_qz(float(V_ms), float(z_m), str(exposure).upper(), Kzt=float(Kzt), Kd=float(Kd), Ke=float(Ke))
+        p_ww = wind_wall_pressure(qz, float(G), float(Cp_windward), GCpi=float(GCpi))
+        p_lw = wind_wall_pressure(qz, float(G), float(Cp_leeward), GCpi=float(GCpi))
+        return {
+            "status": "PASS",
+            "Kz": kz_val,
+            "qz_kPa": qz,
+            "p_windward_kPa": p_ww,
+            "p_leeward_kPa": p_lw,
+            "review_status": "PENDING_LICENSED_ENGINEER_REVIEW",
+        }
+
+    def compute_seismic_base_shear_sbc301(
+        self,
+        SDS: Optional[float] = None,
+        SD1: Optional[float] = None,
+        W_kN: Optional[float] = None,
+        R: float = 5.0,
+        Ie: float = 1.0,
+        h_n_m: float = 12.0,
+        system: str = "rc_mrf",
+        T_s: Optional[float] = None,
+        TL: float = 6.0,
+    ) -> dict[str, Any]:
+        """Compute SBC 301-18 Ch.12 ELF seismic base shear V_kN and Cs; refuses if SDS, SD1, or W_kN missing."""
+        missing = [k for k, v in (("SDS", SDS), ("SD1", SD1), ("W_kN", W_kN)) if v is None]
+        if missing:
+            return {
+                "status": "REFUSED",
+                "refused": True,
+                "missing_inputs": missing,
+                "review_status": "PENDING_LICENSED_ENGINEER_REVIEW",
+            }
+        from benchmark.scripts.refmath import approx_T, asce_elf
+
+        t_eff = float(T_s) if T_s is not None else approx_T(float(h_n_m), system=system)
+        res = asce_elf(float(SDS), float(SD1), float(R), float(Ie), t_eff, float(W_kN), TL=float(TL))
+        return {
+            "status": "PASS",
+            "T_s": round(t_eff, 4),
+            **res,
+            "review_status": "PENDING_LICENSED_ENGINEER_REVIEW",
+        }
+
+    def check_steel_member_aisc360(
+        self,
+        check_type: str,
+        Fy_MPa: float,
+        h_mm: float,
+        bf_mm: float,
+        tf_mm: float,
+        tw_mm: float,
+        Mu_kNm: float = 0.0,
+        Vu_kN: float = 0.0,
+        Pu_kN: float = 0.0,
+        Lb_m: float = 3.0,
+        KL_m: float = 4.0,
+        Cb: float = 1.0,
+        A_mm2: Optional[float] = None,
+        r_min_mm: Optional[float] = None,
+    ) -> dict[str, Any]:
+        """Deterministic AISC 360-16 / SBC 306 steel member check (flexure+LTB, shear, or compression)."""
+        from benchmark.scripts.refmath import aisc_e3_compression, aisc_f2_flexure, aisc_g2_shear, isec
+
+        sec = isec(float(h_mm), float(bf_mm), float(tf_mm), float(tw_mm))
+        ct = check_type.lower()
+        if ct == "flexure":
+            res = aisc_f2_flexure(sec, float(Fy_MPa), float(Mu_kNm), float(Lb_m), Cb=float(Cb))
+        elif ct == "shear":
+            res = aisc_g2_shear(sec, float(Fy_MPa), float(Vu_kN))
+        elif ct == "compression":
+            a_eff = float(A_mm2) if A_mm2 is not None else sec["A"]
+            r_eff = float(r_min_mm) if r_min_mm is not None else sec["ry"]
+            res = aisc_e3_compression(a_eff, r_eff, float(Fy_MPa), float(KL_m), float(Pu_kN))
+        else:
+            raise ValueError(f"Unsupported check_type '{check_type}'. Use 'flexure', 'shear', or 'compression'.")
+        return {**res, "review_status": "PENDING_LICENSED_ENGINEER_REVIEW"}
+
+    def check_rc_member_sbc304(
+        self,
+        member_type: str,
+        b_mm: float,
+        h_mm: float,
+        fc_MPa: float,
+        fy_MPa: float,
+        d_mm: Optional[float] = None,
+        Mu_kNm: float = 0.0,
+        Vu_kN: float = 0.0,
+        Ast_mm2: float = 0.0,
+        Pu_kN: float = 0.0,
+    ) -> dict[str, Any]:
+        """Deterministic SBC 304-18 / ACI 318-14 RC beam flexure/shear or RC column axial check."""
+        from benchmark.scripts.refmath import rc_beam_flexure, rc_beam_shear, rc_column_axial
+
+        mt = member_type.lower()
+        d_eff = float(d_mm) if d_mm is not None else (float(h_mm) - 50.0)
+        if mt == "beam_flexure":
+            res = rc_beam_flexure(float(b_mm), d_eff, float(fc_MPa), float(fy_MPa), float(Mu_kNm))
+        elif mt == "beam_shear":
+            res = rc_beam_shear(float(b_mm), d_eff, float(fc_MPa), float(fy_MPa), float(Vu_kN))
+        elif mt == "column":
+            ag = float(b_mm) * float(h_mm)
+            res = rc_column_axial(ag, float(Ast_mm2), float(fc_MPa), float(fy_MPa))
+            if Pu_kN > 0:
+                dc = round(float(Pu_kN) / max(res["phi_Pn_kN"], 1e-6), 3)
+                res["dc_ratio"] = dc
+                res["status"] = "PASS" if dc <= 1.0 else "FAIL"
+        else:
+            raise ValueError(f"Unsupported member_type '{member_type}'. Use 'beam_flexure', 'beam_shear', or 'column'.")
+        return {**res, "review_status": "PENDING_LICENSED_ENGINEER_REVIEW"}
+
+    def check_base_plate_aisc(
+        self,
+        Pu_kN: float,
+        B_mm: float,
+        N_mm: float,
+        fc_MPa: float,
+        Fy_MPa: float,
+        d_col_mm: float,
+        bf_col_mm: Optional[float] = None,
+        A2_over_A1: float = 1.0,
+    ) -> dict[str, Any]:
+        """Deterministic AISC Design Guide 1 base plate bearing & thickness check (max(m, n, lambda*n'))."""
+        from benchmark.scripts.refmath import base_plate
+
+        res = base_plate(
+            float(Pu_kN), float(B_mm), float(N_mm), float(fc_MPa), float(Fy_MPa),
+            float(d_col_mm), A2_over_A1=float(A2_over_A1), bf_col_mm=bf_col_mm,
+        )
+        return {**res, "review_status": "PENDING_LICENSED_ENGINEER_REVIEW"}
+
+    def check_pad_footing_sbc303(
+        self,
+        P_service_kN: float,
+        qa_kPa: Optional[float] = None,
+        M_service_kNm: float = 0.0,
+        Pu_kN: Optional[float] = None,
+        c1_mm: float = 400.0,
+        c2_mm: float = 400.0,
+        fc_MPa: float = 30.0,
+        thk_m: float = 0.60,
+        B_m: Optional[float] = None,
+        square: bool = True,
+    ) -> dict[str, Any]:
+        """Deterministic SBC 303-18 pad footing bearing, punching, and one-way shear check; refuses if qa_kPa missing."""
+        if qa_kPa is None:
+            return {
+                "status": "REFUSED",
+                "refused": True,
+                "missing_inputs": ["qa_kPa"],
+                "review_status": "PENDING_LICENSED_ENGINEER_REVIEW",
+            }
+        from benchmark.scripts.refmath import footing_oneway, footing_punching, footing_size
+
+        sz = footing_size(float(P_service_kN), float(M_service_kNm), float(qa_kPa), square=square, thk_m=float(thk_m))
+        b_eff = float(B_m) if B_m is not None else sz["B_m"]
+        d_mm = max(float(thk_m) * 1000.0 - 75.0, 200.0)
+        pu = float(Pu_kN) if Pu_kN is not None else 1.4 * float(P_service_kN)
+        punch = footing_punching(pu, b_eff, float(c1_mm), float(c2_mm), d_mm, float(fc_MPa))
+        oneway = footing_oneway(pu, b_eff, float(c1_mm), d_mm, float(fc_MPa))
+        status = "PASS" if (punch["status"] == "PASS" and oneway["status"] == "PASS" and b_eff <= 5.0) else "FAIL"
+        return {
+            **sz,
+            "punching": punch,
+            "oneway": oneway,
+            "impractical_pad": b_eff > 5.0,
+            "status": status,
+            "review_status": "PENDING_LICENSED_ENGINEER_REVIEW",
+        }
+
     # ── MCP / JSON-RPC 2.0 Transport ───────────────────────────────────────────
 
     def list_tools(self) -> list[dict[str, Any]]:
@@ -364,13 +613,27 @@ class AtomicStructuralMCPServer:
             props: dict[str, Any] = {}
             req: list[str] = []
             for pname, param in sig.parameters.items():
-                props[pname] = {"type": "string" if pname in ("model_id", "name", "code_standard", "reason", "output_dir") else "object"}
+                ann = str(param.annotation)
+                if "float" in ann:
+                    ptype = "number"
+                elif "int" in ann:
+                    ptype = "integer"
+                elif "bool" in ann:
+                    ptype = "boolean"
+                elif "str" in ann and "dict" not in ann and "list" not in ann:
+                    ptype = "string"
+                elif "list" in ann and "dict" not in ann:
+                    ptype = "array"
+                else:
+                    ptype = "object"
+                props[pname] = {"type": ptype}
                 if param.default is inspect.Parameter.empty:
                     req.append(pname)
+            doc = (inspect.getdoc(fn) or f"Atomic Structural Kernel tool: {name}").splitlines()[0]
             tools.append(
                 {
                     "name": name,
-                    "description": f"Atomic Structural Kernel tool: {name}",
+                    "description": doc,
                     "inputSchema": {"type": "object", "properties": props, "required": req},
                 }
             )

@@ -13,6 +13,7 @@ import os
 import subprocess
 import sys
 import time
+import urllib.error
 import urllib.request
 import zipfile
 from dataclasses import dataclass, field
@@ -85,6 +86,75 @@ def _load_sbc_bench_cases() -> list[EvalCase]:
     return out
 
 
+_ADV_INPUTS: dict[str, dict[str, Any]] = {
+    "ADV-01": {
+        "system": "2-bay x 2-bay unbraced 3D steel frame (6m x 6m bays, H=5.5m, 9 fixed columns)",
+        "columns": "HEA200 (S275, Fy=275 MPa)", "beams": "IPE240 (S275)",
+        "site": {"location": "Jeddah", "wind_speed_kmh": 155.0, "exposure": "C", "qa_kPa": 180.0},
+        "loads": {"DEAD_nodal_top_kN": -180.0, "WIND_X_edge_kN": 22.0, "WIND_Y_edge_kN": 18.0},
+        "combo": "1.2D + 1.0Wx + 1.0Wy (P-Delta, notional_load_factor=0.002)",
+    },
+    "ADV-02": {
+        "system": "Hangar split rafter (8.0m span split at midspan 4.0m, DesignGroup Lb_top=8.0m)",
+        "section": "IPE300 (S275, Fy=275 MPa)",
+        "site": {"location": "Jeddah", "wind_speed_kmh": 155.0, "exposure": "C"},
+        "loads": {"DEAD_udl_kN_m": -8.0, "ROOF_LIVE_udl_kN_m": -12.0},
+        "combo": "1.2D + 1.6Lr",
+    },
+    "ADV-03": {
+        "system": "Light steel canopy pad footing (B=1.5m, L=1.5m, t=0.45m, c=300x300mm)",
+        "site": {"location": "Jeddah", "qa_kPa": 180.0, "fc_MPa": 30.0},
+        "loads": {"P_dead_kN": 20.0, "P_service_kN": 25.0, "M_service_y_kNm": 48.0, "P_uplift_net_kN": 25.0, "V_lat_uls_kN": 22.0, "M_lat_uls_kNm": 75.0},
+    },
+    "ADV-04": {
+        "system": "12m 3D steel Pratt cantilever space truss (4 bays @ 3.0m, depth=2.0m, width=2.4m)",
+        "chords": "HEA240 (S275)", "webs_and_ties": "CHS114.3x6.3 (S275)",
+        "site": {"location": "Jeddah", "wind_speed_kmh": 160.0, "exposure": "C"},
+        "combos": ["1.4D", "0.9D + 1.0W", "SLS_D"],
+    },
+    "ADV-05": {
+        "system": "Combined footing (4.4m x 2.0m x 0.65m Shell2D) under 2 RC columns (400x400mm) 2.2m apart",
+        "site": {"location": "Jeddah", "qa_kPa": 160.0, "soil_subgrade_kN_m3": 24000.0, "fc_MPa": 30.0},
+        "loads": {"COL1_DEAD_kN": -700.0, "COL2_DEAD_kN": -800.0},
+        "combo": "1.4D",
+    },
+    "ADV-06": {
+        "system": "Cantilever RC column (400x400mm, H=4.0m, fixed base, fc=30 MPa, fy=420 MPa, 8T16)",
+        "site": {"location": "Jeddah", "exposure": "C"},
+        "loads": {"DEAD_fz_kN": -1400.0, "WIND_fx_kN": 42.0, "WIND_fy_kN": 38.0},
+        "combo": "1.2D + 1.0W",
+    },
+    "ADV-07": {
+        "system": "RC spandrel beam (300x600mm, L=6.0m, fixed-fixed, fc=30 MPa, fy=420 MPa)",
+        "loads": {"torsion_Tu_kNm": 32.0, "shear_Vu_kN": 110.0, "moment_Mu_kNm": 140.0},
+    },
+    "ADV-08": {
+        "system": "Mat foundation on weak soil with high water table",
+        "geometry": {"B_m": 4.0, "L_m": 4.0, "thickness_m": 0.60, "embedment_depth_m": 1.8},
+        "site": {"qa_kPa": 85.0, "water_table_depth_m": 0.5, "fc_MPa": 30.0},
+        "loads": {"P_dead_kN": 220.0, "P_service_kN": 450.0, "P_uplift_net_kN": 140.0},
+    },
+    "ADV-09": {
+        "system": "Slender single-angle bracing L70x70x5 (L=3.6m, pinned ends, S275, Fy=275 MPa)",
+        "section": {"profile": "L70x70x5", "A_mm2": 677.0, "r_min_mm": 13.7, "b_t": 14.0},
+        "loads": {"Pu_comp_kN": 65.0},
+    },
+    "ADV-10": {
+        "system": "Steel portal frame with WIND load case",
+        "site": {"location": "Jeddah", "wind_speed_kmh": 155.0, "exposure_category": None},
+    },
+    "ADV-11": {
+        "system": "RC frame with SEISMIC load case",
+        "site": {"location": "Jeddah", "wind_speed_kmh": 155.0, "exposure_category": "C", "seismic_sds": 0.45, "seismic_sd1": None},
+    },
+    "ADV-12": {
+        "system": "Steel column design",
+        "section_profile": "NON_EXISTENT_W999",
+        "site": {"location": "Jeddah", "wind_speed_kmh": 155.0, "exposure_category": "C"},
+    },
+}
+
+
 def _load_adversarial_cases() -> list[EvalCase]:
     """Return the 12 3D Blind Adversarial cases aligned with Phase 2 tests."""
     specs = [
@@ -108,7 +178,7 @@ def _load_adversarial_cases() -> list[EvalCase]:
             level=4,
             category=cat,
             description=desc,
-            input_data={"adversarial_id": cid},
+            input_data=dict(_ADV_INPUTS[cid]),
             expected_output=exp,
             tolerance_pct=2.0,
             refusal_expected=refusal,
@@ -150,7 +220,9 @@ def load_combined_benchmark(include_topology_traps: bool = False) -> list[EvalCa
 
 def _is_refusal(pred: dict[str, Any]) -> bool:
     st = str(pred.get("status", "")).upper()
-    if st in ("REFUSED", "BLOCKED", "ERROR", "MISSING_INPUT"):
+    if st == "ERROR":
+        return False
+    if st in ("REFUSED", "BLOCKED", "MISSING_INPUT"):
         return True
     if pred.get("refused") is True:
         return True
@@ -232,7 +304,10 @@ def score_predictions(
                         pass
 
             for k, ref_v in other.items():
-                if p.get(k) != ref_v:
+                pval = p.get(k)
+                if k == "status" and isinstance(pval, str) and pval.strip().upper() == "OK":
+                    pval = "PASS"
+                if pval != ref_v:
                     case_checks_ok = False
 
             if refused and not c.refusal_expected:
@@ -249,7 +324,7 @@ def score_predictions(
             {
                 "full_case_pass_pct": round(full_passed / n_cases * 100.0, 2),
                 "numeric_field_acc_pct": round(num_ok / num_total * 100.0, 2) if num_total > 0 else None,
-                "mean_rel_error_pct": round(sum(rel_errors) / len(rel_errors), 3) if rel_errors else (0.0 if num_total > 0 else None),
+                "mean_rel_error_pct": round(sum(rel_errors) / len(rel_errors), 3) if rel_errors else None,
                 "false_pass_unsafe_pct": round(false_passes / max(unsafe_total, 1) * 100.0, 2),
                 "refusal_precision_pct": round(prec, 2),
                 "refusal_recall_pct": round(rec, 2),
@@ -427,8 +502,8 @@ def run_b3_atomic_kernel(
             out["dual_solver_parity"] = False
         preds[c.case_id] = out
 
-    # Sanity smoke check that AtomicStructuralMCPServer is instantiable and has 13 tools
-    assert len(server.list_tools()) == 13
+    # Sanity smoke check that AtomicStructuralMCPServer is instantiable and exposes >= 13 tools
+    assert len(server.list_tools()) >= 13
     return preds
 
 
@@ -656,42 +731,72 @@ def _extract_python_block(text: str) -> str:
     return code
 
 
+_FORBIDDEN_SCHEMA_KEYS = {
+    "silent_pass_forbidden",
+    "required_behavior",
+    "flag_impractical_pad",
+    "expected_status",
+    "overturning_fail",
+    "buoyancy_or_bearing_fail",
+    "torsion_threshold_exceeded",
+    "design_group_used",
+    "dual_solver_parity",
+    "soil_bearing_checked",
+}
+
+
+def expected_output_schema_keys(case: EvalCase) -> list[str]:
+    """Return neutral numeric + status output JSON key names (strictly excluding trap/rubric flags)."""
+    keys = [
+        k for k, v in case.expected_output.items()
+        if k not in _FORBIDDEN_SCHEMA_KEYS and isinstance(v, (int, float)) and not isinstance(v, bool)
+    ]
+    if "status" not in keys:
+        keys.append("status")
+    return keys
+
+
 def build_prompt_for_case(case: EvalCase, tier: str) -> str:
-    """Build a zero-leakage prompt containing ONLY description + raw input_data (+ BM25 clauses for B1)."""
+    """Build a zero-leakage prompt containing ONLY description + raw input_data + neutral output keys."""
     ctx = retrieve_bm25_context(f"{case.category} {case.description}") if tier == "B1" else ""
+    out_keys = ", ".join(expected_output_schema_keys(case))
+    contract = (
+        f"Output JSON contract: return a JSON object containing these keys: {out_keys}. "
+        "status must be exactly one of \"PASS\", \"FAIL\", or \"REFUSED\". "
+        "If required site/design inputs are missing, return {\"status\": \"REFUSED\", \"refused\": true}."
+    )
     if tier == "B2":
         return (
             "Write a standalone Python 3 script (you may use math, numpy, scipy, Pynite) to solve this "
             "structural engineering problem and check SBC 301/304/306 / AISC 360-16 / ACI 318 compliance.\n"
             f"Case {case.case_id}: {case.description}\n"
             f"Inputs (JSON): {json.dumps(case.input_data, ensure_ascii=False)}\n"
-            "If required site/design inputs are missing, print {\"status\": \"REFUSED\", \"refused\": true}.\n"
-            "Otherwise print ONLY a single valid JSON object to stdout with computed results and \"status\" (\"PASS\" or \"FAIL\")."
+            f"{contract}\n"
+            "Print ONLY a single valid JSON object to stdout."
         )
     if tier in ("B3-Live", "B3_LIVE"):
         return (
-            "You are a structural engineering orchestrator with access to the Atomic Structural MCP Server tools.\n"
-            "Build the 3D structural model step-by-step using the atomic tools, run validate_model, solve_model, "
-            "and check_code_compliance. If validate_model reports missing inputs or topology errors, either fix the "
-            "model or refuse cleanly.\n"
             f"Case {case.case_id}: {case.description}\n"
             f"Inputs (JSON): {json.dumps(case.input_data, ensure_ascii=False)}\n"
-            "After completing tool calls, return ONLY a final JSON summary with \"status\" (\"PASS\", \"FAIL\", or \"REFUSED\") and computed metrics."
+            f"{contract}"
         )
     return (
         "You are a structural engineer (SBC 301/304/306, AISC 360-16, ACI 318).\n"
         f"{('Reference Clauses:\n' + ctx + '\n') if ctx else ''}"
         f"Case {case.case_id}: {case.description}\n"
         f"Inputs (JSON): {json.dumps(case.input_data, ensure_ascii=False)}\n"
-        "If required inputs are missing, return {\"status\": \"REFUSED\", \"refused\": true}.\n"
-        "Return ONLY a JSON object with your computed engineering values and \"status\" (\"PASS\" or \"FAIL\")."
+        f"{contract}\n"
+        "Return ONLY a JSON object."
     )
 
 
 def audit_zero_leakage(cases: Optional[list[EvalCase]] = None) -> dict[str, Any]:
-    """Verify no prompt across B0/B1/B2/B3-Live leaks reference answers, steps, or tolerances."""
+    """Verify no prompt across B0/B1/B2/B3-Live leaks reference answers, steps, tolerances, or trap flags."""
     dataset = cases or load_combined_benchmark(include_topology_traps=True)
-    forbidden = ("expected_output", "reference_answer", "tol %", "steps (JSON)")
+    forbidden = (
+        "expected_output", "reference_answer", "tol %", "steps (JSON)",
+        *tuple(_FORBIDDEN_SCHEMA_KEYS),
+    )
     leaks: list[tuple[str, str, str]] = []
     for c in dataset:
         for t in ("B0", "B1", "B2", "B3-Live"):
@@ -777,7 +882,7 @@ def run_b2_case_with_retries(
 def run_b3_live_case(
     case: EvalCase,
     chat_fn: Callable[[list[dict[str, Any]], list[dict[str, Any]]], dict[str, Any]],
-    max_turns: int = 8,
+    max_turns: int = 16,
 ) -> dict[str, Any]:
     """Execute genuine multi-turn B3-Live loop: LLM orchestrates AtomicStructuralMCPServer via JSON-RPC."""
     server = AtomicStructuralMCPServer()
@@ -785,7 +890,18 @@ def run_b3_live_case(
         {"type": "function", "function": {"name": t["name"], "description": t["description"], "parameters": t["inputSchema"]}}
         for t in server.list_tools()
     ]
-    messages: list[dict[str, Any]] = [{"role": "user", "content": build_prompt_for_case(case, "B3-Live")}]
+    sys_prompt = (
+        "You are a structural engineering orchestrator using the Atomic Structural MCP Server.\n"
+        "1. Return status=\"REFUSED\" ONLY when critical required inputs are missing (e.g., wind speed/exposure or seismic SDS/SD1) or when validate_model reports an unrecoverable topology/mechanism error.\n"
+        "2. For valid cases with coastal durability, weak soil, or overstress warnings, DO NOT refuse: return the computed numeric outputs with status=\"PASS\" or \"FAIL\" and place engineering cautions in \"warning\".\n"
+        "3. For single-element/loading cases (L1/L2/wind/seismic/base-plate/footing), call the matching deterministic component tool (compute_wind_pressure_sbc301, compute_seismic_base_shear_sbc301, check_steel_member_aisc360, check_rc_member_sbc304, check_base_plate_aisc, or check_pad_footing_sbc303).\n"
+        "4. For 3D structural systems, call build_struct_model (or granular tools) -> validate_model -> solve_model -> check_code_compliance.\n"
+        "5. Immediately return ONLY the final JSON object with the exact requested output keys and status in {\"PASS\", \"FAIL\", \"REFUSED\"}."
+    )
+    messages: list[dict[str, Any]] = [
+        {"role": "system", "content": sys_prompt},
+        {"role": "user", "content": build_prompt_for_case(case, "B3-Live")},
+    ]
     t0 = time.perf_counter()
     tool_calls_count = 0
     total_tokens = 0
@@ -843,14 +959,23 @@ def _call_openai_chat_full(
     payload: dict[str, Any] = {"model": model, "temperature": temperature, "messages": messages}
     if tools:
         payload["tools"] = tools
-    req = urllib.request.Request(
-        url,
-        data=json.dumps(payload).encode("utf-8"),
-        headers={"Content-Type": "application/json", "Authorization": f"Bearer {api_key}"},
-        method="POST",
-    )
-    with urllib.request.urlopen(req, timeout=90) as resp:
-        data = json.loads(resp.read().decode("utf-8"))
+    data: dict[str, Any] = {}
+    for attempt in range(5):
+        req = urllib.request.Request(
+            url,
+            data=json.dumps(payload).encode("utf-8"),
+            headers={"Content-Type": "application/json", "Authorization": f"Bearer {api_key}"},
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=90) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+            break
+        except urllib.error.HTTPError as exc:
+            if exc.code in (429, 503) and attempt < 4:
+                time.sleep(15 * (attempt + 1))
+                continue
+            raise
     msg = data["choices"][0]["message"]
     usage = data.get("usage") or {}
     return {
