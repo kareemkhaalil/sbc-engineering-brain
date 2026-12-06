@@ -325,7 +325,24 @@ class AtomicStructuralMCPServer:
         s2k_file = out_path / f"{m.model_id}.s2k"
         s2k_file.write_text(s2k_text, encoding="utf-8")
 
-        f2k_text = export_f2k(m, sres.base_reactions, foundation_plan=foundation_plan)
+        # Solve individual load-pattern reactions so SAFE POINT LOADS are keyed by load_case name
+        pattern_rxns = {k: v for k, v in sres.base_reactions.items() if k in m.load_cases}
+        missing_pats = [lc for lc in m.load_cases if lc not in pattern_rxns]
+        if missing_pats:
+            pat_model = m.model_copy(
+                update={
+                    "combinations": [
+                        LoadCombination(name=lc, limit_state="SERVICE", factors={lc: 1.0})
+                        for lc in missing_pats
+                    ]
+                }
+            )
+            pat_res = run_dual_solver(pat_model, require_wind=False, require_soil=False)
+            if not pat_res.passed:
+                raise ValueError(f"Per-pattern solve for SAFE export failed: {pat_res.errors}")
+            pattern_rxns.update(pat_res.base_reactions)
+
+        f2k_text = export_f2k(m, pattern_rxns, foundation_plan=foundation_plan)
         f2k_file = out_path / f"{m.model_id}.f2k"
         f2k_file.write_text(f2k_text, encoding="utf-8")
 

@@ -1,0 +1,200 @@
+File "SAFE" 
+
+TABLE:  "PROGRAM CONTROL"
+   ProgramName=SAFE   Version=20.0.0   CurrUnits="KN, m, C"
+
+TABLE:  "SOIL SUBGRADE PROPERTIES"
+   Name="SOIL1"   SubgradeModulus=18000.00   NonlinOpt="Compression Only"
+
+TABLE:  "MATERIAL PROPERTIES 02 - CONCRETE"
+   Material="CONC_FND"   Fc=35000   E=27805600   U=0.2   UnitWeight=24.0
+
+TABLE:  "SLAB PROPERTIES 01 - GENERAL"
+   Slab="FTG_PAD"   Type=Footing   MatProp="CONC_FND"   Thickness=0.550
+
+TABLE:  "POINT COORDINATES"
+   Point="F1_P1"   X=-0.7200   Y=-0.6000   Z=0.0000
+   Point="F1_P2"   X=0.7200   Y=-0.6000   Z=0.0000
+   Point="F1_P3"   X=0.7200   Y=0.6000   Z=0.0000
+   Point="F1_P4"   X=-0.7200   Y=0.6000   Z=0.0000
+   Point="F2_P1"   X=22.4800   Y=-0.6000   Z=0.0000
+   Point="F2_P2"   X=25.5200   Y=-0.6000   Z=0.0000
+   Point="F2_P3"   X=25.5200   Y=0.6000   Z=0.0000
+   Point="F2_P4"   X=22.4800   Y=0.6000   Z=0.0000
+   Point="F3_P1"   X=-0.7200   Y=5.4000   Z=0.0000
+   Point="F3_P2"   X=0.7200   Y=5.4000   Z=0.0000
+   Point="F3_P3"   X=0.7200   Y=6.6000   Z=0.0000
+   Point="F3_P4"   X=-0.7200   Y=6.6000   Z=0.0000
+   Point="F4_P1"   X=22.4800   Y=5.4000   Z=0.0000
+   Point="F4_P2"   X=25.5200   Y=5.4000   Z=0.0000
+   Point="F4_P3"   X=25.5200   Y=6.6000   Z=0.0000
+   Point="F4_P4"   X=22.4800   Y=6.6000   Z=0.0000
+   Point="F5_P1"   X=-0.7200   Y=11.4000   Z=0.0000
+   Point="F5_P2"   X=0.7200   Y=11.4000   Z=0.0000
+   Point="F5_P3"   X=0.7200   Y=12.6000   Z=0.0000
+   Point="F5_P4"   X=-0.7200   Y=12.6000   Z=0.0000
+   Point="F6_P1"   X=22.4800   Y=11.4000   Z=0.0000
+   Point="F6_P2"   X=25.5200   Y=11.4000   Z=0.0000
+   Point="F6_P3"   X=25.5200   Y=12.6000   Z=0.0000
+   Point="F6_P4"   X=22.4800   Y=12.6000   Z=0.0000
+   Point="F7_P1"   X=-0.7200   Y=17.4000   Z=0.0000
+   Point="F7_P2"   X=0.7200   Y=17.4000   Z=0.0000
+   Point="F7_P3"   X=0.7200   Y=18.6000   Z=0.0000
+   Point="F7_P4"   X=-0.7200   Y=18.6000   Z=0.0000
+   Point="F8_P1"   X=22.4800   Y=17.4000   Z=0.0000
+   Point="F8_P2"   X=25.5200   Y=17.4000   Z=0.0000
+   Point="F8_P3"   X=25.5200   Y=18.6000   Z=0.0000
+   Point="F8_P4"   X=22.4800   Y=18.6000   Z=0.0000
+   Point="F9_P1"   X=-0.7200   Y=23.4000   Z=0.0000
+   Point="F9_P2"   X=0.7200   Y=23.4000   Z=0.0000
+   Point="F9_P3"   X=0.7200   Y=24.6000   Z=0.0000
+   Point="F9_P4"   X=-0.7200   Y=24.6000   Z=0.0000
+   Point="F10_P1"   X=22.4800   Y=23.4000   Z=0.0000
+   Point="F10_P2"   X=25.5200   Y=23.4000   Z=0.0000
+   Point="F10_P3"   X=25.5200   Y=24.6000   Z=0.0000
+   Point="F10_P4"   X=22.4800   Y=24.6000   Z=0.0000
+   Point="F11_P1"   X=-0.7200   Y=29.4000   Z=0.0000
+   Point="F11_P2"   X=0.7200   Y=29.4000   Z=0.0000
+   Point="F11_P3"   X=0.7200   Y=30.6000   Z=0.0000
+   Point="F11_P4"   X=-0.7200   Y=30.6000   Z=0.0000
+   Point="F12_P1"   X=22.4800   Y=29.4000   Z=0.0000
+   Point="F12_P2"   X=25.5200   Y=29.4000   Z=0.0000
+   Point="F12_P3"   X=25.5200   Y=30.6000   Z=0.0000
+   Point="F12_P4"   X=22.4800   Y=30.6000   Z=0.0000
+   Point="F13_P1"   X=-0.7200   Y=35.4000   Z=0.0000
+   Point="F13_P2"   X=0.7200   Y=35.4000   Z=0.0000
+   Point="F13_P3"   X=0.7200   Y=36.6000   Z=0.0000
+   Point="F13_P4"   X=-0.7200   Y=36.6000   Z=0.0000
+   Point="F14_P1"   X=22.4800   Y=35.4000   Z=0.0000
+   Point="F14_P2"   X=25.5200   Y=35.4000   Z=0.0000
+   Point="F14_P3"   X=25.5200   Y=36.6000   Z=0.0000
+   Point="F14_P4"   X=22.4800   Y=36.6000   Z=0.0000
+   Point="F15_P1"   X=-0.7200   Y=41.4000   Z=0.0000
+   Point="F15_P2"   X=0.7200   Y=41.4000   Z=0.0000
+   Point="F15_P3"   X=0.7200   Y=42.6000   Z=0.0000
+   Point="F15_P4"   X=-0.7200   Y=42.6000   Z=0.0000
+   Point="F16_P1"   X=22.4800   Y=41.4000   Z=0.0000
+   Point="F16_P2"   X=25.5200   Y=41.4000   Z=0.0000
+   Point="F16_P3"   X=25.5200   Y=42.6000   Z=0.0000
+   Point="F16_P4"   X=22.4800   Y=42.6000   Z=0.0000
+   Point="COL_1"   X=0.0000   Y=0.0000   Z=0.0000
+   Point="COL_2"   X=24.0000   Y=0.0000   Z=0.0000
+   Point="COL_3"   X=0.0000   Y=6.0000   Z=0.0000
+   Point="COL_4"   X=24.0000   Y=6.0000   Z=0.0000
+   Point="COL_5"   X=0.0000   Y=12.0000   Z=0.0000
+   Point="COL_6"   X=24.0000   Y=12.0000   Z=0.0000
+   Point="COL_7"   X=0.0000   Y=18.0000   Z=0.0000
+   Point="COL_8"   X=24.0000   Y=18.0000   Z=0.0000
+   Point="COL_9"   X=0.0000   Y=24.0000   Z=0.0000
+   Point="COL_10"   X=24.0000   Y=24.0000   Z=0.0000
+   Point="COL_11"   X=0.0000   Y=30.0000   Z=0.0000
+   Point="COL_12"   X=24.0000   Y=30.0000   Z=0.0000
+   Point="COL_13"   X=0.0000   Y=36.0000   Z=0.0000
+   Point="COL_14"   X=24.0000   Y=36.0000   Z=0.0000
+   Point="COL_15"   X=0.0000   Y=42.0000   Z=0.0000
+   Point="COL_16"   X=24.0000   Y=42.0000   Z=0.0000
+
+TABLE:  "AREA OBJECTS - GEOMETRY"
+   Area="FTG_1"   NumPoints=4   Point1="F1_P1"   Point2="F1_P2"   Point3="F1_P3"   Point4="F1_P4"   SlabProp="FTG_PAD"
+   Area="FTG_2"   NumPoints=4   Point1="F2_P1"   Point2="F2_P2"   Point3="F2_P3"   Point4="F2_P4"   SlabProp="FTG_PAD"
+   Area="FTG_3"   NumPoints=4   Point1="F3_P1"   Point2="F3_P2"   Point3="F3_P3"   Point4="F3_P4"   SlabProp="FTG_PAD"
+   Area="FTG_4"   NumPoints=4   Point1="F4_P1"   Point2="F4_P2"   Point3="F4_P3"   Point4="F4_P4"   SlabProp="FTG_PAD"
+   Area="FTG_5"   NumPoints=4   Point1="F5_P1"   Point2="F5_P2"   Point3="F5_P3"   Point4="F5_P4"   SlabProp="FTG_PAD"
+   Area="FTG_6"   NumPoints=4   Point1="F6_P1"   Point2="F6_P2"   Point3="F6_P3"   Point4="F6_P4"   SlabProp="FTG_PAD"
+   Area="FTG_7"   NumPoints=4   Point1="F7_P1"   Point2="F7_P2"   Point3="F7_P3"   Point4="F7_P4"   SlabProp="FTG_PAD"
+   Area="FTG_8"   NumPoints=4   Point1="F8_P1"   Point2="F8_P2"   Point3="F8_P3"   Point4="F8_P4"   SlabProp="FTG_PAD"
+   Area="FTG_9"   NumPoints=4   Point1="F9_P1"   Point2="F9_P2"   Point3="F9_P3"   Point4="F9_P4"   SlabProp="FTG_PAD"
+   Area="FTG_10"   NumPoints=4   Point1="F10_P1"   Point2="F10_P2"   Point3="F10_P3"   Point4="F10_P4"   SlabProp="FTG_PAD"
+   Area="FTG_11"   NumPoints=4   Point1="F11_P1"   Point2="F11_P2"   Point3="F11_P3"   Point4="F11_P4"   SlabProp="FTG_PAD"
+   Area="FTG_12"   NumPoints=4   Point1="F12_P1"   Point2="F12_P2"   Point3="F12_P3"   Point4="F12_P4"   SlabProp="FTG_PAD"
+   Area="FTG_13"   NumPoints=4   Point1="F13_P1"   Point2="F13_P2"   Point3="F13_P3"   Point4="F13_P4"   SlabProp="FTG_PAD"
+   Area="FTG_14"   NumPoints=4   Point1="F14_P1"   Point2="F14_P2"   Point3="F14_P3"   Point4="F14_P4"   SlabProp="FTG_PAD"
+   Area="FTG_15"   NumPoints=4   Point1="F15_P1"   Point2="F15_P2"   Point3="F15_P3"   Point4="F15_P4"   SlabProp="FTG_PAD"
+   Area="FTG_16"   NumPoints=4   Point1="F16_P1"   Point2="F16_P2"   Point3="F16_P3"   Point4="F16_P4"   SlabProp="FTG_PAD"
+
+TABLE:  "AREA OBJECTS - SOIL SUPPORTS"
+   Area="FTG_1"   SoilProp="SOIL1"
+   Area="FTG_2"   SoilProp="SOIL1"
+   Area="FTG_3"   SoilProp="SOIL1"
+   Area="FTG_4"   SoilProp="SOIL1"
+   Area="FTG_5"   SoilProp="SOIL1"
+   Area="FTG_6"   SoilProp="SOIL1"
+   Area="FTG_7"   SoilProp="SOIL1"
+   Area="FTG_8"   SoilProp="SOIL1"
+   Area="FTG_9"   SoilProp="SOIL1"
+   Area="FTG_10"   SoilProp="SOIL1"
+   Area="FTG_11"   SoilProp="SOIL1"
+   Area="FTG_12"   SoilProp="SOIL1"
+   Area="FTG_13"   SoilProp="SOIL1"
+   Area="FTG_14"   SoilProp="SOIL1"
+   Area="FTG_15"   SoilProp="SOIL1"
+   Area="FTG_16"   SoilProp="SOIL1"
+
+TABLE:  "LOAD PATTERNS"
+   LoadPat="DEAD"   DesignType=Dead   SelfWtMult=1.000
+   LoadPat="ROOF_LIVE"   DesignType="Roof Live"   SelfWtMult=0.000
+   LoadPat="WIND"   DesignType=Wind   SelfWtMult=0.000
+
+TABLE:  "POINT LOADS"
+   Point="COL_1"   LoadPat="DEAD"   CoordSys=GLOBAL   Fx=-14.1057   Fy=-1.3140   Fz=-34.2176   Mx=0.0916   My=-42.6671   Mz=0.0018
+   Point="COL_2"   LoadPat="DEAD"   CoordSys=GLOBAL   Fx=14.1057   Fy=-1.3140   Fz=-34.2176   Mx=0.0916   My=42.6671   Mz=-0.0018
+   Point="COL_3"   LoadPat="DEAD"   CoordSys=GLOBAL   Fx=-22.5302   Fy=0.7921   Fz=-49.1936   Mx=0.0007   My=-68.1418   Mz=0.0010
+   Point="COL_4"   LoadPat="DEAD"   CoordSys=GLOBAL   Fx=22.5302   Fy=0.7921   Fz=-49.1936   Mx=0.0007   My=68.1418   Mz=-0.0010
+   Point="COL_5"   LoadPat="DEAD"   CoordSys=GLOBAL   Fx=-22.5668   Fy=-0.0009   Fz=-49.0111   Mx=0.0025   My=-68.2568   Mz=0.0000
+   Point="COL_6"   LoadPat="DEAD"   CoordSys=GLOBAL   Fx=22.5668   Fy=-0.0009   Fz=-49.0111   Mx=0.0025   My=68.2568   Mz=-0.0000
+   Point="COL_7"   LoadPat="DEAD"   CoordSys=GLOBAL   Fx=-22.5616   Fy=0.0002   Fz=-49.0304   Mx=-0.0006   My=-68.2404   Mz=0.0000
+   Point="COL_8"   LoadPat="DEAD"   CoordSys=GLOBAL   Fx=22.5616   Fy=0.0002   Fz=-49.0304   Mx=-0.0006   My=68.2404   Mz=-0.0000
+   Point="COL_9"   LoadPat="DEAD"   CoordSys=GLOBAL   Fx=-22.5616   Fy=-0.0002   Fz=-49.0304   Mx=0.0006   My=-68.2404   Mz=-0.0000
+   Point="COL_10"   LoadPat="DEAD"   CoordSys=GLOBAL   Fx=22.5616   Fy=-0.0002   Fz=-49.0304   Mx=0.0006   My=68.2404   Mz=0.0000
+   Point="COL_11"   LoadPat="DEAD"   CoordSys=GLOBAL   Fx=-22.5668   Fy=0.0009   Fz=-49.0111   Mx=-0.0025   My=-68.2568   Mz=-0.0000
+   Point="COL_12"   LoadPat="DEAD"   CoordSys=GLOBAL   Fx=22.5668   Fy=0.0009   Fz=-49.0111   Mx=-0.0025   My=68.2568   Mz=0.0000
+   Point="COL_13"   LoadPat="DEAD"   CoordSys=GLOBAL   Fx=-22.5302   Fy=-0.7921   Fz=-49.1936   Mx=-0.0007   My=-68.1418   Mz=-0.0010
+   Point="COL_14"   LoadPat="DEAD"   CoordSys=GLOBAL   Fx=22.5302   Fy=-0.7921   Fz=-49.1936   Mx=-0.0007   My=68.1418   Mz=0.0010
+   Point="COL_15"   LoadPat="DEAD"   CoordSys=GLOBAL   Fx=-14.1057   Fy=1.3140   Fz=-34.2176   Mx=-0.0916   My=-42.6671   Mz=-0.0018
+   Point="COL_16"   LoadPat="DEAD"   CoordSys=GLOBAL   Fx=14.1057   Fy=1.3140   Fz=-34.2176   Mx=-0.0916   My=42.6671   Mz=0.0018
+   Point="COL_1"   LoadPat="ROOF_LIVE"   CoordSys=GLOBAL   Fx=-13.2237   Fy=-1.2778   Fz=-22.3161   Mx=0.1440   My=-40.0010   Mz=0.0027
+   Point="COL_2"   LoadPat="ROOF_LIVE"   CoordSys=GLOBAL   Fx=13.2237   Fy=-1.2778   Fz=-22.3161   Mx=0.1440   My=40.0010   Mz=-0.0027
+   Point="COL_3"   LoadPat="ROOF_LIVE"   CoordSys=GLOBAL   Fx=-26.3213   Fy=0.5648   Fz=-42.5073   Mx=-0.0038   My=-79.6064   Mz=0.0017
+   Point="COL_4"   LoadPat="ROOF_LIVE"   CoordSys=GLOBAL   Fx=26.3213   Fy=0.5648   Fz=-42.5073   Mx=-0.0038   My=79.6064   Mz=-0.0017
+   Point="COL_5"   LoadPat="ROOF_LIVE"   CoordSys=GLOBAL   Fx=-26.3782   Fy=-0.0019   Fz=-43.1667   Mx=0.0053   My=-79.7854   Mz=0.0000
+   Point="COL_6"   LoadPat="ROOF_LIVE"   CoordSys=GLOBAL   Fx=26.3782   Fy=-0.0019   Fz=-43.1667   Mx=0.0053   My=79.7854   Mz=-0.0000
+   Point="COL_7"   LoadPat="ROOF_LIVE"   CoordSys=GLOBAL   Fx=-26.3701   Fy=0.0004   Fz=-43.2099   Mx=-0.0009   My=-79.7599   Mz=0.0001
+   Point="COL_8"   LoadPat="ROOF_LIVE"   CoordSys=GLOBAL   Fx=26.3701   Fy=0.0004   Fz=-43.2099   Mx=-0.0009   My=79.7599   Mz=-0.0001
+   Point="COL_9"   LoadPat="ROOF_LIVE"   CoordSys=GLOBAL   Fx=-26.3701   Fy=-0.0004   Fz=-43.2099   Mx=0.0009   My=-79.7599   Mz=-0.0001
+   Point="COL_10"   LoadPat="ROOF_LIVE"   CoordSys=GLOBAL   Fx=26.3701   Fy=-0.0004   Fz=-43.2099   Mx=0.0009   My=79.7599   Mz=0.0001
+   Point="COL_11"   LoadPat="ROOF_LIVE"   CoordSys=GLOBAL   Fx=-26.3782   Fy=0.0019   Fz=-43.1667   Mx=-0.0053   My=-79.7854   Mz=-0.0000
+   Point="COL_12"   LoadPat="ROOF_LIVE"   CoordSys=GLOBAL   Fx=26.3782   Fy=0.0019   Fz=-43.1667   Mx=-0.0053   My=79.7854   Mz=0.0000
+   Point="COL_13"   LoadPat="ROOF_LIVE"   CoordSys=GLOBAL   Fx=-26.3213   Fy=-0.5648   Fz=-42.5073   Mx=0.0038   My=-79.6064   Mz=-0.0017
+   Point="COL_14"   LoadPat="ROOF_LIVE"   CoordSys=GLOBAL   Fx=26.3213   Fy=-0.5648   Fz=-42.5073   Mx=0.0038   My=79.6064   Mz=0.0017
+   Point="COL_15"   LoadPat="ROOF_LIVE"   CoordSys=GLOBAL   Fx=-13.2237   Fy=1.2778   Fz=-22.3161   Mx=-0.1440   My=-40.0010   Mz=-0.0027
+   Point="COL_16"   LoadPat="ROOF_LIVE"   CoordSys=GLOBAL   Fx=13.2237   Fy=1.2778   Fz=-22.3161   Mx=-0.1440   My=40.0010   Mz=0.0027
+   Point="COL_1"   LoadPat="WIND"   CoordSys=GLOBAL   Fx=36.0713   Fy=2.2133   Fz=40.2906   Mx=-0.2397   My=134.9162   Mz=-0.0044
+   Point="COL_2"   LoadPat="WIND"   CoordSys=GLOBAL   Fx=-10.3574   Fy=2.0349   Fz=33.8981   Mx=-0.2392   My=-5.8696   Mz=0.0047
+   Point="COL_3"   LoadPat="WIND"   CoordSys=GLOBAL   Fx=57.8425   Fy=-1.0263   Fz=73.8497   Mx=0.0062   My=200.7496   Mz=-0.0030
+   Point="COL_4"   LoadPat="WIND"   CoordSys=GLOBAL   Fx=-32.1284   Fy=-0.8512   Fz=67.4636   Mx=0.0065   My=-71.7022   Mz=0.0027
+   Point="COL_5"   LoadPat="WIND"   CoordSys=GLOBAL   Fx=57.9370   Fy=0.0031   Fz=74.9461   Mx=-0.0088   My=201.0469   Mz=-0.0001
+   Point="COL_6"   LoadPat="WIND"   CoordSys=GLOBAL   Fx=-32.2230   Fy=0.0030   Fz=68.5590   Mx=-0.0086   My=-72.0000   Mz=0.0001
+   Point="COL_7"   LoadPat="WIND"   CoordSys=GLOBAL   Fx=57.9236   Fy=-0.0006   Fz=75.0191   Mx=0.0015   My=201.0044   Mz=-0.0001
+   Point="COL_8"   LoadPat="WIND"   CoordSys=GLOBAL   Fx=-32.2096   Fy=-0.0006   Fz=68.6297   Mx=0.0014   My=-71.9575   Mz=0.0001
+   Point="COL_9"   LoadPat="WIND"   CoordSys=GLOBAL   Fx=57.9236   Fy=0.0006   Fz=75.0191   Mx=-0.0015   My=201.0044   Mz=0.0001
+   Point="COL_10"   LoadPat="WIND"   CoordSys=GLOBAL   Fx=-32.2096   Fy=0.0006   Fz=68.6297   Mx=-0.0014   My=-71.9575   Mz=-0.0001
+   Point="COL_11"   LoadPat="WIND"   CoordSys=GLOBAL   Fx=57.9370   Fy=-0.0031   Fz=74.9461   Mx=0.0088   My=201.0469   Mz=0.0001
+   Point="COL_12"   LoadPat="WIND"   CoordSys=GLOBAL   Fx=-32.2230   Fy=-0.0030   Fz=68.5590   Mx=0.0086   My=-72.0000   Mz=-0.0001
+   Point="COL_13"   LoadPat="WIND"   CoordSys=GLOBAL   Fx=57.8425   Fy=1.0263   Fz=73.8497   Mx=-0.0062   My=200.7496   Mz=0.0030
+   Point="COL_14"   LoadPat="WIND"   CoordSys=GLOBAL   Fx=-32.1284   Fy=0.8512   Fz=67.4636   Mx=-0.0065   My=-71.7022   Mz=-0.0027
+   Point="COL_15"   LoadPat="WIND"   CoordSys=GLOBAL   Fx=36.0713   Fy=-2.2133   Fz=40.2906   Mx=0.2397   My=134.9162   Mz=0.0044
+   Point="COL_16"   LoadPat="WIND"   CoordSys=GLOBAL   Fx=-10.3574   Fy=-2.0349   Fz=33.8981   Mx=0.2392   My=-5.8696   Mz=-0.0047
+
+TABLE:  "LOAD COMBINATIONS"
+   ComboName="ULS_1.4D"   ComboType="Linear Add"   LoadPat="DEAD"   ScaleFactor=1.400
+   ComboName="ULS_1.2D+1.6Lr"   ComboType="Linear Add"   LoadPat="DEAD"   ScaleFactor=1.200
+   ComboName="ULS_1.2D+1.6Lr"   ComboType="Linear Add"   LoadPat="ROOF_LIVE"   ScaleFactor=1.600
+   ComboName="ULS_1.2D+1.0W+0.5Lr"   ComboType="Linear Add"   LoadPat="DEAD"   ScaleFactor=1.200
+   ComboName="ULS_1.2D+1.0W+0.5Lr"   ComboType="Linear Add"   LoadPat="WIND"   ScaleFactor=1.000
+   ComboName="ULS_1.2D+1.0W+0.5Lr"   ComboType="Linear Add"   LoadPat="ROOF_LIVE"   ScaleFactor=0.500
+   ComboName="ULS_0.9D+1.0W"   ComboType="Linear Add"   LoadPat="DEAD"   ScaleFactor=0.900
+   ComboName="ULS_0.9D+1.0W"   ComboType="Linear Add"   LoadPat="WIND"   ScaleFactor=1.000
+   ComboName="SLS_D+0.7W"   ComboType="Linear Add"   LoadPat="DEAD"   ScaleFactor=1.000
+   ComboName="SLS_D+0.7W"   ComboType="Linear Add"   LoadPat="WIND"   ScaleFactor=0.700
+
+END TABLE DATA

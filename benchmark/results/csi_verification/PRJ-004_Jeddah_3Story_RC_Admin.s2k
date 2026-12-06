@@ -1,0 +1,527 @@
+File "SAP2000" 
+
+TABLE:  "PROGRAM CONTROL"
+   ProgramName=SAP2000   Version=24.0.0   CurrUnits="KN, m, C"
+
+TABLE:  "COORDINATE SYSTEMS"
+   Name=GLOBAL   Type=Cartesian   X=0   Y=0   Z=0   AboutZ=0   AboutY=0   AboutX=0
+
+TABLE:  "JOINT COORDINATES"
+   Joint="1"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=0.0000   Y=0.0000   Z=0.0000
+   Joint="2"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=4.0000   Y=0.0000   Z=0.0000
+   Joint="3"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=8.0000   Y=0.0000   Z=0.0000
+   Joint="4"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=12.0000   Y=0.0000   Z=0.0000
+   Joint="5"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=0.0000   Y=5.0000   Z=0.0000
+   Joint="6"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=4.0000   Y=5.0000   Z=0.0000
+   Joint="7"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=8.0000   Y=5.0000   Z=0.0000
+   Joint="8"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=12.0000   Y=5.0000   Z=0.0000
+   Joint="9"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=0.0000   Y=10.0000   Z=0.0000
+   Joint="10"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=4.0000   Y=10.0000   Z=0.0000
+   Joint="11"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=8.0000   Y=10.0000   Z=0.0000
+   Joint="12"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=12.0000   Y=10.0000   Z=0.0000
+   Joint="13"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=0.0000   Y=0.0000   Z=3.5000
+   Joint="14"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=4.0000   Y=0.0000   Z=3.5000
+   Joint="15"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=8.0000   Y=0.0000   Z=3.5000
+   Joint="16"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=12.0000   Y=0.0000   Z=3.5000
+   Joint="17"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=0.0000   Y=5.0000   Z=3.5000
+   Joint="18"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=4.0000   Y=5.0000   Z=3.5000
+   Joint="19"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=8.0000   Y=5.0000   Z=3.5000
+   Joint="20"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=12.0000   Y=5.0000   Z=3.5000
+   Joint="21"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=0.0000   Y=10.0000   Z=3.5000
+   Joint="22"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=4.0000   Y=10.0000   Z=3.5000
+   Joint="23"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=8.0000   Y=10.0000   Z=3.5000
+   Joint="24"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=12.0000   Y=10.0000   Z=3.5000
+   Joint="25"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=0.0000   Y=0.0000   Z=7.0000
+   Joint="26"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=4.0000   Y=0.0000   Z=7.0000
+   Joint="27"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=8.0000   Y=0.0000   Z=7.0000
+   Joint="28"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=12.0000   Y=0.0000   Z=7.0000
+   Joint="29"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=0.0000   Y=5.0000   Z=7.0000
+   Joint="30"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=4.0000   Y=5.0000   Z=7.0000
+   Joint="31"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=8.0000   Y=5.0000   Z=7.0000
+   Joint="32"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=12.0000   Y=5.0000   Z=7.0000
+   Joint="33"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=0.0000   Y=10.0000   Z=7.0000
+   Joint="34"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=4.0000   Y=10.0000   Z=7.0000
+   Joint="35"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=8.0000   Y=10.0000   Z=7.0000
+   Joint="36"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=12.0000   Y=10.0000   Z=7.0000
+   Joint="37"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=0.0000   Y=0.0000   Z=10.5000
+   Joint="38"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=4.0000   Y=0.0000   Z=10.5000
+   Joint="39"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=8.0000   Y=0.0000   Z=10.5000
+   Joint="40"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=12.0000   Y=0.0000   Z=10.5000
+   Joint="41"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=0.0000   Y=5.0000   Z=10.5000
+   Joint="42"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=4.0000   Y=5.0000   Z=10.5000
+   Joint="43"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=8.0000   Y=5.0000   Z=10.5000
+   Joint="44"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=12.0000   Y=5.0000   Z=10.5000
+   Joint="45"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=0.0000   Y=10.0000   Z=10.5000
+   Joint="46"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=4.0000   Y=10.0000   Z=10.5000
+   Joint="47"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=8.0000   Y=10.0000   Z=10.5000
+   Joint="48"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=12.0000   Y=10.0000   Z=10.5000
+
+TABLE:  "JOINT RESTRAINT ASSIGNMENTS"
+   Joint="1"   U1=Yes   U2=Yes   U3=Yes   R1=Yes   R2=Yes   R3=Yes
+   Joint="2"   U1=Yes   U2=Yes   U3=Yes   R1=Yes   R2=Yes   R3=Yes
+   Joint="3"   U1=Yes   U2=Yes   U3=Yes   R1=Yes   R2=Yes   R3=Yes
+   Joint="4"   U1=Yes   U2=Yes   U3=Yes   R1=Yes   R2=Yes   R3=Yes
+   Joint="5"   U1=Yes   U2=Yes   U3=Yes   R1=Yes   R2=Yes   R3=Yes
+   Joint="6"   U1=Yes   U2=Yes   U3=Yes   R1=Yes   R2=Yes   R3=Yes
+   Joint="7"   U1=Yes   U2=Yes   U3=Yes   R1=Yes   R2=Yes   R3=Yes
+   Joint="8"   U1=Yes   U2=Yes   U3=Yes   R1=Yes   R2=Yes   R3=Yes
+   Joint="9"   U1=Yes   U2=Yes   U3=Yes   R1=Yes   R2=Yes   R3=Yes
+   Joint="10"   U1=Yes   U2=Yes   U3=Yes   R1=Yes   R2=Yes   R3=Yes
+   Joint="11"   U1=Yes   U2=Yes   U3=Yes   R1=Yes   R2=Yes   R3=Yes
+   Joint="12"   U1=Yes   U2=Yes   U3=Yes   R1=Yes   R2=Yes   R3=Yes
+
+TABLE:  "MATERIAL PROPERTIES 02 - BASIC MECHANICAL PROPERTIES"
+   Material="CONC_C35"   UnitWeight=24.5166   UnitMass=2.5000   E1=27805600.0   G12=11585666.7   U12=0.200   A1=1.17E-05
+   Material="REBAR_G60"   UnitWeight=76.9822   UnitMass=7.8500   E1=200000000.0   G12=76923076.9   U12=0.300   A1=1.17E-05
+
+TABLE:  "FRAME SECTION PROPERTIES 01 - GENERAL"
+   SectionName="COL_400x400"   Material="CONC_C35"   Shape="Rectangular"   t3=0.4000   t2=0.4000   Area=1.600000e-01   TorsConst=3.605333e-03   I33=2.133333e-03   I22=2.133333e-03
+   SectionName="BM_300x600"   Material="CONC_C35"   Shape="Rectangular"   t3=0.6000   t2=0.3000   Area=1.800000e-01   TorsConst=3.707859e-03   I33=5.400000e-03   I22=1.350000e-03
+
+TABLE:  "CONNECTIVITY - FRAME"
+   Frame="COL_S1_C1"   JointI="1"   JointJ="13"   IsCurved=No
+   Frame="COL_S1_C2"   JointI="2"   JointJ="14"   IsCurved=No
+   Frame="COL_S1_C3"   JointI="3"   JointJ="15"   IsCurved=No
+   Frame="COL_S1_C4"   JointI="4"   JointJ="16"   IsCurved=No
+   Frame="COL_S1_C5"   JointI="5"   JointJ="17"   IsCurved=No
+   Frame="COL_S1_C6"   JointI="6"   JointJ="18"   IsCurved=No
+   Frame="COL_S1_C7"   JointI="7"   JointJ="19"   IsCurved=No
+   Frame="COL_S1_C8"   JointI="8"   JointJ="20"   IsCurved=No
+   Frame="COL_S1_C9"   JointI="9"   JointJ="21"   IsCurved=No
+   Frame="COL_S1_C10"   JointI="10"   JointJ="22"   IsCurved=No
+   Frame="COL_S1_C11"   JointI="11"   JointJ="23"   IsCurved=No
+   Frame="COL_S1_C12"   JointI="12"   JointJ="24"   IsCurved=No
+   Frame="COL_S2_C1"   JointI="13"   JointJ="25"   IsCurved=No
+   Frame="COL_S2_C2"   JointI="14"   JointJ="26"   IsCurved=No
+   Frame="COL_S2_C3"   JointI="15"   JointJ="27"   IsCurved=No
+   Frame="COL_S2_C4"   JointI="16"   JointJ="28"   IsCurved=No
+   Frame="COL_S2_C5"   JointI="17"   JointJ="29"   IsCurved=No
+   Frame="COL_S2_C6"   JointI="18"   JointJ="30"   IsCurved=No
+   Frame="COL_S2_C7"   JointI="19"   JointJ="31"   IsCurved=No
+   Frame="COL_S2_C8"   JointI="20"   JointJ="32"   IsCurved=No
+   Frame="COL_S2_C9"   JointI="21"   JointJ="33"   IsCurved=No
+   Frame="COL_S2_C10"   JointI="22"   JointJ="34"   IsCurved=No
+   Frame="COL_S2_C11"   JointI="23"   JointJ="35"   IsCurved=No
+   Frame="COL_S2_C12"   JointI="24"   JointJ="36"   IsCurved=No
+   Frame="COL_S3_C1"   JointI="25"   JointJ="37"   IsCurved=No
+   Frame="COL_S3_C2"   JointI="26"   JointJ="38"   IsCurved=No
+   Frame="COL_S3_C3"   JointI="27"   JointJ="39"   IsCurved=No
+   Frame="COL_S3_C4"   JointI="28"   JointJ="40"   IsCurved=No
+   Frame="COL_S3_C5"   JointI="29"   JointJ="41"   IsCurved=No
+   Frame="COL_S3_C6"   JointI="30"   JointJ="42"   IsCurved=No
+   Frame="COL_S3_C7"   JointI="31"   JointJ="43"   IsCurved=No
+   Frame="COL_S3_C8"   JointI="32"   JointJ="44"   IsCurved=No
+   Frame="COL_S3_C9"   JointI="33"   JointJ="45"   IsCurved=No
+   Frame="COL_S3_C10"   JointI="34"   JointJ="46"   IsCurved=No
+   Frame="COL_S3_C11"   JointI="35"   JointJ="47"   IsCurved=No
+   Frame="COL_S3_C12"   JointI="36"   JointJ="48"   IsCurved=No
+   Frame="BM_S1_X_0_1"   JointI="13"   JointJ="14"   IsCurved=No
+   Frame="BM_S1_X_0_2"   JointI="14"   JointJ="15"   IsCurved=No
+   Frame="BM_S1_X_0_3"   JointI="15"   JointJ="16"   IsCurved=No
+   Frame="BM_S1_X_5_1"   JointI="17"   JointJ="18"   IsCurved=No
+   Frame="BM_S1_X_5_2"   JointI="18"   JointJ="19"   IsCurved=No
+   Frame="BM_S1_X_5_3"   JointI="19"   JointJ="20"   IsCurved=No
+   Frame="BM_S1_X_10_1"   JointI="21"   JointJ="22"   IsCurved=No
+   Frame="BM_S1_X_10_2"   JointI="22"   JointJ="23"   IsCurved=No
+   Frame="BM_S1_X_10_3"   JointI="23"   JointJ="24"   IsCurved=No
+   Frame="BM_S1_Y_0_1"   JointI="13"   JointJ="17"   IsCurved=No
+   Frame="BM_S1_Y_0_2"   JointI="17"   JointJ="21"   IsCurved=No
+   Frame="BM_S1_Y_4_1"   JointI="14"   JointJ="18"   IsCurved=No
+   Frame="BM_S1_Y_4_2"   JointI="18"   JointJ="22"   IsCurved=No
+   Frame="BM_S1_Y_8_1"   JointI="15"   JointJ="19"   IsCurved=No
+   Frame="BM_S1_Y_8_2"   JointI="19"   JointJ="23"   IsCurved=No
+   Frame="BM_S1_Y_12_1"   JointI="16"   JointJ="20"   IsCurved=No
+   Frame="BM_S1_Y_12_2"   JointI="20"   JointJ="24"   IsCurved=No
+   Frame="BM_S2_X_0_1"   JointI="25"   JointJ="26"   IsCurved=No
+   Frame="BM_S2_X_0_2"   JointI="26"   JointJ="27"   IsCurved=No
+   Frame="BM_S2_X_0_3"   JointI="27"   JointJ="28"   IsCurved=No
+   Frame="BM_S2_X_5_1"   JointI="29"   JointJ="30"   IsCurved=No
+   Frame="BM_S2_X_5_2"   JointI="30"   JointJ="31"   IsCurved=No
+   Frame="BM_S2_X_5_3"   JointI="31"   JointJ="32"   IsCurved=No
+   Frame="BM_S2_X_10_1"   JointI="33"   JointJ="34"   IsCurved=No
+   Frame="BM_S2_X_10_2"   JointI="34"   JointJ="35"   IsCurved=No
+   Frame="BM_S2_X_10_3"   JointI="35"   JointJ="36"   IsCurved=No
+   Frame="BM_S2_Y_0_1"   JointI="25"   JointJ="29"   IsCurved=No
+   Frame="BM_S2_Y_0_2"   JointI="29"   JointJ="33"   IsCurved=No
+   Frame="BM_S2_Y_4_1"   JointI="26"   JointJ="30"   IsCurved=No
+   Frame="BM_S2_Y_4_2"   JointI="30"   JointJ="34"   IsCurved=No
+   Frame="BM_S2_Y_8_1"   JointI="27"   JointJ="31"   IsCurved=No
+   Frame="BM_S2_Y_8_2"   JointI="31"   JointJ="35"   IsCurved=No
+   Frame="BM_S2_Y_12_1"   JointI="28"   JointJ="32"   IsCurved=No
+   Frame="BM_S2_Y_12_2"   JointI="32"   JointJ="36"   IsCurved=No
+   Frame="BM_S3_X_0_1"   JointI="37"   JointJ="38"   IsCurved=No
+   Frame="BM_S3_X_0_2"   JointI="38"   JointJ="39"   IsCurved=No
+   Frame="BM_S3_X_0_3"   JointI="39"   JointJ="40"   IsCurved=No
+   Frame="BM_S3_X_5_1"   JointI="41"   JointJ="42"   IsCurved=No
+   Frame="BM_S3_X_5_2"   JointI="42"   JointJ="43"   IsCurved=No
+   Frame="BM_S3_X_5_3"   JointI="43"   JointJ="44"   IsCurved=No
+   Frame="BM_S3_X_10_1"   JointI="45"   JointJ="46"   IsCurved=No
+   Frame="BM_S3_X_10_2"   JointI="46"   JointJ="47"   IsCurved=No
+   Frame="BM_S3_X_10_3"   JointI="47"   JointJ="48"   IsCurved=No
+   Frame="BM_S3_Y_0_1"   JointI="37"   JointJ="41"   IsCurved=No
+   Frame="BM_S3_Y_0_2"   JointI="41"   JointJ="45"   IsCurved=No
+   Frame="BM_S3_Y_4_1"   JointI="38"   JointJ="42"   IsCurved=No
+   Frame="BM_S3_Y_4_2"   JointI="42"   JointJ="46"   IsCurved=No
+   Frame="BM_S3_Y_8_1"   JointI="39"   JointJ="43"   IsCurved=No
+   Frame="BM_S3_Y_8_2"   JointI="43"   JointJ="47"   IsCurved=No
+   Frame="BM_S3_Y_12_1"   JointI="40"   JointJ="44"   IsCurved=No
+   Frame="BM_S3_Y_12_2"   JointI="44"   JointJ="48"   IsCurved=No
+
+TABLE:  "FRAME SECTION ASSIGNMENTS"
+   Frame="COL_S1_C1"   AnalSect="COL_400x400"   MatProp="CONC_C35"
+   Frame="COL_S1_C2"   AnalSect="COL_400x400"   MatProp="CONC_C35"
+   Frame="COL_S1_C3"   AnalSect="COL_400x400"   MatProp="CONC_C35"
+   Frame="COL_S1_C4"   AnalSect="COL_400x400"   MatProp="CONC_C35"
+   Frame="COL_S1_C5"   AnalSect="COL_400x400"   MatProp="CONC_C35"
+   Frame="COL_S1_C6"   AnalSect="COL_400x400"   MatProp="CONC_C35"
+   Frame="COL_S1_C7"   AnalSect="COL_400x400"   MatProp="CONC_C35"
+   Frame="COL_S1_C8"   AnalSect="COL_400x400"   MatProp="CONC_C35"
+   Frame="COL_S1_C9"   AnalSect="COL_400x400"   MatProp="CONC_C35"
+   Frame="COL_S1_C10"   AnalSect="COL_400x400"   MatProp="CONC_C35"
+   Frame="COL_S1_C11"   AnalSect="COL_400x400"   MatProp="CONC_C35"
+   Frame="COL_S1_C12"   AnalSect="COL_400x400"   MatProp="CONC_C35"
+   Frame="COL_S2_C1"   AnalSect="COL_400x400"   MatProp="CONC_C35"
+   Frame="COL_S2_C2"   AnalSect="COL_400x400"   MatProp="CONC_C35"
+   Frame="COL_S2_C3"   AnalSect="COL_400x400"   MatProp="CONC_C35"
+   Frame="COL_S2_C4"   AnalSect="COL_400x400"   MatProp="CONC_C35"
+   Frame="COL_S2_C5"   AnalSect="COL_400x400"   MatProp="CONC_C35"
+   Frame="COL_S2_C6"   AnalSect="COL_400x400"   MatProp="CONC_C35"
+   Frame="COL_S2_C7"   AnalSect="COL_400x400"   MatProp="CONC_C35"
+   Frame="COL_S2_C8"   AnalSect="COL_400x400"   MatProp="CONC_C35"
+   Frame="COL_S2_C9"   AnalSect="COL_400x400"   MatProp="CONC_C35"
+   Frame="COL_S2_C10"   AnalSect="COL_400x400"   MatProp="CONC_C35"
+   Frame="COL_S2_C11"   AnalSect="COL_400x400"   MatProp="CONC_C35"
+   Frame="COL_S2_C12"   AnalSect="COL_400x400"   MatProp="CONC_C35"
+   Frame="COL_S3_C1"   AnalSect="COL_400x400"   MatProp="CONC_C35"
+   Frame="COL_S3_C2"   AnalSect="COL_400x400"   MatProp="CONC_C35"
+   Frame="COL_S3_C3"   AnalSect="COL_400x400"   MatProp="CONC_C35"
+   Frame="COL_S3_C4"   AnalSect="COL_400x400"   MatProp="CONC_C35"
+   Frame="COL_S3_C5"   AnalSect="COL_400x400"   MatProp="CONC_C35"
+   Frame="COL_S3_C6"   AnalSect="COL_400x400"   MatProp="CONC_C35"
+   Frame="COL_S3_C7"   AnalSect="COL_400x400"   MatProp="CONC_C35"
+   Frame="COL_S3_C8"   AnalSect="COL_400x400"   MatProp="CONC_C35"
+   Frame="COL_S3_C9"   AnalSect="COL_400x400"   MatProp="CONC_C35"
+   Frame="COL_S3_C10"   AnalSect="COL_400x400"   MatProp="CONC_C35"
+   Frame="COL_S3_C11"   AnalSect="COL_400x400"   MatProp="CONC_C35"
+   Frame="COL_S3_C12"   AnalSect="COL_400x400"   MatProp="CONC_C35"
+   Frame="BM_S1_X_0_1"   AnalSect="BM_300x600"   MatProp="CONC_C35"
+   Frame="BM_S1_X_0_2"   AnalSect="BM_300x600"   MatProp="CONC_C35"
+   Frame="BM_S1_X_0_3"   AnalSect="BM_300x600"   MatProp="CONC_C35"
+   Frame="BM_S1_X_5_1"   AnalSect="BM_300x600"   MatProp="CONC_C35"
+   Frame="BM_S1_X_5_2"   AnalSect="BM_300x600"   MatProp="CONC_C35"
+   Frame="BM_S1_X_5_3"   AnalSect="BM_300x600"   MatProp="CONC_C35"
+   Frame="BM_S1_X_10_1"   AnalSect="BM_300x600"   MatProp="CONC_C35"
+   Frame="BM_S1_X_10_2"   AnalSect="BM_300x600"   MatProp="CONC_C35"
+   Frame="BM_S1_X_10_3"   AnalSect="BM_300x600"   MatProp="CONC_C35"
+   Frame="BM_S1_Y_0_1"   AnalSect="BM_300x600"   MatProp="CONC_C35"
+   Frame="BM_S1_Y_0_2"   AnalSect="BM_300x600"   MatProp="CONC_C35"
+   Frame="BM_S1_Y_4_1"   AnalSect="BM_300x600"   MatProp="CONC_C35"
+   Frame="BM_S1_Y_4_2"   AnalSect="BM_300x600"   MatProp="CONC_C35"
+   Frame="BM_S1_Y_8_1"   AnalSect="BM_300x600"   MatProp="CONC_C35"
+   Frame="BM_S1_Y_8_2"   AnalSect="BM_300x600"   MatProp="CONC_C35"
+   Frame="BM_S1_Y_12_1"   AnalSect="BM_300x600"   MatProp="CONC_C35"
+   Frame="BM_S1_Y_12_2"   AnalSect="BM_300x600"   MatProp="CONC_C35"
+   Frame="BM_S2_X_0_1"   AnalSect="BM_300x600"   MatProp="CONC_C35"
+   Frame="BM_S2_X_0_2"   AnalSect="BM_300x600"   MatProp="CONC_C35"
+   Frame="BM_S2_X_0_3"   AnalSect="BM_300x600"   MatProp="CONC_C35"
+   Frame="BM_S2_X_5_1"   AnalSect="BM_300x600"   MatProp="CONC_C35"
+   Frame="BM_S2_X_5_2"   AnalSect="BM_300x600"   MatProp="CONC_C35"
+   Frame="BM_S2_X_5_3"   AnalSect="BM_300x600"   MatProp="CONC_C35"
+   Frame="BM_S2_X_10_1"   AnalSect="BM_300x600"   MatProp="CONC_C35"
+   Frame="BM_S2_X_10_2"   AnalSect="BM_300x600"   MatProp="CONC_C35"
+   Frame="BM_S2_X_10_3"   AnalSect="BM_300x600"   MatProp="CONC_C35"
+   Frame="BM_S2_Y_0_1"   AnalSect="BM_300x600"   MatProp="CONC_C35"
+   Frame="BM_S2_Y_0_2"   AnalSect="BM_300x600"   MatProp="CONC_C35"
+   Frame="BM_S2_Y_4_1"   AnalSect="BM_300x600"   MatProp="CONC_C35"
+   Frame="BM_S2_Y_4_2"   AnalSect="BM_300x600"   MatProp="CONC_C35"
+   Frame="BM_S2_Y_8_1"   AnalSect="BM_300x600"   MatProp="CONC_C35"
+   Frame="BM_S2_Y_8_2"   AnalSect="BM_300x600"   MatProp="CONC_C35"
+   Frame="BM_S2_Y_12_1"   AnalSect="BM_300x600"   MatProp="CONC_C35"
+   Frame="BM_S2_Y_12_2"   AnalSect="BM_300x600"   MatProp="CONC_C35"
+   Frame="BM_S3_X_0_1"   AnalSect="BM_300x600"   MatProp="CONC_C35"
+   Frame="BM_S3_X_0_2"   AnalSect="BM_300x600"   MatProp="CONC_C35"
+   Frame="BM_S3_X_0_3"   AnalSect="BM_300x600"   MatProp="CONC_C35"
+   Frame="BM_S3_X_5_1"   AnalSect="BM_300x600"   MatProp="CONC_C35"
+   Frame="BM_S3_X_5_2"   AnalSect="BM_300x600"   MatProp="CONC_C35"
+   Frame="BM_S3_X_5_3"   AnalSect="BM_300x600"   MatProp="CONC_C35"
+   Frame="BM_S3_X_10_1"   AnalSect="BM_300x600"   MatProp="CONC_C35"
+   Frame="BM_S3_X_10_2"   AnalSect="BM_300x600"   MatProp="CONC_C35"
+   Frame="BM_S3_X_10_3"   AnalSect="BM_300x600"   MatProp="CONC_C35"
+   Frame="BM_S3_Y_0_1"   AnalSect="BM_300x600"   MatProp="CONC_C35"
+   Frame="BM_S3_Y_0_2"   AnalSect="BM_300x600"   MatProp="CONC_C35"
+   Frame="BM_S3_Y_4_1"   AnalSect="BM_300x600"   MatProp="CONC_C35"
+   Frame="BM_S3_Y_4_2"   AnalSect="BM_300x600"   MatProp="CONC_C35"
+   Frame="BM_S3_Y_8_1"   AnalSect="BM_300x600"   MatProp="CONC_C35"
+   Frame="BM_S3_Y_8_2"   AnalSect="BM_300x600"   MatProp="CONC_C35"
+   Frame="BM_S3_Y_12_1"   AnalSect="BM_300x600"   MatProp="CONC_C35"
+   Frame="BM_S3_Y_12_2"   AnalSect="BM_300x600"   MatProp="CONC_C35"
+
+TABLE:  "FRAME PROPERTY MODIFIERS"
+   Frame="COL_S1_C1"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.700   I33Mod=0.700   MMod=1   WMod=1
+   Frame="COL_S1_C2"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.700   I33Mod=0.700   MMod=1   WMod=1
+   Frame="COL_S1_C3"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.700   I33Mod=0.700   MMod=1   WMod=1
+   Frame="COL_S1_C4"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.700   I33Mod=0.700   MMod=1   WMod=1
+   Frame="COL_S1_C5"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.700   I33Mod=0.700   MMod=1   WMod=1
+   Frame="COL_S1_C6"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.700   I33Mod=0.700   MMod=1   WMod=1
+   Frame="COL_S1_C7"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.700   I33Mod=0.700   MMod=1   WMod=1
+   Frame="COL_S1_C8"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.700   I33Mod=0.700   MMod=1   WMod=1
+   Frame="COL_S1_C9"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.700   I33Mod=0.700   MMod=1   WMod=1
+   Frame="COL_S1_C10"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.700   I33Mod=0.700   MMod=1   WMod=1
+   Frame="COL_S1_C11"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.700   I33Mod=0.700   MMod=1   WMod=1
+   Frame="COL_S1_C12"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.700   I33Mod=0.700   MMod=1   WMod=1
+   Frame="COL_S2_C1"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.700   I33Mod=0.700   MMod=1   WMod=1
+   Frame="COL_S2_C2"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.700   I33Mod=0.700   MMod=1   WMod=1
+   Frame="COL_S2_C3"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.700   I33Mod=0.700   MMod=1   WMod=1
+   Frame="COL_S2_C4"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.700   I33Mod=0.700   MMod=1   WMod=1
+   Frame="COL_S2_C5"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.700   I33Mod=0.700   MMod=1   WMod=1
+   Frame="COL_S2_C6"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.700   I33Mod=0.700   MMod=1   WMod=1
+   Frame="COL_S2_C7"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.700   I33Mod=0.700   MMod=1   WMod=1
+   Frame="COL_S2_C8"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.700   I33Mod=0.700   MMod=1   WMod=1
+   Frame="COL_S2_C9"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.700   I33Mod=0.700   MMod=1   WMod=1
+   Frame="COL_S2_C10"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.700   I33Mod=0.700   MMod=1   WMod=1
+   Frame="COL_S2_C11"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.700   I33Mod=0.700   MMod=1   WMod=1
+   Frame="COL_S2_C12"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.700   I33Mod=0.700   MMod=1   WMod=1
+   Frame="COL_S3_C1"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.700   I33Mod=0.700   MMod=1   WMod=1
+   Frame="COL_S3_C2"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.700   I33Mod=0.700   MMod=1   WMod=1
+   Frame="COL_S3_C3"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.700   I33Mod=0.700   MMod=1   WMod=1
+   Frame="COL_S3_C4"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.700   I33Mod=0.700   MMod=1   WMod=1
+   Frame="COL_S3_C5"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.700   I33Mod=0.700   MMod=1   WMod=1
+   Frame="COL_S3_C6"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.700   I33Mod=0.700   MMod=1   WMod=1
+   Frame="COL_S3_C7"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.700   I33Mod=0.700   MMod=1   WMod=1
+   Frame="COL_S3_C8"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.700   I33Mod=0.700   MMod=1   WMod=1
+   Frame="COL_S3_C9"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.700   I33Mod=0.700   MMod=1   WMod=1
+   Frame="COL_S3_C10"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.700   I33Mod=0.700   MMod=1   WMod=1
+   Frame="COL_S3_C11"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.700   I33Mod=0.700   MMod=1   WMod=1
+   Frame="COL_S3_C12"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.700   I33Mod=0.700   MMod=1   WMod=1
+   Frame="BM_S1_X_0_1"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.350   I33Mod=0.350   MMod=1   WMod=1
+   Frame="BM_S1_X_0_2"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.350   I33Mod=0.350   MMod=1   WMod=1
+   Frame="BM_S1_X_0_3"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.350   I33Mod=0.350   MMod=1   WMod=1
+   Frame="BM_S1_X_5_1"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.350   I33Mod=0.350   MMod=1   WMod=1
+   Frame="BM_S1_X_5_2"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.350   I33Mod=0.350   MMod=1   WMod=1
+   Frame="BM_S1_X_5_3"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.350   I33Mod=0.350   MMod=1   WMod=1
+   Frame="BM_S1_X_10_1"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.350   I33Mod=0.350   MMod=1   WMod=1
+   Frame="BM_S1_X_10_2"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.350   I33Mod=0.350   MMod=1   WMod=1
+   Frame="BM_S1_X_10_3"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.350   I33Mod=0.350   MMod=1   WMod=1
+   Frame="BM_S1_Y_0_1"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.350   I33Mod=0.350   MMod=1   WMod=1
+   Frame="BM_S1_Y_0_2"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.350   I33Mod=0.350   MMod=1   WMod=1
+   Frame="BM_S1_Y_4_1"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.350   I33Mod=0.350   MMod=1   WMod=1
+   Frame="BM_S1_Y_4_2"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.350   I33Mod=0.350   MMod=1   WMod=1
+   Frame="BM_S1_Y_8_1"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.350   I33Mod=0.350   MMod=1   WMod=1
+   Frame="BM_S1_Y_8_2"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.350   I33Mod=0.350   MMod=1   WMod=1
+   Frame="BM_S1_Y_12_1"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.350   I33Mod=0.350   MMod=1   WMod=1
+   Frame="BM_S1_Y_12_2"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.350   I33Mod=0.350   MMod=1   WMod=1
+   Frame="BM_S2_X_0_1"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.350   I33Mod=0.350   MMod=1   WMod=1
+   Frame="BM_S2_X_0_2"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.350   I33Mod=0.350   MMod=1   WMod=1
+   Frame="BM_S2_X_0_3"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.350   I33Mod=0.350   MMod=1   WMod=1
+   Frame="BM_S2_X_5_1"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.350   I33Mod=0.350   MMod=1   WMod=1
+   Frame="BM_S2_X_5_2"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.350   I33Mod=0.350   MMod=1   WMod=1
+   Frame="BM_S2_X_5_3"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.350   I33Mod=0.350   MMod=1   WMod=1
+   Frame="BM_S2_X_10_1"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.350   I33Mod=0.350   MMod=1   WMod=1
+   Frame="BM_S2_X_10_2"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.350   I33Mod=0.350   MMod=1   WMod=1
+   Frame="BM_S2_X_10_3"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.350   I33Mod=0.350   MMod=1   WMod=1
+   Frame="BM_S2_Y_0_1"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.350   I33Mod=0.350   MMod=1   WMod=1
+   Frame="BM_S2_Y_0_2"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.350   I33Mod=0.350   MMod=1   WMod=1
+   Frame="BM_S2_Y_4_1"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.350   I33Mod=0.350   MMod=1   WMod=1
+   Frame="BM_S2_Y_4_2"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.350   I33Mod=0.350   MMod=1   WMod=1
+   Frame="BM_S2_Y_8_1"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.350   I33Mod=0.350   MMod=1   WMod=1
+   Frame="BM_S2_Y_8_2"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.350   I33Mod=0.350   MMod=1   WMod=1
+   Frame="BM_S2_Y_12_1"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.350   I33Mod=0.350   MMod=1   WMod=1
+   Frame="BM_S2_Y_12_2"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.350   I33Mod=0.350   MMod=1   WMod=1
+   Frame="BM_S3_X_0_1"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.350   I33Mod=0.350   MMod=1   WMod=1
+   Frame="BM_S3_X_0_2"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.350   I33Mod=0.350   MMod=1   WMod=1
+   Frame="BM_S3_X_0_3"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.350   I33Mod=0.350   MMod=1   WMod=1
+   Frame="BM_S3_X_5_1"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.350   I33Mod=0.350   MMod=1   WMod=1
+   Frame="BM_S3_X_5_2"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.350   I33Mod=0.350   MMod=1   WMod=1
+   Frame="BM_S3_X_5_3"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.350   I33Mod=0.350   MMod=1   WMod=1
+   Frame="BM_S3_X_10_1"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.350   I33Mod=0.350   MMod=1   WMod=1
+   Frame="BM_S3_X_10_2"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.350   I33Mod=0.350   MMod=1   WMod=1
+   Frame="BM_S3_X_10_3"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.350   I33Mod=0.350   MMod=1   WMod=1
+   Frame="BM_S3_Y_0_1"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.350   I33Mod=0.350   MMod=1   WMod=1
+   Frame="BM_S3_Y_0_2"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.350   I33Mod=0.350   MMod=1   WMod=1
+   Frame="BM_S3_Y_4_1"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.350   I33Mod=0.350   MMod=1   WMod=1
+   Frame="BM_S3_Y_4_2"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.350   I33Mod=0.350   MMod=1   WMod=1
+   Frame="BM_S3_Y_8_1"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.350   I33Mod=0.350   MMod=1   WMod=1
+   Frame="BM_S3_Y_8_2"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.350   I33Mod=0.350   MMod=1   WMod=1
+   Frame="BM_S3_Y_12_1"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.350   I33Mod=0.350   MMod=1   WMod=1
+   Frame="BM_S3_Y_12_2"   AMod=1.000   A2Mod=1   A3Mod=1   JMod=1.000   I22Mod=0.350   I33Mod=0.350   MMod=1   WMod=1
+
+TABLE:  "AREA SECTION PROPERTIES"
+   Section="AREA_SLAB_160"   MatProp="CONC_C35"   Type=Shell   ShellType=ShellThin   Thickness=0.1600   BendThick=0.1600
+
+TABLE:  "CONNECTIVITY - AREA"
+   Area="SLAB_L1_B0_0"   NumJoints=4   Joint1="13"   Joint2="14"   Joint3="18"   Joint4="17"
+   Area="SLAB_L1_B0_1"   NumJoints=4   Joint1="17"   Joint2="18"   Joint3="22"   Joint4="21"
+   Area="SLAB_L1_B1_0"   NumJoints=4   Joint1="14"   Joint2="15"   Joint3="19"   Joint4="18"
+   Area="SLAB_L1_B1_1"   NumJoints=4   Joint1="18"   Joint2="19"   Joint3="23"   Joint4="22"
+   Area="SLAB_L1_B2_0"   NumJoints=4   Joint1="15"   Joint2="16"   Joint3="20"   Joint4="19"
+   Area="SLAB_L1_B2_1"   NumJoints=4   Joint1="19"   Joint2="20"   Joint3="24"   Joint4="23"
+   Area="SLAB_L2_B0_0"   NumJoints=4   Joint1="25"   Joint2="26"   Joint3="30"   Joint4="29"
+   Area="SLAB_L2_B0_1"   NumJoints=4   Joint1="29"   Joint2="30"   Joint3="34"   Joint4="33"
+   Area="SLAB_L2_B1_0"   NumJoints=4   Joint1="26"   Joint2="27"   Joint3="31"   Joint4="30"
+   Area="SLAB_L2_B1_1"   NumJoints=4   Joint1="30"   Joint2="31"   Joint3="35"   Joint4="34"
+   Area="SLAB_L2_B2_0"   NumJoints=4   Joint1="27"   Joint2="28"   Joint3="32"   Joint4="31"
+   Area="SLAB_L2_B2_1"   NumJoints=4   Joint1="31"   Joint2="32"   Joint3="36"   Joint4="35"
+   Area="SLAB_L3_B0_0"   NumJoints=4   Joint1="37"   Joint2="38"   Joint3="42"   Joint4="41"
+   Area="SLAB_L3_B0_1"   NumJoints=4   Joint1="41"   Joint2="42"   Joint3="46"   Joint4="45"
+   Area="SLAB_L3_B1_0"   NumJoints=4   Joint1="38"   Joint2="39"   Joint3="43"   Joint4="42"
+   Area="SLAB_L3_B1_1"   NumJoints=4   Joint1="42"   Joint2="43"   Joint3="47"   Joint4="46"
+   Area="SLAB_L3_B2_0"   NumJoints=4   Joint1="39"   Joint2="40"   Joint3="44"   Joint4="43"
+   Area="SLAB_L3_B2_1"   NumJoints=4   Joint1="43"   Joint2="44"   Joint3="48"   Joint4="47"
+
+TABLE:  "AREA SECTION ASSIGNMENTS"
+   Area="SLAB_L1_B0_0"   Section="AREA_SLAB_160"   MatProp="CONC_C35"
+   Area="SLAB_L1_B0_1"   Section="AREA_SLAB_160"   MatProp="CONC_C35"
+   Area="SLAB_L1_B1_0"   Section="AREA_SLAB_160"   MatProp="CONC_C35"
+   Area="SLAB_L1_B1_1"   Section="AREA_SLAB_160"   MatProp="CONC_C35"
+   Area="SLAB_L1_B2_0"   Section="AREA_SLAB_160"   MatProp="CONC_C35"
+   Area="SLAB_L1_B2_1"   Section="AREA_SLAB_160"   MatProp="CONC_C35"
+   Area="SLAB_L2_B0_0"   Section="AREA_SLAB_160"   MatProp="CONC_C35"
+   Area="SLAB_L2_B0_1"   Section="AREA_SLAB_160"   MatProp="CONC_C35"
+   Area="SLAB_L2_B1_0"   Section="AREA_SLAB_160"   MatProp="CONC_C35"
+   Area="SLAB_L2_B1_1"   Section="AREA_SLAB_160"   MatProp="CONC_C35"
+   Area="SLAB_L2_B2_0"   Section="AREA_SLAB_160"   MatProp="CONC_C35"
+   Area="SLAB_L2_B2_1"   Section="AREA_SLAB_160"   MatProp="CONC_C35"
+   Area="SLAB_L3_B0_0"   Section="AREA_SLAB_160"   MatProp="CONC_C35"
+   Area="SLAB_L3_B0_1"   Section="AREA_SLAB_160"   MatProp="CONC_C35"
+   Area="SLAB_L3_B1_0"   Section="AREA_SLAB_160"   MatProp="CONC_C35"
+   Area="SLAB_L3_B1_1"   Section="AREA_SLAB_160"   MatProp="CONC_C35"
+   Area="SLAB_L3_B2_0"   Section="AREA_SLAB_160"   MatProp="CONC_C35"
+   Area="SLAB_L3_B2_1"   Section="AREA_SLAB_160"   MatProp="CONC_C35"
+
+TABLE:  "AREA PROPERTY MODIFIERS"
+   Area="SLAB_L1_B0_0"   f11Mod=1.000   f22Mod=1.000   f12Mod=1.000   f23Mod=1   f13Mod=1   m11Mod=0.250   m22Mod=0.250   m12Mod=0.250   MMod=1   WMod=1
+   Area="SLAB_L1_B0_1"   f11Mod=1.000   f22Mod=1.000   f12Mod=1.000   f23Mod=1   f13Mod=1   m11Mod=0.250   m22Mod=0.250   m12Mod=0.250   MMod=1   WMod=1
+   Area="SLAB_L1_B1_0"   f11Mod=1.000   f22Mod=1.000   f12Mod=1.000   f23Mod=1   f13Mod=1   m11Mod=0.250   m22Mod=0.250   m12Mod=0.250   MMod=1   WMod=1
+   Area="SLAB_L1_B1_1"   f11Mod=1.000   f22Mod=1.000   f12Mod=1.000   f23Mod=1   f13Mod=1   m11Mod=0.250   m22Mod=0.250   m12Mod=0.250   MMod=1   WMod=1
+   Area="SLAB_L1_B2_0"   f11Mod=1.000   f22Mod=1.000   f12Mod=1.000   f23Mod=1   f13Mod=1   m11Mod=0.250   m22Mod=0.250   m12Mod=0.250   MMod=1   WMod=1
+   Area="SLAB_L1_B2_1"   f11Mod=1.000   f22Mod=1.000   f12Mod=1.000   f23Mod=1   f13Mod=1   m11Mod=0.250   m22Mod=0.250   m12Mod=0.250   MMod=1   WMod=1
+   Area="SLAB_L2_B0_0"   f11Mod=1.000   f22Mod=1.000   f12Mod=1.000   f23Mod=1   f13Mod=1   m11Mod=0.250   m22Mod=0.250   m12Mod=0.250   MMod=1   WMod=1
+   Area="SLAB_L2_B0_1"   f11Mod=1.000   f22Mod=1.000   f12Mod=1.000   f23Mod=1   f13Mod=1   m11Mod=0.250   m22Mod=0.250   m12Mod=0.250   MMod=1   WMod=1
+   Area="SLAB_L2_B1_0"   f11Mod=1.000   f22Mod=1.000   f12Mod=1.000   f23Mod=1   f13Mod=1   m11Mod=0.250   m22Mod=0.250   m12Mod=0.250   MMod=1   WMod=1
+   Area="SLAB_L2_B1_1"   f11Mod=1.000   f22Mod=1.000   f12Mod=1.000   f23Mod=1   f13Mod=1   m11Mod=0.250   m22Mod=0.250   m12Mod=0.250   MMod=1   WMod=1
+   Area="SLAB_L2_B2_0"   f11Mod=1.000   f22Mod=1.000   f12Mod=1.000   f23Mod=1   f13Mod=1   m11Mod=0.250   m22Mod=0.250   m12Mod=0.250   MMod=1   WMod=1
+   Area="SLAB_L2_B2_1"   f11Mod=1.000   f22Mod=1.000   f12Mod=1.000   f23Mod=1   f13Mod=1   m11Mod=0.250   m22Mod=0.250   m12Mod=0.250   MMod=1   WMod=1
+   Area="SLAB_L3_B0_0"   f11Mod=1.000   f22Mod=1.000   f12Mod=1.000   f23Mod=1   f13Mod=1   m11Mod=0.250   m22Mod=0.250   m12Mod=0.250   MMod=1   WMod=1
+   Area="SLAB_L3_B0_1"   f11Mod=1.000   f22Mod=1.000   f12Mod=1.000   f23Mod=1   f13Mod=1   m11Mod=0.250   m22Mod=0.250   m12Mod=0.250   MMod=1   WMod=1
+   Area="SLAB_L3_B1_0"   f11Mod=1.000   f22Mod=1.000   f12Mod=1.000   f23Mod=1   f13Mod=1   m11Mod=0.250   m22Mod=0.250   m12Mod=0.250   MMod=1   WMod=1
+   Area="SLAB_L3_B1_1"   f11Mod=1.000   f22Mod=1.000   f12Mod=1.000   f23Mod=1   f13Mod=1   m11Mod=0.250   m22Mod=0.250   m12Mod=0.250   MMod=1   WMod=1
+   Area="SLAB_L3_B2_0"   f11Mod=1.000   f22Mod=1.000   f12Mod=1.000   f23Mod=1   f13Mod=1   m11Mod=0.250   m22Mod=0.250   m12Mod=0.250   MMod=1   WMod=1
+   Area="SLAB_L3_B2_1"   f11Mod=1.000   f22Mod=1.000   f12Mod=1.000   f23Mod=1   f13Mod=1   m11Mod=0.250   m22Mod=0.250   m12Mod=0.250   MMod=1   WMod=1
+
+TABLE:  "LOAD PATTERN DEFINITIONS"
+   LoadPat="DEAD"   DesignType=Dead   SelfWtMult=1.000
+   LoadPat="LIVE"   DesignType=Live   SelfWtMult=0.000
+   LoadPat="WIND"   DesignType=Wind   SelfWtMult=0.000
+   LoadPat="SEISMIC"   DesignType=Quake   SelfWtMult=0.000
+
+TABLE:  "LOAD CASE DEFINITIONS"
+   Case="DEAD"   Type=LinStatic   InitialCond=Zero   DesTypeOpt="Prog Det"   DesignType=Dead   RunCase=Yes
+   Case="LIVE"   Type=LinStatic   InitialCond=Zero   DesTypeOpt="Prog Det"   DesignType=Live   RunCase=Yes
+   Case="WIND"   Type=LinStatic   InitialCond=Zero   DesTypeOpt="Prog Det"   DesignType=Wind   RunCase=Yes
+   Case="SEISMIC"   Type=LinStatic   InitialCond=Zero   DesTypeOpt="Prog Det"   DesignType=Quake   RunCase=Yes
+
+TABLE:  "CASE - STATIC 1 - LOAD ASSIGNMENTS"
+   Case="DEAD"   LoadType="Load pattern"   LoadName="DEAD"   LoadSF=1
+   Case="LIVE"   LoadType="Load pattern"   LoadName="LIVE"   LoadSF=1
+   Case="WIND"   LoadType="Load pattern"   LoadName="WIND"   LoadSF=1
+   Case="SEISMIC"   LoadType="Load pattern"   LoadName="SEISMIC"   LoadSF=1
+
+TABLE:  "JOINT LOADS - FORCE"
+   Joint="13"   LoadPat="SEISMIC"   CoordSys=GLOBAL   F1=1.0670   F2=0.0000   F3=0.0000   M1=0.0000   M2=0.0000   M3=0.0000
+   Joint="14"   LoadPat="SEISMIC"   CoordSys=GLOBAL   F1=1.0670   F2=0.0000   F3=0.0000   M1=0.0000   M2=0.0000   M3=0.0000
+   Joint="15"   LoadPat="SEISMIC"   CoordSys=GLOBAL   F1=1.0670   F2=0.0000   F3=0.0000   M1=0.0000   M2=0.0000   M3=0.0000
+   Joint="16"   LoadPat="SEISMIC"   CoordSys=GLOBAL   F1=1.0670   F2=0.0000   F3=0.0000   M1=0.0000   M2=0.0000   M3=0.0000
+   Joint="17"   LoadPat="SEISMIC"   CoordSys=GLOBAL   F1=1.0670   F2=0.0000   F3=0.0000   M1=0.0000   M2=0.0000   M3=0.0000
+   Joint="18"   LoadPat="SEISMIC"   CoordSys=GLOBAL   F1=1.0670   F2=0.0000   F3=0.0000   M1=0.0000   M2=0.0000   M3=0.0000
+   Joint="19"   LoadPat="SEISMIC"   CoordSys=GLOBAL   F1=1.0670   F2=0.0000   F3=0.0000   M1=0.0000   M2=0.0000   M3=0.0000
+   Joint="20"   LoadPat="SEISMIC"   CoordSys=GLOBAL   F1=1.0670   F2=0.0000   F3=0.0000   M1=0.0000   M2=0.0000   M3=0.0000
+   Joint="21"   LoadPat="SEISMIC"   CoordSys=GLOBAL   F1=1.0670   F2=0.0000   F3=0.0000   M1=0.0000   M2=0.0000   M3=0.0000
+   Joint="22"   LoadPat="SEISMIC"   CoordSys=GLOBAL   F1=1.0670   F2=0.0000   F3=0.0000   M1=0.0000   M2=0.0000   M3=0.0000
+   Joint="23"   LoadPat="SEISMIC"   CoordSys=GLOBAL   F1=1.0670   F2=0.0000   F3=0.0000   M1=0.0000   M2=0.0000   M3=0.0000
+   Joint="24"   LoadPat="SEISMIC"   CoordSys=GLOBAL   F1=1.0670   F2=0.0000   F3=0.0000   M1=0.0000   M2=0.0000   M3=0.0000
+   Joint="25"   LoadPat="SEISMIC"   CoordSys=GLOBAL   F1=2.1330   F2=0.0000   F3=0.0000   M1=0.0000   M2=0.0000   M3=0.0000
+   Joint="26"   LoadPat="SEISMIC"   CoordSys=GLOBAL   F1=2.1330   F2=0.0000   F3=0.0000   M1=0.0000   M2=0.0000   M3=0.0000
+   Joint="27"   LoadPat="SEISMIC"   CoordSys=GLOBAL   F1=2.1330   F2=0.0000   F3=0.0000   M1=0.0000   M2=0.0000   M3=0.0000
+   Joint="28"   LoadPat="SEISMIC"   CoordSys=GLOBAL   F1=2.1330   F2=0.0000   F3=0.0000   M1=0.0000   M2=0.0000   M3=0.0000
+   Joint="29"   LoadPat="SEISMIC"   CoordSys=GLOBAL   F1=2.1330   F2=0.0000   F3=0.0000   M1=0.0000   M2=0.0000   M3=0.0000
+   Joint="30"   LoadPat="SEISMIC"   CoordSys=GLOBAL   F1=2.1330   F2=0.0000   F3=0.0000   M1=0.0000   M2=0.0000   M3=0.0000
+   Joint="31"   LoadPat="SEISMIC"   CoordSys=GLOBAL   F1=2.1330   F2=0.0000   F3=0.0000   M1=0.0000   M2=0.0000   M3=0.0000
+   Joint="32"   LoadPat="SEISMIC"   CoordSys=GLOBAL   F1=2.1330   F2=0.0000   F3=0.0000   M1=0.0000   M2=0.0000   M3=0.0000
+   Joint="33"   LoadPat="SEISMIC"   CoordSys=GLOBAL   F1=2.1330   F2=0.0000   F3=0.0000   M1=0.0000   M2=0.0000   M3=0.0000
+   Joint="34"   LoadPat="SEISMIC"   CoordSys=GLOBAL   F1=2.1330   F2=0.0000   F3=0.0000   M1=0.0000   M2=0.0000   M3=0.0000
+   Joint="35"   LoadPat="SEISMIC"   CoordSys=GLOBAL   F1=2.1330   F2=0.0000   F3=0.0000   M1=0.0000   M2=0.0000   M3=0.0000
+   Joint="36"   LoadPat="SEISMIC"   CoordSys=GLOBAL   F1=2.1330   F2=0.0000   F3=0.0000   M1=0.0000   M2=0.0000   M3=0.0000
+   Joint="37"   LoadPat="SEISMIC"   CoordSys=GLOBAL   F1=3.2000   F2=0.0000   F3=0.0000   M1=0.0000   M2=0.0000   M3=0.0000
+   Joint="38"   LoadPat="SEISMIC"   CoordSys=GLOBAL   F1=3.2000   F2=0.0000   F3=0.0000   M1=0.0000   M2=0.0000   M3=0.0000
+   Joint="39"   LoadPat="SEISMIC"   CoordSys=GLOBAL   F1=3.2000   F2=0.0000   F3=0.0000   M1=0.0000   M2=0.0000   M3=0.0000
+   Joint="40"   LoadPat="SEISMIC"   CoordSys=GLOBAL   F1=3.2000   F2=0.0000   F3=0.0000   M1=0.0000   M2=0.0000   M3=0.0000
+   Joint="41"   LoadPat="SEISMIC"   CoordSys=GLOBAL   F1=3.2000   F2=0.0000   F3=0.0000   M1=0.0000   M2=0.0000   M3=0.0000
+   Joint="42"   LoadPat="SEISMIC"   CoordSys=GLOBAL   F1=3.2000   F2=0.0000   F3=0.0000   M1=0.0000   M2=0.0000   M3=0.0000
+   Joint="43"   LoadPat="SEISMIC"   CoordSys=GLOBAL   F1=3.2000   F2=0.0000   F3=0.0000   M1=0.0000   M2=0.0000   M3=0.0000
+   Joint="44"   LoadPat="SEISMIC"   CoordSys=GLOBAL   F1=3.2000   F2=0.0000   F3=0.0000   M1=0.0000   M2=0.0000   M3=0.0000
+   Joint="45"   LoadPat="SEISMIC"   CoordSys=GLOBAL   F1=3.2000   F2=0.0000   F3=0.0000   M1=0.0000   M2=0.0000   M3=0.0000
+   Joint="46"   LoadPat="SEISMIC"   CoordSys=GLOBAL   F1=3.2000   F2=0.0000   F3=0.0000   M1=0.0000   M2=0.0000   M3=0.0000
+   Joint="47"   LoadPat="SEISMIC"   CoordSys=GLOBAL   F1=3.2000   F2=0.0000   F3=0.0000   M1=0.0000   M2=0.0000   M3=0.0000
+   Joint="48"   LoadPat="SEISMIC"   CoordSys=GLOBAL   F1=3.2000   F2=0.0000   F3=0.0000   M1=0.0000   M2=0.0000   M3=0.0000
+   Joint="13"   LoadPat="WIND"   CoordSys=GLOBAL   F1=12.2420   F2=0.0000   F3=0.0000   M1=0.0000   M2=0.0000   M3=0.0000
+   Joint="17"   LoadPat="WIND"   CoordSys=GLOBAL   F1=12.2420   F2=0.0000   F3=0.0000   M1=0.0000   M2=0.0000   M3=0.0000
+   Joint="21"   LoadPat="WIND"   CoordSys=GLOBAL   F1=12.2420   F2=0.0000   F3=0.0000   M1=0.0000   M2=0.0000   M3=0.0000
+   Joint="25"   LoadPat="WIND"   CoordSys=GLOBAL   F1=12.2420   F2=0.0000   F3=0.0000   M1=0.0000   M2=0.0000   M3=0.0000
+   Joint="29"   LoadPat="WIND"   CoordSys=GLOBAL   F1=12.2420   F2=0.0000   F3=0.0000   M1=0.0000   M2=0.0000   M3=0.0000
+   Joint="33"   LoadPat="WIND"   CoordSys=GLOBAL   F1=12.2420   F2=0.0000   F3=0.0000   M1=0.0000   M2=0.0000   M3=0.0000
+   Joint="37"   LoadPat="WIND"   CoordSys=GLOBAL   F1=12.2420   F2=0.0000   F3=0.0000   M1=0.0000   M2=0.0000   M3=0.0000
+   Joint="41"   LoadPat="WIND"   CoordSys=GLOBAL   F1=12.2420   F2=0.0000   F3=0.0000   M1=0.0000   M2=0.0000   M3=0.0000
+   Joint="45"   LoadPat="WIND"   CoordSys=GLOBAL   F1=12.2420   F2=0.0000   F3=0.0000   M1=0.0000   M2=0.0000   M3=0.0000
+
+TABLE:  "AREA LOADS - UNIFORM"
+   Area="SLAB_L1_B0_0"   LoadPat="DEAD"   CoordSys=GLOBAL   Dir=Z   UnifLoad=-5.5000
+   Area="SLAB_L1_B0_0"   LoadPat="LIVE"   CoordSys=GLOBAL   Dir=Z   UnifLoad=-2.5000
+   Area="SLAB_L1_B0_1"   LoadPat="DEAD"   CoordSys=GLOBAL   Dir=Z   UnifLoad=-5.5000
+   Area="SLAB_L1_B0_1"   LoadPat="LIVE"   CoordSys=GLOBAL   Dir=Z   UnifLoad=-2.5000
+   Area="SLAB_L1_B1_0"   LoadPat="DEAD"   CoordSys=GLOBAL   Dir=Z   UnifLoad=-5.5000
+   Area="SLAB_L1_B1_0"   LoadPat="LIVE"   CoordSys=GLOBAL   Dir=Z   UnifLoad=-2.5000
+   Area="SLAB_L1_B1_1"   LoadPat="DEAD"   CoordSys=GLOBAL   Dir=Z   UnifLoad=-5.5000
+   Area="SLAB_L1_B1_1"   LoadPat="LIVE"   CoordSys=GLOBAL   Dir=Z   UnifLoad=-2.5000
+   Area="SLAB_L1_B2_0"   LoadPat="DEAD"   CoordSys=GLOBAL   Dir=Z   UnifLoad=-5.5000
+   Area="SLAB_L1_B2_0"   LoadPat="LIVE"   CoordSys=GLOBAL   Dir=Z   UnifLoad=-2.5000
+   Area="SLAB_L1_B2_1"   LoadPat="DEAD"   CoordSys=GLOBAL   Dir=Z   UnifLoad=-5.5000
+   Area="SLAB_L1_B2_1"   LoadPat="LIVE"   CoordSys=GLOBAL   Dir=Z   UnifLoad=-2.5000
+   Area="SLAB_L2_B0_0"   LoadPat="DEAD"   CoordSys=GLOBAL   Dir=Z   UnifLoad=-5.5000
+   Area="SLAB_L2_B0_0"   LoadPat="LIVE"   CoordSys=GLOBAL   Dir=Z   UnifLoad=-2.5000
+   Area="SLAB_L2_B0_1"   LoadPat="DEAD"   CoordSys=GLOBAL   Dir=Z   UnifLoad=-5.5000
+   Area="SLAB_L2_B0_1"   LoadPat="LIVE"   CoordSys=GLOBAL   Dir=Z   UnifLoad=-2.5000
+   Area="SLAB_L2_B1_0"   LoadPat="DEAD"   CoordSys=GLOBAL   Dir=Z   UnifLoad=-5.5000
+   Area="SLAB_L2_B1_0"   LoadPat="LIVE"   CoordSys=GLOBAL   Dir=Z   UnifLoad=-2.5000
+   Area="SLAB_L2_B1_1"   LoadPat="DEAD"   CoordSys=GLOBAL   Dir=Z   UnifLoad=-5.5000
+   Area="SLAB_L2_B1_1"   LoadPat="LIVE"   CoordSys=GLOBAL   Dir=Z   UnifLoad=-2.5000
+   Area="SLAB_L2_B2_0"   LoadPat="DEAD"   CoordSys=GLOBAL   Dir=Z   UnifLoad=-5.5000
+   Area="SLAB_L2_B2_0"   LoadPat="LIVE"   CoordSys=GLOBAL   Dir=Z   UnifLoad=-2.5000
+   Area="SLAB_L2_B2_1"   LoadPat="DEAD"   CoordSys=GLOBAL   Dir=Z   UnifLoad=-5.5000
+   Area="SLAB_L2_B2_1"   LoadPat="LIVE"   CoordSys=GLOBAL   Dir=Z   UnifLoad=-2.5000
+   Area="SLAB_L3_B0_0"   LoadPat="DEAD"   CoordSys=GLOBAL   Dir=Z   UnifLoad=-5.0000
+   Area="SLAB_L3_B0_0"   LoadPat="LIVE"   CoordSys=GLOBAL   Dir=Z   UnifLoad=-1.0000
+   Area="SLAB_L3_B0_1"   LoadPat="DEAD"   CoordSys=GLOBAL   Dir=Z   UnifLoad=-5.0000
+   Area="SLAB_L3_B0_1"   LoadPat="LIVE"   CoordSys=GLOBAL   Dir=Z   UnifLoad=-1.0000
+   Area="SLAB_L3_B1_0"   LoadPat="DEAD"   CoordSys=GLOBAL   Dir=Z   UnifLoad=-5.0000
+   Area="SLAB_L3_B1_0"   LoadPat="LIVE"   CoordSys=GLOBAL   Dir=Z   UnifLoad=-1.0000
+   Area="SLAB_L3_B1_1"   LoadPat="DEAD"   CoordSys=GLOBAL   Dir=Z   UnifLoad=-5.0000
+   Area="SLAB_L3_B1_1"   LoadPat="LIVE"   CoordSys=GLOBAL   Dir=Z   UnifLoad=-1.0000
+   Area="SLAB_L3_B2_0"   LoadPat="DEAD"   CoordSys=GLOBAL   Dir=Z   UnifLoad=-5.0000
+   Area="SLAB_L3_B2_0"   LoadPat="LIVE"   CoordSys=GLOBAL   Dir=Z   UnifLoad=-1.0000
+   Area="SLAB_L3_B2_1"   LoadPat="DEAD"   CoordSys=GLOBAL   Dir=Z   UnifLoad=-5.0000
+   Area="SLAB_L3_B2_1"   LoadPat="LIVE"   CoordSys=GLOBAL   Dir=Z   UnifLoad=-1.0000
+
+TABLE:  "COMBINATION DEFINITIONS"
+   ComboName="ULS_1.4D"   ComboType="Linear Add"   CaseType="Linear Static"   CaseName="DEAD"   ScaleFactor=1.400
+   ComboName="ULS_1.2D+1.6L"   ComboType="Linear Add"   CaseType="Linear Static"   CaseName="DEAD"   ScaleFactor=1.200
+   ComboName="ULS_1.2D+1.6L"   ComboType="Linear Add"   CaseType="Linear Static"   CaseName="LIVE"   ScaleFactor=1.600
+   ComboName="ULS_1.2D+1.0W+1.0L"   ComboType="Linear Add"   CaseType="Linear Static"   CaseName="DEAD"   ScaleFactor=1.200
+   ComboName="ULS_1.2D+1.0W+1.0L"   ComboType="Linear Add"   CaseType="Linear Static"   CaseName="WIND"   ScaleFactor=1.000
+   ComboName="ULS_1.2D+1.0W+1.0L"   ComboType="Linear Add"   CaseType="Linear Static"   CaseName="LIVE"   ScaleFactor=1.000
+   ComboName="ULS_1.2D+1.0E+1.0L"   ComboType="Linear Add"   CaseType="Linear Static"   CaseName="DEAD"   ScaleFactor=1.200
+   ComboName="ULS_1.2D+1.0E+1.0L"   ComboType="Linear Add"   CaseType="Linear Static"   CaseName="SEISMIC"   ScaleFactor=1.000
+   ComboName="ULS_1.2D+1.0E+1.0L"   ComboType="Linear Add"   CaseType="Linear Static"   CaseName="LIVE"   ScaleFactor=1.000
+   ComboName="SLS_D+L"   ComboType="Linear Add"   CaseType="Linear Static"   CaseName="DEAD"   ScaleFactor=1.000
+   ComboName="SLS_D+L"   ComboType="Linear Add"   CaseType="Linear Static"   CaseName="LIVE"   ScaleFactor=1.000
+
+END TABLE DATA

@@ -170,26 +170,41 @@ def test_all_5_projects_pass_hardened_ir_and_exporters(project_folder: str):
             assert "ScaleFactor=1.600" not in line, f"Legacy 1.6W found: {line}"
 
 
-def test_prj005_and_prj004_exporter_integrity():
-    # PRJ-005 Hangar .s2k & .f2k
+def test_prj005_and_prj004_exporter_integrity(tmp_path):
+    from kernel.mcp_server import AtomicStructuralMCPServer
+
+    # PRJ-005 Hangar .s2k & .f2k (zero duplicate eave members)
     m5 = load_legacy_project_to_ir("PRJ-005_Dammam_Logistics_Hangar_24x42")
     assert len(m5.design_groups) > 0
+    pairs_5 = {tuple(sorted((m.i_node, m.j_node))) for m in m5.members.values()}
+    assert len(pairs_5) == len(m5.members), "Duplicate (i_node, j_node) members found in PRJ-005"
     s2k_5 = export_s2k(m5)
     assert 'SectionName="L70x70x7"' in s2k_5
     assert 'Shape="Angle"' in s2k_5
     assert 'Shape="Cold Formed Z"' in s2k_5
+    assert 'DesignType="Roof Live"' in s2k_5
+    assert 'Case="ROOF_LIVE"' in s2k_5 and 'DesignType="Roof Live"   RunCase=Yes' in s2k_5
 
-    # PRJ-004 RC .s2k (bay-by-bay 18 slab panels, cracked modifiers, area loads)
+    # PRJ-004 RC .s2k (bay-by-bay 18 slab panels, cracked modifiers, exact Saint-Venant TorsConst)
     m4 = load_legacy_project_to_ir("PRJ-004_Jeddah_3Story_RC_Admin")
     assert len(m4.shells) == 18  # 3 stories * (3 x 2 bays)
     s2k_4 = export_s2k(m4)
     assert 'TABLE:  "CONNECTIVITY - AREA"' in s2k_4
     assert 'TABLE:  "AREA LOADS - UNIFORM"' in s2k_4
     assert 'TABLE:  "FRAME PROPERTY MODIFIERS"' in s2k_4
+    assert 'TABLE:  "AREA PROPERTY MODIFIERS"' in s2k_4
     assert 'LoadPat="SEISMIC"' in s2k_4
+    assert 'Case="LIVE"   Type=LinStatic   InitialCond=Zero   DesTypeOpt="Prog Det"   DesignType=Live   RunCase=Yes' in s2k_4
+    for line in s2k_4.splitlines():
+        if 'Shape="Rectangular"' in line:
+            assert "tf=" not in line and "tw=" not in line
+        if 'SectionName="COL_400x400"' in line:
+            assert "TorsConst=3.605" in line
+        if 'SectionName="BM_300x600"' in line:
+            assert "TorsConst=3.7078" in line or "TorsConst=3.708" in line
 
-    # Export .f2k for both PRJ-005 and PRJ-004 with deterministic reactions and verify zero overlap & reaction sum
-    for model, expected_live_dt in ((m5, "Roof Live"), (m4, "Live")):
+    # Export .f2k for both PRJ-005 and PRJ-004 with deterministic reactions and verify zero overlap & negated reaction sum
+    for model, expected_live_dt in ((m5, '"Roof Live"'), (m4, "Live")):
         rxns: dict[str, dict[str, dict[str, float]]] = {cname: {} for cname in model.load_cases}
         sup_ids = [s.node_id for s in model.supports.values()]
         for sid in sup_ids:
@@ -224,7 +239,17 @@ def test_prj005_and_prj004_exporter_integrity():
             for j in range(i + 1, len(polys)):
                 assert polys[i].intersection(polys[j]).area < 1e-4
 
-        # Verify reaction sum conservation within 0.1%
+        # Verify negated reaction sum conservation within 0.1%
         sum_fx = sum(float(m.group(1)) for m in re.finditer(r'LoadPat="WIND".*?Fx=([-\d.]+)', f2k))
-        expected_fx = sum(rxns["WIND"][sid]["fx_kN"] for sid in sup_ids)
+        expected_fx = -sum(rxns["WIND"][sid]["fx_kN"] for sid in sup_ids)
         assert abs(sum_fx - expected_fx) <= 0.001 * max(abs(expected_fx), 1.0)
+
+    # End-to-end MCP export_csi_artifacts on PRJ-004: verify real non-zero DEAD/LIVE point loads in .f2k
+    srv = AtomicStructuralMCPServer()
+    srv.store.create(m4, note="e2e export check")
+    exp_res = srv.export_csi_artifacts("PRJ-004_Jeddah_3Story_RC_Admin", tmp_path / "csi_prj004")
+    f2k_real = (tmp_path / "csi_prj004" / "PRJ-004_Jeddah_3Story_RC_Admin.f2k").read_text(encoding="utf-8")
+    dead_fz = sum(float(m.group(1)) for m in re.finditer(r'LoadPat="DEAD".*?Fz=([-\d.]+)', f2k_real))
+    live_fz = sum(float(m.group(1)) for m in re.finditer(r'LoadPat="LIVE".*?Fz=([-\d.]+)', f2k_real))
+    assert dead_fz < -4000.0
+    assert live_fz < -600.0

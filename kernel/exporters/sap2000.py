@@ -28,7 +28,7 @@ _SAP_SHAPE_MAP: dict[str, str] = {
 _SAP_DESIGN_TYPE: dict[str, str] = {
     "DEAD": "Dead",
     "LIVE": "Live",
-    "ROOF_LIVE": "Roof Live",
+    "ROOF_LIVE": '"Roof Live"',
     "WIND": "Wind",
     "SEISMIC": "Quake",
     "OTHER": "Other",
@@ -104,10 +104,17 @@ def export_s2k(model: StructModel) -> str:
         area = (sec.A_mm2 * 1e-6) if sec.A_mm2 else (t3 * t2)
         i33 = (sec.Ix_mm4 * 1e-12) if sec.Ix_mm4 else (t2 * t3 ** 3 / 12.0)
         i22 = (sec.Iy_mm4 * 1e-12) if sec.Iy_mm4 else (t3 * t2 ** 3 / 12.0)
-        j_val = (sec.J_mm4 * 1e-12) if sec.J_mm4 else max(min(i33, i22) * 0.05, 1e-8)
+        if sec.J_mm4:
+            j_val = sec.J_mm4 * 1e-12
+        elif shape == "Rectangular":
+            a_side, b_side = max(t3, t2), min(t3, t2)
+            j_val = a_side * (b_side ** 3) * (1.0 / 3.0 - 0.21 * (b_side / a_side) * (1.0 - (b_side ** 4) / (12.0 * (a_side ** 4))))
+        else:
+            j_val = max(min(i33, i22) * 0.05, 1e-8)
+        flange_web = "" if shape == "Rectangular" else f"   tf={tf:.4f}   tw={tw:.4f}"
         lines.append(
             f'   SectionName="{sid}"   Material="{default_mat}"   Shape="{shape}"   '
-            f't3={t3:.4f}   t2={t2:.4f}   tf={tf:.4f}   tw={tw:.4f}   '
+            f't3={t3:.4f}   t2={t2:.4f}{flange_web}   '
             f'Area={area:.6e}   TorsConst={j_val:.6e}   I33={i33:.6e}   I22={i22:.6e}'
         )
     lines.append("")
@@ -180,6 +187,21 @@ def export_s2k(model: StructModel) -> str:
             lines.append(f'   Area="{sid}"   Section="{asec}"   MatProp="{sh.material_id}"')
         lines.append("")
 
+        area_mod_rows: list[str] = []
+        for sid, sh in model.shells.items():
+            ms = sh.modifiers_strength
+            if ms.Ix_factor != 1.0 or ms.Iy_factor != 1.0 or ms.A_factor != 1.0:
+                m12 = min(ms.Ix_factor, ms.Iy_factor)
+                area_mod_rows.append(
+                    f'   Area="{sid}"   f11Mod={ms.A_factor:.3f}   f22Mod={ms.A_factor:.3f}   f12Mod={ms.A_factor:.3f}   '
+                    f'f23Mod=1   f13Mod=1   m11Mod={ms.Ix_factor:.3f}   m22Mod={ms.Iy_factor:.3f}   m12Mod={m12:.3f}   '
+                    f'MMod=1   WMod=1'
+                )
+        if area_mod_rows:
+            lines.append('TABLE:  "AREA PROPERTY MODIFIERS"')
+            lines.extend(area_mod_rows)
+            lines.append("")
+
     # 7. Load Pattern & Load Case Definitions (strictly using SelfWtMult)
     lines.append('TABLE:  "LOAD PATTERN DEFINITIONS"')
     for cname, lc in model.load_cases.items():
@@ -188,9 +210,10 @@ def export_s2k(model: StructModel) -> str:
     lines.append("")
 
     lines.append('TABLE:  "LOAD CASE DEFINITIONS"')
-    for cname in model.load_cases:
+    for cname, lc in model.load_cases.items():
+        dtype = _SAP_DESIGN_TYPE.get(lc.category, "Other")
         lines.append(
-            f'   Case="{cname}"   Type=LinStatic   InitialCond=Zero   DesTypeOpt="Prog Det"   DesignType=Dead   RunCase=Yes'
+            f'   Case="{cname}"   Type=LinStatic   InitialCond=Zero   DesTypeOpt="Prog Det"   DesignType={dtype}   RunCase=Yes'
         )
     lines.append("")
 

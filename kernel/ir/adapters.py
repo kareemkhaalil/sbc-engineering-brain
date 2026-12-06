@@ -531,6 +531,13 @@ def load_legacy_project_to_ir(project_folder: str) -> StructModel:
             coord_map[key] = new_id
             return new_id
 
+        # Map unordered endpoint pairs of main_beams so duplicate eave purlins are skipped
+        main_beam_pairs: dict[tuple[str, str], str] = {}
+        for bm in gg.get("main_beams", []):
+            ni_b, nj_b = str(bm["node_i"]), str(bm["node_j"])
+            pair_b = (ni_b, nj_b) if ni_b < nj_b else (nj_b, ni_b)
+            main_beam_pairs[pair_b] = str(bm["id"])
+
         for pur in gg.get("purlins", []):
             pid = str(pur["id"])
             if "node_i" in pur and "node_j" in pur:
@@ -541,7 +548,13 @@ def load_legacy_project_to_ir(project_folder: str) -> StructModel:
             else:
                 continue
             if ni != nj:
-                purlin_spacings[pid] = float(pur.get("spacing_m", dp.get("geometry", {}).get("purlin_spacing_m", 1.5)))
+                sp_full = float(pur.get("spacing_m", dp.get("geometry", {}).get("purlin_spacing_m", 1.5)))
+                pair_p = (ni, nj) if ni < nj else (nj, ni)
+                if pair_p in main_beam_pairs:
+                    # Eave line already has an eave beam: skip duplicate purlin, assign 0.5x tributary width
+                    purlin_spacings[main_beam_pairs[pair_p]] = 0.5 * sp_full
+                    continue
+                purlin_spacings[pid] = sp_full
                 members[pid] = Member1D(
                     id=pid,
                     i_node=ni,
@@ -684,6 +697,11 @@ def load_legacy_project_to_ir(project_folder: str) -> StructModel:
             f_per_col = round(f_wind_total / len(col_top_ids), 3)
             for nid in col_top_ids:
                 loads.append(NodalLoad(case="WIND", node_id=nid, fx_kN=f_per_col))
+        if purlin_spacings:
+            # Roof wind uplift on purlins / eave lines (net Cp ~ -0.9 upward)
+            w_uplift_kpa = qz_kpa * 0.90
+            for pid, sp_m in purlin_spacings.items():
+                loads.append(MemberDistributedLoad(case="WIND", member_id=pid, direction="FZ", w1_kN_m=round(w_uplift_kpa * sp_m, 4)))
 
     combinations = [
         LoadCombination(name="ULS_1.4D", limit_state="STRENGTH", factors={"DEAD": 1.4}),

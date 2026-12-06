@@ -79,6 +79,18 @@ def validate_topology(model: StructModel) -> ValidationReport:
         referenced_nodes.add(m.i_node)
         referenced_nodes.add(m.j_node)
 
+    # 1a. Duplicate-member guard (two members sharing identical unordered endpoints)
+    seen_pairs: dict[tuple[str, str], str] = {}
+    for mid, m in model.members.items():
+        if m.i_node != m.j_node:
+            pair = (m.i_node, m.j_node) if m.i_node < m.j_node else (m.j_node, m.i_node)
+            if pair in seen_pairs:
+                errors.append(
+                    f"Duplicate member '{mid}' shares endpoints {pair} with '{seen_pairs[pair]}'."
+                )
+            else:
+                seen_pairs[pair] = mid
+
     # 1b. T-junction / unsplit member detection
     for mid, m in model.members.items():
         if m.i_node not in model.nodes or m.j_node not in model.nodes or m.i_node == m.j_node:

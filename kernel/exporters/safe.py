@@ -12,7 +12,7 @@ from kernel.ir.validators import validate_topology
 _SAFE_DESIGN_TYPE: dict[str, str] = {
     "DEAD": "Dead",
     "LIVE": "Live",
-    "ROOF_LIVE": "Roof Live",
+    "ROOF_LIVE": '"Roof Live"',
     "WIND": "Wind",
     "SEISMIC": "Quake",
     "OTHER": "Other",
@@ -176,22 +176,42 @@ def export_f2k(
         lines.append(f'   LoadPat="{cname}"   DesignType={dtype}   SelfWtMult={lc.self_weight_multiplier:.3f}')
     lines.append("")
 
-    # Point Loads from exact solved base reactions
+    # Point Loads from exact solved per-pattern base reactions (negated: F_applied = -R_support)
     lines.append('TABLE:  "POINT LOADS"')
-    for cname in model.load_cases:
-        case_rxns = base_reactions.get(cname, {})
+    for cname, lc in model.load_cases.items():
+        case_rxns = base_reactions.get(cname)
+        has_loads = lc.self_weight_multiplier > 0 or any(ld.case == cname for ld in model.loads)
+        if case_rxns is None:
+            if has_loads:
+                raise ValueError(f"Missing per-pattern base reactions for active load case '{cname}' in SAFE export.")
+            case_rxns = {}
+
+        sum_rz_rxn = 0.0
+        sum_fz_exp = 0.0
+        total_mag = 0.0
         for n in sup_nodes:
-            r = case_rxns.get(n.id, {})
-            fx = float(r.get("fx_kN", 0.0))
-            fy = float(r.get("fy_kN", 0.0))
-            fz = float(r.get("fz_kN", 0.0))
-            mx = float(r.get("mx_kNm", 0.0))
-            my = float(r.get("my_kNm", 0.0))
-            mz = float(r.get("mz_kNm", 0.0))
+            r = case_rxns.get(n.id)
+            if r is None:
+                if has_loads:
+                    raise ValueError(f"Missing reaction for support node '{n.id}' under load case '{cname}'.")
+                r = {}
+            fx = -float(r.get("fx_kN", 0.0))
+            fy = -float(r.get("fy_kN", 0.0))
+            fz = -float(r.get("fz_kN", 0.0))
+            mx = -float(r.get("mx_kNm", 0.0))
+            my = -float(r.get("my_kNm", 0.0))
+            mz = -float(r.get("mz_kNm", 0.0))
+            sum_rz_rxn += float(r.get("fz_kN", 0.0))
+            sum_fz_exp += fz
+            total_mag += abs(fx) + abs(fy) + abs(fz)
             lines.append(
                 f'   Point="COL_{n.id}"   LoadPat="{cname}"   CoordSys=GLOBAL   '
                 f'Fx={fx:.4f}   Fy={fy:.4f}   Fz={fz:.4f}   Mx={mx:.4f}   My={my:.4f}   Mz={mz:.4f}'
             )
+        if has_loads and total_mag < 1e-6:
+            raise ValueError(f"Non-empty load case '{cname}' produced all-zero reactions in SAFE export.")
+        if abs(sum_rz_rxn) > 1e-3 and abs(sum_fz_exp + sum_rz_rxn) / abs(sum_rz_rxn) > 0.001:
+            raise ValueError(f"SAFE vertical load equilibrium mismatch for '{cname}': exported={sum_fz_exp}, rxn={sum_rz_rxn}")
     lines.append("")
 
     # Load Combinations (exact match with model.combinations: 1.0W + seismic combos)
