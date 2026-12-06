@@ -1,0 +1,14 @@
+{
+  "readable_pass": {
+    "faults_flagged": 3,
+    "clean_flagged": 0
+  },
+  "counts_pass": {
+    "faults_flagged": 6,
+    "clean_flagged": 0
+  },
+  "provenance_pass": {
+    "faults_flagged": 9,
+    "clean_flagged": 0
+  }
+}

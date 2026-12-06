@@ -1,0 +1,65 @@
+{
+  "source": "Author-published as-planned IFC snapshots, not surveyed as-built data.",
+  "weeks": {
+    "26": {
+      "schema": "IFC2X3",
+      "elements": 854,
+      "type_counts": {
+        "IfcBeam": 90,
+        "IfcColumn": 5,
+        "IfcCovering": 129,
+        "IfcDoor": 48,
+        "IfcRailing": 4,
+        "IfcSlab": 145,
+        "IfcStair": 6,
+        "IfcWall": 255,
+        "IfcWallStandardCase": 88,
+        "IfcWindow": 84
+      },
+      "distinct_ids": 854,
+      "duplicates": 0,
+      "bytes": 14843114
+    },
+    "27": {
+      "schema": "IFC2X3",
+      "elements": 1025,
+      "type_counts": {
+        "IfcBeam": 90,
+        "IfcColumn": 5,
+        "IfcCovering": 129,
+        "IfcDoor": 66,
+        "IfcRailing": 4,
+        "IfcSlab": 145,
+        "IfcStair": 6,
+        "IfcWall": 255,
+        "IfcWallStandardCase": 88,
+        "IfcWindow": 237
+      },
+      "distinct_ids": 1025,
+      "duplicates": 0,
+      "bytes": 19547479
+    }
+  },
+  "common_global_ids": 0,
+  "week26_only_global_ids": 854,
+  "week27_only_global_ids": 1025,
+  "inventory_counts_match": false,
+  "world_geometry_match_rounded_1mm": {
+    "IfcBeam": {
+      "week26_read": 90,
+      "week27_read": 90,
+      "unique_bbox_pairs": 90,
+      "unique_vertex_set_pairs": 90,
+      "error26": 0,
+      "error27": 0
+    },
+    "IfcColumn": {
+      "week26_read": 5,
+      "week27_read": 5,
+      "unique_bbox_pairs": 5,
+      "unique_vertex_set_pairs": 5,
+      "error26": 0,
+      "error27": 0
+    }
+  }
+}

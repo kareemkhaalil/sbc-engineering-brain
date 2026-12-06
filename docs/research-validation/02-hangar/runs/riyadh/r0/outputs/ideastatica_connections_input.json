@@ -1,0 +1,75 @@
+{
+  "project_info": {
+    "name": "PRJ-003_Riyadh_Gable_Hangar_20x30",
+    "standard": "AISC 360-16 / SBC 306",
+    "units": "Metric"
+  },
+  "connections": [
+    {
+      "connection_id": "CONN-01_BasePlate_Col_HEA280",
+      "connected_members": [
+        {
+          "id": "Column",
+          "section": "HEA280",
+          "material": "S275JR"
+        }
+      ],
+      "base_plate": {
+        "length": 470.0,
+        "width": 480.0,
+        "thickness": 20.0,
+        "material": "S275JR"
+      },
+      "concrete_block": {
+        "length": 600,
+        "width": 600,
+        "depth": 1200,
+        "material": "C30"
+      },
+      "anchors": {
+        "count": 4,
+        "diameter": 24,
+        "grade": "8.8",
+        "embedment": 350
+      },
+      "design_forces": {
+        "N_axial_kN": 73.1,
+        "Vx_shear_kN": 84.25,
+        "Vy_shear_kN": 29.89,
+        "Mx_kNm": 25.33,
+        "My_kNm": 210.54
+      }
+    },
+    {
+      "connection_id": "CONN-02_Moment_Beam_IPE400_To_Col_HEA280",
+      "column": {
+        "section": "HEA280",
+        "material": "S275JR"
+      },
+      "beam": {
+        "section": "IPE400",
+        "material": "S275JR"
+      },
+      "end_plate": {
+        "height": 520.0,
+        "width": 230.0,
+        "thickness": 20.0,
+        "material": "S275JR"
+      },
+      "bolts": {
+        "count": 8,
+        "size": "M22",
+        "grade": "10.9"
+      },
+      "welds": {
+        "flange_throat_mm": 8.0,
+        "web_throat_mm": 6.0
+      },
+      "design_forces": {
+        "M_moment_kNm": 205.97,
+        "V_shear_kN": 68.08,
+        "N_axial_kN": 0.0
+      }
+    }
+  ]
+}

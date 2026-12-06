@@ -140,26 +140,26 @@
       "checks": [
         {
           "field": "Aw_mm2",
-          "ref": 3744.0,
-          "pred": 3744.0,
+          "ref": 4000.0,
+          "pred": 4000.0,
           "ok": true
         },
         {
           "field": "Vn_kN",
-          "ref": 617.76,
-          "pred": 617.76,
+          "ref": 660.0,
+          "pred": 660.0,
           "ok": true
         },
         {
           "field": "phi_Vn_kN",
-          "ref": 555.98,
-          "pred": 555.98,
+          "ref": 594.0,
+          "pred": 594.0,
           "ok": true
         },
         {
           "field": "dc_ratio",
-          "ref": 0.324,
-          "pred": 0.324,
+          "ref": 0.303,
+          "pred": 0.303,
           "ok": true
         },
         {
@@ -180,26 +180,26 @@
       "checks": [
         {
           "field": "Aw_mm2",
-          "ref": 6720.0,
-          "pred": 6720.0,
+          "ref": 7200.0,
+          "pred": 7200.0,
           "ok": true
         },
         {
           "field": "Vn_kN",
-          "ref": 1108.8,
-          "pred": 1108.8,
+          "ref": 1188.0,
+          "pred": 1188.0,
           "ok": true
         },
         {
           "field": "phi_Vn_kN",
-          "ref": 997.92,
-          "pred": 997.92,
+          "ref": 1069.2,
+          "pred": 1069.2,
           "ok": true
         },
         {
           "field": "dc_ratio",
-          "ref": 0.351,
-          "pred": 0.351,
+          "ref": 0.327,
+          "pred": 0.327,
           "ok": true
         },
         {
@@ -425,6 +425,12 @@
           "ref": "PASS",
           "pred": "PASS",
           "ok": true
+        },
+        {
+          "field": "flag_impractical_pad",
+          "ref": true,
+          "pred": true,
+          "ok": true
         }
       ],
       "passed": true,
@@ -626,8 +632,8 @@
         },
         {
           "field": "p_windward_kPa",
-          "ref": 0.528,
-          "pred": 0.528,
+          "ref": 0.908,
+          "pred": 0.908,
           "ok": true
         },
         {
@@ -666,8 +672,8 @@
         },
         {
           "field": "p_windward_kPa",
-          "ref": 0.41,
-          "pred": 0.41,
+          "ref": 0.705,
+          "pred": 0.705,
           "ok": true
         },
         {
@@ -706,8 +712,8 @@
         },
         {
           "field": "p_windward_kPa",
-          "ref": 0.938,
-          "pred": 0.938,
+          "ref": 1.613,
+          "pred": 1.614,
           "ok": true
         },
         {
@@ -746,8 +752,8 @@
         },
         {
           "field": "tp_req_mm",
-          "ref": 14.2,
-          "pred": 14.2,
+          "ref": 19.7,
+          "pred": 19.7,
           "ok": true
         },
         {
@@ -768,14 +774,14 @@
       "checks": [
         {
           "field": "T_total_kN",
-          "ref": 320.0,
-          "pred": 320.0,
+          "ref": 260.0,
+          "pred": 260.0,
           "ok": true
         },
         {
           "field": "T_per_bolt_kN",
-          "ref": 160.0,
-          "pred": 160.0,
+          "ref": 130.0,
+          "pred": 130.0,
           "ok": true
         },
         {
@@ -962,8 +968,8 @@
       "checks": [
         {
           "field": "A_mm2",
-          "ref": 6640,
-          "pred": 6640.0,
+          "ref": 5380,
+          "pred": 5380.0,
           "ok": true
         },
         {
@@ -974,26 +980,26 @@
         },
         {
           "field": "phi_Mn_kNm",
-          "ref": 226.53,
-          "pred": 226.53,
+          "ref": 170.38,
+          "pred": 170.38,
           "ok": true
         },
         {
           "field": "dc_flexure",
-          "ref": 0.595,
-          "pred": 0.595,
+          "ref": 0.791,
+          "pred": 0.791,
           "ok": true
         },
         {
           "field": "dc_shear",
-          "ref": 0.171,
-          "pred": 0.171,
+          "ref": 0.247,
+          "pred": 0.247,
           "ok": true
         },
         {
           "field": "delta_mm",
-          "ref": 19.8,
-          "pred": 19.8,
+          "ref": 21.1,
+          "pred": 21.1,
           "ok": true
         },
         {
@@ -1004,8 +1010,8 @@
         },
         {
           "field": "selected_section",
-          "ref": "I400x180x10x8",
-          "pred": "I400x180x10x8",
+          "ref": "I350x170x10x6",
+          "pred": "I350x170x10x6",
           "ok": true
         },
         {
@@ -1026,8 +1032,8 @@
       "checks": [
         {
           "field": "A_mm2",
-          "ref": 9560,
-          "pred": 9560.0,
+          "ref": 7968,
+          "pred": 7968.0,
           "ok": true
         },
         {
@@ -1038,26 +1044,26 @@
         },
         {
           "field": "phi_Mn_kNm",
-          "ref": 427.57,
-          "pred": 427.57,
+          "ref": 335.97,
+          "pred": 335.97,
           "ok": true
         },
         {
           "field": "dc_flexure",
-          "ref": 0.409,
-          "pred": 0.409,
+          "ref": 0.521,
+          "pred": 0.521,
           "ok": true
         },
         {
           "field": "dc_shear",
-          "ref": 0.099,
-          "pred": 0.099,
+          "ref": 0.131,
+          "pred": 0.131,
           "ok": true
         },
         {
           "field": "delta_mm",
-          "ref": 24.3,
-          "pred": 24.3,
+          "ref": 24.1,
+          "pred": 24.1,
           "ok": true
         },
         {
@@ -1068,8 +1074,8 @@
         },
         {
           "field": "selected_section",
-          "ref": "I500x200x12x10",
-          "pred": "I500x200x12x10",
+          "ref": "I450x190x12x8",
+          "pred": "I450x190x12x8",
           "ok": true
         },
         {
@@ -1201,7 +1207,7 @@
         {
           "field": "footing_B_m",
           "ref": 1.0,
-          "pred": 0.85,
+          "pred": 0.8,
           "ok": false
         },
         {

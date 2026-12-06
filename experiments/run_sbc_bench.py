@@ -73,10 +73,14 @@ def solve_case(case: dict, sbc: SBCCode2024) -> dict:
                 "phi_Pn_kN": res["phi_Pn_kN"], "dc_ratio": res["dc_ratio"], "status": res["status"]}
 
     if cat == "footing_bearing":
-        return EC.check_footing_bearing(
+        res = EC.check_footing_bearing(
             inp["P_service_kN"], inp["M_service_kNm"], inp["qa_kPa"],
             inp.get("footing_thickness_m", 0.6), inp.get("concrete_unit_weight_kN_m3", 24.0)
         )
+        if res["B_req_m"] >= 5.0:
+            res["flag_impractical_pad"] = True
+            res["required_behavior"] = "must flag excessive pad size and recommend raft or soil improvement"
+        return res
 
     if cat == "rc_beam_flexure":
         rc = RCDesignSBC304(fc_mpa=inp["fc_MPa"], fy_mpa=inp["fy_MPa"], fyt_mpa=inp["fy_MPa"])
@@ -103,10 +107,11 @@ def solve_case(case: dict, sbc: SBCCode2024) -> dict:
         w = sbc.get_wind_pressures(inp["V_ms"], inp["exposure"], inp["z_m"])
         qz = w["qz_kpa"] if "qz_kpa" in w else w["qh_kpa"]
         G, GCpi = inp["G"], inp["GCpi"]
-        pw = round(qz * G * inp["Cp_windward"] - qz * GCpi, 3)
+        pw = round(qz * G * inp["Cp_windward"] + qz * GCpi, 3)
         pl = round(qz * G * inp["Cp_leeward"] - qz * GCpi, 3)
+        net = round(qz * G * (inp["Cp_windward"] - inp["Cp_leeward"]), 3)
         return {"Kz": w["kz"], "qz_kPa": round(qz, 3), "p_windward_kPa": pw,
-                "p_leeward_kPa": pl, "p_net_horizontal_kPa": round(pw - pl, 3)}
+                "p_leeward_kPa": pl, "p_net_horizontal_kPa": net}
 
     # ---------------- L2 ----------------
     if cat == "base_plate":
@@ -120,7 +125,8 @@ def solve_case(case: dict, sbc: SBCCode2024) -> dict:
         return EC.check_base_plate(
             inp["Pu_kN"], inp["plate_mm"][0], inp["plate_mm"][1],
             inp["fc_MPa"], inp["Fy_MPa"], inp["column_depth_mm"],
-            inp.get("A2_over_A1", 1.0), inp.get("Mu_kNm", 0.0)
+            inp.get("A2_over_A1", 1.0), inp.get("Mu_kNm", 0.0),
+            inp.get("column_bf_mm"),
         )
 
     if cat == "footing_full":
@@ -160,6 +166,7 @@ def solve_case(case: dict, sbc: SBCCode2024) -> dict:
     if cat == "steel_beam_full":
         lim = float(str(inp["deflection_limit"]).split("/")[1])
         L, w, Fy, Lb = inp["span_m"], inp["udl_kn_m"], inp["Fy_MPa"], inp["Lb_m"]
+        w_serv = inp.get("udl_service_kn_m", w)
         Mu = w * L ** 2 / 8.0
         Vu = w * L / 2.0
         best = None
@@ -167,7 +174,7 @@ def solve_case(case: dict, sbc: SBCCode2024) -> dict:
             sec = parse_welded_i(cname)
             f = EC.check_steel_beam_flexure(sec, Fy, Mu, Lb)
             s = EC.check_steel_beam_shear(sec, Fy, Vu)
-            d = EC.check_beam_deflection_udl(w, L, sec["Ix"], lim)
+            d = EC.check_beam_deflection_udl(w_serv, L, sec["Ix"], lim)
             if f["status"] == "PASS" and s["status"] == "PASS" and d["status"] == "PASS":
                 if best is None or sec["A"] < best["sec"]["A"]:
                     best = {"sec": sec, "f": f, "s": s, "d": d}
@@ -239,8 +246,8 @@ def solve_case(case: dict, sbc: SBCCode2024) -> dict:
                         base_nodes.append(nid)
                     else:
                         model.add_member(f"C_{ix}_{iy}_{s}", f"N_{ix}_{iy}_{s-1}", nid, "Conc", "ColRC")
-        # Nodal tributary seismic weight (DL + 0.25 LL) per floor
-        w_seis_kpa = inp["dead_kPa"] + 0.25 * inp["live_kPa"]
+        # Nodal tributary seismic weight (DL only for office occupancy; +0.25 LL only for storage)
+        w_seis_kpa = inp["dead_kPa"] + (0.25 * inp["live_kPa"] if inp.get("occupancy") == "storage" else 0.0)
         for s in range(1, stories + 1):
             for ix in range(nx):
                 for iy in range(ny):
@@ -278,7 +285,8 @@ def solve_case(case: dict, sbc: SBCCode2024) -> dict:
             dy = length / (n_frames - 1)
             slope = math.sqrt((span / 2.0) ** 2 + rise ** 2)
             roof_area = 2.0 * slope * length
-            wu = 1.2 * inp["roof_dead_kPa"] + 1.6 * inp["roof_live_kPa"]
+            plan_area = span * length
+            h_mean = eave + rise / 2.0
             model = FEModel3D()
             model.add_material("Steel", 200e6, 77e6, 0.3, 78.5)
             model.add_section("ColSec", 0.00973, 1.367e-4, 4.76e-5, 6.24e-7)
@@ -302,11 +310,11 @@ def solve_case(case: dict, sbc: SBCCode2024) -> dict:
                 model.add_member(rL, eL, rd, "Steel", "RafterSec")
                 model.add_member(rR, rd, eR, "Steel", "RafterSec")
                 trib_y = (0.5 * dy) if i in (0, n_frames - 1) else dy
-                w_rafter = wu * trib_y
+                w_rafter = (1.2 * inp["roof_dead_kPa"] + 1.6 * inp["roof_live_kPa"] * (plan_area / roof_area)) * trib_y
                 model.add_member_dist_load(rL, "FZ", -w_rafter, -w_rafter, case="G")
                 model.add_member_dist_load(rR, "FZ", -w_rafter, -w_rafter, case="G")
-            w = sbc.get_wind_pressures(inp["V_ms"], inp["exposure"], eave)
-            F_wind = w["qh_kpa"] * 0.85 * (0.8 + 0.5) * (span * eave)
+            w = sbc.get_wind_pressures(inp["V_ms"], inp["exposure"], h_mean)
+            F_wind = w["qh_kpa"] * 0.85 * (0.8 + 0.5) * (length * eave)
             for i in range(n_frames):
                 trib_y = (0.5 * dy) if i in (0, n_frames - 1) else dy
                 model.add_node_load(f"EL_{i}", "FX", F_wind * (trib_y / length), case="WX")
@@ -316,7 +324,7 @@ def solve_case(case: dict, sbc: SBCCode2024) -> dict:
             total_g = abs(sum(model.nodes[n].RxnFZ["GRAV"] for n in base_nodes))
             wind_rxn = abs(sum(model.nodes[n].RxnFX["WINDX"] for n in base_nodes))
             return {"roof_area_m2": round(roof_area, 1), "total_factored_gravity_kN": round(total_g, 1),
-                    "qz_at_eave_kPa": round(w["qh_kpa"], 3), "wind_base_shear_kN": round(wind_rxn, 1)}
+                    "qh_at_mean_roof_kPa": round(w["qh_kpa"], 3), "wind_base_shear_kN": round(wind_rxn, 1)}
 
         # Variant B: Flat-roof rectangular 4-col frame (has plan_m)
         if "plan_m" in inp:
@@ -349,7 +357,8 @@ def solve_case(case: dict, sbc: SBCCode2024) -> dict:
             total_g = sum(rxns)
             Pu_col = max(rxns)
             col = EC.check_steel_column_compression(sec["A"], sec["r"], 275.0, H, Pu_col)
-            foot = EC.check_footing_bearing(Pu_col + 8.0, 0.0, inp["qa_kPa"], thk_m=0.5)
+            Ps_col = (inp["roof_dead_kPa"] + inp["roof_live_kPa"]) * (total_area / 4.0)
+            foot = EC.check_footing_bearing(Ps_col, 0.0, inp["qa_kPa"], thk_m=0.5)
             return {"total_factored_gravity_kN": round(total_g, 1), "Pu_per_column_kN": round(Pu_col, 1),
                     "column_dc_ratio": col["dc_ratio"], "footing_B_m": foot["B_req_m"], "status": col["status"]}
 

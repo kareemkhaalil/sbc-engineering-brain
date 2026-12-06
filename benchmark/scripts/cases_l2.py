@@ -4,20 +4,20 @@ import refmath as R
 from cases_l1 import mk, SBC, SRC
 
 SBC.update({
-    "steel_beam_full": "SBC 306 (steel) - clauses TO_VERIFY; aligned with AISC 360-16 F2/G2 + serviceability L/250",
+    "steel_beam_full": "SBC 306 (steel) - clauses TO_VERIFY; aligned with AISC 360-16 F2/G2 + serviceability",
     "steel_column_full": "SBC 306 (steel) - clause TO_VERIFY; aligned with AISC 360-16 E3",
-    "footing_full": "SBC 303 Ch.4 + SBC 304 - clauses TO_VERIFY; aligned with ACI 318-19 22.6 (shear)",
+    "footing_full": "SBC 303 Ch.4 + SBC 304-18 (ACI 318-14) - clauses TO_VERIFY; two-way & one-way shear",
     "base_plate": "SBC 306 (steel) - clause TO_VERIFY; aligned with AISC Design Guide 1 + AISC 360-16 J3",
-    "rc_beam_full": "SBC 304 (RC) - clauses TO_VERIFY; aligned with ACI 318-19 9.6 / 22.5",
-    "rc_column_full": "SBC 304 (RC) - clauses TO_VERIFY; aligned with ACI 318-19 10.6 / 22.4",
+    "rc_beam_full": "SBC 304-18 (RC) - clauses TO_VERIFY; aligned with ACI 318-14 9.6 / 22.5",
+    "rc_column_full": "SBC 304-18 (RC) - clauses TO_VERIFY; aligned with ACI 318-14 10.6 / 22.4",
 })
 SRC.update({
-    "steel_beam_full": "AISC 360-16 F2 + G2, deflection 5wL^4/(384EI) with L/250 - scripts/refmath.py",
+    "steel_beam_full": "AISC 360-16 F2 + G2, serviceability deflection 5 w_serv L^4/(384EI) - scripts/refmath.py",
     "steel_column_full": "AISC 360-16 E3, lightest section passing phi Pn >= Pu - scripts/refmath.py",
-    "footing_full": "ACI 318-19 22.6.5.2 (two-way) and 22.5.5.1 (one-way) shear, phi = 0.75 - scripts/refmath.py",
-    "base_plate": "AISC DG1 bearing (phi_c 0.65) + plate tp = sqrt(2 fp m^2/(0.9 Fy)) + AISC 360-16 J3 bolts",
-    "rc_beam_full": "ACI 318-19 22.2 flexure + 22.5.5.1 Vc + 9.6.3.3 minimum stirrups",
-    "rc_column_full": "ACI 318-19 22.4.2.1 (phi Pn,max) with rho limits 10.6.1.1",
+    "footing_full": "SBC 304-18 / ACI 318-14 22.6.5.2 (two-way) and 22.5.5.1 (one-way) shear, phi = 0.75 - scripts/refmath.py",
+    "base_plate": "AISC DG1 bearing (phi_c 0.65, rectangular stress block Y=N-2e) + AISC 360-16 J3 bolts",
+    "rc_beam_full": "SBC 304-18 / ACI 318-14 22.2 flexure + 22.5.5.1 Vc + 9.6.3.3 minimum stirrups",
+    "rc_column_full": "SBC 304-18 / ACI 318-14 22.4.2.1 (phi Pn,max) with rho limits 10.6.1.1",
 })
 
 I_CANDS = [(300, 150, 8, 6), (350, 170, 10, 6), (400, 180, 10, 8), (450, 190, 12, 8),
@@ -26,19 +26,19 @@ SHS_CANDS = [(150, 6), (160, 8), (180, 8), (200, 8), (200, 10), (220, 10), (250,
              (250, 12), (300, 12)]
 
 
-def pick_beam(fy, L, w, Lb, limit=250.0):
+def pick_beam(fy, L, w_factored, w_service, Lb, limit=250.0):
     rows = []
     for dims in I_CANDS:
         sec = R.isec(*dims)
-        Mu = R.moment_udl(w, L)
-        Vu = w * L / 2.0
+        Mu = R.moment_udl(w_factored, L)
+        Vu = w_factored * L / 2.0
         f = R.aisc_f2_flexure(sec, fy, Mu, Lb)
         try:
             s = R.aisc_g2_shear(sec, fy, Vu)
         except ValueError:
             s = {"status": "OUT_OF_RANGE", "dc_ratio": None,
                  "note": "h/tw beyond Cv=1.0 range; excluded from this case set"}
-        d = R.deflection_udl(w, L, sec["Ix"], limit)
+        d = R.deflection_udl(w_service, L, sec["Ix"], limit)
         ok = (f["status"] == "PASS" and s["status"] == "PASS" and d["status"] == "PASS")
         rows.append(dict(sec=sec, flex=f, shear=s, defl=d, ok=ok, Mu=Mu, Vu=Vu))
     passing = [r for r in rows if r["ok"]]
@@ -65,18 +65,19 @@ def build():
 
     # ------------------------------------------- L2 steel beam full (3)
     specs = [
-        ("L2_steel_beam_full_001", 275, 7.0, 22.0, 2.5, 250,
-         "Select the lightest welded I-section for a simply supported floor beam: span 7.0 m, factored UDL 22 kN/m, braced at 2.5 m, deflection limit L/250."),
-        ("L2_steel_beam_full_002", 355, 9.0, 30.0, 3.0, 250,
-         "Select the lightest welded I-section: span 9.0 m, factored UDL 30 kN/m, S355, braced at 3.0 m, L/250."),
-        ("L2_steel_beam_full_003", 275, 10.0, 14.0, 2.0, 360,
-         "Deflection-governed case: span 10.0 m, factored UDL 14 kN/m, braced at 2.0 m, tight limit L/360."),
+        ("L2_steel_beam_full_001", 275, 7.0, 22.0, round(22.0 / 1.4, 2), 2.5, 250,
+         "Select the lightest welded I-section for a simply supported floor beam: span 7.0 m, factored UDL 22.0 kN/m (service 15.71 kN/m), braced at 2.5 m, deflection limit L/250."),
+        ("L2_steel_beam_full_002", 355, 9.0, 30.0, round(30.0 / 1.4, 2), 3.0, 250,
+         "Select the lightest welded I-section: span 9.0 m, factored UDL 30.0 kN/m (service 21.43 kN/m), S355, braced at 3.0 m, L/250."),
+        ("L2_steel_beam_full_003", 275, 10.0, 14.0, round(14.0 / 1.4, 2), 2.0, 360,
+         "Deflection-governed case: span 10.0 m, factored UDL 14.0 kN/m (service 10.0 kN/m), braced at 2.0 m, tight limit L/360."),
     ]
-    for cid, fy, L, w, Lb, lim, desc in specs:
-        best, rows = pick_beam(fy, L, w, Lb, lim)
+    for cid, fy, L, w_u, w_s, Lb, lim, desc in specs:
+        best, rows = pick_beam(fy, L, w_u, w_s, Lb, lim)
         sec = best["sec"]
-        inp = {"span_m": L, "udl_kn_m": w, "steel_grade": f"S{fy}", "Fy_MPa": fy,
-               "Lb_m": Lb, "deflection_limit": f"L/{lim}",
+        inp = {"span_m": L, "udl_kn_m": w_u, "udl_service_kn_m": w_s,
+               "steel_grade": f"S{fy}", "Fy_MPa": fy,
+               "Lb_m": Lb, "Cb": 1.0, "deflection_limit": f"L/{lim}",
                "section_candidates": [f"I{h}x{b}x{tf}x{tw}" for h, b, tf, tw in I_CANDS]}
         exp = {"selected_section": sec["name"], "A_mm2": round(sec["A"], 0),
                "Mu_kNm": round(best["Mu"], 2), "phi_Mn_kNm": best["flex"]["phi_Mn_kNm"],
@@ -115,11 +116,11 @@ def build():
     # ------------------------------------------- L2 footing full (3)
     specs = [
         ("L2_footing_full_001", 1300.0, 120.0, 1800.0, 200.0, 400, 400, 550, 30, 0.70,
-         "Square pad footing: service 1300 kN + 120 kNm, factored 1800 kN, qa=200 kPa, column 400x400, effective depth 550 mm, f'c=30 MPa. Size the pad and check punching and one-way shear."),
+         "Square pad footing: service 1300 kN + 120 kNm (for bearing sizing), factored concentric Pu=1800 kN (uniform qu=Pu/A for shear), qa=200 kPa, column 400x400, effective depth 550 mm, f'c=30 MPa. Size the pad and check punching and one-way shear."),
         ("L2_footing_full_002", 900.0, 0.0, 1250.0, 150.0, 300, 300, 450, 25, 0.55,
          "Square pad footing: service 900 kN concentric, factored 1250 kN, qa=150 kPa, column 300x300, d=450 mm, f'c=25 MPa."),
         ("L2_footing_full_003", 2200.0, 300.0, 3200.0, 250.0, 400, 400, 350, 25, 0.45,
-         "Punching-shear failure trap: service 2200 kN + 300 kNm, factored 3200 kN, qa=250 kPa, column 400x400, shallow effective depth d=350 mm, f'c=25 MPa. Bearing passes, but punching shear fails."),
+         "Punching-shear failure trap: service 2200 kN + 300 kNm (for bearing sizing), factored concentric Pu=3200 kN (uniform qu=Pu/A for shear), qa=250 kPa, column 400x400, shallow effective depth d=350 mm, f'c=25 MPa. Bearing passes, but punching shear fails."),
     ]
     for cid, Ps, Ms, Pu, qa, c1, c2, d, fc, thk, desc in specs:
         sz = R.footing_size(Ps, Ms, qa, thk_m=thk)
@@ -127,7 +128,8 @@ def build():
         one = R.footing_oneway(Pu, sz["B_m"], c1, d, fc)
         ok = sz["status"] == "PASS" and pun["status"] == "PASS" and one["status"] == "PASS"
         inp = {"P_service_kN": Ps, "M_service_kNm": Ms, "Pu_factored_kN": Pu, "qa_kPa": qa,
-               "column_mm": [c1, c2], "d_mm": d, "fc_MPa": fc, "thickness_m": thk}
+               "column_mm": [c1, c2], "d_mm": d, "fc_MPa": fc, "thickness_m": thk,
+               "shear_basis": "uniform qu = Pu/A (concentric Pu only; M_service applies to bearing sizing)"}
         exp = {"B_m": sz["B_m"], "q_max_kPa": sz["q_max_kPa"],
                "punching_dc": pun["dc_ratio"], "oneway_dc": one["dc_ratio"],
                "status": "PASS" if ok else "FAIL"}
@@ -136,37 +138,42 @@ def build():
         out.append(mk(cid, 2, "footing_full", desc, inp, exp, tol=4.0, detail=det))
 
     # ------------------------------------------- L2 base plate (3)
-    # 001 pure axial
-    bp = R.base_plate(1200.0, 400, 400, 30.0, 275.0, 300.0, A2_over_A1=2.0)
+    # 001 pure axial (I-shape column d=300, bf=300 -> l_gov = max(m, n, lam*n') = 80.0 mm)
+    bp = R.base_plate(1200.0, 400, 400, 30.0, 275.0, 300.0, A2_over_A1=2.0, bf_col_mm=300.0)
     inp = {"Pu_kN": 1200.0, "plate_mm": [400, 400], "fc_MPa": 30.0, "Fy_MPa": 275.0,
-           "column_depth_mm": 300.0, "A2_over_A1": 2.0, "condition": "axial only"}
+           "column_depth_mm": 300.0, "column_bf_mm": 300.0, "A2_over_A1": 2.0, "condition": "axial only"}
     exp = {"phi_Pp_kN": bp["phi_Pp_kN"], "fp_MPa": bp["fp_MPa"],
            "tp_req_mm": bp["tp_req_mm"], "status": bp["status"]}
     out.append(mk("L2_base_plate_001", 2, "base_plate",
-                  "Base plate 400x400 mm under a 300 mm deep column, factored axial 1200 kN, f'c=30 MPa, S275 plate, concrete pedestal A2/A1=2. Check bearing and required plate thickness.",
+                  "Base plate 400x400 mm under a 300x300 mm I-shape column, factored axial 1200 kN, f'c=30 MPa, S275 plate, concrete pedestal A2/A1=2. Check bearing and required plate thickness.",
                   inp, exp, tol=3.0, detail=bp))
 
-    # 002 axial + moment
+    # 002 axial + moment (AISC DG1 rectangular bearing stress block Y = N - 2e)
     Pu, B, N, M = 900.0, 450, 550, 90.0
     A1 = B * N
-    fp = Pu * 1000 / A1 + 6 * M * 1e6 / (B * N ** 2)
-    phiPp = 0.65 * 0.85 * 30.0 * A1 * math.sqrt(2.0) / 1000
+    e_mm = (M * 1e6) / (Pu * 1000.0)
+    Y_mm = N - 2.0 * e_mm
+    fp = (Pu * 1000.0) / (B * Y_mm)
+    phiPp = 0.65 * 0.85 * 30.0 * A1 * math.sqrt(2.0) / 1000.0
     m_arm = (N - 0.95 * 300.0) / 2.0
-    tp = math.sqrt(2.0 * fp * m_arm ** 2 / (0.90 * 275.0))
+    n_arm = (B - 0.80 * 300.0) / 2.0
+    l_gov = max(m_arm, n_arm)
+    tp = math.sqrt(2.0 * fp * l_gov ** 2 / (0.90 * 275.0))
     inp = {"Pu_kN": Pu, "Mu_kNm": M, "plate_mm": [B, N], "fc_MPa": 30.0, "Fy_MPa": 275.0,
-           "column_depth_mm": 300.0, "A2_over_A1": 2.0, "condition": "axial + moment"}
+           "column_depth_mm": 300.0, "column_bf_mm": 300.0, "A2_over_A1": 2.0, "condition": "axial + moment"}
     exp = {"fp_max_MPa": round(fp, 3), "phi_Pp_kN": round(phiPp, 1),
            "tp_req_mm": round(tp, 1), "status": "PASS" if Pu <= phiPp else "FAIL"}
     out.append(mk("L2_base_plate_002", 2, "base_plate",
                   "Base plate 450x550 mm under a 300 mm column: factored axial 900 kN + moment 90 kNm, f'c=30 MPa, S275. Max bearing pressure and plate thickness.",
                   inp, exp, tol=3.0,
-                  detail={"fp_max_MPa": round(fp, 3), "phi_Pp_kN": round(phiPp, 1),
-                          "m_mm": round(m_arm, 1), "tp_req_mm": round(tp, 1),
-                          "note": "uniform-bearing approximation with the peak pressure used for plate bending (DG1)"}))
+                  detail={"Y_mm": round(Y_mm, 1), "fp_max_MPa": round(fp, 3),
+                          "phi_Pp_kN": round(phiPp, 1), "m_mm": round(m_arm, 1),
+                          "tp_req_mm": round(tp, 1),
+                          "note": "AISC DG1 LRFD rectangular bearing stress block Y = N - 2e"}))
 
-    # 003 uplift + anchors
+    # 003 uplift + anchors (moment equilibrium about compression flange: T = M/g + U/2)
     P_up, M2, gauge = 120.0, 60.0, 0.30
-    T_total = M2 / gauge + P_up
+    T_total = M2 / gauge + P_up / 2.0
     T_bolt = T_total / 2.0
     Ab = math.pi * 24 ** 2 / 4
     phiRn = 0.75 * 600.0 * Ab / 1000

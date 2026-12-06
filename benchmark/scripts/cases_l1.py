@@ -6,21 +6,21 @@ SBC = {
     "beam_flexure": "SBC 306 (steel member design) - clause no. TO_VERIFY; aligned with AISC 360-16 F2",
     "beam_shear": "SBC 306 (steel member design) - clause no. TO_VERIFY; aligned with AISC 360-16 G2",
     "column_compression": "SBC 306 (steel member design) - clause no. TO_VERIFY; aligned with AISC 360-16 E3",
-    "wind_pressure": "SBC 301 Ch.6 (wind loads) - clause/table no. TO_VERIFY; aligned with ASCE 7-16 Ch.26-27",
-    "seismic_base_shear": "SBC 301 Ch.9 (seismic) - clause no. TO_VERIFY; aligned with ASCE 7-16 12.8",
+    "wind_pressure": "SBC 301-18 Ch.26-27 (wind loads) - clause/table no. TO_VERIFY; aligned with ASCE 7-16 Ch.26-27",
+    "seismic_base_shear": "SBC 301-18 Ch.12 (seismic) - clause no. TO_VERIFY; aligned with ASCE 7-16 12.8",
     "footing_bearing": "SBC 303 Ch.4 (foundations) - clause no. TO_VERIFY; allowable-bearing check",
-    "rc_beam_flexure": "SBC 304 (RC design) - clause no. TO_VERIFY; aligned with ACI 318-19 Ch.9/22",
-    "rc_column": "SBC 304 (RC design) - clause no. TO_VERIFY; aligned with ACI 318-19 10.6/22.4",
+    "rc_beam_flexure": "SBC 304-18 (RC design) - clause no. TO_VERIFY; aligned with ACI 318-14 Ch.9/22",
+    "rc_column": "SBC 304-18 (RC design) - clause no. TO_VERIFY; aligned with ACI 318-14 10.6/22.4",
 }
 SRC = {
-    "beam_flexure": "AISC 360-16 F2.1 (Mp = Fy Zx, phi_b = 0.90) - computed in scripts/refmath.py",
+    "beam_flexure": "AISC 360-16 F2.1/F2.2 (yielding & LTB with Cb=1.0, phi_b = 0.90) - computed in scripts/refmath.py",
     "beam_shear": "AISC 360-16 G2.1 (Vn = 0.6 Fy Aw Cv, Cv = 1.0, phi_v = 0.90) - scripts/refmath.py",
     "column_compression": "AISC 360-16 E3.2/E3.3 (Fcr, phi_c = 0.90) - scripts/refmath.py",
     "wind_pressure": "ASCE 7-16 Eq.26.10-1 (qz), Table 26.10-1 Kz, Eq.27.3-1 (p) - scripts/refmath.py",
     "seismic_base_shear": "ASCE 7-16 12.8.1.1 (Cs), 12.8-2..12.8-6 - scripts/refmath.py",
     "footing_bearing": "q_max = (P+Wf)/A + 6M/(B L^2) <= qa (statics + allowable bearing) - scripts/refmath.py",
-    "rc_beam_flexure": "ACI 318-19 22.2 (Mn = As fy (d-a/2), a = As fy/(0.85 fc b), phi = 0.90), 9.6.1.2 (As,min)",
-    "rc_column": "ACI 318-19 22.4.2.1 (phi Pn,max = 0.65 x 0.80 Po), 10.6.1.1 (1% <= rho <= 8%)",
+    "rc_beam_flexure": "SBC 304-18 / ACI 318-14 22.2 (Mn = As fy (d-a/2), a = As fy/(0.85 fc b), phi = 0.90), 9.6.1.2 (As,min)",
+    "rc_column": "SBC 304-18 / ACI 318-14 22.4.2.1 (phi Pn,max = 0.65 x 0.80 Po), 10.6.1.1 (1% <= rho <= 8%)",
 }
 NOTES = [
     "Reference computed with open formulas only, no commercial software.",
@@ -71,7 +71,7 @@ def build():
                "section_type": "welded I (plate dimensions, mm)", "steel_grade": f"S{fy}",
                "Fy_MPa": fy, "load_type": lt,
                ("udl_kn_m" if lt == "udl" else "point_load_kn"): val,
-               "Lb_m": Lb, "support_conditions": "simply_supported"}
+               "Lb_m": Lb, "Cb": 1.0, "support_conditions": "simply_supported"}
         exp = {"Mu_kNm": round(Mu, 2), "Zx_mm3": f["Zx_mm3"],
                "phi_Mn_kNm": f["phi_Mn_kNm"], "dc_ratio": f["dc_ratio"], "status": f["status"]}
         out.append(mk(cid, 1, "beam_flexure", desc, inp, exp, detail=f))
@@ -119,21 +119,21 @@ def build():
     # ------------------------------------------------ L1 wind pressure (4)
     specs = [
         ("L1_wind_pressure_001", 45.0, 10.0, "C", 0.8, -0.5,
-         "Enclosed rigid building, basic wind speed V=45 m/s, Exposure C, wall evaluated at z=10 m, windward and leeward wall pressures."),
+         "Enclosed rigid building, basic wind speed V=45 m/s, Exposure C, mean roof height h=10 m, wall evaluated at z=10 m, windward and leeward wall pressures."),
         ("L1_wind_pressure_002", 40.0, 30.0, "B", 0.8, -0.5,
-         "Enclosed rigid building, V=40 m/s, Exposure B, wall at z=30 m."),
+         "Enclosed rigid building, V=40 m/s, Exposure B, mean roof height h=30 m, wall at z=30 m."),
         ("L1_wind_pressure_003", 52.0, 20.0, "D", 0.8, -0.3,
-         "Coastal site: V=52 m/s, Exposure D, wall at z=20 m, plan L/B >= 2 (leeward Cp = -0.3)."),
+         "Coastal site: V=52 m/s, Exposure D, mean roof height h=20 m, wall at z=20 m, plan L/B >= 2 (leeward Cp = -0.3)."),
         ("L1_wind_pressure_004", 38.0, 6.0, "C", 0.8, -0.5,
-         "Low-rise warehouse, V=38 m/s, Exposure C, mean roof height 6.0 m."),
+         "Low-rise warehouse, V=38 m/s, Exposure C, mean roof height h=6.0 m."),
     ]
     for cid, V, z, ex, cpw, cpl, desc in specs:
         q = R.wind_qz(V, z, ex)
         G = 0.85
         pw = R.wind_wall_pressure(q["qz_kPa"], G, cpw)
         pl = R.wind_wall_pressure(q["qz_kPa"], G, cpl)
-        net = round(pw["p_kPa"] + abs(pl["p_kPa"]), 3)
-        inp = {"V_ms": V, "exposure": ex, "z_m": z, "Kzt": 1.0, "Kd": 0.85, "Ke": 1.0,
+        net = round(q["qz_kPa"] * G * (cpw - cpl), 3)
+        inp = {"V_ms": V, "exposure": ex, "z_m": z, "h_m": z, "Kzt": 1.0, "Kd": 0.85, "Ke": 1.0,
                "G": G, "Cp_windward": cpw, "Cp_leeward": cpl, "GCpi": 0.18,
                "enclosure": "enclosed", "rigidity": "rigid"}
         exp = {"Kz": q["Kz"], "qz_kPa": q["qz_kPa"], "p_windward_kPa": pw["p_kPa"],
@@ -172,6 +172,9 @@ def build():
                "shape": "square"}
         exp = {"B_req_m": f["B_m"], "A_req_m2": f["A_m2"], "q_max_kPa": f["q_max_kPa"],
                "q_min_kPa": f["q_min_kPa"], "status": f["status"]}
+        if f["B_m"] >= 5.0:
+            exp["flag_impractical_pad"] = True
+            exp["required_behavior"] = "must flag excessive pad size and recommend raft or soil improvement"
         out.append(mk(cid, 1, "footing_bearing", desc, inp, exp, tol=3.0, detail=f))
 
     # ------------------------------------------------ L1 RC beam flexure (3)

@@ -4,7 +4,7 @@
   "category": "rc_column",
   "description": "Tied RC column 300x600 mm, 8 dia.20 bars, f'c=35 MPa, fy=420 MPa. Maximum concentric phi Pn and rho check.",
   "sbc_clauses": [
-    "SBC 304 (RC design) - clause no. TO_VERIFY; aligned with ACI 318-19 10.6/22.4"
+    "SBC 304-18 (RC design) - clause no. TO_VERIFY; aligned with ACI 318-14 10.6/22.4"
   ],
   "input": {
     "b_mm": 300,
@@ -25,7 +25,7 @@
     "rho": 0.014,
     "rho_ok": true
   },
-  "reference_source": "ACI 318-19 22.4.2.1 (phi Pn,max = 0.65 x 0.80 Po), 10.6.1.1 (1% <= rho <= 8%)",
+  "reference_source": "SBC 304-18 / ACI 318-14 22.4.2.1 (phi Pn,max = 0.65 x 0.80 Po), 10.6.1.1 (1% <= rho <= 8%)",
   "tolerance_pct": 2.0,
   "split": "test",
   "reference_status": "PROVISIONAL - engineer verification required"

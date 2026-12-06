@@ -4,7 +4,7 @@
   "computed_by": "scripts/build_bench.py -> refmath.py (deterministic, stdlib only)",
   "method": "hand-calculable formula, no software",
   "formula_source": "tributary-area gravity + AISC 360-16 E3 - scripts/refmath.py",
-  "sbc_clause_to_verify": "SBC 301 Ch.4 (live loads) + SBC 306 - clauses TO_VERIFY",
+  "sbc_clause_to_verify": "SBC 301-18 Ch.4 (live loads) + SBC 306-18 - clauses TO_VERIFY",
   "steps": {
     "wu_kPa": 28.8,
     "column_check": {

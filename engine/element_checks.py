@@ -87,8 +87,8 @@ def check_steel_beam_flexure(sec: Dict[str, Any], Fy: float, Mu_kNm: float, Lb_m
 
 def check_steel_beam_shear(sec: Dict[str, Any], Fy: float, Vu_kN: float) -> Dict[str, Any]:
     """AISC 360-16 G2.1 web shear."""
-    Aw = sec["hw"] * sec["tw"]
-    lim = 2.24 * math.sqrt(E_STEEL_MPA / Fy)
+    Aw = sec["h"] * sec["tw"]
+    lim = 1.10 * math.sqrt(5.34 * E_STEEL_MPA / Fy)
     if sec["hw"] / sec["tw"] > lim:
         return {"Aw_mm2": _r(Aw, 0), "Vn_kN": 0.0, "phi_Vn_kN": 0.0, "dc_ratio": 999.0, "status": "OUT_OF_RANGE"}
     Vn = 0.6 * Fy * Aw / 1000.0
@@ -175,12 +175,26 @@ def check_footing_oneway(Pu_kN: float, B_m: float, c_mm: float, d_mm: float, fc_
     return {"dc_ratio": _r(Vu / phi_Vc, 3), "status": "PASS" if Vu <= phi_Vc else "FAIL"}
 
 
-def check_base_plate(Pu_kN: float, B_mm: float, N_mm: float, fc_mpa: float, Fy_mpa: float, d_col_mm: float, A2_over_A1: float = 1.0, Mu_kNm: float = 0.0) -> Dict[str, Any]:
+def check_base_plate(Pu_kN: float, B_mm: float, N_mm: float, fc_mpa: float, Fy_mpa: float, d_col_mm: float, A2_over_A1: float = 1.0, Mu_kNm: float = 0.0, bf_col_mm: float | None = None) -> Dict[str, Any]:
     A1 = B_mm * N_mm
     phi_Pp = 0.65 * 0.85 * fc_mpa * A1 * min(math.sqrt(A2_over_A1), 2.0) / 1000.0
-    fp_max = (Pu_kN * 1000.0 / A1) + (6.0 * Mu_kNm * 1e6 / (B_mm * (N_mm ** 2)))
+    if Mu_kNm > 0 and Pu_kN > 0:
+        e_mm = (Mu_kNm * 1e6) / (Pu_kN * 1000.0)
+        if e_mm > N_mm / 6.0 and N_mm - 2.0 * e_mm > 0:
+            fp_max = (Pu_kN * 1000.0) / (B_mm * (N_mm - 2.0 * e_mm))
+        else:
+            fp_max = (Pu_kN * 1000.0 / A1) + (6.0 * Mu_kNm * 1e6 / (B_mm * (N_mm ** 2)))
+    else:
+        fp_max = Pu_kN * 1000.0 / A1
     m = (N_mm - 0.95 * d_col_mm) / 2.0
-    tp_req = math.sqrt(2.0 * fp_max * (m ** 2) / (0.90 * Fy_mpa))
+    l_gov = m
+    if bf_col_mm is not None and Pu_kN > 0:
+        n = (B_mm - 0.80 * bf_col_mm) / 2.0
+        X = min(max((4.0 * d_col_mm * bf_col_mm / ((d_col_mm + bf_col_mm) ** 2)) * (Pu_kN / phi_Pp), 0.0), 1.0)
+        lam = min(1.0, 2.0 * math.sqrt(X) / (1.0 + math.sqrt(max(1.0 - X, 0.0))))
+        lam_n_prime = lam * (math.sqrt(d_col_mm * bf_col_mm) / 4.0)
+        l_gov = max(m, n, lam_n_prime)
+    tp_req = math.sqrt(2.0 * fp_max * (l_gov ** 2) / (0.90 * Fy_mpa))
     return {
         "fp_max_MPa": _r(fp_max, 3), "fp_MPa": _r(fp_max, 3),
         "phi_Pp_kN": _r(phi_Pp, 1), "tp_req_mm": _r(tp_req, 1),
@@ -189,7 +203,7 @@ def check_base_plate(Pu_kN: float, B_mm: float, N_mm: float, fc_mpa: float, Fy_m
 
 
 def check_anchor_bolts_uplift(uplift_kN: float, Mu_kNm: float, bolt_gauge_m: float, n_bolts: int, d_bolt_mm: float, Fnt_MPa: float) -> Dict[str, Any]:
-    T_total = uplift_kN + (Mu_kNm / bolt_gauge_m)
+    T_total = (uplift_kN / 2.0) + (Mu_kNm / bolt_gauge_m)
     T_per_bolt = T_total / n_bolts
     Ab = math.pi * (d_bolt_mm ** 2) / 4.0
     phi_Rn = 0.75 * Fnt_MPa * Ab / 1000.0

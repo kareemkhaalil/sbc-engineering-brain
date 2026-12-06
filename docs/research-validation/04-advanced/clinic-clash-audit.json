@@ -1,0 +1,394 @@
+{
+  "method": "AABB overlap along each axis; candidates only, no solid intersection classification",
+  "positive_negative_control": "one overlapping, one touching, and one separated; only overlapping detected",
+  "systems": {
+    "Clinic_HVAC.ifc": {
+      "columns_meshed": 195,
+      "columns_total": 195,
+      "segments_meshed": 1548,
+      "segments_total": 1548,
+      "candidates": {
+        "positive": {
+          "count": 5,
+          "pairs": [
+            {
+              "column_guid": "3saVcraO9CJRqkF0xoeCFB",
+              "segment_guid": "0vNeZbf_jCjBvuG5o4ihTZ",
+              "overlap_xyz_m": [
+                0.20400000000000063,
+                0.2569999999999979,
+                0.1999999999999993
+              ]
+            },
+            {
+              "column_guid": "3saVcraO9CJRqkF0xoeDwQ",
+              "segment_guid": "28YHm_uEPF$w9_7O_8K2zf",
+              "overlap_xyz_m": [
+                0.2569999999999979,
+                0.20399999999999352,
+                0.2999999999999998
+              ]
+            },
+            {
+              "column_guid": "3yX498NoH6cAogvPd4Miru",
+              "segment_guid": "2Mv1q$G1j4CB2g4fDYk$xF",
+              "overlap_xyz_m": [
+                0.061542742174264475,
+                0.14233142937717957,
+                0.8351152422706676
+              ]
+            },
+            {
+              "column_guid": "3yX498NoH6cAogvPd4Miru",
+              "segment_guid": "2Mv1q$G1j4CB2g4fDYk$xM",
+              "overlap_xyz_m": [
+                0.09580662273117824,
+                0.14233142937717957,
+                0.3000000000000007
+              ]
+            },
+            {
+              "column_guid": "3yX498NoH6cAogvPd4Miy2",
+              "segment_guid": "28xeChsZH65xL8RpHsRPLy",
+              "overlap_xyz_m": [
+                0.12675847084226177,
+                0.20400000000000063,
+                0.3000000000000007
+              ]
+            }
+          ]
+        },
+        "25_mm": {
+          "count": 5,
+          "pairs": [
+            {
+              "column_guid": "3saVcraO9CJRqkF0xoeCFB",
+              "segment_guid": "0vNeZbf_jCjBvuG5o4ihTZ",
+              "overlap_xyz_m": [
+                0.20400000000000063,
+                0.2569999999999979,
+                0.1999999999999993
+              ]
+            },
+            {
+              "column_guid": "3saVcraO9CJRqkF0xoeDwQ",
+              "segment_guid": "28YHm_uEPF$w9_7O_8K2zf",
+              "overlap_xyz_m": [
+                0.2569999999999979,
+                0.20399999999999352,
+                0.2999999999999998
+              ]
+            },
+            {
+              "column_guid": "3yX498NoH6cAogvPd4Miru",
+              "segment_guid": "2Mv1q$G1j4CB2g4fDYk$xF",
+              "overlap_xyz_m": [
+                0.061542742174264475,
+                0.14233142937717957,
+                0.8351152422706676
+              ]
+            },
+            {
+              "column_guid": "3yX498NoH6cAogvPd4Miru",
+              "segment_guid": "2Mv1q$G1j4CB2g4fDYk$xM",
+              "overlap_xyz_m": [
+                0.09580662273117824,
+                0.14233142937717957,
+                0.3000000000000007
+              ]
+            },
+            {
+              "column_guid": "3yX498NoH6cAogvPd4Miy2",
+              "segment_guid": "28xeChsZH65xL8RpHsRPLy",
+              "overlap_xyz_m": [
+                0.12675847084226177,
+                0.20400000000000063,
+                0.3000000000000007
+              ]
+            }
+          ]
+        },
+        "50_mm": {
+          "count": 5,
+          "pairs": [
+            {
+              "column_guid": "3saVcraO9CJRqkF0xoeCFB",
+              "segment_guid": "0vNeZbf_jCjBvuG5o4ihTZ",
+              "overlap_xyz_m": [
+                0.20400000000000063,
+                0.2569999999999979,
+                0.1999999999999993
+              ]
+            },
+            {
+              "column_guid": "3saVcraO9CJRqkF0xoeDwQ",
+              "segment_guid": "28YHm_uEPF$w9_7O_8K2zf",
+              "overlap_xyz_m": [
+                0.2569999999999979,
+                0.20399999999999352,
+                0.2999999999999998
+              ]
+            },
+            {
+              "column_guid": "3yX498NoH6cAogvPd4Miru",
+              "segment_guid": "2Mv1q$G1j4CB2g4fDYk$xF",
+              "overlap_xyz_m": [
+                0.061542742174264475,
+                0.14233142937717957,
+                0.8351152422706676
+              ]
+            },
+            {
+              "column_guid": "3yX498NoH6cAogvPd4Miru",
+              "segment_guid": "2Mv1q$G1j4CB2g4fDYk$xM",
+              "overlap_xyz_m": [
+                0.09580662273117824,
+                0.14233142937717957,
+                0.3000000000000007
+              ]
+            },
+            {
+              "column_guid": "3yX498NoH6cAogvPd4Miy2",
+              "segment_guid": "28xeChsZH65xL8RpHsRPLy",
+              "overlap_xyz_m": [
+                0.12675847084226177,
+                0.20400000000000063,
+                0.3000000000000007
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "Clinic_Plumbing.ifc": {
+      "columns_meshed": 195,
+      "columns_total": 195,
+      "segments_meshed": 2893,
+      "segments_total": 2893,
+      "candidates": {
+        "positive": {
+          "count": 10,
+          "pairs": [
+            {
+              "column_guid": "2sNe4zweD6$gxBqyrJS0p0",
+              "segment_guid": "2H3wYxUIPBpw3mjj9GlAr6",
+              "overlap_xyz_m": [
+                0.13970558921811715,
+                0.15462084401818565,
+                0.16802821021579795
+              ]
+            },
+            {
+              "column_guid": "2sNe4zweD6$gxBqyrJS0p0",
+              "segment_guid": "3DMxVkJc51Ke$KihMWpeJF",
+              "overlap_xyz_m": [
+                0.13921237158819366,
+                0.16125576109052428,
+                0.21086250000001805
+              ]
+            },
+            {
+              "column_guid": "2sNe4zweD6$gxBqyrJS0p0",
+              "segment_guid": "3DMxVkJc51Ke$KihMWpeT0",
+              "overlap_xyz_m": [
+                0.10413750000007838,
+                0.14415819064495777,
+                0.21086250000000917
+              ]
+            },
+            {
+              "column_guid": "2sNe4zweD6$gxBqyrJS0p0",
+              "segment_guid": "3DMxVkJc51Ke$KihMWpeTC",
+              "overlap_xyz_m": [
+                0.10413750000007838,
+                0.17171841446373734,
+                0.16802821021579795
+              ]
+            },
+            {
+              "column_guid": "2sNe4zweD6$gxBqyrJS0p9",
+              "segment_guid": "1e9f3_XRzEKRNpIXkaJSK_",
+              "overlap_xyz_m": [
+                0.01905000000000001,
+                0.018911104051568373,
+                0.19021567392877808
+              ]
+            },
+            {
+              "column_guid": "2sNe4zweD6$gxBqyrJS0p9",
+              "segment_guid": "1e9f3_XRzEKRNpIXkaJSNu",
+              "overlap_xyz_m": [
+                0.32339074238354987,
+                0.01905000000000001,
+                0.01891110405156793
+              ]
+            },
+            {
+              "column_guid": "3saVcraO9CJRqkF0xoeCHq",
+              "segment_guid": "0qrK4Jv$TEOO$n4y5JPgFN",
+              "overlap_xyz_m": [
+                0.20400000000000063,
+                0.01269999999999527,
+                0.012607402701045295
+              ]
+            },
+            {
+              "column_guid": "3saVcraO9CJRqkF0xoeCxc",
+              "segment_guid": "3$InleOV1FrOSW2lfrndD4",
+              "overlap_xyz_m": [
+                0.15615691078234306,
+                0.1302815855363268,
+                0.1680282102157979
+              ]
+            },
+            {
+              "column_guid": "3saVcraO9CJRqkF0xoeCxc",
+              "segment_guid": "3DMxVkJc51Ke$KihMWpeJF",
+              "overlap_xyz_m": [
+                0.06771237158819332,
+                0.14725576108978233,
+                0.507862500000295
+              ]
+            },
+            {
+              "column_guid": "3saVcraO9CJRqkF0xoeCxc",
+              "segment_guid": "3DMxVkJc51Ke$KihMWpeT0",
+              "overlap_xyz_m": [
+                0.032637500000078035,
+                0.13015819064421583,
+                0.791862500000294
+              ]
+            }
+          ]
+        },
+        "25_mm": {
+          "count": 7,
+          "pairs": [
+            {
+              "column_guid": "2sNe4zweD6$gxBqyrJS0p0",
+              "segment_guid": "2H3wYxUIPBpw3mjj9GlAr6",
+              "overlap_xyz_m": [
+                0.13970558921811715,
+                0.15462084401818565,
+                0.16802821021579795
+              ]
+            },
+            {
+              "column_guid": "2sNe4zweD6$gxBqyrJS0p0",
+              "segment_guid": "3DMxVkJc51Ke$KihMWpeJF",
+              "overlap_xyz_m": [
+                0.13921237158819366,
+                0.16125576109052428,
+                0.21086250000001805
+              ]
+            },
+            {
+              "column_guid": "2sNe4zweD6$gxBqyrJS0p0",
+              "segment_guid": "3DMxVkJc51Ke$KihMWpeT0",
+              "overlap_xyz_m": [
+                0.10413750000007838,
+                0.14415819064495777,
+                0.21086250000000917
+              ]
+            },
+            {
+              "column_guid": "2sNe4zweD6$gxBqyrJS0p0",
+              "segment_guid": "3DMxVkJc51Ke$KihMWpeTC",
+              "overlap_xyz_m": [
+                0.10413750000007838,
+                0.17171841446373734,
+                0.16802821021579795
+              ]
+            },
+            {
+              "column_guid": "3saVcraO9CJRqkF0xoeCxc",
+              "segment_guid": "3$InleOV1FrOSW2lfrndD4",
+              "overlap_xyz_m": [
+                0.15615691078234306,
+                0.1302815855363268,
+                0.1680282102157979
+              ]
+            },
+            {
+              "column_guid": "3saVcraO9CJRqkF0xoeCxc",
+              "segment_guid": "3DMxVkJc51Ke$KihMWpeJF",
+              "overlap_xyz_m": [
+                0.06771237158819332,
+                0.14725576108978233,
+                0.507862500000295
+              ]
+            },
+            {
+              "column_guid": "3saVcraO9CJRqkF0xoeCxc",
+              "segment_guid": "3DMxVkJc51Ke$KihMWpeT0",
+              "overlap_xyz_m": [
+                0.032637500000078035,
+                0.13015819064421583,
+                0.791862500000294
+              ]
+            }
+          ]
+        },
+        "50_mm": {
+          "count": 6,
+          "pairs": [
+            {
+              "column_guid": "2sNe4zweD6$gxBqyrJS0p0",
+              "segment_guid": "2H3wYxUIPBpw3mjj9GlAr6",
+              "overlap_xyz_m": [
+                0.13970558921811715,
+                0.15462084401818565,
+                0.16802821021579795
+              ]
+            },
+            {
+              "column_guid": "2sNe4zweD6$gxBqyrJS0p0",
+              "segment_guid": "3DMxVkJc51Ke$KihMWpeJF",
+              "overlap_xyz_m": [
+                0.13921237158819366,
+                0.16125576109052428,
+                0.21086250000001805
+              ]
+            },
+            {
+              "column_guid": "2sNe4zweD6$gxBqyrJS0p0",
+              "segment_guid": "3DMxVkJc51Ke$KihMWpeT0",
+              "overlap_xyz_m": [
+                0.10413750000007838,
+                0.14415819064495777,
+                0.21086250000000917
+              ]
+            },
+            {
+              "column_guid": "2sNe4zweD6$gxBqyrJS0p0",
+              "segment_guid": "3DMxVkJc51Ke$KihMWpeTC",
+              "overlap_xyz_m": [
+                0.10413750000007838,
+                0.17171841446373734,
+                0.16802821021579795
+              ]
+            },
+            {
+              "column_guid": "3saVcraO9CJRqkF0xoeCxc",
+              "segment_guid": "3$InleOV1FrOSW2lfrndD4",
+              "overlap_xyz_m": [
+                0.15615691078234306,
+                0.1302815855363268,
+                0.1680282102157979
+              ]
+            },
+            {
+              "column_guid": "3saVcraO9CJRqkF0xoeCxc",
+              "segment_guid": "3DMxVkJc51Ke$KihMWpeJF",
+              "overlap_xyz_m": [
+                0.06771237158819332,
+                0.14725576108978233,
+                0.507862500000295
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

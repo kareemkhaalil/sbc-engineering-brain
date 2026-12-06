@@ -1,0 +1,32 @@
+{
+  "manual_reference_m2": 120,
+  "reference_table": "RWTH Aachen Table 6.1 GRF manual, m2",
+  "reference_url": "https://publications.rwth-aachen.de/record/794978/files/794978.pdf#page=158",
+  "geometric_minus_reference_m2": 0.0,
+  "slabs": [
+    {
+      "guid": "1pPHnf7cXCpPsNEnQf8_6B",
+      "type": "BASESLAB",
+      "name": "Bodenplatte",
+      "ifc_gross_area_m2": 120.0,
+      "ifc_net_area_m2": 120.0,
+      "geometric_area_m2": 120.0,
+      "ifc_net_volume_m3": 24.0,
+      "geometric_volume_m3": 24.0,
+      "net_area_delta_m2": 0.0,
+      "net_volume_delta_m3": 0.0
+    },
+    {
+      "guid": "2RGlQk4xH47RHK93zcTzUL",
+      "type": "FLOOR",
+      "name": "Slab-033",
+      "ifc_gross_area_m2": 115.64,
+      "ifc_net_area_m2": 99.8357745786,
+      "geometric_area_m2": 99.83577457860488,
+      "ifc_net_volume_m3": 19.9671549157,
+      "geometric_volume_m3": 19.967154915721036,
+      "net_area_delta_m2": 4.888534022029489e-12,
+      "net_volume_delta_m3": 2.1035617692177766e-11
+    }
+  ]
+}

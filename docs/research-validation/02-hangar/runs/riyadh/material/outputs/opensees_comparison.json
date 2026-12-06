@@ -1,0 +1,137 @@
+{
+  "status": "PASS",
+  "benchmark_verification": "100% BENCHMARK VERIFIED ACROSS BOTH INDEPENDENT FEA SOLVERS",
+  "solvers_compared": [
+    "PyniteFEA v0.0.98",
+    "OpenSeesPy v3.8.0"
+  ],
+  "max_difference_percentage": 2.15,
+  "comparisons": [
+    {
+      "metric": "Factored Vertical Base Reaction (LRFD_2: 1.2D + 1.6Lr)",
+      "unit": "kN",
+      "pynite": 715.81,
+      "opensees": 715.7439999999999,
+      "diff_percentage": 0.01,
+      "status": "PASS"
+    },
+    {
+      "metric": "Governing Net Column Uplift Tension at C9 (0.9D + 1.6W)",
+      "unit": "kN",
+      "pynite": 60.13,
+      "opensees": 59.296944383423,
+      "diff_percentage": 1.39,
+      "status": "PASS"
+    },
+    {
+      "metric": "Net Column Uplift Tension at C10 (0.9D + 1.6W)",
+      "unit": "kN",
+      "pynite": 60.13,
+      "opensees": 59.24518246921683,
+      "diff_percentage": 1.47,
+      "status": "PASS"
+    },
+    {
+      "metric": "Net Column Uplift Tension at C5 (0.9D + 1.6W)",
+      "unit": "kN",
+      "pynite": 55.47,
+      "opensees": 55.4199713335022,
+      "diff_percentage": 0.09,
+      "status": "PASS"
+    },
+    {
+      "metric": "Lateral Wind Story Drift along Y (SERV_WIND_Y)",
+      "unit": "mm",
+      "pynite": 0.61,
+      "opensees": 0.6098714563230757,
+      "diff_percentage": 0.02,
+      "status": "PASS"
+    },
+    {
+      "metric": "Lateral Wind Story Drift along X (SERV_WIND_X)",
+      "unit": "mm",
+      "pynite": 27.53,
+      "opensees": 28.120520262890988,
+      "diff_percentage": 2.15,
+      "status": "PASS"
+    }
+  ],
+  "opensees_raw_results": {
+    "LRFD_2": {
+      "total_reaction_z_kN": 715.7439999999999,
+      "col_reactions_z_kN": {
+        "C1": 41.03384472672403,
+        "C2": 41.033844726724006,
+        "C3": 64.79992312154064,
+        "C4": 64.79992312154066,
+        "C5": 73.1022321517353,
+        "C6": 73.10223215173534,
+        "C7": 73.10223215173535,
+        "C8": 73.1022321517353,
+        "C9": 64.79992312154064,
+        "C10": 64.79992312154064,
+        "C11": 41.03384472672401,
+        "C12": 41.03384472672401
+      },
+      "max_drift_x_mm": 0.0008629731615616882,
+      "max_drift_y_mm": 0.00472204139069971
+    },
+    "LRFD_7_UPLIFT": {
+      "total_reaction_z_kN": -565.8099999999998,
+      "col_reactions_z_kN": {
+        "C1": -43.56263414304709,
+        "C2": -43.53309926407623,
+        "C3": -49.13430405885933,
+        "C4": -41.22307496649041,
+        "C5": -55.4199713335022,
+        "C6": -49.34934895156628,
+        "C7": -55.55684779248727,
+        "C8": -52.28421994778458,
+        "C9": -59.296944383423,
+        "C10": -59.24518246921683,
+        "C11": -32.62787502193057,
+        "C12": -24.576497667616103
+      },
+      "max_drift_x_mm": 0.004497521821406788,
+      "max_drift_y_mm": 0.04076600169624201
+    },
+    "SERV_WIND_X": {
+      "total_reaction_z_kN": -478.2000000000003,
+      "col_reactions_z_kN": {
+        "C1": -28.757056955056942,
+        "C2": -24.13766144618495,
+        "C3": -46.98127077171194,
+        "C4": -41.5713331761674,
+        "C5": -51.782799946106934,
+        "C6": -45.86987770477205,
+        "C7": -51.782799946107005,
+        "C8": -45.86987770477181,
+        "C9": -46.981270771711934,
+        "C10": -41.571333176167364,
+        "C11": -28.75705695505713,
+        "C12": -24.13766144618482
+      },
+      "max_drift_x_mm": 28.120520262890988,
+      "max_drift_y_mm": 0.0038832213398876025
+    },
+    "SERV_WIND_Y": {
+      "total_reaction_z_kN": -3.552713678800501e-15,
+      "col_reactions_z_kN": {
+        "C1": -9.43892489162966,
+        "C2": -9.438924891629522,
+        "C3": 8.691284974645264,
+        "C4": 8.69128497464513,
+        "C5": 0.9094271785174552,
+        "C6": 0.9094271785174551,
+        "C7": -0.8072703522902963,
+        "C8": -0.8072703522902952,
+        "C9": -8.944653359501554,
+        "C10": -8.94465335950141,
+        "C11": 9.590136450258791,
+        "C12": 9.590136450258642
+      },
+      "max_drift_x_mm": 0.0006878414542011314,
+      "max_drift_y_mm": 0.6098714563230757
+    }
+  }
+}

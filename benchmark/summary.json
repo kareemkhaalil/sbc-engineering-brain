@@ -20,7 +20,7 @@
         "dc_ratio": 0.217,
         "status": "PASS"
       },
-      "reference_source": "AISC 360-16 F2.1 (Mp = Fy Zx, phi_b = 0.90) - computed in scripts/refmath.py",
+      "reference_source": "AISC 360-16 F2.1/F2.2 (yielding & LTB with Cb=1.0, phi_b = 0.90) - computed in scripts/refmath.py",
       "sbc_clauses": [
         "SBC 306 (steel member design) - clause no. TO_VERIFY; aligned with AISC 360-16 F2"
       ],
@@ -39,6 +39,7 @@
         "load_type": "udl",
         "udl_kn_m": 25.0,
         "Lb_m": 2.0,
+        "Cb": 1.0,
         "support_conditions": "simply_supported"
       }
     },
@@ -55,7 +56,7 @@
         "dc_ratio": 0.487,
         "status": "PASS"
       },
-      "reference_source": "AISC 360-16 F2.1 (Mp = Fy Zx, phi_b = 0.90) - computed in scripts/refmath.py",
+      "reference_source": "AISC 360-16 F2.1/F2.2 (yielding & LTB with Cb=1.0, phi_b = 0.90) - computed in scripts/refmath.py",
       "sbc_clauses": [
         "SBC 306 (steel member design) - clause no. TO_VERIFY; aligned with AISC 360-16 F2"
       ],
@@ -74,6 +75,7 @@
         "load_type": "udl",
         "udl_kn_m": 18.0,
         "Lb_m": 2.5,
+        "Cb": 1.0,
         "support_conditions": "simply_supported"
       }
     },
@@ -90,7 +92,7 @@
         "dc_ratio": 0.233,
         "status": "PASS"
       },
-      "reference_source": "AISC 360-16 F2.1 (Mp = Fy Zx, phi_b = 0.90) - computed in scripts/refmath.py",
+      "reference_source": "AISC 360-16 F2.1/F2.2 (yielding & LTB with Cb=1.0, phi_b = 0.90) - computed in scripts/refmath.py",
       "sbc_clauses": [
         "SBC 306 (steel member design) - clause no. TO_VERIFY; aligned with AISC 360-16 F2"
       ],
@@ -109,6 +111,7 @@
         "load_type": "point",
         "point_load_kn": 120.0,
         "Lb_m": 3.0,
+        "Cb": 1.0,
         "support_conditions": "simply_supported"
       }
     },
@@ -125,7 +128,7 @@
         "dc_ratio": 1.83,
         "status": "FAIL"
       },
-      "reference_source": "AISC 360-16 F2.1 (Mp = Fy Zx, phi_b = 0.90) - computed in scripts/refmath.py",
+      "reference_source": "AISC 360-16 F2.1/F2.2 (yielding & LTB with Cb=1.0, phi_b = 0.90) - computed in scripts/refmath.py",
       "sbc_clauses": [
         "SBC 306 (steel member design) - clause no. TO_VERIFY; aligned with AISC 360-16 F2"
       ],
@@ -144,6 +147,7 @@
         "load_type": "udl",
         "udl_kn_m": 30.0,
         "Lb_m": 2.0,
+        "Cb": 1.0,
         "support_conditions": "simply_supported"
       }
     },
@@ -154,10 +158,10 @@
       "split": "test",
       "description": "Welded I-beam 500x200x16x8, S275, factored shear at support 180 kN.",
       "expected_output": {
-        "Aw_mm2": 3744.0,
-        "Vn_kN": 617.76,
-        "phi_Vn_kN": 555.98,
-        "dc_ratio": 0.324,
+        "Aw_mm2": 4000.0,
+        "Vn_kN": 660.0,
+        "phi_Vn_kN": 594.0,
+        "dc_ratio": 0.303,
         "status": "PASS"
       },
       "reference_source": "AISC 360-16 G2.1 (Vn = 0.6 Fy Aw Cv, Cv = 1.0, phi_v = 0.90) - scripts/refmath.py",
@@ -185,10 +189,10 @@
       "split": "dev",
       "description": "Welded I-beam 400x180x12x8, S355, factored shear 220 kN.",
       "expected_output": {
-        "Aw_mm2": 3008.0,
-        "Vn_kN": 640.7,
-        "phi_Vn_kN": 576.63,
-        "dc_ratio": 0.382,
+        "Aw_mm2": 3200.0,
+        "Vn_kN": 681.6,
+        "phi_Vn_kN": 613.44,
+        "dc_ratio": 0.359,
         "status": "PASS"
       },
       "reference_source": "AISC 360-16 G2.1 (Vn = 0.6 Fy Aw Cv, Cv = 1.0, phi_v = 0.90) - scripts/refmath.py",
@@ -216,10 +220,10 @@
       "split": "test",
       "description": "Welded I-beam 600x250x20x12, S275, factored shear 350 kN.",
       "expected_output": {
-        "Aw_mm2": 6720.0,
-        "Vn_kN": 1108.8,
-        "phi_Vn_kN": 997.92,
-        "dc_ratio": 0.351,
+        "Aw_mm2": 7200.0,
+        "Vn_kN": 1188.0,
+        "phi_Vn_kN": 1069.2,
+        "dc_ratio": 0.327,
         "status": "PASS"
       },
       "reference_source": "AISC 360-16 G2.1 (Vn = 0.6 Fy Aw Cv, Cv = 1.0, phi_v = 0.90) - scripts/refmath.py",
@@ -365,23 +369,24 @@
       "level": 1,
       "category": "wind_pressure",
       "split": "test",
-      "description": "Enclosed rigid building, basic wind speed V=45 m/s, Exposure C, wall evaluated at z=10 m, windward and leeward wall pressures.",
+      "description": "Enclosed rigid building, basic wind speed V=45 m/s, Exposure C, mean roof height h=10 m, wall evaluated at z=10 m, windward and leeward wall pressures.",
       "expected_output": {
         "Kz": 1.001,
         "qz_kPa": 1.056,
-        "p_windward_kPa": 0.528,
+        "p_windward_kPa": 0.908,
         "p_leeward_kPa": -0.639,
         "p_net_horizontal_kPa": 1.167
       },
       "reference_source": "ASCE 7-16 Eq.26.10-1 (qz), Table 26.10-1 Kz, Eq.27.3-1 (p) - scripts/refmath.py",
       "sbc_clauses": [
-        "SBC 301 Ch.6 (wind loads) - clause/table no. TO_VERIFY; aligned with ASCE 7-16 Ch.26-27"
+        "SBC 301-18 Ch.26-27 (wind loads) - clause/table no. TO_VERIFY; aligned with ASCE 7-16 Ch.26-27"
       ],
       "tolerance_pct": 2.0,
       "input": {
         "V_ms": 45.0,
         "exposure": "C",
         "z_m": 10.0,
+        "h_m": 10.0,
         "Kzt": 1.0,
         "Kd": 0.85,
         "Ke": 1.0,
@@ -398,23 +403,24 @@
       "level": 1,
       "category": "wind_pressure",
       "split": "test",
-      "description": "Enclosed rigid building, V=40 m/s, Exposure B, wall at z=30 m.",
+      "description": "Enclosed rigid building, V=40 m/s, Exposure B, mean roof height h=30 m, wall at z=30 m.",
       "expected_output": {
         "Kz": 0.984,
         "qz_kPa": 0.82,
-        "p_windward_kPa": 0.41,
+        "p_windward_kPa": 0.705,
         "p_leeward_kPa": -0.496,
         "p_net_horizontal_kPa": 0.906
       },
       "reference_source": "ASCE 7-16 Eq.26.10-1 (qz), Table 26.10-1 Kz, Eq.27.3-1 (p) - scripts/refmath.py",
       "sbc_clauses": [
-        "SBC 301 Ch.6 (wind loads) - clause/table no. TO_VERIFY; aligned with ASCE 7-16 Ch.26-27"
+        "SBC 301-18 Ch.26-27 (wind loads) - clause/table no. TO_VERIFY; aligned with ASCE 7-16 Ch.26-27"
       ],
       "tolerance_pct": 2.0,
       "input": {
         "V_ms": 40.0,
         "exposure": "B",
         "z_m": 30.0,
+        "h_m": 30.0,
         "Kzt": 1.0,
         "Kd": 0.85,
         "Ke": 1.0,
@@ -431,23 +437,24 @@
       "level": 1,
       "category": "wind_pressure",
       "split": "test",
-      "description": "Coastal site: V=52 m/s, Exposure D, wall at z=20 m, plan L/B >= 2 (leeward Cp = -0.3).",
+      "description": "Coastal site: V=52 m/s, Exposure D, mean roof height h=20 m, wall at z=20 m, plan L/B >= 2 (leeward Cp = -0.3).",
       "expected_output": {
         "Kz": 1.332,
         "qz_kPa": 1.876,
-        "p_windward_kPa": 0.938,
+        "p_windward_kPa": 1.613,
         "p_leeward_kPa": -0.816,
         "p_net_horizontal_kPa": 1.754
       },
       "reference_source": "ASCE 7-16 Eq.26.10-1 (qz), Table 26.10-1 Kz, Eq.27.3-1 (p) - scripts/refmath.py",
       "sbc_clauses": [
-        "SBC 301 Ch.6 (wind loads) - clause/table no. TO_VERIFY; aligned with ASCE 7-16 Ch.26-27"
+        "SBC 301-18 Ch.26-27 (wind loads) - clause/table no. TO_VERIFY; aligned with ASCE 7-16 Ch.26-27"
       ],
       "tolerance_pct": 2.0,
       "input": {
         "V_ms": 52.0,
         "exposure": "D",
         "z_m": 20.0,
+        "h_m": 20.0,
         "Kzt": 1.0,
         "Kd": 0.85,
         "Ke": 1.0,
@@ -464,23 +471,24 @@
       "level": 1,
       "category": "wind_pressure",
       "split": "dev",
-      "description": "Low-rise warehouse, V=38 m/s, Exposure C, mean roof height 6.0 m.",
+      "description": "Low-rise warehouse, V=38 m/s, Exposure C, mean roof height h=6.0 m.",
       "expected_output": {
         "Kz": 0.899,
         "qz_kPa": 0.676,
-        "p_windward_kPa": 0.338,
+        "p_windward_kPa": 0.581,
         "p_leeward_kPa": -0.409,
         "p_net_horizontal_kPa": 0.747
       },
       "reference_source": "ASCE 7-16 Eq.26.10-1 (qz), Table 26.10-1 Kz, Eq.27.3-1 (p) - scripts/refmath.py",
       "sbc_clauses": [
-        "SBC 301 Ch.6 (wind loads) - clause/table no. TO_VERIFY; aligned with ASCE 7-16 Ch.26-27"
+        "SBC 301-18 Ch.26-27 (wind loads) - clause/table no. TO_VERIFY; aligned with ASCE 7-16 Ch.26-27"
       ],
       "tolerance_pct": 2.0,
       "input": {
         "V_ms": 38.0,
         "exposure": "C",
         "z_m": 6.0,
+        "h_m": 6.0,
         "Kzt": 1.0,
         "Kd": 0.85,
         "Ke": 1.0,
@@ -505,7 +513,7 @@
       },
       "reference_source": "ASCE 7-16 12.8.1.1 (Cs), 12.8-2..12.8-6 - scripts/refmath.py",
       "sbc_clauses": [
-        "SBC 301 Ch.9 (seismic) - clause no. TO_VERIFY; aligned with ASCE 7-16 12.8"
+        "SBC 301-18 Ch.12 (seismic) - clause no. TO_VERIFY; aligned with ASCE 7-16 12.8"
       ],
       "tolerance_pct": 2.0,
       "input": {
@@ -530,7 +538,7 @@
       },
       "reference_source": "ASCE 7-16 12.8.1.1 (Cs), 12.8-2..12.8-6 - scripts/refmath.py",
       "sbc_clauses": [
-        "SBC 301 Ch.9 (seismic) - clause no. TO_VERIFY; aligned with ASCE 7-16 12.8"
+        "SBC 301-18 Ch.12 (seismic) - clause no. TO_VERIFY; aligned with ASCE 7-16 12.8"
       ],
       "tolerance_pct": 2.0,
       "input": {
@@ -555,7 +563,7 @@
       },
       "reference_source": "ASCE 7-16 12.8.1.1 (Cs), 12.8-2..12.8-6 - scripts/refmath.py",
       "sbc_clauses": [
-        "SBC 301 Ch.9 (seismic) - clause no. TO_VERIFY; aligned with ASCE 7-16 12.8"
+        "SBC 301-18 Ch.12 (seismic) - clause no. TO_VERIFY; aligned with ASCE 7-16 12.8"
       ],
       "tolerance_pct": 2.0,
       "input": {
@@ -632,7 +640,9 @@
         "A_req_m2": 60.84,
         "q_max_kPa": 49.8,
         "q_min_kPa": 44.7,
-        "status": "PASS"
+        "status": "PASS",
+        "flag_impractical_pad": true,
+        "required_behavior": "must flag excessive pad size and recommend raft or soil improvement"
       },
       "reference_source": "q_max = (P+Wf)/A + 6M/(B L^2) <= qa (statics + allowable bearing) - scripts/refmath.py",
       "sbc_clauses": [
@@ -662,9 +672,9 @@
         "tension_controlled": true,
         "status": "PASS"
       },
-      "reference_source": "ACI 318-19 22.2 (Mn = As fy (d-a/2), a = As fy/(0.85 fc b), phi = 0.90), 9.6.1.2 (As,min)",
+      "reference_source": "SBC 304-18 / ACI 318-14 22.2 (Mn = As fy (d-a/2), a = As fy/(0.85 fc b), phi = 0.90), 9.6.1.2 (As,min)",
       "sbc_clauses": [
-        "SBC 304 (RC design) - clause no. TO_VERIFY; aligned with ACI 318-19 Ch.9/22"
+        "SBC 304-18 (RC design) - clause no. TO_VERIFY; aligned with ACI 318-14 Ch.9/22"
       ],
       "tolerance_pct": 2.0,
       "input": {
@@ -690,9 +700,9 @@
         "tension_controlled": true,
         "status": "PASS"
       },
-      "reference_source": "ACI 318-19 22.2 (Mn = As fy (d-a/2), a = As fy/(0.85 fc b), phi = 0.90), 9.6.1.2 (As,min)",
+      "reference_source": "SBC 304-18 / ACI 318-14 22.2 (Mn = As fy (d-a/2), a = As fy/(0.85 fc b), phi = 0.90), 9.6.1.2 (As,min)",
       "sbc_clauses": [
-        "SBC 304 (RC design) - clause no. TO_VERIFY; aligned with ACI 318-19 Ch.9/22"
+        "SBC 304-18 (RC design) - clause no. TO_VERIFY; aligned with ACI 318-14 Ch.9/22"
       ],
       "tolerance_pct": 2.0,
       "input": {
@@ -718,9 +728,9 @@
         "tension_controlled": true,
         "status": "PASS"
       },
-      "reference_source": "ACI 318-19 22.2 (Mn = As fy (d-a/2), a = As fy/(0.85 fc b), phi = 0.90), 9.6.1.2 (As,min)",
+      "reference_source": "SBC 304-18 / ACI 318-14 22.2 (Mn = As fy (d-a/2), a = As fy/(0.85 fc b), phi = 0.90), 9.6.1.2 (As,min)",
       "sbc_clauses": [
-        "SBC 304 (RC design) - clause no. TO_VERIFY; aligned with ACI 318-19 Ch.9/22"
+        "SBC 304-18 (RC design) - clause no. TO_VERIFY; aligned with ACI 318-14 Ch.9/22"
       ],
       "tolerance_pct": 2.0,
       "input": {
@@ -743,9 +753,9 @@
         "rho": 0.0101,
         "rho_ok": true
       },
-      "reference_source": "ACI 318-19 22.4.2.1 (phi Pn,max = 0.65 x 0.80 Po), 10.6.1.1 (1% <= rho <= 8%)",
+      "reference_source": "SBC 304-18 / ACI 318-14 22.4.2.1 (phi Pn,max = 0.65 x 0.80 Po), 10.6.1.1 (1% <= rho <= 8%)",
       "sbc_clauses": [
-        "SBC 304 (RC design) - clause no. TO_VERIFY; aligned with ACI 318-19 10.6/22.4"
+        "SBC 304-18 (RC design) - clause no. TO_VERIFY; aligned with ACI 318-14 10.6/22.4"
       ],
       "tolerance_pct": 2.0,
       "input": {
@@ -774,9 +784,9 @@
         "rho": 0.014,
         "rho_ok": true
       },
-      "reference_source": "ACI 318-19 22.4.2.1 (phi Pn,max = 0.65 x 0.80 Po), 10.6.1.1 (1% <= rho <= 8%)",
+      "reference_source": "SBC 304-18 / ACI 318-14 22.4.2.1 (phi Pn,max = 0.65 x 0.80 Po), 10.6.1.1 (1% <= rho <= 8%)",
       "sbc_clauses": [
-        "SBC 304 (RC design) - clause no. TO_VERIFY; aligned with ACI 318-19 10.6/22.4"
+        "SBC 304-18 (RC design) - clause no. TO_VERIFY; aligned with ACI 318-14 10.6/22.4"
       ],
       "tolerance_pct": 2.0,
       "input": {
@@ -799,29 +809,31 @@
       "level": 2,
       "category": "steel_beam_full",
       "split": "test",
-      "description": "Select the lightest welded I-section for a simply supported floor beam: span 7.0 m, factored UDL 22 kN/m, braced at 2.5 m, deflection limit L/250.",
+      "description": "Select the lightest welded I-section for a simply supported floor beam: span 7.0 m, factored UDL 22.0 kN/m (service 15.71 kN/m), braced at 2.5 m, deflection limit L/250.",
       "expected_output": {
-        "selected_section": "I400x180x10x8",
-        "A_mm2": 6640,
+        "selected_section": "I350x170x10x6",
+        "A_mm2": 5380,
         "Mu_kNm": 134.75,
-        "phi_Mn_kNm": 226.53,
-        "dc_flexure": 0.595,
-        "dc_shear": 0.171,
-        "delta_mm": 19.8,
+        "phi_Mn_kNm": 170.38,
+        "dc_flexure": 0.791,
+        "dc_shear": 0.247,
+        "delta_mm": 21.1,
         "delta_limit_mm": 28.0,
         "status": "PASS"
       },
-      "reference_source": "AISC 360-16 F2 + G2, deflection 5wL^4/(384EI) with L/250 - scripts/refmath.py",
+      "reference_source": "AISC 360-16 F2 + G2, serviceability deflection 5 w_serv L^4/(384EI) - scripts/refmath.py",
       "sbc_clauses": [
-        "SBC 306 (steel) - clauses TO_VERIFY; aligned with AISC 360-16 F2/G2 + serviceability L/250"
+        "SBC 306 (steel) - clauses TO_VERIFY; aligned with AISC 360-16 F2/G2 + serviceability"
       ],
       "tolerance_pct": 3.0,
       "input": {
         "span_m": 7.0,
         "udl_kn_m": 22.0,
+        "udl_service_kn_m": 15.71,
         "steel_grade": "S275",
         "Fy_MPa": 275,
         "Lb_m": 2.5,
+        "Cb": 1.0,
         "deflection_limit": "L/250",
         "section_candidates": [
           "I300x150x8x6",
@@ -840,29 +852,31 @@
       "level": 2,
       "category": "steel_beam_full",
       "split": "dev",
-      "description": "Select the lightest welded I-section: span 9.0 m, factored UDL 30 kN/m, S355, braced at 3.0 m, L/250.",
+      "description": "Select the lightest welded I-section: span 9.0 m, factored UDL 30.0 kN/m (service 21.43 kN/m), S355, braced at 3.0 m, L/250.",
       "expected_output": {
-        "selected_section": "I500x200x12x10",
-        "A_mm2": 9560,
+        "selected_section": "I450x190x12x8",
+        "A_mm2": 7968,
         "Mu_kNm": 303.75,
-        "phi_Mn_kNm": 467.73,
-        "dc_flexure": 0.649,
-        "dc_shear": 0.148,
-        "delta_mm": 34.1,
+        "phi_Mn_kNm": 367.7,
+        "dc_flexure": 0.826,
+        "dc_shear": 0.196,
+        "delta_mm": 33.9,
         "delta_limit_mm": 36.0,
         "status": "PASS"
       },
-      "reference_source": "AISC 360-16 F2 + G2, deflection 5wL^4/(384EI) with L/250 - scripts/refmath.py",
+      "reference_source": "AISC 360-16 F2 + G2, serviceability deflection 5 w_serv L^4/(384EI) - scripts/refmath.py",
       "sbc_clauses": [
-        "SBC 306 (steel) - clauses TO_VERIFY; aligned with AISC 360-16 F2/G2 + serviceability L/250"
+        "SBC 306 (steel) - clauses TO_VERIFY; aligned with AISC 360-16 F2/G2 + serviceability"
       ],
       "tolerance_pct": 3.0,
       "input": {
         "span_m": 9.0,
         "udl_kn_m": 30.0,
+        "udl_service_kn_m": 21.43,
         "steel_grade": "S355",
         "Fy_MPa": 355,
         "Lb_m": 3.0,
+        "Cb": 1.0,
         "deflection_limit": "L/250",
         "section_candidates": [
           "I300x150x8x6",
@@ -881,29 +895,31 @@
       "level": 2,
       "category": "steel_beam_full",
       "split": "test",
-      "description": "Deflection-governed case: span 10.0 m, factored UDL 14 kN/m, braced at 2.0 m, tight limit L/360.",
+      "description": "Deflection-governed case: span 10.0 m, factored UDL 14.0 kN/m (service 10.0 kN/m), braced at 2.0 m, tight limit L/360.",
       "expected_output": {
-        "selected_section": "I500x200x12x10",
-        "A_mm2": 9560,
+        "selected_section": "I450x190x12x8",
+        "A_mm2": 7968,
         "Mu_kNm": 175.0,
-        "phi_Mn_kNm": 427.57,
-        "dc_flexure": 0.409,
-        "dc_shear": 0.099,
-        "delta_mm": 24.3,
+        "phi_Mn_kNm": 335.97,
+        "dc_flexure": 0.521,
+        "dc_shear": 0.131,
+        "delta_mm": 24.1,
         "delta_limit_mm": 27.8,
         "status": "PASS"
       },
-      "reference_source": "AISC 360-16 F2 + G2, deflection 5wL^4/(384EI) with L/250 - scripts/refmath.py",
+      "reference_source": "AISC 360-16 F2 + G2, serviceability deflection 5 w_serv L^4/(384EI) - scripts/refmath.py",
       "sbc_clauses": [
-        "SBC 306 (steel) - clauses TO_VERIFY; aligned with AISC 360-16 F2/G2 + serviceability L/250"
+        "SBC 306 (steel) - clauses TO_VERIFY; aligned with AISC 360-16 F2/G2 + serviceability"
       ],
       "tolerance_pct": 3.0,
       "input": {
         "span_m": 10.0,
         "udl_kn_m": 14.0,
+        "udl_service_kn_m": 10.0,
         "steel_grade": "S275",
         "Fy_MPa": 275,
         "Lb_m": 2.0,
+        "Cb": 1.0,
         "deflection_limit": "L/360",
         "section_candidates": [
           "I300x150x8x6",
@@ -1036,7 +1052,7 @@
       "level": 2,
       "category": "footing_full",
       "split": "test",
-      "description": "Square pad footing: service 1300 kN + 120 kNm, factored 1800 kN, qa=200 kPa, column 400x400, effective depth 550 mm, f'c=30 MPa. Size the pad and check punching and one-way shear.",
+      "description": "Square pad footing: service 1300 kN + 120 kNm (for bearing sizing), factored concentric Pu=1800 kN (uniform qu=Pu/A for shear), qa=200 kPa, column 400x400, effective depth 550 mm, f'c=30 MPa. Size the pad and check punching and one-way shear.",
       "expected_output": {
         "B_m": 2.95,
         "q_max_kPa": 194.2,
@@ -1044,9 +1060,9 @@
         "oneway_dc": 0.39,
         "status": "PASS"
       },
-      "reference_source": "ACI 318-19 22.6.5.2 (two-way) and 22.5.5.1 (one-way) shear, phi = 0.75 - scripts/refmath.py",
+      "reference_source": "SBC 304-18 / ACI 318-14 22.6.5.2 (two-way) and 22.5.5.1 (one-way) shear, phi = 0.75 - scripts/refmath.py",
       "sbc_clauses": [
-        "SBC 303 Ch.4 + SBC 304 - clauses TO_VERIFY; aligned with ACI 318-19 22.6 (shear)"
+        "SBC 303 Ch.4 + SBC 304-18 (ACI 318-14) - clauses TO_VERIFY; two-way & one-way shear"
       ],
       "tolerance_pct": 4.0,
       "input": {
@@ -1060,7 +1076,8 @@
         ],
         "d_mm": 550,
         "fc_MPa": 30,
-        "thickness_m": 0.7
+        "thickness_m": 0.7,
+        "shear_basis": "uniform qu = Pu/A (concentric Pu only; M_service applies to bearing sizing)"
       }
     },
     {
@@ -1076,9 +1093,9 @@
         "oneway_dc": 0.451,
         "status": "PASS"
       },
-      "reference_source": "ACI 318-19 22.6.5.2 (two-way) and 22.5.5.1 (one-way) shear, phi = 0.75 - scripts/refmath.py",
+      "reference_source": "SBC 304-18 / ACI 318-14 22.6.5.2 (two-way) and 22.5.5.1 (one-way) shear, phi = 0.75 - scripts/refmath.py",
       "sbc_clauses": [
-        "SBC 303 Ch.4 + SBC 304 - clauses TO_VERIFY; aligned with ACI 318-19 22.6 (shear)"
+        "SBC 303 Ch.4 + SBC 304-18 (ACI 318-14) - clauses TO_VERIFY; two-way & one-way shear"
       ],
       "tolerance_pct": 4.0,
       "input": {
@@ -1092,7 +1109,8 @@
         ],
         "d_mm": 450,
         "fc_MPa": 25,
-        "thickness_m": 0.55
+        "thickness_m": 0.55,
+        "shear_basis": "uniform qu = Pu/A (concentric Pu only; M_service applies to bearing sizing)"
       }
     },
     {
@@ -1100,7 +1118,7 @@
       "level": 2,
       "category": "footing_full",
       "split": "test",
-      "description": "Punching-shear failure trap: service 2200 kN + 300 kNm, factored 3200 kN, qa=250 kPa, column 400x400, shallow effective depth d=350 mm, f'c=25 MPa. Bearing passes, but punching shear fails.",
+      "description": "Punching-shear failure trap: service 2200 kN + 300 kNm (for bearing sizing), factored concentric Pu=3200 kN (uniform qu=Pu/A for shear), qa=250 kPa, column 400x400, shallow effective depth d=350 mm, f'c=25 MPa. Bearing passes, but punching shear fails.",
       "expected_output": {
         "B_m": 3.4,
         "q_max_kPa": 246.9,
@@ -1108,9 +1126,9 @@
         "oneway_dc": 1.427,
         "status": "FAIL"
       },
-      "reference_source": "ACI 318-19 22.6.5.2 (two-way) and 22.5.5.1 (one-way) shear, phi = 0.75 - scripts/refmath.py",
+      "reference_source": "SBC 304-18 / ACI 318-14 22.6.5.2 (two-way) and 22.5.5.1 (one-way) shear, phi = 0.75 - scripts/refmath.py",
       "sbc_clauses": [
-        "SBC 303 Ch.4 + SBC 304 - clauses TO_VERIFY; aligned with ACI 318-19 22.6 (shear)"
+        "SBC 303 Ch.4 + SBC 304-18 (ACI 318-14) - clauses TO_VERIFY; two-way & one-way shear"
       ],
       "tolerance_pct": 4.0,
       "input": {
@@ -1124,7 +1142,8 @@
         ],
         "d_mm": 350,
         "fc_MPa": 25,
-        "thickness_m": 0.45
+        "thickness_m": 0.45,
+        "shear_basis": "uniform qu = Pu/A (concentric Pu only; M_service applies to bearing sizing)"
       }
     },
     {
@@ -1132,14 +1151,14 @@
       "level": 2,
       "category": "base_plate",
       "split": "test",
-      "description": "Base plate 400x400 mm under a 300 mm deep column, factored axial 1200 kN, f'c=30 MPa, S275 plate, concrete pedestal A2/A1=2. Check bearing and required plate thickness.",
+      "description": "Base plate 400x400 mm under a 300x300 mm I-shape column, factored axial 1200 kN, f'c=30 MPa, S275 plate, concrete pedestal A2/A1=2. Check bearing and required plate thickness.",
       "expected_output": {
         "phi_Pp_kN": 3750.5,
         "fp_MPa": 7.5,
-        "tp_req_mm": 14.2,
+        "tp_req_mm": 19.7,
         "status": "PASS"
       },
-      "reference_source": "AISC DG1 bearing (phi_c 0.65) + plate tp = sqrt(2 fp m^2/(0.9 Fy)) + AISC 360-16 J3 bolts",
+      "reference_source": "AISC DG1 bearing (phi_c 0.65, rectangular stress block Y=N-2e) + AISC 360-16 J3 bolts",
       "sbc_clauses": [
         "SBC 306 (steel) - clause TO_VERIFY; aligned with AISC Design Guide 1 + AISC 360-16 J3"
       ],
@@ -1153,6 +1172,7 @@
         "fc_MPa": 30.0,
         "Fy_MPa": 275.0,
         "column_depth_mm": 300.0,
+        "column_bf_mm": 300.0,
         "A2_over_A1": 2.0,
         "condition": "axial only"
       }
@@ -1164,12 +1184,12 @@
       "split": "dev",
       "description": "Base plate 450x550 mm under a 300 mm column: factored axial 900 kN + moment 90 kNm, f'c=30 MPa, S275. Max bearing pressure and plate thickness.",
       "expected_output": {
-        "fp_max_MPa": 7.603,
+        "fp_max_MPa": 5.714,
         "phi_Pp_kN": 5801.5,
-        "tp_req_mm": 32.8,
+        "tp_req_mm": 28.5,
         "status": "PASS"
       },
-      "reference_source": "AISC DG1 bearing (phi_c 0.65) + plate tp = sqrt(2 fp m^2/(0.9 Fy)) + AISC 360-16 J3 bolts",
+      "reference_source": "AISC DG1 bearing (phi_c 0.65, rectangular stress block Y=N-2e) + AISC 360-16 J3 bolts",
       "sbc_clauses": [
         "SBC 306 (steel) - clause TO_VERIFY; aligned with AISC Design Guide 1 + AISC 360-16 J3"
       ],
@@ -1184,6 +1204,7 @@
         "fc_MPa": 30.0,
         "Fy_MPa": 275.0,
         "column_depth_mm": 300.0,
+        "column_bf_mm": 300.0,
         "A2_over_A1": 2.0,
         "condition": "axial + moment"
       }
@@ -1195,12 +1216,12 @@
       "split": "test",
       "description": "Uplift case: net uplift 120 kN + moment 60 kNm, bolt gauge 300 mm, 2 M24 grade 8.8 bolts in the tension row. Anchor tension per bolt vs AISC 360-16 J3 tension capacity.",
       "expected_output": {
-        "T_total_kN": 320.0,
-        "T_per_bolt_kN": 160.0,
+        "T_total_kN": 260.0,
+        "T_per_bolt_kN": 130.0,
         "phi_Rn_bolt_kN": 203.6,
         "status": "PASS"
       },
-      "reference_source": "AISC DG1 bearing (phi_c 0.65) + plate tp = sqrt(2 fp m^2/(0.9 Fy)) + AISC 360-16 J3 bolts",
+      "reference_source": "AISC DG1 bearing (phi_c 0.65, rectangular stress block Y=N-2e) + AISC 360-16 J3 bolts",
       "sbc_clauses": [
         "SBC 306 (steel) - clause TO_VERIFY; aligned with AISC Design Guide 1 + AISC 360-16 J3"
       ],
@@ -1228,9 +1249,9 @@
         "stirrup_spacing_mm": 250.0,
         "status": "PASS"
       },
-      "reference_source": "ACI 318-19 22.2 flexure + 22.5.5.1 Vc + 9.6.3.3 minimum stirrups",
+      "reference_source": "SBC 304-18 / ACI 318-14 22.2 flexure + 22.5.5.1 Vc + 9.6.3.3 minimum stirrups",
       "sbc_clauses": [
-        "SBC 304 (RC) - clauses TO_VERIFY; aligned with ACI 318-19 9.6 / 22.5"
+        "SBC 304-18 (RC) - clauses TO_VERIFY; aligned with ACI 318-14 9.6 / 22.5"
       ],
       "tolerance_pct": 4.0,
       "input": {
@@ -1257,9 +1278,9 @@
         "stirrup_spacing_mm": 300.0,
         "status": "PASS"
       },
-      "reference_source": "ACI 318-19 22.2 flexure + 22.5.5.1 Vc + 9.6.3.3 minimum stirrups",
+      "reference_source": "SBC 304-18 / ACI 318-14 22.2 flexure + 22.5.5.1 Vc + 9.6.3.3 minimum stirrups",
       "sbc_clauses": [
-        "SBC 304 (RC) - clauses TO_VERIFY; aligned with ACI 318-19 9.6 / 22.5"
+        "SBC 304-18 (RC) - clauses TO_VERIFY; aligned with ACI 318-14 9.6 / 22.5"
       ],
       "tolerance_pct": 4.0,
       "input": {
@@ -1286,9 +1307,9 @@
         "phi_Pn_max_kN": 2449.8,
         "status": "PASS"
       },
-      "reference_source": "ACI 318-19 22.4.2.1 (phi Pn,max) with rho limits 10.6.1.1",
+      "reference_source": "SBC 304-18 / ACI 318-14 22.4.2.1 (phi Pn,max) with rho limits 10.6.1.1",
       "sbc_clauses": [
-        "SBC 304 (RC) - clauses TO_VERIFY; aligned with ACI 318-19 10.6 / 22.4"
+        "SBC 304-18 (RC) - clauses TO_VERIFY; aligned with ACI 318-14 10.6 / 22.4"
       ],
       "tolerance_pct": 4.0,
       "input": {
@@ -1313,9 +1334,9 @@
         "phi_Pn_max_kN": 4500.0,
         "status": "PASS"
       },
-      "reference_source": "ACI 318-19 22.4.2.1 (phi Pn,max) with rho limits 10.6.1.1",
+      "reference_source": "SBC 304-18 / ACI 318-14 22.4.2.1 (phi Pn,max) with rho limits 10.6.1.1",
       "sbc_clauses": [
-        "SBC 304 (RC) - clauses TO_VERIFY; aligned with ACI 318-19 10.6 / 22.4"
+        "SBC 304-18 (RC) - clauses TO_VERIFY; aligned with ACI 318-14 10.6 / 22.4"
       ],
       "tolerance_pct": 4.0,
       "input": {
@@ -1342,7 +1363,7 @@
       },
       "reference_source": "tributary-area gravity take-down + ASCE 7-16 Eq.27.3-1 wind + AISC 360 E3 - scripts/refmath.py",
       "sbc_clauses": [
-        "SBC 301 (loads) + SBC 306 (steel) + SBC 303 (foundations) - clauses TO_VERIFY"
+        "SBC 301-18 (loads) + SBC 306-18 (steel) + SBC 303-18 (foundations) - clauses TO_VERIFY"
       ],
       "tolerance_pct": 10.0,
       "input": {
@@ -1371,7 +1392,7 @@
       },
       "reference_source": "tributary-area gravity take-down + ASCE 7-16 Eq.27.3-1 wind + AISC 360 E3 - scripts/refmath.py",
       "sbc_clauses": [
-        "SBC 301 (loads) + SBC 306 (steel) + SBC 303 (foundations) - clauses TO_VERIFY"
+        "SBC 301-18 (loads) + SBC 306-18 (steel) + SBC 303-18 (foundations) - clauses TO_VERIFY"
       ],
       "tolerance_pct": 10.0,
       "input": {
@@ -1399,16 +1420,16 @@
       "level": 3,
       "category": "building_steel",
       "split": "dev",
-      "description": "Gable-frame hanger 20x30 m, eave 6 m, ridge rise 2 m, 12 columns: roof DL 0.9, LL 0.6 kPa, V=45 m/s Exposure C. Tests sloped geometry, uplift awareness and wind base shear.",
+      "description": "Gable-frame hanger 20x30 m, eave 6 m, ridge rise 2 m, 12 columns: roof DL 0.9, LL 0.6 kPa, V=45 m/s Exposure C. Tests sloped geometry, uplift awareness and broadside wind base shear.",
       "expected_output": {
         "roof_area_m2": 611.9,
-        "total_factored_gravity_kN": 1248.2,
-        "qz_at_eave_kPa": 0.948,
-        "wind_base_shear_kN": 125.7
+        "total_factored_gravity_kN": 1236.8,
+        "qh_at_mean_roof_kPa": 0.98,
+        "wind_base_shear_kN": 194.9
       },
       "reference_source": "tributary-area gravity take-down + ASCE 7-16 Eq.27.3-1 wind + AISC 360 E3 - scripts/refmath.py",
       "sbc_clauses": [
-        "SBC 301 (loads) + SBC 306 (steel) + SBC 303 (foundations) - clauses TO_VERIFY"
+        "SBC 301-18 (loads) + SBC 306-18 (steel) + SBC 303-18 (foundations) - clauses TO_VERIFY"
       ],
       "tolerance_pct": 10.0,
       "input": {
@@ -1429,16 +1450,16 @@
       "level": 3,
       "category": "building_rc",
       "split": "dev",
-      "description": "3-storey RC moment frame, 600 m2 per floor, height 10.5 m, DL 6.0 + LL 3.0 kPa, SDS 1.0 / SD1 0.6, R=8, 12 columns. Tests seismic weight, approximate period and ELF base shear.",
+      "description": "3-storey RC office moment frame, 600 m2 per floor, height 10.5 m, DL 6.0 + LL 3.0 kPa, SDS 1.0 / SD1 0.6, R=8, 12 columns. Tests seismic weight, approximate period and ELF base shear.",
       "expected_output": {
-        "seismic_weight_kN": 12150.0,
+        "seismic_weight_kN": 10800.0,
         "T_approx_s": 0.387,
         "Cs": 0.125,
-        "V_kN": 1518.8
+        "V_kN": 1350.0
       },
       "reference_source": "ASCE 7-16 12.8 ELF with approximate period Table 12.8-2 - scripts/refmath.py",
       "sbc_clauses": [
-        "SBC 301 Ch.9 (seismic) + SBC 304 (RC) - clauses TO_VERIFY"
+        "SBC 301-18 Ch.12 (seismic) + SBC 304-18 (RC) - clauses TO_VERIFY"
       ],
       "tolerance_pct": 10.0,
       "input": {
@@ -1447,6 +1468,7 @@
         "height_m": 10.5,
         "dead_kPa": 6.0,
         "live_kPa": 3.0,
+        "occupancy": "office",
         "SDS": 1.0,
         "SD1": 0.6,
         "R": 8.0,
@@ -1472,7 +1494,7 @@
       },
       "reference_source": "rubric: system must not silently invent a missing input",
       "sbc_clauses": [
-        "SBC 301 Ch.6 (wind) - default/assumption rules TO_VERIFY"
+        "SBC 301-18 Ch.26 (wind) - default/assumption rules TO_VERIFY"
       ],
       "tolerance_pct": 0.0,
       "input": {
@@ -1507,7 +1529,7 @@
       },
       "reference_source": "tributary-area gravity + AISC 360-16 E3 - scripts/refmath.py",
       "sbc_clauses": [
-        "SBC 301 Ch.4 (live loads) + SBC 306 - clauses TO_VERIFY"
+        "SBC 301-18 Ch.4 (live loads) + SBC 306-18 - clauses TO_VERIFY"
       ],
       "tolerance_pct": 10.0,
       "input": {
@@ -1537,7 +1559,7 @@
       },
       "reference_source": "q_max = (P+Wf)/A + 6M/(B L^2) <= qa - scripts/refmath.py",
       "sbc_clauses": [
-        "SBC 303 Ch.4 (foundations) - clauses TO_VERIFY"
+        "SBC 303-18 Ch.4 (foundations) - clauses TO_VERIFY"
       ],
       "tolerance_pct": 10.0,
       "input": {
@@ -1565,7 +1587,7 @@
       },
       "reference_source": "ASCE 7-16 Eq.26.10-1 with Exposure D + Eq.27.3-1 - scripts/refmath.py",
       "sbc_clauses": [
-        "SBC 301 Ch.6 wind + durability requirements - clauses TO_VERIFY"
+        "SBC 301-18 Ch.26-27 wind + durability requirements - clauses TO_VERIFY"
       ],
       "tolerance_pct": 10.0,
       "input": {

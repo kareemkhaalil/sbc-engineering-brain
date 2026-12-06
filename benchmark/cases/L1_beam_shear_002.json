@@ -19,10 +19,10 @@
     "Vu_kN": 220.0
   },
   "expected_output": {
-    "Aw_mm2": 3008.0,
-    "Vn_kN": 640.7,
-    "phi_Vn_kN": 576.63,
-    "dc_ratio": 0.382,
+    "Aw_mm2": 3200.0,
+    "Vn_kN": 681.6,
+    "phi_Vn_kN": 613.44,
+    "dc_ratio": 0.359,
     "status": "PASS"
   },
   "reference_source": "AISC 360-16 G2.1 (Vn = 0.6 Fy Aw Cv, Cv = 1.0, phi_v = 0.90) - scripts/refmath.py",

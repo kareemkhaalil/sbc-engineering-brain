@@ -3,8 +3,8 @@
   "provisional": true,
   "computed_by": "scripts/build_bench.py -> refmath.py (deterministic, stdlib only)",
   "method": "hand-calculable formula, no software",
-  "formula_source": "ACI 318-19 22.6.5.2 (two-way) and 22.5.5.1 (one-way) shear, phi = 0.75 - scripts/refmath.py",
-  "sbc_clause_to_verify": "SBC 303 Ch.4 + SBC 304 - clauses TO_VERIFY; aligned with ACI 318-19 22.6 (shear)",
+  "formula_source": "SBC 304-18 / ACI 318-14 22.6.5.2 (two-way) and 22.5.5.1 (one-way) shear, phi = 0.75 - scripts/refmath.py",
+  "sbc_clause_to_verify": "SBC 303 Ch.4 + SBC 304-18 (ACI 318-14) - clauses TO_VERIFY; two-way & one-way shear",
   "steps": {
     "sizing": {
       "B_m": 3.4,

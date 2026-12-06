@@ -37,7 +37,7 @@ sbc-mcp = "engine.mcp_structural_server:main"
 sbc-ci-bench = "engine.run_ci_benchmark_suite:main"
 
 [tool.setuptools.packages.find]
-include = ["engine*"]
+include = ["engine*", "kernel*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

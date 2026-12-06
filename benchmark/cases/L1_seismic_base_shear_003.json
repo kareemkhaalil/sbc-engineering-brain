@@ -4,7 +4,7 @@
   "category": "seismic_base_shear",
   "description": "Stiff low-rise frame, SDS=0.50, SD1=0.20, R=3.5, Ie=1.0, T=0.15 s, W=3000 kN. Short period, SDS-based Cs governs.",
   "sbc_clauses": [
-    "SBC 301 Ch.9 (seismic) - clause no. TO_VERIFY; aligned with ASCE 7-16 12.8"
+    "SBC 301-18 Ch.12 (seismic) - clause no. TO_VERIFY; aligned with ASCE 7-16 12.8"
   ],
   "input": {
     "SDS": 0.5,

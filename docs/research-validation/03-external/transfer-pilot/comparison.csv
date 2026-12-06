@@ -1,0 +1,13 @@
+﻿model,case,readable_pass,counts_pass,provenance_pass
+braced-frame-2d,clean,True,True,True
+braced-frame-2d,wrong_count,True,False,False
+braced-frame-2d,stale_same_counts,True,True,False
+braced-frame-2d,missing,False,False,False
+steel-hall,clean,True,True,True
+steel-hall,wrong_count,True,False,False
+steel-hall,stale_same_counts,True,True,False
+steel-hall,missing,False,False,False
+bim4eeb-fin,clean,True,True,True
+bim4eeb-fin,wrong_count,True,False,False
+bim4eeb-fin,stale_same_counts,True,True,False
+bim4eeb-fin,missing,False,False,False

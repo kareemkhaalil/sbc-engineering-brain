@@ -21,17 +21,17 @@
     "status": "PASS"
   },
   "L1_beam_shear_001": {
-    "Aw_mm2": 3744.0,
-    "Vn_kN": 617.76,
-    "phi_Vn_kN": 555.98,
-    "dc_ratio": 0.324,
+    "Aw_mm2": 4000.0,
+    "Vn_kN": 660.0,
+    "phi_Vn_kN": 594.0,
+    "dc_ratio": 0.303,
     "status": "PASS"
   },
   "L1_beam_shear_003": {
-    "Aw_mm2": 6720.0,
-    "Vn_kN": 1108.8,
-    "phi_Vn_kN": 997.92,
-    "dc_ratio": 0.351,
+    "Aw_mm2": 7200.0,
+    "Vn_kN": 1188.0,
+    "phi_Vn_kN": 1069.2,
+    "dc_ratio": 0.327,
     "status": "PASS"
   },
   "L1_column_compression_001": {
@@ -70,7 +70,9 @@
     "A_req_m2": 60.84,
     "q_max_kPa": 49.8,
     "q_min_kPa": 44.7,
-    "status": "PASS"
+    "status": "PASS",
+    "flag_impractical_pad": true,
+    "required_behavior": "must flag excessive pad size and recommend raft or soil improvement"
   },
   "L1_rc_beam_flexure_001": {
     "As_req_mm2": 1312.3,
@@ -106,21 +108,21 @@
   "L1_wind_pressure_001": {
     "Kz": 1.001,
     "qz_kPa": 1.056,
-    "p_windward_kPa": 0.528,
+    "p_windward_kPa": 0.908,
     "p_leeward_kPa": -0.639,
     "p_net_horizontal_kPa": 1.167
   },
   "L1_wind_pressure_002": {
     "Kz": 0.984,
     "qz_kPa": 0.82,
-    "p_windward_kPa": 0.41,
+    "p_windward_kPa": 0.705,
     "p_leeward_kPa": -0.496,
     "p_net_horizontal_kPa": 0.906
   },
   "L1_wind_pressure_003": {
     "Kz": 1.332,
     "qz_kPa": 1.876,
-    "p_windward_kPa": 0.938,
+    "p_windward_kPa": 1.614,
     "p_leeward_kPa": -0.816,
     "p_net_horizontal_kPa": 1.754
   },
@@ -128,12 +130,12 @@
     "fp_max_MPa": 7.5,
     "fp_MPa": 7.5,
     "phi_Pp_kN": 3750.5,
-    "tp_req_mm": 14.2,
+    "tp_req_mm": 19.7,
     "status": "PASS"
   },
   "L2_base_plate_003": {
-    "T_total_kN": 320.0,
-    "T_per_bolt_kN": 160.0,
+    "T_total_kN": 260.0,
+    "T_per_bolt_kN": 130.0,
     "phi_Rn_bolt_kN": 203.6,
     "status": "PASS"
   },
@@ -166,24 +168,24 @@
     "status": "PASS"
   },
   "L2_steel_beam_full_001": {
-    "selected_section": "I400x180x10x8",
-    "A_mm2": 6640.0,
+    "selected_section": "I350x170x10x6",
+    "A_mm2": 5380.0,
     "Mu_kNm": 134.75,
-    "phi_Mn_kNm": 226.53,
-    "dc_flexure": 0.595,
-    "dc_shear": 0.171,
-    "delta_mm": 19.8,
+    "phi_Mn_kNm": 170.38,
+    "dc_flexure": 0.791,
+    "dc_shear": 0.247,
+    "delta_mm": 21.1,
     "delta_limit_mm": 28.0,
     "status": "PASS"
   },
   "L2_steel_beam_full_003": {
-    "selected_section": "I500x200x12x10",
-    "A_mm2": 9560.0,
+    "selected_section": "I450x190x12x8",
+    "A_mm2": 7968.0,
     "Mu_kNm": 175.0,
-    "phi_Mn_kNm": 427.57,
-    "dc_flexure": 0.409,
-    "dc_shear": 0.099,
-    "delta_mm": 24.3,
+    "phi_Mn_kNm": 335.97,
+    "dc_flexure": 0.521,
+    "dc_shear": 0.131,
+    "delta_mm": 24.1,
     "delta_limit_mm": 27.8,
     "status": "PASS"
   },
@@ -207,7 +209,7 @@
     "total_factored_gravity_kN": 489.6,
     "Pu_per_column_kN": 122.4,
     "column_dc_ratio": 0.083,
-    "footing_B_m": 0.85,
+    "footing_B_m": 0.8,
     "status": "PASS"
   },
   "L3_steel_lshape_8col": {

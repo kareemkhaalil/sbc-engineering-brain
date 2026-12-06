@@ -31,6 +31,9 @@ SAAAPPP*
 # Copyrighted raw building code PDFs
 01_Raw_References/SBC_Codes/*.pdf
 
+# Kernel runtime sessions
+.kernel_sessions/
+
 # OS
 .DS_Store
 Thumbs.db

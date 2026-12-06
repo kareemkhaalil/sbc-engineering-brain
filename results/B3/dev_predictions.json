@@ -7,10 +7,10 @@
     "status": "FAIL"
   },
   "L1_beam_shear_002": {
-    "Aw_mm2": 3008.0,
-    "Vn_kN": 640.7,
-    "phi_Vn_kN": 576.63,
-    "dc_ratio": 0.382,
+    "Aw_mm2": 3200.0,
+    "Vn_kN": 681.6,
+    "phi_Vn_kN": 613.44,
+    "dc_ratio": 0.359,
     "status": "PASS"
   },
   "L1_column_compression_004": {
@@ -49,15 +49,15 @@
   "L1_wind_pressure_004": {
     "Kz": 0.899,
     "qz_kPa": 0.676,
-    "p_windward_kPa": 0.338,
+    "p_windward_kPa": 0.582,
     "p_leeward_kPa": -0.409,
     "p_net_horizontal_kPa": 0.747
   },
   "L2_base_plate_002": {
-    "fp_max_MPa": 7.603,
-    "fp_MPa": 7.603,
+    "fp_max_MPa": 5.714,
+    "fp_MPa": 5.714,
     "phi_Pp_kN": 5801.5,
-    "tp_req_mm": 32.8,
+    "tp_req_mm": 28.5,
     "status": "PASS"
   },
   "L2_footing_full_002": {
@@ -82,13 +82,13 @@
     "status": "PASS"
   },
   "L2_steel_beam_full_002": {
-    "selected_section": "I500x200x12x10",
-    "A_mm2": 9560.0,
+    "selected_section": "I450x190x12x8",
+    "A_mm2": 7968.0,
     "Mu_kNm": 303.75,
-    "phi_Mn_kNm": 467.73,
-    "dc_flexure": 0.649,
-    "dc_shear": 0.148,
-    "delta_mm": 34.1,
+    "phi_Mn_kNm": 367.7,
+    "dc_flexure": 0.826,
+    "dc_shear": 0.196,
+    "delta_mm": 33.9,
     "delta_limit_mm": 36.0,
     "status": "PASS"
   },
@@ -123,15 +123,15 @@
     "warning": "Weak soil (qa=50 kPa): spread pad impractical; recommend raft/strip footing or soil improvement."
   },
   "L3_rc_3story_12col": {
-    "seismic_weight_kN": 12150.0,
+    "seismic_weight_kN": 10800.0,
     "T_approx_s": 0.387,
     "Cs": 0.125,
-    "V_kN": 1518.75
+    "V_kN": 1350.0
   },
   "L3_steel_gable_12col": {
     "roof_area_m2": 611.9,
-    "total_factored_gravity_kN": 1248.2,
-    "qz_at_eave_kPa": 0.948,
-    "wind_base_shear_kN": 125.8
+    "total_factored_gravity_kN": 1236.8,
+    "qh_at_mean_roof_kPa": 0.98,
+    "wind_base_shear_kN": 194.9
   }
 }

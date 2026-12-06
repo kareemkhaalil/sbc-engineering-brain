@@ -1,0 +1,20 @@
+{
+  "qa_flag": {
+    "fault_detected": 2,
+    "fault_missed": 16,
+    "clean_alert": 0,
+    "clean_pass": 6
+  },
+  "direct_flag": {
+    "fault_detected": 16,
+    "fault_missed": 2,
+    "clean_alert": 0,
+    "clean_pass": 6
+  },
+  "revision_flag": {
+    "fault_detected": 18,
+    "fault_missed": 0,
+    "clean_alert": 0,
+    "clean_pass": 6
+  }
+}

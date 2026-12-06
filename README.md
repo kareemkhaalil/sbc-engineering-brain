@@ -103,6 +103,10 @@ Every project (`PRJ-001` through `PRJ-005`) must pass **6/6 gates** (`30/30` tot
 
 ---
 
+## Validation history and evidence
+
+[Arabic test record](docs/research-validation/README.md) covers SBC-Bench, clean engine runs, revision checks, and external project audits. It includes measured results, source digests, and replay commands.
+
 ## 🖼️ Deliverables & Benchmark Showcase
 
 | 3D RC Structural Model (`PRJ-004`) | Riyadh Gable Pareto Front (`PRJ-003`) | SBC-Bench Accuracy (`B0` vs `B1` vs `B3`) |

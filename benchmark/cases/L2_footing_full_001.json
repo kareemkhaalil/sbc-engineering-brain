@@ -2,9 +2,9 @@
   "case_id": "L2_footing_full_001",
   "level": 2,
   "category": "footing_full",
-  "description": "Square pad footing: service 1300 kN + 120 kNm, factored 1800 kN, qa=200 kPa, column 400x400, effective depth 550 mm, f'c=30 MPa. Size the pad and check punching and one-way shear.",
+  "description": "Square pad footing: service 1300 kN + 120 kNm (for bearing sizing), factored concentric Pu=1800 kN (uniform qu=Pu/A for shear), qa=200 kPa, column 400x400, effective depth 550 mm, f'c=30 MPa. Size the pad and check punching and one-way shear.",
   "sbc_clauses": [
-    "SBC 303 Ch.4 + SBC 304 - clauses TO_VERIFY; aligned with ACI 318-19 22.6 (shear)"
+    "SBC 303 Ch.4 + SBC 304-18 (ACI 318-14) - clauses TO_VERIFY; two-way & one-way shear"
   ],
   "input": {
     "P_service_kN": 1300.0,
@@ -17,7 +17,8 @@
     ],
     "d_mm": 550,
     "fc_MPa": 30,
-    "thickness_m": 0.7
+    "thickness_m": 0.7,
+    "shear_basis": "uniform qu = Pu/A (concentric Pu only; M_service applies to bearing sizing)"
   },
   "expected_output": {
     "B_m": 2.95,
@@ -26,7 +27,7 @@
     "oneway_dc": 0.39,
     "status": "PASS"
   },
-  "reference_source": "ACI 318-19 22.6.5.2 (two-way) and 22.5.5.1 (one-way) shear, phi = 0.75 - scripts/refmath.py",
+  "reference_source": "SBC 304-18 / ACI 318-14 22.6.5.2 (two-way) and 22.5.5.1 (one-way) shear, phi = 0.75 - scripts/refmath.py",
   "tolerance_pct": 4.0,
   "split": "test",
   "reference_status": "PROVISIONAL - engineer verification required"

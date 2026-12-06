@@ -1,0 +1,16 @@
+[
+  {
+    "file": "AC20-FZK-Haus.ifc",
+    "url": "https://steptools.com/docs/stpfiles/ifc/AC20-FZK-Haus.ifc",
+    "size": 2526544,
+    "sha256": "ea6f04eaf92fac4d7ad0038bc3d2dfea4c094dd3f516ecc33c50bf1835ca108d",
+    "md5": "f9b15b16f8f780b1375ff174b92ac4d4"
+  },
+  {
+    "file": "Restage.ifc",
+    "url": "https://zenodo.org/records/21470658/files/Restage_IP_ALL_MULTI_001.ifc?download=1",
+    "size": 189817172,
+    "sha256": "9162a43f3e1041cb4825705b901edcf6d90f6d0b62f306dcaba6402184f01bb5",
+    "md5": "45b7223611d7a07e748c608bcbb1767b"
+  }
+]

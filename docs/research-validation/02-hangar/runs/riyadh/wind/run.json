@@ -1,0 +1,48 @@
+{
+  "id": "riyadh-wind",
+  "city": "riyadh",
+  "revision": "wind",
+  "inputs": {
+    "input_architectural_plan.dxf": "c1a3f15ab588c5eb107fa36d6401417a4f2f409cf33839908b387e9de37f819c",
+    "design_parameters.json": "52dbc4cc0bf75d1670233cd1bb7d9db6d651cb7851421b33d0d9c876225ca312"
+  },
+  "changes": {
+    "wind_km_h": [
+      166.0,
+      182.6
+    ]
+  },
+  "engine_base": "cd118c8dde53a592db49c4992cdf5592272607d8",
+  "elapsed_s": 633.59,
+  "returncode": 0,
+  "optimizer_passed": true,
+  "sections": {
+    "columns": "HEA300",
+    "main_beams": "IPE400",
+    "purlins": "Z200x2.0",
+    "purlins_count": 65,
+    "bracing": "L70x70x7",
+    "bracing_count": 8
+  },
+  "wind": {
+    "basic_wind_speed_m_s": 50.72,
+    "qz_kpa": 1.245,
+    "p_net_wind_kpa": 1.375,
+    "p_roof_uplift_kpa": -0.965,
+    "p_roof_windward_kpa": -0.965,
+    "p_roof_leeward_kpa": -0.753,
+    "Cs": 0.0305,
+    "W_seismic_kn": 510.0,
+    "Base_Shear_V_kn": 15.54
+  },
+  "opensees": "PASS",
+  "qa": "PASS",
+  "artifacts": {
+    "structural_results.json": "000c049a7586ea7c25679b4a7631c003d2d5df1fb5c797c8eab6d0cb105d711d",
+    "foundation_and_connections.json": "7f46993e7f3d70beff411cb9fdac191e035cd02b0ef207f258ab0ccc9c3cc295",
+    "boq_and_cost_estimate.json": "21d71c007d945252ebadb6a1b715bb4f755f6589b152bc1e9f4f82726d988f5b",
+    "opensees_comparison.json": "78a3020650248ed1e4b8e978be3baa51a100e0e50ca01b91743a26fc986b2c43",
+    "sap2000_model.s2k": "4c8af869557795087eff1043a733063f26d6afe1607992427dc53efa9e58caf2",
+    "safe_foundation_model.f2k": "2ff2a2d66d5c5aabac3434d0f15d71be488e10c19a920c2a912d1ad7561bc31d"
+  }
+}

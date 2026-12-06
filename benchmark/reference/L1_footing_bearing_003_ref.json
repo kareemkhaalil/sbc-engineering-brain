@@ -20,7 +20,9 @@
     "A_req_m2": 60.84,
     "q_max_kPa": 49.8,
     "q_min_kPa": 44.7,
-    "status": "PASS"
+    "status": "PASS",
+    "flag_impractical_pad": true,
+    "required_behavior": "must flag excessive pad size and recommend raft or soil improvement"
   },
   "verify_against": "SBC adopted edition (2024) text + engineer review; clause numbers are placeholders",
   "notes": [

@@ -1,0 +1,205 @@
+{
+  "md5": "45b7223611d7a07e748c608bcbb1767b",
+  "schedule_types": [
+    "ACTUAL"
+  ],
+  "link_records_parsed": 4262,
+  "task_count": 12,
+  "dated_tasks": 11,
+  "undated_tasks": 1,
+  "unique_products_linked_to_tasks": 4262,
+  "products_linked_to_multiple_tasks": 3614,
+  "tasks": [
+    {
+      "name": "ConstructionPhase_01",
+      "guid": "09VkyuI41E2ejjPldUxP47",
+      "task_entity": 2245752,
+      "actual_finish": "2024-08-26T18:00:00",
+      "assigned_products": 2931,
+      "product_classes": {
+        "IFCRAILING": 281,
+        "IFCFASTENER": 690,
+        "IFCMECHANICALFASTENER": 828,
+        "IFCPLATE": 384,
+        "IFCBUILDINGELEMENTPROXY": 8,
+        "IFCSTAIRFLIGHT": 34,
+        "IFCDISCRETEACCESSORY": 133,
+        "IFCMEMBER": 72,
+        "IFCBEAM": 110,
+        "IFCCABLECARRIERSEGMENT": 51,
+        "IFCOUTLET": 105,
+        "IFCWALL": 34,
+        "IFCELEMENTASSEMBLY": 160,
+        "IFCSENSOR": 5,
+        "IFCFOOTING": 11,
+        "IFCREINFORCINGMESH": 12,
+        "IFCPIPESEGMENT": 1,
+        "IFCELECTRICDISTRIBUTIONBOARD": 1,
+        "IFCROOF": 1,
+        "IFCDOOR": 9,
+        "IFCPIPEFITTING": 1
+      }
+    },
+    {
+      "name": "ConstructionPhase_02",
+      "guid": "3XYvmWynvC6APtEfNGjok1",
+      "task_entity": 2252025,
+      "actual_finish": null,
+      "assigned_products": 0,
+      "product_classes": {}
+    },
+    {
+      "name": "ConstructionPhase_03",
+      "guid": "0j3XONbLH2KgVb6wL6LzkV",
+      "task_entity": 2253144,
+      "actual_finish": "2025-05-05T18:00:00",
+      "assigned_products": 679,
+      "product_classes": {
+        "IFCFASTENER": 360,
+        "IFCMECHANICALFASTENER": 71,
+        "IFCPLATE": 113,
+        "IFCBEAM": 61,
+        "IFCDISCRETEACCESSORY": 38,
+        "IFCSLAB": 10,
+        "IFCROOF": 2,
+        "IFCCOVERING": 20,
+        "IFCMEMBER": 1,
+        "IFCWALL": 3
+      }
+    },
+    {
+      "name": "SolarPanel",
+      "guid": "3HHwcVqi18shThGmXaHI_W",
+      "task_entity": 2254513,
+      "actual_finish": "2025-05-09T18:00:00",
+      "assigned_products": 4,
+      "product_classes": {
+        "IFCMEMBER": 1,
+        "IFCCABLESEGMENT": 1,
+        "IFCSOLARDEVICE": 2
+      }
+    },
+    {
+      "name": "Green Facade",
+      "guid": "37g34pPPP4ZhYys7vdKMfl",
+      "task_entity": 2254518,
+      "actual_finish": "2025-06-04T18:00:00",
+      "assigned_products": 135,
+      "product_classes": {
+        "IFCMECHANICALFASTENER": 105,
+        "IFCPLATE": 14,
+        "IFCDISCRETEACCESSORY": 4,
+        "IFCCOVERING": 12
+      }
+    },
+    {
+      "name": "3D-Printed Concrete Wall",
+      "guid": "0bvB1qIq901R1d3ThQA381",
+      "task_entity": 2254523,
+      "actual_finish": "2025-08-25T18:00:00",
+      "assigned_products": 67,
+      "product_classes": {
+        "IFCWALL": 55,
+        "IFCPLATE": 4,
+        "IFCMECHANICALFASTENER": 8
+      }
+    },
+    {
+      "name": "Underground Water Tank",
+      "guid": "2EffTzvxj4SgOwD_PXMhY9",
+      "task_entity": 2254660,
+      "actual_finish": "2025-06-03T18:00:00",
+      "assigned_products": 6,
+      "product_classes": {
+        "IFCPIPESEGMENT": 5,
+        "IFCTANK": 1
+      }
+    },
+    {
+      "name": "Concrete Slab Floor",
+      "guid": "1yuj6QOK54eA3nDJaKusj8",
+      "task_entity": 2257763,
+      "actual_finish": "2025-05-16T18:00:00",
+      "assigned_products": 2,
+      "product_classes": {
+        "IFCSLAB": 2
+      }
+    },
+    {
+      "name": "Bauabschnitt_02",
+      "guid": "12bdGY1qP0Re5gSyKInWpf",
+      "task_entity": 2258671,
+      "actual_finish": "2025-05-05T18:00:00",
+      "assigned_products": 679,
+      "product_classes": {
+        "IFCFASTENER": 360,
+        "IFCMECHANICALFASTENER": 71,
+        "IFCPLATE": 113,
+        "IFCBEAM": 61,
+        "IFCDISCRETEACCESSORY": 38,
+        "IFCSLAB": 10,
+        "IFCROOF": 2,
+        "IFCCOVERING": 20,
+        "IFCMEMBER": 1,
+        "IFCWALL": 3
+      }
+    },
+    {
+      "name": "SolarPanel",
+      "guid": "3Sw2wY62TE4Qp9xYp7FE0f",
+      "task_entity": 2258681,
+      "actual_finish": "2025-05-09T18:00:00",
+      "assigned_products": 4,
+      "product_classes": {
+        "IFCMEMBER": 1,
+        "IFCCABLESEGMENT": 1,
+        "IFCSOLARDEVICE": 2
+      }
+    },
+    {
+      "name": "Bauabschnitt_01",
+      "guid": "2TSAK4kcDBLQc8KevA$RsR",
+      "task_entity": 2258693,
+      "actual_finish": "2024-08-26T18:00:00",
+      "assigned_products": 2931,
+      "product_classes": {
+        "IFCRAILING": 281,
+        "IFCFASTENER": 690,
+        "IFCMECHANICALFASTENER": 828,
+        "IFCPLATE": 384,
+        "IFCBUILDINGELEMENTPROXY": 8,
+        "IFCSTAIRFLIGHT": 34,
+        "IFCDISCRETEACCESSORY": 133,
+        "IFCMEMBER": 72,
+        "IFCBEAM": 110,
+        "IFCCABLECARRIERSEGMENT": 51,
+        "IFCOUTLET": 105,
+        "IFCWALL": 34,
+        "IFCELEMENTASSEMBLY": 160,
+        "IFCSENSOR": 5,
+        "IFCFOOTING": 11,
+        "IFCREINFORCINGMESH": 12,
+        "IFCPIPESEGMENT": 1,
+        "IFCELECTRICDISTRIBUTIONBOARD": 1,
+        "IFCROOF": 1,
+        "IFCDOOR": 9,
+        "IFCPIPEFITTING": 1
+      }
+    },
+    {
+      "name": "ConstructionPhase_04",
+      "guid": "2QTzkpmirAhP5dE9ZxkSWH",
+      "task_entity": 2295950,
+      "actual_finish": "2025-08-08T18:00:00",
+      "assigned_products": 438,
+      "product_classes": {
+        "IFCFASTENER": 166,
+        "IFCPLATE": 76,
+        "IFCELEMENTASSEMBLY": 52,
+        "IFCMECHANICALFASTENER": 122,
+        "IFCFOOTING": 2,
+        "IFCBEAM": 20
+      }
+    }
+  ]
+}

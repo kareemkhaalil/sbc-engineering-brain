@@ -1,0 +1,108 @@
+{
+  "braced-frame-2d": {
+    "source": {
+      "revision": "r0",
+      "sha256": "2882fac9a56006280509bb62e11f943e428cde76e939d6be583d481487fb705f",
+      "counts": {
+        "HEA 200": 4,
+        "IPE 330": 2,
+        "L 70x70x7": 4
+      }
+    },
+    "synthetic_revision": {
+      "revision": "r1",
+      "sha256": "93c16898ddfea16259ca91f61039d2183b273b4125b2a2f65cf6a17cc71f414b",
+      "counts": {
+        "HEA 200": 4,
+        "IPE 330": 2,
+        "L 70x70x7": 4
+      }
+    },
+    "before": {
+      "nodes": 6,
+      "members": 10,
+      "supports": 2,
+      "changed_load_field": "q",
+      "load_value": -12
+    },
+    "after": {
+      "nodes": 6,
+      "members": 10,
+      "supports": 2,
+      "changed_load_field": "q",
+      "load_value": -13.200000000000001
+    }
+  },
+  "steel-hall": {
+    "source": {
+      "revision": "r0",
+      "sha256": "0710dd068c67a691db4b47b480a9a3e4f3ac11498d2bfd32fc97a7ea3ab7cc21",
+      "counts": {
+        "HEA 160": 12,
+        "HEA 400": 14,
+        "IPE 220": 54,
+        "IPE 500": 70,
+        "RD 24": 48
+      }
+    },
+    "synthetic_revision": {
+      "revision": "r1",
+      "sha256": "a1d5906847a660ec4c1b3274010226fd0b09f21e2175b37d74aedeaa360672b7",
+      "counts": {
+        "HEA 160": 12,
+        "HEA 400": 14,
+        "IPE 220": 54,
+        "IPE 500": 70,
+        "RD 24": 48
+      }
+    },
+    "before": {
+      "nodes": 91,
+      "members": 198,
+      "supports": 14,
+      "changed_load_field": "fx",
+      "load_value": 2.930160158052119
+    },
+    "after": {
+      "nodes": 91,
+      "members": 198,
+      "supports": 14,
+      "changed_load_field": "fx",
+      "load_value": 3.223176173857331
+    }
+  },
+  "bim4eeb-fin": {
+    "source": {
+      "revision": "r0",
+      "sha256": "dc58869b12b33b322dbd14a22559aa6b54614baa516288a4c10e60f50bfbc6ab",
+      "counts": {
+        "IfcBuildingElementProxy": 21,
+        "IfcColumn": 6,
+        "IfcOpeningElement": 335,
+        "IfcWallStandardCase": 242,
+        "IfcWindow": 335
+      }
+    },
+    "synthetic_revision": {
+      "revision": "r1",
+      "sha256": "a24bbeab8ca5e3e9a2161f037403cd84c398a141b7acc381a93ad988f02c63d5",
+      "counts": {
+        "IfcBuildingElementProxy": 21,
+        "IfcColumn": 6,
+        "IfcOpeningElement": 335,
+        "IfcWallStandardCase": 242,
+        "IfcWindow": 335
+      }
+    },
+    "before": {
+      "schema": "IFC2X3",
+      "qto_sets": 0,
+      "column_local_x_m": 10.3550822504
+    },
+    "after": {
+      "schema": "IFC2X3",
+      "qto_sets": 0,
+      "column_local_x_m": 10.505082250400001
+    }
+  }
+}
