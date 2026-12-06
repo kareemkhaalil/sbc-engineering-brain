@@ -642,6 +642,21 @@ def _write_latex_table(rows: dict[str, dict[str, Any]], caption: str, label: str
     out_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
+def _short_tier_label(label: str) -> str:
+    low = label.lower()
+    if low.startswith("b0"):
+        return "B0\nDirect"
+    if low.startswith("b1"):
+        return "B1\nRAG"
+    if low.startswith("b2"):
+        return "B2\nCode-Gen"
+    if "b3-live" in low or "b3_live" in low:
+        return "B3-Live\nMCP"
+    if "b3-oracle" in low or "b3_oracle" in low or low.startswith("b3"):
+        return "B3-Oracle\nCeiling"
+    return label.replace(" (", "\n(")
+
+
 def export_latex_and_plots(
     tier_metrics: dict[str, dict[str, Any]],
     ablation_metrics: dict[str, dict[str, Any]],
@@ -655,28 +670,30 @@ def export_latex_and_plots(
     paper_dir.mkdir(parents=True, exist_ok=True)
     b_tex = paper_dir / "results_b0_b3.tex"
     a_tex = paper_dir / "ablation.tex"
+    n_abl = next((int(m["n_cases"]) for m in ablation_metrics.values() if m.get("n_cases")), 65)
     _write_latex_table(tier_metrics, "Baseline Comparison Across Tiers (B0--B3)", "tab:b0_b3", b_tex)
-    _write_latex_table(ablation_metrics, "Controlled Ablation Study on Combined 62-Case Benchmark", "tab:ablation", a_tex)
+    _write_latex_table(ablation_metrics, f"Controlled Ablation Study on Combined {n_abl}-Case Benchmark", "tab:ablation", a_tex)
 
     # Plot 1: Pass Rate vs False PASS Rate (Baselines)
     fig1_path = paper_dir / "fig_pass_and_false_pass.png"
-    labels = list(tier_metrics.keys())
-    pass_vals = [tier_metrics[k]["full_case_pass_pct"] for k in labels]
-    fp_vals = [tier_metrics[k]["false_pass_unsafe_pct"] for k in labels]
+    keys = list(tier_metrics.keys())
+    labels = [_short_tier_label(k) for k in keys]
+    pass_vals = [tier_metrics[k]["full_case_pass_pct"] for k in keys]
+    fp_vals = [tier_metrics[k]["false_pass_unsafe_pct"] for k in keys]
     x = list(range(len(labels)))
     w = 0.36
-    fig, ax = plt.subplots(figsize=(7.2, 4.2), dpi=300)
+    fig, ax = plt.subplots(figsize=(7.6, 4.6), dpi=300)
     ax.bar([i - w / 2 for i in x], pass_vals, width=w, label="Full-Case Pass (%)", color="#1f77b4")
     ax.bar([i + w / 2 for i in x], fp_vals, width=w, label="False PASS on Unsafe (%)", color="#d62728")
     ax.set_xticks(x)
     ax.set_xticklabels(labels, fontsize=9)
     ax.set_ylim(0, 112)
     ax.set_ylabel("Percentage (%)")
-    ax.set_title("Structural Benchmark Accuracy vs. Unsafe False PASS Rate")
-    ax.legend(frameon=False)
+    ax.set_title("Structural Benchmark Accuracy vs. Unsafe False PASS Rate", pad=28)
+    ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.01), ncol=2, frameon=False)
     ax.grid(axis="y", linestyle="--", alpha=0.35)
     fig.tight_layout()
-    fig.savefig(fig1_path, dpi=300)
+    fig.savefig(fig1_path, dpi=300, bbox_inches="tight")
     plt.close(fig)
 
     # Plot 2: Ablation Study
@@ -685,18 +702,18 @@ def export_latex_and_plots(
     apass = [ablation_metrics[k]["full_case_pass_pct"] for k in ablation_metrics]
     afp = [ablation_metrics[k]["false_pass_unsafe_pct"] for k in ablation_metrics]
     ax_idx = list(range(len(alabels)))
-    fig, ax = plt.subplots(figsize=(8.6, 4.5), dpi=300)
+    fig, ax = plt.subplots(figsize=(8.8, 4.9), dpi=300)
     ax.bar([i - w / 2 for i in ax_idx], apass, width=w, label="Full-Case Pass (%)", color="#2ca02c")
     ax.bar([i + w / 2 for i in ax_idx], afp, width=w, label="False PASS on Unsafe (%)", color="#d62728")
     ax.set_xticks(ax_idx)
     ax.set_xticklabels(alabels, fontsize=8, rotation=12, ha="right")
     ax.set_ylim(0, 112)
     ax.set_ylabel("Percentage (%)")
-    ax.set_title("Ablation Study: Impact of Kernel Safety & Grouping Gates (62 Cases)")
-    ax.legend(frameon=False)
+    ax.set_title(f"Ablation Study: Impact of Kernel Safety & Grouping Gates ({n_abl} Cases)", pad=28)
+    ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.01), ncol=2, frameon=False)
     ax.grid(axis="y", linestyle="--", alpha=0.35)
     fig.tight_layout()
-    fig.savefig(fig2_path, dpi=300)
+    fig.savefig(fig2_path, dpi=300, bbox_inches="tight")
     plt.close(fig)
 
     return {
@@ -914,7 +931,18 @@ def run_b3_live_case(
         total_tokens += int(resp.get("total_tokens", 0))
         tcalls = resp.get("tool_calls") or []
         if not tcalls:
-            final_pred = _extract_json_block(str(resp.get("content", "")))
+            cand = _extract_json_block(str(resp.get("content", "")))
+            if tool_calls_count == 0 and str(cand.get("status", "")).upper() != "REFUSED":
+                messages.append({"role": "assistant", "content": resp.get("content") or ""})
+                messages.append({
+                    "role": "user",
+                    "content": (
+                        "Policy violation: You must invoke at least one deterministic MCP tool before "
+                        "returning structural calculations. Call the appropriate tool now."
+                    ),
+                })
+                continue
+            final_pred = cand
             break
 
         messages.append({"role": "assistant", "content": resp.get("content") or "", "tool_calls": tcalls})

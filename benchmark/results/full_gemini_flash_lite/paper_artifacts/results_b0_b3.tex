@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\caption{Baseline Comparison Across Tiers (B0--B3)}
+\label{tab:b0_b3}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+Configuration & Full Pass (\%) & Num. Acc (\%) & MRE (\%) & False PASS (\%) & Refusal Prec (\%) & Refusal Rec (\%) & Repeat. (\%) \\
+\midrule
+B0 (gemini-3.5-flash-lite) & 10.77 & 28.35 & 20.24 & 29.41 & 87.50 & 100.00 & 100.00 \\
+B1 (gemini-3.5-flash-lite) & 13.85 & 26.80 & 28.10 & 23.53 & 87.50 & 100.00 & 100.00 \\
+B2 (gemini-3.5-flash-lite) & 16.92 & 67.01 & 653.95 & 11.76 & 100.00 & 42.86 & 100.00 \\
+B3-Live (gemini-3.5-flash-lite) & 23.08 & 57.22 & 16.27 & 23.53 & 40.00 & 85.71 & 100.00 \\
+B3-Oracle (Kernel Ceiling) & 100.00 & 100.00 & 0.00 & 0.00 & 100.00 & 100.00 & 100.00 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
