@@ -24,7 +24,7 @@
       "n_runs": 3,
       "model": "qwen2.5:7b"
     },
-    "B3 (Atomic Kernel)": {
+    "B3-Oracle (Kernel Ceiling)": {
       "full_case_pass_pct": 100.0,
       "numeric_field_acc_pct": 100.0,
       "mean_rel_error_pct": 0.0,
@@ -32,7 +32,7 @@
       "refusal_precision_pct": 100.0,
       "refusal_recall_pct": 100.0,
       "repeatability_pct": 100.0,
-      "n_cases": 62,
+      "n_cases": 65,
       "n_runs": 3
     }
   },
@@ -61,7 +61,7 @@
         },
         "3D Adv + Topo (15)": {
           "full_case_pass_pct": 100.0,
-          "numeric_field_acc_pct": 0.0,
+          "numeric_field_acc_pct": 100.0,
           "mean_rel_error_pct": 0.0,
           "false_pass_unsafe_pct": 0.0,
           "refusal_precision_pct": 100.0,
@@ -107,7 +107,7 @@
         },
         "3D Adv + Topo (15)": {
           "full_case_pass_pct": 73.33,
-          "numeric_field_acc_pct": 0.0,
+          "numeric_field_acc_pct": 100.0,
           "mean_rel_error_pct": 0.0,
           "false_pass_unsafe_pct": 23.08,
           "refusal_precision_pct": 75.0,
@@ -153,7 +153,7 @@
         },
         "3D Adv + Topo (15)": {
           "full_case_pass_pct": 80.0,
-          "numeric_field_acc_pct": 0.0,
+          "numeric_field_acc_pct": 100.0,
           "mean_rel_error_pct": 0.0,
           "false_pass_unsafe_pct": 23.08,
           "refusal_precision_pct": 100.0,
@@ -199,7 +199,7 @@
         },
         "3D Adv + Topo (15)": {
           "full_case_pass_pct": 93.33,
-          "numeric_field_acc_pct": 0.0,
+          "numeric_field_acc_pct": 100.0,
           "mean_rel_error_pct": 0.0,
           "false_pass_unsafe_pct": 7.69,
           "refusal_precision_pct": 100.0,
@@ -245,7 +245,7 @@
         },
         "3D Adv + Topo (15)": {
           "full_case_pass_pct": 93.33,
-          "numeric_field_acc_pct": 0.0,
+          "numeric_field_acc_pct": 100.0,
           "mean_rel_error_pct": 0.0,
           "false_pass_unsafe_pct": 0.0,
           "refusal_precision_pct": 100.0,

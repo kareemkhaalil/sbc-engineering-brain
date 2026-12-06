@@ -6,11 +6,15 @@ import json
 from pathlib import Path
 
 from benchmark.eval_harness import (
+    audit_zero_leakage,
     export_research_tables,
     load_combined_benchmark,
     run_ablation_suite,
+    run_b2_case_with_retries,
     run_b3_atomic_kernel,
+    run_b3_live_case,
     run_four_tier_comparison,
+    stratified_sample,
 )
 from kernel.mcp_server import AtomicStructuralMCPServer
 
@@ -226,3 +230,124 @@ def test_eval_harness_four_tier_and_ablation_suite(tmp_path: Path):
     assert Path(artifacts["json"]).exists()
     assert Path(artifacts["csv"]).exists()
     assert Path(artifacts["markdown"]).exists()
+
+
+def test_b2_self_debug_b3_live_mcp_loop_and_zero_leakage():
+    """Verify zero prompt leakage, stratified --limit, B2 self-debugging, and B3-Live validator self-correction."""
+    leak = audit_zero_leakage()
+    assert leak["passed"] is True, leak["leaks"]
+    assert leak["checked_cases"] == 65
+
+    sub = stratified_sample(load_combined_benchmark(include_topology_traps=True), limit=5)
+    assert len(sub) == 5
+
+    # 1. B2 self-debug: turn 1 syntax error -> turn 2 fixes and prints valid JSON
+    b2_calls = {"n": 0}
+
+    def _mock_b2_chat(msgs):
+        b2_calls["n"] += 1
+        if b2_calls["n"] == 1:
+            return {"content": "```python\nprint(1 / 0)\n```", "total_tokens": 50}
+        return {"content": '```python\nimport json\nprint(json.dumps({"status": "PASS"}))\n```', "total_tokens": 60}
+
+    b2_res = run_b2_case_with_retries(sub[0], _mock_b2_chat, max_retries=2)
+    assert b2_calls["n"] == 2
+    assert b2_res["status"] == "PASS"
+    assert b2_res["_meta"]["tokens"] == 110
+
+    # 2. B3-Live: turn 1 creates model with missing exposure -> validate_model fails -> turn 2 fixes -> validate_model passes
+    b3_step = {"n": 0}
+
+    def _mock_b3_chat(msgs, tools):
+        b3_step["n"] += 1
+        if b3_step["n"] == 1:
+            return {
+                "total_tokens": 100,
+                "tool_calls": [
+                    {
+                        "id": "tc1",
+                        "function": {
+                            "name": "create_model",
+                            "arguments": {"model_id": "LIVE-1", "name": "Live Test", "site_context": {"location": "Jeddah", "wind_speed_kmh": 155.0}},
+                        },
+                    },
+                    {
+                        "id": "tc2",
+                        "function": {"name": "validate_model", "arguments": {"model_id": "LIVE-1", "require_wind": True}},
+                    },
+                ],
+            }
+        if b3_step["n"] == 2:
+            # Verify validator error was fed back in tool messages
+            assert any("exposure_category" in str(m.get("content", "")) for m in msgs if m.get("role") == "tool")
+            return {
+                "total_tokens": 120,
+                "tool_calls": [
+                    {
+                        "id": "tc3",
+                        "function": {
+                            "name": "create_model",
+                            "arguments": {"model_id": "LIVE-2", "name": "Live Test Fixed", "site_context": {"location": "Jeddah", "wind_speed_kmh": 155.0, "exposure_category": "C"}},
+                        },
+                    },
+                    {
+                        "id": "tc3b",
+                        "function": {
+                            "name": "add_materials_and_sections",
+                            "arguments": {
+                                "model_id": "LIVE-2",
+                                "materials": {"S275": {"id": "S275", "kind": "STEEL", "E_MPa": 210000.0, "nu": 0.3, "density_kg_m3": 7850.0, "Fy_MPa": 275.0, "Fu_MPa": 430.0}},
+                                "sections": {"IPE300": {"id": "IPE300", "kind": "STEEL_CATALOG", "shape_type": "I_WIDE_FLANGE", "profile_name": "IPE300", "depth_mm": 300.0, "width_mm": 150.0, "tf_mm": 10.7, "tw_mm": 7.1, "A_mm2": 5381.0, "Ix_mm4": 8.356e7, "Iy_mm4": 6.038e6, "J_mm4": 2.01e5, "rx_mm": 124.6, "ry_mm": 33.5}},
+                            },
+                        },
+                    },
+                    {
+                        "id": "tc3c",
+                        "function": {
+                            "name": "add_nodes",
+                            "arguments": {"model_id": "LIVE-2", "nodes": [{"id": "N1", "x": 0.0, "y": 0.0, "z": 0.0}, {"id": "N2", "x": 0.0, "y": 0.0, "z": 4.0}]},
+                        },
+                    },
+                    {
+                        "id": "tc3d",
+                        "function": {
+                            "name": "add_members",
+                            "arguments": {"model_id": "LIVE-2", "members": [{"id": "C1", "i_node": "N1", "j_node": "N2", "section_id": "IPE300", "material_id": "S275", "role": "COLUMN"}]},
+                        },
+                    },
+                    {
+                        "id": "tc3e",
+                        "function": {
+                            "name": "add_supports",
+                            "arguments": {"model_id": "LIVE-2", "supports": [{"node_id": "N1", "dx": True, "dy": True, "dz": True, "rx": True, "ry": True, "rz": True}]},
+                        },
+                    },
+                    {
+                        "id": "tc3f",
+                        "function": {
+                            "name": "assign_loads_and_combos",
+                            "arguments": {
+                                "model_id": "LIVE-2",
+                                "load_cases": {"DEAD": {"name": "DEAD", "category": "DEAD", "self_weight_multiplier": 1.0}},
+                                "loads": [{"kind": "nodal", "case": "DEAD", "node_id": "N2", "fz_kN": -50.0}],
+                                "combinations": [{"name": "ULS", "limit_state": "STRENGTH", "factors": {"DEAD": 1.4}}],
+                            },
+                        },
+                    },
+                ],
+            }
+        if b3_step["n"] == 3:
+            return {
+                "total_tokens": 80,
+                "tool_calls": [
+                    {"id": "tc4", "function": {"name": "validate_model", "arguments": {"model_id": "LIVE-2", "require_wind": True}}},
+                ],
+            }
+        return {"content": '{"status": "PASS"}', "tool_calls": [], "total_tokens": 40}
+
+    b3_res = run_b3_live_case(sub[0], _mock_b3_chat, max_turns=6)
+    assert b3_res["status"] == "PASS"
+    assert b3_res["_meta"]["tool_calls"] == 9
+    assert b3_res["_meta"]["saw_validator_fail"] is True
+    assert b3_res["_meta"]["validator_self_corrected"] is True
+    assert b3_res["_meta"]["tokens"] == 340

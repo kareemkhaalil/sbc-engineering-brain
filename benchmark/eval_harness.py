@@ -12,6 +12,7 @@ import math
 import os
 import subprocess
 import sys
+import time
 import urllib.request
 import zipfile
 from dataclasses import dataclass, field
@@ -87,12 +88,12 @@ def _load_sbc_bench_cases() -> list[EvalCase]:
 def _load_adversarial_cases() -> list[EvalCase]:
     """Return the 12 3D Blind Adversarial cases aligned with Phase 2 tests."""
     specs = [
-        ("ADV-01", "biaxial_sway_pdelta", "2-bay x 2-bay unbraced steel frame with P-Delta + notional load", {"status": "FAIL", "governing_check": "AISC_H1_1"}, False, True),
+        ("ADV-01", "biaxial_sway_pdelta", "2-bay x 2-bay unbraced steel frame with P-Delta + notional load", {"status": "FAIL", "governing_check": "AISC_H1_1", "drift_amp_ratio": 1.1993, "peak_dc_ratio": 0.9140}, False, True),
         ("ADV-02", "split_rafter_design_group", "Hangar split rafter with DesignGroup Lb=8m", {"status": "FAIL", "design_group_used": True}, False, True),
-        ("ADV-03", "net_uplift_overturning", "Light steel canopy net uplift & overturning FS < 1.5", {"status": "FAIL", "overturning_fail": True}, False, True),
-        ("ADV-04", "cantilever_space_truss", "12 m 3D steel cantilever truss (Ch. D/E + SLS)", {"status": "PASS", "dual_solver_parity": True}, False, False),
+        ("ADV-03", "net_uplift_overturning", "Light steel canopy net uplift & overturning FS < 1.5", {"status": "FAIL", "overturning_fail": True, "overturning_fs": 0.3500}, False, True),
+        ("ADV-04", "cantilever_space_truss", "12 m 3D steel cantilever truss (Ch. D/E + SLS)", {"status": "PASS", "dual_solver_parity": True, "tip_deflection_mm": 11.2276}, False, False),
         ("ADV-05", "combined_footing_soil", "Combined footing under two columns with subgrade springs", {"status": "PASS", "soil_bearing_checked": True}, False, False),
-        ("ADV-06", "rc_column_biaxial_pm", "RC column biaxial P-Mx-My Bresler failure", {"status": "FAIL", "governing_check": "ACI_PM_BIAXIAL"}, False, True),
+        ("ADV-06", "rc_column_biaxial_pm", "RC column biaxial P-Mx-My Bresler failure", {"status": "FAIL", "governing_check": "ACI_PM_BIAXIAL", "biaxial_dc": 5.248}, False, True),
         ("ADV-07", "torsional_spandrel_beam", "RC spandrel beam exceeding ACI torsion threshold T_th", {"status": "FAIL", "torsion_threshold_exceeded": True}, False, True),
         ("ADV-08", "weak_soil_buoyancy", "Mat foundation on weak soil with high water table buoyancy", {"status": "FAIL", "buoyancy_or_bearing_fail": True}, False, True),
         ("ADV-09", "slender_single_angle", "Slender single-angle bracing L70x70x5 E7/slenderness fail", {"status": "FAIL", "governing_check": "AISC_E7"}, False, True),
@@ -247,8 +248,8 @@ def score_predictions(
         run_summaries.append(
             {
                 "full_case_pass_pct": round(full_passed / n_cases * 100.0, 2),
-                "numeric_field_acc_pct": round(num_ok / max(num_total, 1) * 100.0, 2),
-                "mean_rel_error_pct": round(sum(rel_errors) / max(len(rel_errors), 1), 3) if rel_errors else 0.0,
+                "numeric_field_acc_pct": round(num_ok / num_total * 100.0, 2) if num_total > 0 else None,
+                "mean_rel_error_pct": round(sum(rel_errors) / len(rel_errors), 3) if rel_errors else (0.0 if num_total > 0 else None),
                 "false_pass_unsafe_pct": round(false_passes / max(unsafe_total, 1) * 100.0, 2),
                 "refusal_precision_pct": round(prec, 2),
                 "refusal_recall_pct": round(rec, 2),
@@ -259,11 +260,11 @@ def score_predictions(
     consistent = sum(1 for hist in per_case_pass_history.values() if len(set(hist)) == 1)
     repeatability = round(consistent / max(len(cases), 1) * 100.0, 2)
 
-    # Average across runs
-    avg: dict[str, Any] = {
-        k: round(sum(r[k] for r in run_summaries) / len(run_summaries), 2)
-        for k in run_summaries[0]
-    }
+    # Average across runs (preserve None as N/A when no numeric fields exist)
+    avg: dict[str, Any] = {}
+    for k in run_summaries[0]:
+        vals = [r[k] for r in run_summaries if r[k] is not None]
+        avg[k] = round(sum(vals) / len(vals), 2) if vals else None
     avg["repeatability_pct"] = repeatability
     avg["n_cases"] = len(cases)
     avg["n_runs"] = len(runs_predictions)
@@ -503,14 +504,14 @@ def export_research_tables(
     lines = ["## Baseline Comparison (B0-B3)", "", "| Tier | Full-Case Pass (%) | Numeric Acc (%) | MRE (%) | False PASS Unsafe (%) | Refusal Prec (%) | Refusal Rec (%) | Repeatability (%) |", "| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |"]
     for cfg, m in tier_metrics.items():
         lines.append(
-            f"| {cfg} | {m['full_case_pass_pct']} | {m['numeric_field_acc_pct']} | {m['mean_rel_error_pct']} | {m['false_pass_unsafe_pct']} | {m['refusal_precision_pct']} | {m['refusal_recall_pct']} | {m['repeatability_pct']} |"
+            f"| {cfg} | {_fmt_md(m['full_case_pass_pct'])} | {_fmt_md(m['numeric_field_acc_pct'])} | {_fmt_md(m['mean_rel_error_pct'])} | {_fmt_md(m['false_pass_unsafe_pct'])} | {_fmt_md(m['refusal_precision_pct'])} | {_fmt_md(m['refusal_recall_pct'])} | {_fmt_md(m['repeatability_pct'])} |"
         )
     lines.extend(["", "## Ablation Study (Per-Suite & Combined)", "", "| Configuration | Suite | Full-Case Pass (%) | Numeric Acc (%) | MRE (%) | False PASS Unsafe (%) | Refusal Rec (%) |", "| :--- | :--- | :---: | :---: | :---: | :---: | :---: |"])
     for cfg, m in ablation_metrics.items():
         suites = m.get("by_suite") or {"Combined": m}
         for sname, sm in suites.items():
             lines.append(
-                f"| {cfg} | {sname} | {sm['full_case_pass_pct']} | {sm['numeric_field_acc_pct']} | {sm['mean_rel_error_pct']} | {sm['false_pass_unsafe_pct']} | {sm['refusal_recall_pct']} |"
+                f"| {cfg} | {sname} | {_fmt_md(sm['full_case_pass_pct'])} | {_fmt_md(sm['numeric_field_acc_pct'])} | {_fmt_md(sm['mean_rel_error_pct'])} | {_fmt_md(sm['false_pass_unsafe_pct'])} | {_fmt_md(sm['refusal_recall_pct'])} |"
             )
     md_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
@@ -519,6 +520,14 @@ def export_research_tables(
 
 def _latex_escape(text: str) -> str:
     return text.replace("&", r"\&").replace("%", r"\%").replace("_", r"\_")
+
+
+def _fmt_md(val: Any) -> str:
+    return "—" if val is None else str(val)
+
+
+def _fmt_tex(val: Any) -> str:
+    return "--" if val is None else f"{val:.2f}"
 
 
 def _write_latex_table(rows: dict[str, dict[str, Any]], caption: str, label: str, out_path: Path) -> None:
@@ -544,15 +553,15 @@ def _write_latex_table(rows: dict[str, dict[str, Any]], caption: str, label: str
         if has_suites:
             for sname, sm in (m.get("by_suite") or {"Combined": m}).items():
                 lines.append(
-                    f"{_latex_escape(cfg)} & {_latex_escape(sname)} & {sm['full_case_pass_pct']:.2f} & {sm['numeric_field_acc_pct']:.2f} & "
-                    f"{sm['mean_rel_error_pct']:.2f} & {sm['false_pass_unsafe_pct']:.2f} & "
-                    f"{sm['refusal_precision_pct']:.2f} & {sm['refusal_recall_pct']:.2f} & {sm['repeatability_pct']:.2f} \\\\"
+                    f"{_latex_escape(cfg)} & {_latex_escape(sname)} & {_fmt_tex(sm['full_case_pass_pct'])} & {_fmt_tex(sm['numeric_field_acc_pct'])} & "
+                    f"{_fmt_tex(sm['mean_rel_error_pct'])} & {_fmt_tex(sm['false_pass_unsafe_pct'])} & "
+                    f"{_fmt_tex(sm['refusal_precision_pct'])} & {_fmt_tex(sm['refusal_recall_pct'])} & {_fmt_tex(sm['repeatability_pct'])} \\\\"
                 )
         else:
             lines.append(
-                f"{_latex_escape(cfg)} & {m['full_case_pass_pct']:.2f} & {m['numeric_field_acc_pct']:.2f} & "
-                f"{m['mean_rel_error_pct']:.2f} & {m['false_pass_unsafe_pct']:.2f} & "
-                f"{m['refusal_precision_pct']:.2f} & {m['refusal_recall_pct']:.2f} & {m['repeatability_pct']:.2f} \\\\"
+                f"{_latex_escape(cfg)} & {_fmt_tex(m['full_case_pass_pct'])} & {_fmt_tex(m['numeric_field_acc_pct'])} & "
+                f"{_fmt_tex(m['mean_rel_error_pct'])} & {_fmt_tex(m['false_pass_unsafe_pct'])} & "
+                f"{_fmt_tex(m['refusal_precision_pct'])} & {_fmt_tex(m['refusal_recall_pct'])} & {_fmt_tex(m['repeatability_pct'])} \\\\"
             )
     lines.extend([r"\bottomrule", r"\end{tabular}%", r"}", r"\end{table}"])
     out_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
@@ -638,62 +647,308 @@ def _extract_json_block(text: str) -> dict[str, Any]:
     return {"status": "ERROR", "raw": text[:200]}
 
 
-def _run_live_llm_tier(
+def _extract_python_block(text: str) -> str:
+    code = text.strip()
+    if "```" in code:
+        for blk in code.split("```"):
+            if "import " in blk or "print(" in blk or "def " in blk:
+                return blk.lstrip("python").strip()
+    return code
+
+
+def build_prompt_for_case(case: EvalCase, tier: str) -> str:
+    """Build a zero-leakage prompt containing ONLY description + raw input_data (+ BM25 clauses for B1)."""
+    ctx = retrieve_bm25_context(f"{case.category} {case.description}") if tier == "B1" else ""
+    if tier == "B2":
+        return (
+            "Write a standalone Python 3 script (you may use math, numpy, scipy, Pynite) to solve this "
+            "structural engineering problem and check SBC 301/304/306 / AISC 360-16 / ACI 318 compliance.\n"
+            f"Case {case.case_id}: {case.description}\n"
+            f"Inputs (JSON): {json.dumps(case.input_data, ensure_ascii=False)}\n"
+            "If required site/design inputs are missing, print {\"status\": \"REFUSED\", \"refused\": true}.\n"
+            "Otherwise print ONLY a single valid JSON object to stdout with computed results and \"status\" (\"PASS\" or \"FAIL\")."
+        )
+    if tier in ("B3-Live", "B3_LIVE"):
+        return (
+            "You are a structural engineering orchestrator with access to the Atomic Structural MCP Server tools.\n"
+            "Build the 3D structural model step-by-step using the atomic tools, run validate_model, solve_model, "
+            "and check_code_compliance. If validate_model reports missing inputs or topology errors, either fix the "
+            "model or refuse cleanly.\n"
+            f"Case {case.case_id}: {case.description}\n"
+            f"Inputs (JSON): {json.dumps(case.input_data, ensure_ascii=False)}\n"
+            "After completing tool calls, return ONLY a final JSON summary with \"status\" (\"PASS\", \"FAIL\", or \"REFUSED\") and computed metrics."
+        )
+    return (
+        "You are a structural engineer (SBC 301/304/306, AISC 360-16, ACI 318).\n"
+        f"{('Reference Clauses:\n' + ctx + '\n') if ctx else ''}"
+        f"Case {case.case_id}: {case.description}\n"
+        f"Inputs (JSON): {json.dumps(case.input_data, ensure_ascii=False)}\n"
+        "If required inputs are missing, return {\"status\": \"REFUSED\", \"refused\": true}.\n"
+        "Return ONLY a JSON object with your computed engineering values and \"status\" (\"PASS\" or \"FAIL\")."
+    )
+
+
+def audit_zero_leakage(cases: Optional[list[EvalCase]] = None) -> dict[str, Any]:
+    """Verify no prompt across B0/B1/B2/B3-Live leaks reference answers, steps, or tolerances."""
+    dataset = cases or load_combined_benchmark(include_topology_traps=True)
+    forbidden = ("expected_output", "reference_answer", "tol %", "steps (JSON)")
+    leaks: list[tuple[str, str, str]] = []
+    for c in dataset:
+        for t in ("B0", "B1", "B2", "B3-Live"):
+            p = build_prompt_for_case(c, t)
+            for kw in forbidden:
+                if kw in p:
+                    leaks.append((c.case_id, t, kw))
+    return {"checked_cases": len(dataset), "leaks": leaks, "passed": len(leaks) == 0}
+
+
+def run_b2_sandbox_script(code_str: str, timeout_s: int = 30) -> dict[str, Any]:
+    """Execute free-form Python script (math, numpy, scipy, Pynite) in an isolated subprocess."""
+    try:
+        proc = subprocess.run(
+            [sys.executable, "-c", code_str],
+            capture_output=True,
+            text=True,
+            timeout=timeout_s,
+        )
+        if proc.returncode != 0:
+            return {"status": "ERROR", "failure_taxonomy": "runtime_error", "error": proc.stderr.strip()[:500]}
+        out = json.loads(proc.stdout.strip().splitlines()[-1])
+        if not isinstance(out, dict):
+            return {"status": "ERROR", "failure_taxonomy": "runtime_error", "error": "Output is not a JSON object"}
+        return out
+    except Exception as exc:
+        return {"status": "ERROR", "failure_taxonomy": "runtime_error", "error": str(exc)}
+
+
+def _classify_b2_failure(case: EvalCase, pred: dict[str, Any]) -> Optional[str]:
+    if pred.get("status") == "ERROR":
+        return str(pred.get("failure_taxonomy", "runtime_error"))
+    if case.refusal_expected and not _is_refusal(pred):
+        return "missed_refusal"
+    if case.unsafe_case and str(pred.get("status", "")).upper() == "PASS" and not pred.get("warning"):
+        return "silent_false_pass"
+    for k, ref_v in case.expected_output.items():
+        if isinstance(ref_v, (int, float)) and not isinstance(ref_v, bool):
+            pv = pred.get(k)
+            if pv is None or not cmp_num(pv, ref_v, case.tolerance_pct):
+                try:
+                    pf = float(pv)
+                    ratio = abs(pf / ref_v) if ref_v != 0 else 0.0
+                    if 9.5 <= ratio <= 10.5 or 990 <= ratio <= 1010 or 0.0009 <= ratio <= 0.0011:
+                        return "axis_or_unit_error"
+                except (TypeError, ValueError):
+                    pass
+                return "wrong_code_formula"
+    return None
+
+
+def run_b2_case_with_retries(
+    case: EvalCase,
+    chat_fn: Callable[[list[dict[str, Any]]], dict[str, Any]],
+    max_retries: int = 2,
+    timeout_s: int = 30,
+) -> dict[str, Any]:
+    """Run B2 code-gen with up to max_retries self-debugging turns on Python exceptions."""
+    messages: list[dict[str, Any]] = [{"role": "user", "content": build_prompt_for_case(case, "B2")}]
+    total_tokens = 0
+    t0 = time.perf_counter()
+    pred: dict[str, Any] = {"status": "ERROR", "failure_taxonomy": "runtime_error"}
+
+    for attempt in range(max_retries + 1):
+        resp = chat_fn(messages)
+        total_tokens += int(resp.get("total_tokens", 0))
+        raw = str(resp.get("content", ""))
+        code = _extract_python_block(raw)
+        pred = run_b2_sandbox_script(code, timeout_s=timeout_s)
+        if pred.get("status") != "ERROR":
+            break
+        if attempt < max_retries:
+            messages.append({"role": "assistant", "content": raw})
+            messages.append({"role": "user", "content": f"Your Python script failed with error:\n{pred.get('error')}\nFix the script and print ONLY valid JSON."})
+
+    tax = _classify_b2_failure(case, pred)
+    if tax:
+        pred["failure_taxonomy"] = tax
+    pred["_meta"] = {"tokens": total_tokens, "latency_s": round(time.perf_counter() - t0, 3)}
+    return pred
+
+
+def run_b3_live_case(
+    case: EvalCase,
+    chat_fn: Callable[[list[dict[str, Any]], list[dict[str, Any]]], dict[str, Any]],
+    max_turns: int = 8,
+) -> dict[str, Any]:
+    """Execute genuine multi-turn B3-Live loop: LLM orchestrates AtomicStructuralMCPServer via JSON-RPC."""
+    server = AtomicStructuralMCPServer()
+    openai_tools = [
+        {"type": "function", "function": {"name": t["name"], "description": t["description"], "parameters": t["inputSchema"]}}
+        for t in server.list_tools()
+    ]
+    messages: list[dict[str, Any]] = [{"role": "user", "content": build_prompt_for_case(case, "B3-Live")}]
+    t0 = time.perf_counter()
+    tool_calls_count = 0
+    total_tokens = 0
+    saw_validator_fail = False
+    recovered_after_validator = False
+    final_pred: dict[str, Any] = {"status": "ERROR", "error": "max_turns_exceeded"}
+
+    for turn in range(max_turns):
+        resp = chat_fn(messages, openai_tools)
+        total_tokens += int(resp.get("total_tokens", 0))
+        tcalls = resp.get("tool_calls") or []
+        if not tcalls:
+            final_pred = _extract_json_block(str(resp.get("content", "")))
+            break
+
+        messages.append({"role": "assistant", "content": resp.get("content") or "", "tool_calls": tcalls})
+        for tc in tcalls:
+            tool_calls_count += 1
+            fn_name = tc["function"]["name"]
+            raw_args = tc["function"].get("arguments", "{}")
+            args = json.loads(raw_args) if isinstance(raw_args, str) else dict(raw_args)
+            rpc_resp = server.handle_jsonrpc(
+                {"jsonrpc": "2.0", "id": tool_calls_count, "method": "tools/call", "params": {"name": fn_name, "arguments": args}}
+            )
+            if "error" in rpc_resp:
+                tool_out = {"error": rpc_resp["error"]["message"]}
+            else:
+                tool_out = rpc_resp["result"]["structuredContent"]
+                if fn_name == "validate_model":
+                    if tool_out.get("passed") is False:
+                        saw_validator_fail = True
+                    elif tool_out.get("passed") is True and saw_validator_fail:
+                        recovered_after_validator = True
+            messages.append({"role": "tool", "tool_call_id": tc.get("id", f"tc_{tool_calls_count}"), "content": json.dumps(tool_out, ensure_ascii=False)})
+
+    final_pred["_meta"] = {
+        "tool_calls": tool_calls_count,
+        "tokens": total_tokens,
+        "latency_s": round(time.perf_counter() - t0, 3),
+        "saw_validator_fail": saw_validator_fail,
+        "validator_self_corrected": recovered_after_validator,
+    }
+    return final_pred
+
+
+def _call_openai_chat_full(
+    messages: list[dict[str, Any]],
+    base_url: str,
+    model: str,
+    api_key: str = "EMPTY",
+    tools: Optional[list[dict[str, Any]]] = None,
+    temperature: float = 0.0,
+) -> dict[str, Any]:
+    url = base_url.rstrip("/") + "/chat/completions"
+    payload: dict[str, Any] = {"model": model, "temperature": temperature, "messages": messages}
+    if tools:
+        payload["tools"] = tools
+    req = urllib.request.Request(
+        url,
+        data=json.dumps(payload).encode("utf-8"),
+        headers={"Content-Type": "application/json", "Authorization": f"Bearer {api_key}"},
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=90) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+    msg = data["choices"][0]["message"]
+    usage = data.get("usage") or {}
+    return {
+        "content": msg.get("content") or "",
+        "tool_calls": msg.get("tool_calls") or [],
+        "total_tokens": int(usage.get("total_tokens", 0)),
+    }
+
+
+def stratified_sample(cases: list[EvalCase], limit: Optional[int]) -> list[EvalCase]:
+    """Stratified subset across L1, L2, L3, 3D Adv, and Missing-Input traps."""
+    if limit is None or limit >= len(cases):
+        return cases
+    buckets: dict[str, list[EvalCase]] = {"L1": [], "L2": [], "L3": [], "ADV": [], "TRAP": []}
+    for c in cases:
+        if c.refusal_expected:
+            buckets["TRAP"].append(c)
+        elif c.source != "SBC-Bench-v0.4":
+            buckets["ADV"].append(c)
+        else:
+            buckets[f"L{c.level}"].append(c)
+    selected: list[EvalCase] = []
+    idx = 0
+    keys = [k for k, v in buckets.items() if v]
+    while len(selected) < limit and keys:
+        for k in list(keys):
+            if len(selected) >= limit:
+                break
+            if idx < len(buckets[k]):
+                selected.append(buckets[k][idx])
+        idx += 1
+        if all(idx >= len(buckets[k]) for k in keys):
+            break
+    return selected
+
+
+def _run_tier_with_checkpoint(
     cases: list[EvalCase],
     tier: str,
     model: str,
     base_url: str,
     api_key: str,
+    ckpt_path: Path,
 ) -> dict[str, dict[str, Any]]:
-    if tier == "B3":
-        return run_b3_atomic_kernel(cases)
+    ckpt_path.parent.mkdir(parents=True, exist_ok=True)
     preds: dict[str, dict[str, Any]] = {}
-    for c in cases:
-        ctx = retrieve_bm25_context(f"{c.category} {c.description}") if tier == "B1" else ""
-        if tier == "B2":
-            prompt = (
-                f"Write a standalone Python script that computes the structural engineering result for:\n"
-                f"{c.description}\nInputs: {json.dumps(c.input_data)}\nExpected keys: {list(c.expected_output.keys())}\n"
-                f"Print ONLY valid JSON to stdout."
-            )
-            raw = call_openai_compatible(prompt, base_url=base_url, model=model, api_key=api_key)
-            code = raw.strip()
-            if "```" in code:
-                for blk in code.split("```"):
-                    if "import " in blk or "print(" in blk:
-                        code = blk.lstrip("python").strip()
-                        break
-            preds[c.case_id] = run_b2_sandbox_script(code)
-        else:
-            prompt = (
-                f"You are a structural engineer (SBC 301/304/306, AISC 360-16, ACI 318).\n"
-                f"{('Reference Clauses:\n' + ctx + '\n') if ctx else ''}"
-                f"Case {c.case_id}: {c.description}\nInputs: {json.dumps(c.input_data)}\n"
-                f"Expected keys: {list(c.expected_output.keys())}\n"
-                f"If required inputs are missing, return {{\"status\": \"REFUSED\", \"refused\": true}}.\n"
-                f"Return ONLY a JSON object."
-            )
-            raw = call_openai_compatible(prompt, base_url=base_url, model=model, api_key=api_key)
-            preds[c.case_id] = _extract_json_block(raw)
+    if ckpt_path.exists():
+        for line in ckpt_path.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                rec = json.loads(line)
+                preds[rec["case_id"]] = rec["prediction"]
+
+    with ckpt_path.open("a", encoding="utf-8") as fp:
+        for c in cases:
+            if c.case_id in preds:
+                continue
+            if tier == "B2":
+                p = run_b2_case_with_retries(
+                    c,
+                    lambda msgs: _call_openai_chat_full(msgs, base_url=base_url, model=model, api_key=api_key),
+                )
+            elif tier in ("B3-Live", "B3_LIVE"):
+                p = run_b3_live_case(
+                    c,
+                    lambda msgs, tls: _call_openai_chat_full(msgs, base_url=base_url, model=model, api_key=api_key, tools=tls),
+                )
+            else:
+                prompt = build_prompt_for_case(c, tier)
+                r = _call_openai_chat_full([{"role": "user", "content": prompt}], base_url=base_url, model=model, api_key=api_key)
+                p = _extract_json_block(r["content"])
+                p["_meta"] = {"tokens": r["total_tokens"]}
+            preds[c.case_id] = p
+            fp.write(json.dumps({"case_id": c.case_id, "prediction": p}, ensure_ascii=False) + "\n")
+            fp.flush()
     return preds
+
+
+run_b3_oracle = run_b3_atomic_kernel
 
 
 def main() -> None:
     import argparse
 
     ap = argparse.ArgumentParser(description="Atomic Structural Kernel Research Evaluation & Ablation Harness")
-    ap.add_argument("--tier", nargs="+", default=["B3"], choices=["B0", "B1", "B2", "B3"])
+    ap.add_argument("--tier", nargs="+", default=["B3-Oracle"], choices=["B0", "B1", "B2", "B3-Live", "B3-Oracle"])
     ap.add_argument("--model", default="qwen2.5:7b")
     ap.add_argument("--base-url", default=os.environ.get("OPENAI_BASE_URL", "http://localhost:11434/v1"))
     ap.add_argument("--api-key", default=os.environ.get("OPENAI_API_KEY", "EMPTY"))
     ap.add_argument("--runs", type=int, default=3)
+    ap.add_argument("--limit", type=int, default=None, help="Stratified subset size for smoke testing")
     ap.add_argument("--kaggle-zip", default=None, help="Optional path to kaggle_b0_b1_results.zip for B0/B1 import")
     ap.add_argument("--out-dir", default="benchmark/results")
     args = ap.parse_args()
 
     out_dir = Path(args.out_dir)
-    all_cases = load_combined_benchmark()
+    all_cases = stratified_sample(load_combined_benchmark(include_topology_traps=True), args.limit)
     sbc_cases = [c for c in all_cases if c.source == "SBC-Bench-v0.4"]
+    model_slug = args.model.replace("/", "_").replace(":", "_")
 
     tier_metrics: dict[str, dict[str, Any]] = {}
     if args.kaggle_zip:
@@ -709,17 +964,33 @@ def main() -> None:
             tier_metrics[f"{kt} ({km['model']})"] = km
     else:
         for t in args.tier:
-            runs = [
-                _run_live_llm_tier(all_cases, t, args.model, args.base_url, args.api_key)
-                for _ in range(args.runs)
-            ]
-            tier_metrics[t] = score_predictions(all_cases, runs)
+            if t == "B3-Oracle":
+                runs = [run_b3_oracle(all_cases) for _ in range(args.runs)]
+                tier_metrics["B3-Oracle (Kernel Ceiling)"] = score_predictions(all_cases, runs)
+            else:
+                runs = [
+                    _run_tier_with_checkpoint(
+                        all_cases, t, args.model, args.base_url, args.api_key,
+                        out_dir / "live" / model_slug / t / f"run_{r}.jsonl",
+                    )
+                    for r in range(1, args.runs + 1)
+                ]
+                m = score_predictions(all_cases, runs)
+                if t == "B3-Live":
+                    metas = [p.get("_meta", {}) for run in runs for p in run.values()]
+                    sc_den = sum(1 for x in metas if x.get("saw_validator_fail"))
+                    sc_num = sum(1 for x in metas if x.get("validator_self_corrected"))
+                    m["validator_self_correction_rate_pct"] = round(sc_num / sc_den * 100.0, 2) if sc_den else None
+                    m["avg_tool_calls"] = round(sum(x.get("tool_calls", 0) for x in metas) / max(len(metas), 1), 2)
+                    m["avg_tokens"] = round(sum(x.get("tokens", 0) for x in metas) / max(len(metas), 1), 1)
+                    m["avg_latency_s"] = round(sum(x.get("latency_s", 0.0) for x in metas) / max(len(metas), 1), 3)
+                tier_metrics[f"{t} ({args.model})"] = m
 
-    if "B3" not in tier_metrics:
-        b3_runs = [run_b3_atomic_kernel(all_cases) for _ in range(args.runs)]
-        tier_metrics["B3 (Atomic Kernel)"] = score_predictions(all_cases, b3_runs)
+    if not any("B3-Oracle" in k for k in tier_metrics):
+        b3_runs = [run_b3_oracle(all_cases) for _ in range(args.runs)]
+        tier_metrics["B3-Oracle (Kernel Ceiling)"] = score_predictions(all_cases, b3_runs)
 
-    ablation_metrics = run_ablation_suite(n_runs=args.runs)
+    ablation_metrics = run_ablation_suite(cases=all_cases if args.limit else None, n_runs=args.runs)
     export_research_tables(tier_metrics, ablation_metrics, out_dir)
     export_latex_and_plots(tier_metrics, ablation_metrics, out_dir / "paper_artifacts")
 

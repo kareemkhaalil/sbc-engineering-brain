@@ -41,47 +41,101 @@ def export_f2k(
     if not sup_nodes:
         raise ValueError("No support nodes found for SAFE export.")
 
-    # Size isolated footings per support from service reactions, orienting major axis with governing moment
+    # Size isolated footings per support across ALL combos (+ and - lateral directions)
     footings: list[dict[str, Any]] = []
-    for n in sup_nodes:
-        # Compute service axial & moments from DEAD + LIVE/ROOF_LIVE + 0.7 WIND
-        p_serv = 0.0
-        mx_serv = 0.0
-        my_serv = 0.0
-        for cname, lc in model.load_cases.items():
-            rxn = base_reactions.get(cname, {}).get(n.id, {})
-            sf = 1.0 if lc.category in ("DEAD", "LIVE", "ROOF_LIVE") else (0.7 if lc.category == "WIND" else 0.0)
-            p_serv += sf * float(rxn.get("fz_kN", 0.0))
-            mx_serv += sf * float(rxn.get("mx_kNm", 0.0))
-            my_serv += sf * float(rxn.get("my_kNm", 0.0))
+    stability_warnings: list[str] = []
+    combos_to_check = list(model.combinations)
+    if not combos_to_check:
+        from kernel.ir.schema import LoadCombination
+        combos_to_check = [
+            LoadCombination(name="SVC_ALL", limit_state="SERVICE", factors={c: 1.0 for c in model.load_cases})
+        ]
 
-        # Required area for bearing + overturning safety factor >= 1.5
-        p_net = max(abs(p_serv), 50.0)
-        area_req = max(p_net / max(qa_kpa * 0.85, 1.0), 1.44)
+    for n in sup_nodes:
+        p_dead = abs(float(base_reactions.get("DEAD", {}).get(n.id, {}).get("fz_kN", 0.0)))
+        p_serv_max = max(p_dead, 50.0)
+        max_abs_mx_serv = 0.0
+        max_abs_my_serv = 0.0
+        max_net_uplift = 0.0
+
+        # Evaluate every combination and also reversed (+/-) lateral load cases
+        eval_variants: list[tuple[str, dict[str, float]]] = []
+        for comb in combos_to_check:
+            eval_variants.append((comb.limit_state, comb.factors))
+            lat_keys = [k for k, lc in model.load_cases.items() if k in comb.factors and lc.category in ("WIND", "SEISMIC")]
+            if lat_keys:
+                rev = {k: (-v if k in lat_keys else v) for k, v in comb.factors.items()}
+                eval_variants.append((comb.limit_state, rev))
+
+        for lstate, factors in eval_variants:
+            fz_c = fx_c = fy_c = mx_c = my_c = 0.0
+            for cname, sf in factors.items():
+                r = base_reactions.get(cname, {}).get(n.id, {})
+                fz_c += sf * float(r.get("fz_kN", 0.0))
+                fx_c += sf * float(r.get("fx_kN", 0.0))
+                fy_c += sf * float(r.get("fy_kN", 0.0))
+                mx_c += sf * float(r.get("mx_kNm", 0.0))
+                my_c += sf * float(r.get("my_kNm", 0.0))
+            if fz_c < 0.0:
+                max_net_uplift = max(max_net_uplift, -fz_c)
+            scale_to_serv = 1.0 if lstate == "SERVICE" else (1.0 / 1.4)
+            p_serv_max = max(p_serv_max, fz_c * scale_to_serv)
+            mx_tot = (abs(mx_c) + abs(fy_c) * thk_m) * scale_to_serv
+            my_tot = (abs(my_c) + abs(fx_c) * thk_m) * scale_to_serv
+            max_abs_mx_serv = max(max_abs_mx_serv, mx_tot)
+            max_abs_my_serv = max(max_abs_my_serv, my_tot)
+
+        area_req = max(p_serv_max / max(qa_kpa * 0.85, 1.0), 1.44)
         side = max(math.ceil(math.sqrt(area_req) / 0.1) * 0.1, 1.2)
-        if abs(my_serv) >= abs(mx_serv) and abs(my_serv) > 1.0:
+        if max_abs_my_serv >= max_abs_mx_serv and max_abs_my_serv > 1.0:
             lx = round(side * 1.2, 2)
             ly = round(max(side / 1.1, 1.2), 2)
-        elif abs(mx_serv) > 1.0:
+        elif max_abs_mx_serv > 1.0:
             ly = round(side * 1.2, 2)
             lx = round(max(side / 1.1, 1.2), 2)
         else:
             lx = ly = round(side, 2)
 
-        # Overturning check: M_resisting = P_dead * (L_gov / 2) >= 1.5 * M_overturning
-        p_dead = abs(float(base_reactions.get("DEAD", {}).get(n.id, {}).get("fz_kN", 0.0)))
-        w_foot = 24.0 * lx * ly * thk_m
-        m_ot = max(abs(mx_serv), abs(my_serv))
-        if m_ot > 1e-3:
-            gov_l = lx if abs(my_serv) >= abs(mx_serv) else ly
-            while ((p_dead + w_foot) * (gov_l / 2.0)) / m_ot < 1.5 and gov_l < 10.0:
-                if abs(my_serv) >= abs(mx_serv):
-                    lx = round(lx + 0.2, 2)
-                    gov_l = lx
+        # Iteratively grow footing plan (up to 4.5 m) and thickness (up to 0.85 m) for bearing, overturning FS >= 1.5, and zero net uplift
+        t_cur = thk_m
+        for _ in range(40):
+            w_foot = 24.0 * lx * ly * t_cur
+            p_tot = p_serv_max + w_foot
+            ex = max_abs_my_serv / max(p_tot, 1e-3)
+            ey = max_abs_mx_serv / max(p_tot, 1e-3)
+            # Bearing check (including partial-contact redistribution when e > L/6)
+            bearing_ok = True
+            if ex >= lx / 2.0 or ey >= ly / 2.0:
+                bearing_ok = False
+            else:
+                if ex > lx / 6.0:
+                    q_x = 2.0 * p_tot / (3.0 * ly * max(lx / 2.0 - ex, 1e-4))
                 else:
-                    ly = round(ly + 0.2, 2)
-                    gov_l = ly
-                w_foot = 24.0 * lx * ly * thk_m
+                    q_x = p_tot / (lx * ly) * (1.0 + 6.0 * ex / lx)
+                if ey > ly / 6.0:
+                    q_y = 2.0 * p_tot / (3.0 * lx * max(ly / 2.0 - ey, 1e-4))
+                else:
+                    q_y = p_tot / (lx * ly) * (1.0 + 6.0 * ey / ly)
+                bearing_ok = max(q_x, q_y) <= qa_kpa
+
+            m_ot = max(max_abs_mx_serv, max_abs_my_serv)
+            gov_l = lx if max_abs_my_serv >= max_abs_mx_serv else ly
+            fs_ot = ((p_dead + w_foot) * (gov_l / 2.0)) / m_ot if m_ot > 1e-3 else 999.0
+            uplift_ok = (0.9 * w_foot) >= max_net_uplift
+
+            if bearing_ok and fs_ot >= 1.5 and uplift_ok:
+                break
+            if lx < 4.5 and (max_abs_my_serv >= max_abs_mx_serv or not uplift_ok or not bearing_ok):
+                lx = round(min(4.5, lx + 0.2), 2)
+            elif ly < 4.5:
+                ly = round(min(4.5, ly + 0.2), 2)
+            elif t_cur < 0.85:
+                t_cur = round(min(0.85, t_cur + 0.1), 2)
+            else:
+                stability_warnings.append(
+                    f"Support '{n.id}': shallow pad ({lx}x{ly}x{t_cur}m) FS_OT={fs_ot:.2f}, uplift_ok={uplift_ok}; requires tie-beam or uplift anchors."
+                )
+                break
 
         poly = Polygon([
             (n.x - lx / 2.0, n.y - ly / 2.0),
@@ -89,7 +143,7 @@ def export_f2k(
             (n.x + lx / 2.0, n.y + ly / 2.0),
             (n.x - lx / 2.0, n.y + ly / 2.0),
         ])
-        footings.append({"node_id": n.id, "x": n.x, "y": n.y, "lx": lx, "ly": ly, "poly": poly})
+        footings.append({"node_id": n.id, "x": n.x, "y": n.y, "lx": lx, "ly": ly, "t": t_cur, "poly": poly})
 
     # Check overlap or > 55% footprint coverage -> promote to unified MAT/RAFT slab
     xs = [n.x for n in sup_nodes]

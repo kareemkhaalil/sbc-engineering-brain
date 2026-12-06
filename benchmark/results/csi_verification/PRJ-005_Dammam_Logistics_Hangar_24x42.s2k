@@ -184,8 +184,8 @@ TABLE:  "MATERIAL PROPERTIES 02 - BASIC MECHANICAL PROPERTIES"
 TABLE:  "FRAME SECTION PROPERTIES 01 - GENERAL"
    SectionName="IPE450"   Material="S275JR"   Shape="I/Wide Flange"   t3=0.4500   t2=0.1900   tf=0.0146   tw=0.0094   Area=9.882000e-03   TorsConst=6.680000e-07   I33=3.374000e-04   I22=1.676000e-05
    SectionName="Z200x2.0"   Material="S275JR"   Shape="Cold Formed Z"   t3=0.2000   t2=0.0650   tf=0.0020   tw=0.0020   Area=7.000000e-04   TorsConst=9.600000e-10   I33=4.350000e-06   I22=4.400000e-07
-   SectionName="HEA320"   Material="S275JR"   Shape="I/Wide Flange"   t3=0.3100   t2=0.3000   tf=0.0155   tw=0.0090   Area=1.244000e-02   TorsConst=1.080000e-06   I33=2.293000e-04   I22=6.985000e-05
    SectionName="L70x70x7"   Material="S275JR"   Shape="Angle"   t3=0.0700   t2=0.0700   tf=0.0070   tw=0.0070   Area=9.400000e-04   TorsConst=1.530000e-08   I33=4.240000e-07   I22=4.240000e-07
+   SectionName="HEA320"   Material="S275JR"   Shape="I/Wide Flange"   t3=0.3100   t2=0.3000   tf=0.0155   tw=0.0090   Area=1.244000e-02   TorsConst=1.080000e-06   I33=2.293000e-04   I22=6.985000e-05
 
 TABLE:  "CONNECTIVITY - FRAME"
    Frame="COL_1"   JointI="1"   JointJ="101"   IsCurved=No

@@ -244,12 +244,34 @@ def test_prj005_and_prj004_exporter_integrity(tmp_path):
         expected_fx = -sum(rxns["WIND"][sid]["fx_kN"] for sid in sup_ids)
         assert abs(sum_fx - expected_fx) <= 0.001 * max(abs(expected_fx), 1.0)
 
-    # End-to-end MCP export_csi_artifacts on PRJ-004: verify real non-zero DEAD/LIVE point loads in .f2k
+    # End-to-end MCP export_csi_artifacts on PRJ-004 & PRJ-005: verify real non-zero DEAD/LIVE point loads and COL_7 uplift/sizing
     srv = AtomicStructuralMCPServer()
-    srv.store.create(m4, note="e2e export check")
-    exp_res = srv.export_csi_artifacts("PRJ-004_Jeddah_3Story_RC_Admin", tmp_path / "csi_prj004")
+    srv.store.create(m4, note="e2e export check prj004")
+    srv.export_csi_artifacts("PRJ-004_Jeddah_3Story_RC_Admin", tmp_path / "csi_prj004")
     f2k_real = (tmp_path / "csi_prj004" / "PRJ-004_Jeddah_3Story_RC_Admin.f2k").read_text(encoding="utf-8")
     dead_fz = sum(float(m.group(1)) for m in re.finditer(r'LoadPat="DEAD".*?Fz=([-\d.]+)', f2k_real))
     live_fz = sum(float(m.group(1)) for m in re.finditer(r'LoadPat="LIVE".*?Fz=([-\d.]+)', f2k_real))
     assert dead_fz < -4000.0
     assert live_fz < -600.0
+
+    srv.store.create(m5, note="e2e export check prj005")
+    srv.export_csi_artifacts("PRJ-005_Dammam_Logistics_Hangar_24x42", tmp_path / "csi_prj005")
+    f2k_5_real = (tmp_path / "csi_prj005" / "PRJ-005_Dammam_Logistics_Hangar_24x42.f2k").read_text(encoding="utf-8")
+    pts_5: dict[str, tuple[float, float]] = {}
+    for line in f2k_5_real.splitlines():
+        mp = re.search(r'Point="([^"]+)"\s+X=([-\d.]+)\s+Y=([-\d.]+)', line)
+        if mp:
+            pts_5[mp.group(1)] = (float(mp.group(2)), float(mp.group(3)))
+    # COL_7 is the 7th support (FTG_7)
+    col7_idx = [s.node_id for s in m5.supports.values()].index("7") + 1
+    col8_idx = [s.node_id for s in m5.supports.values()].index("8") + 1
+    bx_7 = pts_5[f"F{col7_idx}_P2"][0] - pts_5[f"F{col7_idx}_P1"][0]
+    by_7 = pts_5[f"F{col7_idx}_P3"][1] - pts_5[f"F{col7_idx}_P2"][1]
+    bx_8 = pts_5[f"F{col8_idx}_P2"][0] - pts_5[f"F{col8_idx}_P1"][0]
+    assert bx_7 >= 3.0, f"COL_7 windward footing Bx={bx_7} < 3.0 m"
+    assert bx_7 >= bx_8, f"COL_7 Bx={bx_7} < COL_8 Bx={bx_8}"
+    # Zero net uplift under 0.9D + 1.0W at COL_7
+    fz_d_7 = -float(re.search(r'Point="COL_7"\s+LoadPat="DEAD".*?Fz=([-\d.]+)', f2k_5_real).group(1))
+    fz_w_7 = float(re.search(r'Point="COL_7"\s+LoadPat="WIND".*?Fz=([-\d.]+)', f2k_5_real).group(1))
+    wf_7 = 24.0 * bx_7 * by_7 * 0.55
+    assert 0.9 * (fz_d_7 + wf_7) >= fz_w_7, f"Net uplift at COL_7: 0.9*({fz_d_7}+{wf_7}) < {fz_w_7}"
