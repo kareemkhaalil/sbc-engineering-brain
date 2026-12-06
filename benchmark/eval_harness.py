@@ -996,12 +996,17 @@ def _call_openai_chat_full(
             method="POST",
         )
         try:
-            with urllib.request.urlopen(req, timeout=90) as resp:
+            with urllib.request.urlopen(req, timeout=180) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
             break
         except urllib.error.HTTPError as exc:
             if exc.code in (429, 503) and attempt < 4:
                 time.sleep(15 * (attempt + 1))
+                continue
+            raise
+        except (TimeoutError, urllib.error.URLError):
+            if attempt < 4:
+                time.sleep(10 * (attempt + 1))
                 continue
             raise
     msg = data["choices"][0]["message"]
