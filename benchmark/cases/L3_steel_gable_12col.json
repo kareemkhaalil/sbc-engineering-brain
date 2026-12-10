@@ -4,7 +4,7 @@
   "category": "building_steel",
   "description": "Gable-frame hanger 20x30 m, eave 6 m, ridge rise 2 m, 12 columns: roof DL 0.9, LL 0.6 kPa, V=45 m/s Exposure C. Tests sloped geometry, uplift awareness and broadside wind base shear.",
   "sbc_clauses": [
-    "SBC 301-18 (loads) + SBC 306-18 (steel) + SBC 303-18 (foundations) - clauses TO_VERIFY"
+    "SBC 301-18 Sec. 2.3.2 (LRFD combos) + SBC 306-24 Ch.5/6/12 (AISC 360-16) + SBC 303-18 Ch.4 Sec. 4.2 (bearing)"
   ],
   "input": {
     "span_m": 20.0,

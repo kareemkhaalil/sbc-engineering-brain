@@ -4,7 +4,7 @@
   "category": "rc_beam_flexure",
   "description": "RC beam 250x500 mm (d=450), f'c=25 MPa, fy=420 MPa, Mu=120 kNm.",
   "sbc_clauses": [
-    "SBC 304-18 (RC design) - clause no. TO_VERIFY; aligned with ACI 318-14 Ch.9/22"
+    "SBC 304-18 Sec. 9.6.1.2 & 22.2 (aligned with ACI 318-14 Ch.9/22)"
   ],
   "input": {
     "b_mm": 250,

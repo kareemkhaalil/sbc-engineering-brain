@@ -4,7 +4,7 @@
   "category": "seismic_base_shear",
   "description": "Steel ordinary moment frame, SDS=0.90, SD1=0.45, R=3.5, Ie=1.0, T=0.60 s, seismic weight 8000 kN.",
   "sbc_clauses": [
-    "SBC 301-18 Ch.12 (seismic) - clause no. TO_VERIFY; aligned with ASCE 7-16 12.8"
+    "SBC 301-18 Sec. 12.8.1 & Table 12.8-2 (aligned with ASCE 7-16 12.8)"
   ],
   "input": {
     "SDS": 0.9,

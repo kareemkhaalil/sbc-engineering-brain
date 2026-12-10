@@ -4,7 +4,7 @@
   "category": "column_compression",
   "description": "SHS 250x250x12 column, S355, cantilever length 6.0 m (K=2.0), factored axial 500 kN.",
   "sbc_clauses": [
-    "SBC 306 (steel member design) - clause no. TO_VERIFY; aligned with AISC 360-16 E3"
+    "SBC 306-24 Ch.5 Sec. 5.3 (aligned with AISC 360-16 E3)"
   ],
   "input": {
     "section": "SHS 250x250x12",

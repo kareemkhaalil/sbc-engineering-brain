@@ -4,7 +4,7 @@
   "category": "footing_full",
   "description": "Square pad footing: service 900 kN concentric, factored 1250 kN, qa=150 kPa, column 300x300, d=450 mm, f'c=25 MPa.",
   "sbc_clauses": [
-    "SBC 303 Ch.4 + SBC 304-18 (ACI 318-14) - clauses TO_VERIFY; two-way & one-way shear"
+    "SBC 303-18 Ch.4 Sec. 4.2 + SBC 304-18 Sec. 22.5.5.1 & 22.6.5.2 (aligned with ACI 318-14)"
   ],
   "input": {
     "P_service_kN": 900.0,

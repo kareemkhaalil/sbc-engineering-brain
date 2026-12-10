@@ -4,7 +4,7 @@
   "category": "base_plate",
   "description": "Base plate 450x550 mm under a 300 mm column: factored axial 900 kN + moment 90 kNm, f'c=30 MPa, S275. Max bearing pressure and plate thickness.",
   "sbc_clauses": [
-    "SBC 306 (steel) - clause TO_VERIFY; aligned with AISC Design Guide 1 + AISC 360-16 J3"
+    "SBC 306-24 Ch.10 Sec. 10.3 & 10.8 (aligned with AISC DG1 & AISC 360-16 J3/J8)"
   ],
   "input": {
     "Pu_kN": 900.0,

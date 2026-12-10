@@ -4,7 +4,7 @@
   "category": "footing_full",
   "description": "Square pad footing: service 1300 kN + 120 kNm (for bearing sizing), factored concentric Pu=1800 kN (uniform qu=Pu/A for shear), qa=200 kPa, column 400x400, effective depth 550 mm, f'c=30 MPa. Size the pad and check punching and one-way shear.",
   "sbc_clauses": [
-    "SBC 303 Ch.4 + SBC 304-18 (ACI 318-14) - clauses TO_VERIFY; two-way & one-way shear"
+    "SBC 303-18 Ch.4 Sec. 4.2 + SBC 304-18 Sec. 22.5.5.1 & 22.6.5.2 (aligned with ACI 318-14)"
   ],
   "input": {
     "P_service_kN": 1300.0,

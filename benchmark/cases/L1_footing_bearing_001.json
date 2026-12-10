@@ -4,7 +4,7 @@
   "category": "footing_bearing",
   "description": "Square pad footing, service axial 1200 kN + service moment 150 kNm, allowable bearing 200 kPa, assumed thickness 0.60 m.",
   "sbc_clauses": [
-    "SBC 303 Ch.4 (foundations) - clause no. TO_VERIFY; allowable-bearing check"
+    "SBC 303-18 Ch.4 Sec. 4.2 & Ch.5 (allowable bearing pressure & eccentricity check)"
   ],
   "input": {
     "P_service_kN": 1200.0,

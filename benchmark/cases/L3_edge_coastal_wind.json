@@ -4,7 +4,7 @@
   "category": "edge_coastal_wind",
   "description": "Coastal building 24x18 m, eave 12 m, V=55 m/s, Exposure D. Tests exposure selection, wind base shear and coastal durability flag.",
   "sbc_clauses": [
-    "SBC 301-18 Ch.26-27 wind + durability requirements - clauses TO_VERIFY"
+    "SBC 301-18 Sec. 26.7.3 (Exposure D) & 27.3 + SBC 304-18 Ch.19 Table 19.3.2.1 (coastal durability C5-M / SRC)"
   ],
   "input": {
     "plan_m": [

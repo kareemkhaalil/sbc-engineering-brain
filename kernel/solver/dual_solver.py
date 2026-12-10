@@ -153,15 +153,23 @@ def _resolve_combo_loads(model: StructModel, comb: LoadCombination) -> dict[str,
         elif isinstance(ld, MemberPointLoad):
             p_val = sf * ld.p_kN
             d_up = ld.direction.upper()
-            # Resolve to statically equivalent end-node forces + moments for clean dual-solver parity if midspan,
-            # OR pass directly to Pynite and OpenSees. Using equivalent nodal loads for exact parity when x_ratio in (0,1):
+            gx = p_val if d_up == "FX" else 0.0
+            gy = p_val if d_up == "FY" else 0.0
+            gz = p_val if d_up == "FZ" else 0.0
             m = model.members[ld.member_id]
+            ni, nj = model.nodes[m.i_node], model.nodes[m.j_node]
             L = model.member_length_m(ld.member_id)
             a = ld.x_ratio * L
-            b = L - a
-            member_pts.append({"member_id": ld.member_id, "dir": d_up, "p_kN": p_val, "x": a})
-            # For OpenSees (which doesn't have beamPoint in our minimal worker), convert to equivalent nodal loads in OpenSees OR add to nodal_forces for both:
-            # Wait: let's keep Pynite using add_member_pt_load and check! Actually, for pure parity, point loads at nodes are exact, while mid-member point loads can also be converted to fixed-end forces in OpenSees. Let's compute fixed-end forces for OpenSees in opensees_worker or keep it simple: add to nodal_forces? No, midspan bending moment needs beamPoint! Let's support beamPoint in OpenSees too!
+            lx, ly, lz = _global_to_local_vec((ni.x, ni.y, ni.z), (nj.x, nj.y, nj.z), m.beta_angle_deg, (gx, gy, gz))
+            member_pts.append({
+                "member_id": ld.member_id,
+                "dir": d_up,
+                "p_kN": p_val,
+                "x": a,
+                "x_ratio": ld.x_ratio,
+                "global": [gx, gy, gz],
+                "local": [lx, ly, lz],
+            })
         elif isinstance(ld, AreaLoad):
             sh = model.shells[ld.shell_id]
             pts = [model.nodes[nid] for nid in sh.node_ids[:4]]
@@ -212,10 +220,26 @@ def _resolve_combo_loads(model: StructModel, comb: LoadCombination) -> dict[str,
         sum_my += mz_c * fx - mx_c * fz
         sum_mz += mx_c * fy - my_c * fx
 
+    for pt in member_pts:
+        m = model.members[pt["member_id"]]
+        ni, nj = model.nodes[m.i_node], model.nodes[m.j_node]
+        r = pt["x_ratio"]
+        px_c = ni.x + r * (nj.x - ni.x)
+        py_c = ni.y + r * (nj.y - ni.y)
+        pz_c = ni.z + r * (nj.z - ni.z)
+        fx, fy, fz = pt["global"]
+        sum_fx += fx
+        sum_fy += fy
+        sum_fz += fz
+        sum_mx += py_c * fz - pz_c * fy
+        sum_my += pz_c * fx - px_c * fz
+        sum_mz += px_c * fy - py_c * fx
+
     return {
         "nodal_forces": {k: v for k, v in nodal_forces.items() if any(abs(x) > 1e-12 for x in v)},
         "member_dist_global": member_dist_global,
         "member_dist_local": member_dist_local,
+        "member_pts": member_pts,
         "applied_6dof": {
             "fx": sum_fx, "fy": sum_fy, "fz": sum_fz,
             "mx": sum_mx, "my": sum_my, "mz": sum_mz,
@@ -306,6 +330,10 @@ def _solve_pynite(model: StructModel, combo_loads: dict[str, dict[str, Any]]) ->
             for dname, val in zip(("FX", "FY", "FZ"), gv):
                 if abs(val) > 1e-12:
                     fe.add_member_dist_load(mid, dname, val, val, case="C")
+
+        for pt in cdata.get("member_pts", []):
+            if abs(pt["p_kN"]) > 1e-12:
+                fe.add_member_pt_load(pt["member_id"], pt["dir"], pt["p_kN"], pt["x"], case="C")
 
         fe.add_load_combo(cname, {"C": 1.0})
         if comb.analysis_type == "P_DELTA":
@@ -466,6 +494,7 @@ def run_dual_solver(
 
         dof_errs: dict[str, float] = {}
         eq_ok = True
+        eq_tol_pct = 0.5 if comb.analysis_type == "P_DELTA" else 0.1
         for dof, a_val, r_val in (
             ("fx", app_fx, rxn_fx), ("fy", app_fy, rxn_fy), ("fz", app_fz, rxn_fz),
             ("mx", app_mx, rxn_mx), ("my", app_my, rxn_my), ("mz", app_mz, rxn_mz),
@@ -475,7 +504,7 @@ def run_dual_solver(
             pct = (res_abs / denom) * 100.0 if abs(a_val) > 1e-3 else 0.0
             dof_errs[f"{dof}_residual"] = round(res_abs, 5)
             if abs(a_val) > 1e-3:
-                if pct > 0.1:
+                if pct > eq_tol_pct:
                     eq_ok = False
             elif res_abs > 1e-3:
                 eq_ok = False

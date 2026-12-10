@@ -4,7 +4,7 @@
   "category": "base_plate",
   "description": "Uplift case: net uplift 120 kN + moment 60 kNm, bolt gauge 300 mm, 2 M24 grade 8.8 bolts in the tension row. Anchor tension per bolt vs AISC 360-16 J3 tension capacity.",
   "sbc_clauses": [
-    "SBC 306 (steel) - clause TO_VERIFY; aligned with AISC Design Guide 1 + AISC 360-16 J3"
+    "SBC 306-24 Ch.10 Sec. 10.3 & 10.8 (aligned with AISC DG1 & AISC 360-16 J3/J8)"
   ],
   "input": {
     "uplift_kN": 120.0,

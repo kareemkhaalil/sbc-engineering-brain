@@ -4,7 +4,7 @@
   "category": "footing_bearing",
   "description": "Weak soil: service 2000 kN + 200 kNm, qa = 50 kPa. Expected to need a very large pad (flag: consider raft or soil improvement).",
   "sbc_clauses": [
-    "SBC 303 Ch.4 (foundations) - clause no. TO_VERIFY; allowable-bearing check"
+    "SBC 303-18 Ch.4 Sec. 4.2 & Ch.5 (allowable bearing pressure & eccentricity check)"
   ],
   "input": {
     "P_service_kN": 2000.0,

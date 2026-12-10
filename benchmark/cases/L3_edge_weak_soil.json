@@ -4,7 +4,7 @@
   "category": "edge_weak_soil",
   "description": "Very weak soil: qa = 50 kPa with 1600 kN + 250 kNm. The pad becomes very large; the system must flag it and suggest an alternative foundation type.",
   "sbc_clauses": [
-    "SBC 303-18 Ch.4 (foundations) - clauses TO_VERIFY"
+    "SBC 303-18 Ch.4 Sec. 4.2 & Ch.5 (weak soil bearing; consider raft/mat or ground improvement)"
   ],
   "input": {
     "P_service_kN": 1600.0,

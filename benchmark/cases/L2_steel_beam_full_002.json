@@ -4,7 +4,7 @@
   "category": "steel_beam_full",
   "description": "Select the lightest welded I-section: span 9.0 m, factored UDL 30.0 kN/m (service 21.43 kN/m), S355, braced at 3.0 m, L/250.",
   "sbc_clauses": [
-    "SBC 306 (steel) - clauses TO_VERIFY; aligned with AISC 360-16 F2/G2 + serviceability"
+    "SBC 306-24 Ch.6 Sec. 6.2, Ch.7 Sec. 7.2 & Ch.12 + SBC 301 Table 1.4-1 (serviceability)"
   ],
   "input": {
     "span_m": 9.0,

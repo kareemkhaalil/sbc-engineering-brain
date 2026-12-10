@@ -4,7 +4,7 @@
   "category": "rc_beam_full",
   "description": "Design a 300x600 RC beam (d=540): Mu=260 kNm, Vu=180 kN, f'c=30, fy=420. Required As and stirrup spacing with 2-leg dia.10 stirrups.",
   "sbc_clauses": [
-    "SBC 304-18 (RC) - clauses TO_VERIFY; aligned with ACI 318-14 9.6 / 22.5"
+    "SBC 304-18 Sec. 9.6.1.2, 9.6.3.3, 22.2 & 22.5.5.1 (aligned with ACI 318-14)"
   ],
   "input": {
     "b_mm": 300,

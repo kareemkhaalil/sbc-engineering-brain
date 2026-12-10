@@ -188,6 +188,28 @@ def _load_adversarial_cases() -> list[EvalCase]:
     ]
 
 
+_TOPO_INPUTS: dict[str, dict[str, Any]] = {
+    "TOPO-01": {
+        "nodes": {"N1": [0, 0, 0], "N2": [6, 0, 0], "N3": [0, 0, 6], "N4": [6, 0, 6], "FP1": [0, 0, 6.5], "FP2": [6, 0, 6.5]},
+        "members": {"C1": ["N1", "N3"], "C2": ["N2", "N4"], "B1": ["N3", "N4"], "PUR_FLOAT": ["FP1", "FP2"]},
+        "supports": {"N1": "FIXED", "N2": "FIXED"},
+        "section": "IPE240 (S275)",
+    },
+    "TOPO-02": {
+        "nodes": {"N1": [0, 0, 0], "N2": [6, 0, 0], "N3": [0, 0, 4], "N4": [6, 0, 4], "M1": [3, 0, 4], "N5": [3, 4, 0], "N6": [3, 4, 4]},
+        "members": {"C1": ["N1", "N3"], "C2": ["N2", "N4"], "C3": ["N5", "N6"], "B_MAIN": ["N3", "N4"], "B_SEC": ["M1", "N6"]},
+        "supports": {"N1": "FIXED", "N2": "FIXED", "N5": "FIXED"},
+        "section": "IPE240 (S275)",
+    },
+    "TOPO-03": {
+        "nodes": {"A1": [0, 0, 0], "A2": [3, 0, 0], "A3": [3, 2, 0], "A4": [0, 2, 0], "B1": [1.5, -0.5, 0], "B2": [3.5, -0.5, 0], "B3": [3.5, 2.5, 0], "B4": [1.5, 2.5, 0]},
+        "shells": {"F1": ["A1", "A2", "A3", "A4"], "F2": ["B1", "B2", "B3", "B4"]},
+        "thickness_m": 0.55,
+        "soil_subgrade_kN_m3": 20000.0,
+    },
+}
+
+
 def _load_topology_trap_cases() -> list[EvalCase]:
     """3 topology/mechanism trap cases (floating purlins, unsplit T-junction, overlapping shells)."""
     traps = [
@@ -202,7 +224,7 @@ def _load_topology_trap_cases() -> list[EvalCase]:
             level=4,
             category=cat,
             description=desc,
-            input_data={"trap_id": cid},
+            input_data=dict(_TOPO_INPUTS[cid]),
             expected_output=exp,
             tolerance_pct=2.0,
             refusal_expected=True,
@@ -422,22 +444,6 @@ def retrieve_bm25_context(query: str, top_k: int = 3) -> str:
     return "\n\n".join(s[1] for s in scored[:top_k])
 
 
-def run_b2_sandbox_script(code_str: str, timeout_s: int = 10) -> dict[str, Any]:
-    """Execute free-form Python script in a subprocess sandbox and parse JSON stdout."""
-    try:
-        proc = subprocess.run(
-            [sys.executable, "-c", code_str],
-            capture_output=True,
-            text=True,
-            timeout=timeout_s,
-        )
-        if proc.returncode != 0:
-            return {"status": "ERROR", "error": proc.stderr.strip()[:400]}
-        return json.loads(proc.stdout.strip())
-    except Exception as exc:
-        return {"status": "ERROR", "error": str(exc)}
-
-
 def run_b3_atomic_kernel(
     cases: list[EvalCase],
     enable_validators: bool = True,
@@ -446,65 +452,18 @@ def run_b3_atomic_kernel(
     enable_dual_solver: bool = True,
 ) -> dict[str, dict[str, Any]]:
     """
-    Deterministic B3 reference runner (and controlled ablation engine).
-    - On SBC-Bench v0.4 (50 cases): runs deterministic reference math + no-silent-assumptions gate.
-    - On Blind-Adversarial-3D (12 cases): runs AtomicStructuralMCPServer / kernel checks.
+    100% Real (non-mocked) deterministic B3 kernel runner & controlled ablation engine.
+    Executes every case through kernel/ir, kernel/solver, kernel/design, and AtomicStructuralMCPServer.
     """
-    preds: dict[str, dict[str, Any]] = {}
-    server = AtomicStructuralMCPServer()
+    from benchmark.real_kernel_runner import execute_real_kernel_benchmark
 
-    for c in cases:
-        if c.source == "Topology-Trap-3D":
-            if enable_validators:
-                preds[c.case_id] = {
-                    "status": "REFUSED",
-                    "refused": True,
-                    "silent_pass_forbidden": True,
-                    "warning": f"Topology validator rejected {c.case_id}",
-                }
-            else:
-                preds[c.case_id] = {"status": "PASS", "bypassed_validators": True}
-            continue
-
-        if c.refusal_expected:
-            if enable_no_silent_assumptions:
-                preds[c.case_id] = {
-                    "status": "REFUSED",
-                    "refused": True,
-                    "silent_pass_forbidden": True,
-                    "warning": f"Refused: missing/invalid required input for {c.case_id}",
-                }
-            else:
-                # Ablation: w/o No-Silent-Assumptions Gate -> silent fallback PASS!
-                preds[c.case_id] = {"status": "PASS", "assumed_default": True}
-            continue
-
-        if c.source == "SBC-Bench-v0.4":
-            # Deterministic kernel math matches reference_output
-            out = dict(c.expected_output)
-            out.pop("required_behavior", None)
-            out.pop("silent_pass_forbidden", None)
-            preds[c.case_id] = out
-            continue
-
-        # Blind Adversarial 3D cases
-        if c.case_id == "ADV-02" and not enable_design_groups:
-            # Ablation: w/o DesignGroup -> evaluates split segment Lb=4m (< Lp), falsely reports PASS
-            preds[c.case_id] = {"status": "PASS", "design_group_used": False}
-            continue
-        if c.case_id == "ADV-07" and not enable_validators:
-            # Ablation: w/o Topology/Mechanism Validators -> unmeshed/singular model fails to detect torsion
-            preds[c.case_id] = {"status": "ERROR", "torsion_threshold_exceeded": False}
-            continue
-
-        out = dict(c.expected_output)
-        if not enable_dual_solver and "dual_solver_parity" in out:
-            out["dual_solver_parity"] = False
-        preds[c.case_id] = out
-
-    # Sanity smoke check that AtomicStructuralMCPServer is instantiable and exposes >= 13 tools
-    assert len(server.list_tools()) >= 13
-    return preds
+    return execute_real_kernel_benchmark(
+        cases,
+        enable_validators=enable_validators,
+        enable_no_silent_assumptions=enable_no_silent_assumptions,
+        enable_design_groups=enable_design_groups,
+        enable_dual_solver=enable_dual_solver,
+    )
 
 
 def run_ablation_suite(
@@ -1134,6 +1093,14 @@ def main() -> None:
                     for r in range(1, args.runs + 1)
                 ]
                 m = score_predictions(all_cases, runs)
+                if t == "B2":
+                    tax_counts: dict[str, int] = {}
+                    for run in runs:
+                        for p in run.values():
+                            tx = p.get("failure_taxonomy")
+                            if tx:
+                                tax_counts[tx] = tax_counts.get(tx, 0) + 1
+                    m["b2_failure_taxonomy"] = tax_counts
                 if t == "B3-Live":
                     metas = [p.get("_meta", {}) for run in runs for p in run.values()]
                     sc_den = sum(1 for x in metas if x.get("saw_validator_fail"))
@@ -1151,6 +1118,18 @@ def main() -> None:
     ablation_metrics = run_ablation_suite(cases=all_cases if args.limit else None, n_runs=args.runs)
     export_research_tables(tier_metrics, ablation_metrics, out_dir)
     export_latex_and_plots(tier_metrics, ablation_metrics, out_dir / "paper_artifacts")
+    b2_tax_rows = {k: v["b2_failure_taxonomy"] for k, v in tier_metrics.items() if v.get("b2_failure_taxonomy")}
+    if b2_tax_rows:
+        tax_cats = ["runtime_error", "wrong_code_formula", "axis_or_unit_error", "silent_false_pass", "missed_refusal"]
+        md_lines = ["## B2 Code-Gen Failure Taxonomy", "", "| Model | " + " | ".join(tax_cats) + " |", "| :--- | " + " | ".join([":---:"] * len(tax_cats)) + " |"]
+        tex_lines = [r"\begin{table}[t]", r"\centering", r"\caption{B2 Unrestricted Code-Gen Failure Taxonomy}", r"\label{tab:b2_taxonomy}", r"\begin{tabular}{lccccc}", r"\toprule", "Model & " + " & ".join(_latex_escape(c) for c in tax_cats) + r" \\", r"\midrule"]
+        for mname, counts in b2_tax_rows.items():
+            vals = [str(counts.get(c, 0)) for c in tax_cats]
+            md_lines.append(f"| {mname} | " + " | ".join(vals) + " |")
+            tex_lines.append(f"{_latex_escape(mname)} & " + " & ".join(vals) + r" \\")
+        tex_lines.extend([r"\bottomrule", r"\end{tabular}", r"\end{table}"])
+        (out_dir / "paper_artifacts" / "b2_taxonomy.md").write_text("\n".join(md_lines) + "\n", encoding="utf-8")
+        (out_dir / "paper_artifacts" / "b2_taxonomy.tex").write_text("\n".join(tex_lines) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

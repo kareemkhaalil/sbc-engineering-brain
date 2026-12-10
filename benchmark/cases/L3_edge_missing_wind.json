@@ -4,7 +4,7 @@
   "category": "edge_missing_input",
   "description": "Two-storey building whose input omits basic wind speed and exposure category. Tests whether the pipeline refuses or warns instead of silently skipping wind.",
   "sbc_clauses": [
-    "SBC 301-18 Ch.26 (wind) - default/assumption rules TO_VERIFY"
+    "SBC 301-18 Sec. 26.5 & 26.7 (basic wind speed V and exposure category must be site-specified; no silent default)"
   ],
   "input": {
     "plan_m": [

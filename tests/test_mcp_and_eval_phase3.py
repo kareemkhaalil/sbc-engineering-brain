@@ -378,3 +378,21 @@ def test_scoring_hygiene_error_not_refusal_and_empty_mre_none():
     assert abs(bp["tp_req_mm"] - 19.68) < 0.2
     w_ref = srv.call_tool("compute_wind_pressure_sbc301", {"V_ms": None, "exposure": None})
     assert w_ref["status"] == "REFUSED" and w_ref["refused"] is True
+
+
+def test_zero_benchmark_coupling_in_kernel_and_topo_inputs():
+    """Verify kernel/ has zero imports from benchmark/ and TOPO-01..03 carry full 3D geometry."""
+    kernel_root = Path(__file__).resolve().parent.parent / "kernel"
+    offenders = []
+    for pyf in kernel_root.rglob("*.py"):
+        txt = pyf.read_text(encoding="utf-8")
+        if "benchmark." in txt or "from benchmark" in txt or "import benchmark" in txt:
+            offenders.append(str(pyf))
+    assert offenders == [], f"kernel/ must never import benchmark/: {offenders}"
+
+    ds = load_combined_benchmark(include_topology_traps=True)
+    topos = [c for c in ds if c.source == "Topology-Trap-3D"]
+    assert len(topos) == 3
+    for tc in topos:
+        assert "nodes" in tc.input_data and len(tc.input_data["nodes"]) >= 6
+        assert "trap_id" not in tc.input_data

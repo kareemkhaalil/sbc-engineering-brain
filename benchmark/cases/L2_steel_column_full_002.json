@@ -4,7 +4,7 @@
   "category": "steel_column_full",
   "description": "Select the lightest SHS column: factored axial 1500 kN, length 6.0 m, K=1.0, S355.",
   "sbc_clauses": [
-    "SBC 306 (steel) - clause TO_VERIFY; aligned with AISC 360-16 E3"
+    "SBC 306-24 Ch.5 Sec. 5.3 (aligned with AISC 360-16 E3)"
   ],
   "input": {
     "Pu_kN": 1500.0,

@@ -222,6 +222,26 @@ def solve_opensees_from_payload(payload: dict[str, Any]) -> dict[str, Any]:
             for etag in ele_tags[mid]:
                 ops.eleLoad("-ele", etag, "-type", "-beamUniform", float(w_local[1]), float(w_local[2]), float(w_local[0]))
 
+        seg_pts_by_ele: dict[int, list[tuple[float, float, float]]] = {}
+        for pt in cdata.get("member_pts", []):
+            mid = pt["member_id"]
+            sub_eids = ele_tags[mid]
+            r = float(pt["x_ratio"])
+            if mid in pinned_members:
+                m = members[mid]
+                pg = pt["global"]
+                ops.load(node_tags[m["i_node"]], (1.0 - r) * pg[0], (1.0 - r) * pg[1], (1.0 - r) * pg[2], 0.0, 0.0, 0.0)
+                ops.load(node_tags[m["j_node"]], r * pg[0], r * pg[1], r * pg[2], 0.0, 0.0, 0.0)
+                continue
+            n_sub = len(sub_eids)
+            seg_idx = min(int(r * n_sub), n_sub - 1)
+            local_r = max(0.0, min(1.0, r * n_sub - seg_idx))
+            etag = sub_eids[seg_idx]
+            pl = pt["local"]
+            # OpenSees eleLoad beamPoint takes (Py, Pz, xL, Px) in local coords
+            ops.eleLoad("-ele", etag, "-type", "-beamPoint", float(pl[1]), float(pl[2]), float(local_r), float(pl[0]))
+            seg_pts_by_ele.setdefault(etag, []).append((float(pl[1]), float(pl[2]), float(local_r)))
+
         ops.system("BandGeneral")
         ops.numberer("RCM")
         ops.constraints("Plain")
@@ -289,20 +309,19 @@ def solve_opensees_from_payload(payload: dict[str, Any]) -> dict[str, Any]:
                     p_max = max(p_max, abs(lf[0]), abs(lf[6]))
                     vy_max = max(vy_max, abs(lf[1]), abs(lf[7]))
                     vz_max = max(vz_max, abs(lf[2]), abs(lf[8]))
-                    my_max = max(
-                        my_max,
-                        *[
-                            abs((1.0 - t) * lf[4] + t * (-lf[10]) + (-wz_l) * (L_seg ** 2) * t * (1.0 - t) / 2.0)
-                            for t in (0.0, 0.25, 0.5, 0.75, 1.0)
-                        ],
-                    )
-                    mz_max = max(
-                        mz_max,
-                        *[
-                            abs((1.0 - t) * (-lf[5]) + t * lf[11] + (-wy_l) * (L_seg ** 2) * t * (1.0 - t) / 2.0)
-                            for t in (0.0, 0.25, 0.5, 0.75, 1.0)
-                        ],
-                    )
+                    pts_here = seg_pts_by_ele.get(etag, [])
+                    stations = sorted({0.0, 0.25, 0.5, 0.75, 1.0} | {u for _, _, u in pts_here})
+                    for t in stations:
+                        my_pt = sum((-pz) * L_seg * (t * (1.0 - u) if t <= u else u * (1.0 - t)) for _, pz, u in pts_here)
+                        mz_pt = sum((-py) * L_seg * (t * (1.0 - u) if t <= u else u * (1.0 - t)) for py, _, u in pts_here)
+                        my_max = max(
+                            my_max,
+                            abs((1.0 - t) * lf[4] + t * (-lf[10]) + (-wz_l) * (L_seg ** 2) * t * (1.0 - t) / 2.0 + my_pt),
+                        )
+                        mz_max = max(
+                            mz_max,
+                            abs((1.0 - t) * (-lf[5]) + t * lf[11] + (-wy_l) * (L_seg ** 2) * t * (1.0 - t) / 2.0 + mz_pt),
+                        )
             m_forces[mid] = {
                 "P_max_abs_kN": p_max,
                 "Vy_max_abs_kN": vy_max,

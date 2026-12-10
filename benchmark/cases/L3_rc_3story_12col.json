@@ -4,7 +4,7 @@
   "category": "building_rc",
   "description": "3-storey RC office moment frame, 600 m2 per floor, height 10.5 m, DL 6.0 + LL 3.0 kPa, SDS 1.0 / SD1 0.6, R=8, 12 columns. Tests seismic weight, approximate period and ELF base shear.",
   "sbc_clauses": [
-    "SBC 301-18 Ch.12 (seismic) + SBC 304-18 (RC) - clauses TO_VERIFY"
+    "SBC 301-18 Sec. 12.7.2 & 12.8 (ASCE 7-16 ELF) + SBC 304-18 Ch.18/22 (ACI 318-14)"
   ],
   "input": {
     "floor_area_m2": 600.0,

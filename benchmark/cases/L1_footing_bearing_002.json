@@ -4,7 +4,7 @@
   "category": "footing_bearing",
   "description": "Square pad footing, concentric service load 800 kN, qa = 150 kPa, thickness 0.50 m.",
   "sbc_clauses": [
-    "SBC 303 Ch.4 (foundations) - clause no. TO_VERIFY; allowable-bearing check"
+    "SBC 303-18 Ch.4 Sec. 4.2 & Ch.5 (allowable bearing pressure & eccentricity check)"
   ],
   "input": {
     "P_service_kN": 800.0,

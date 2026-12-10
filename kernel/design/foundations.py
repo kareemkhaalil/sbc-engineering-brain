@@ -139,3 +139,61 @@ def check_footing_stability_and_shear(
         passed=bearing_ok and stability_ok and shear_ok,
         notes=notes,
     )
+
+
+# ── Standalone Pad Footing Sizing & Shear Helpers (SBC 303-18 / 304-18) ───────
+
+def size_square_pad_footing(
+    P_kN: float, M_kNm: float, qa_kPa: float, thk_m: float = 0.60, min_B_m: float = 1.0
+) -> dict[str, float | str]:
+    """Required square pad footing width B for q_max = (P+Wf)/A + 6M/B^3 <= qa."""
+    p, m, qa, t = float(P_kN), abs(float(M_kNm)), float(qa_kPa), float(thk_m)
+    best: Optional[float] = None
+    b = 0.60
+    while b <= 14.0:
+        wf = 24.0 * t * b * b
+        a = b * b
+        qmax = (p + wf) / a + 6.0 * m / (b ** 3)
+        if qmax <= qa:
+            best = b
+            break
+        b += 0.01
+    if best is None:
+        raise ValueError("No square pad footing size within 14 m satisfies bearing capacity.")
+    b = max(math.ceil(best / 0.05) * 0.05, float(min_B_m))
+    wf = 24.0 * t * b * b
+    a = b * b
+    qmax = (p + wf) / a + 6.0 * m / (b ** 3)
+    qmin = (p + wf) / a - 6.0 * m / (b ** 3)
+    return {
+        "B_m": round(b, 2), "L_m": round(b, 2), "A_m2": round(a, 2),
+        "W_footing_kN": round(wf, 1), "min_practical_B_m": float(min_B_m),
+        "q_max_kPa": round(qmax, 1), "q_min_kPa": round(qmin, 1),
+        "status": "PASS" if qmax <= qa else "FAIL",
+    }
+
+
+def check_pad_punching_and_oneway(
+    Pu_kN: float, B_m: float, c1_mm: float, c2_mm: float, d_mm: float, fc_MPa: float, phi: float = 0.75
+) -> tuple[dict[str, float | str], dict[str, float | str]]:
+    """SBC 304-18 / ACI 318-14 concentric punching and one-way shear for a square pad footing."""
+    pu, b, c1, c2, d, fc = float(Pu_kN), float(B_m), float(c1_mm), float(c2_mm), float(d_mm), float(fc_MPa)
+    qu = pu / (b ** 2)
+    b1, b2 = c1 + d, c2 + d
+    vu_p = pu - qu * (b1 / 1000.0) * (b2 / 1000.0)
+    bo = 2.0 * (b1 + b2)
+    vc_p = 0.33 * math.sqrt(fc)
+    phi_vc_p = phi * vc_p * bo * d / 1000.0
+    punch = {
+        "qu_kPa": round(qu, 1), "Vu_kN": round(vu_p, 1), "bo_mm": round(bo, 0),
+        "vc_MPa": round(vc_p, 3), "phi_Vc_kN": round(phi_vc_p, 1),
+        "dc_ratio": round(vu_p / phi_vc_p, 3), "status": "PASS" if vu_p <= phi_vc_p else "FAIL",
+    }
+    av = b / 2.0 - c1 / 2000.0 - d / 1000.0
+    vu_1 = qu * av * b
+    phi_vc_1 = phi * (0.17 * math.sqrt(fc)) * (b * 1000.0) * d / 1000.0
+    oneway = {
+        "av_m": round(av, 2), "Vu_kN": round(vu_1, 1), "phi_Vc_kN": round(phi_vc_1, 1),
+        "dc_ratio": round(vu_1 / phi_vc_1, 3), "status": "PASS" if vu_1 <= phi_vc_1 else "FAIL",
+    }
+    return punch, oneway

@@ -274,3 +274,63 @@ def check_rc_model(
                 )
             )
     return beam_res, col_res
+
+
+# ── Standalone Component Checkers (SBC 304-18 / ACI 318-14) ───────────────────
+
+def check_rc_beam_flexure_component(
+    b_mm: float, d_mm: float, fc_MPa: float, fy_MPa: float, Mu_kNm: float, phi: float = 0.90
+) -> dict[str, float | bool | str]:
+    """SBC 304-18 / ACI 318-14 22.2 singly-reinforced rectangular beam flexure & 9.6.1.2 As,min."""
+    b, d, fc, fy, mu = float(b_mm), float(d_mm), float(fc_MPa), float(fy_MPa), float(Mu_kNm)
+    mn_req = mu * 1e6 / phi
+    k = fy ** 2 / (1.7 * fc * b)
+    disc = (fy * d) ** 2 - 4.0 * k * mn_req
+    if disc < 0:
+        raise ValueError("Section inadequate for singly reinforced design.")
+    as_req = (fy * d - math.sqrt(disc)) / (2.0 * k)
+    a = as_req * fy / (0.85 * fc * b)
+    c = a / _beta1(fc)
+    et = 0.003 * (d - c) / c
+    as_min = max(0.25 * math.sqrt(fc) / fy, 1.4 / fy) * b * d
+    as_des = max(as_req, as_min)
+    a2 = as_des * fy / (0.85 * fc * b)
+    phi_mn = phi * as_des * fy * (d - a2 / 2.0) / 1e6
+    return {
+        "As_req_mm2": round(as_req, 0), "As_min_mm2": round(as_min, 0),
+        "As_design_mm2": round(as_des, 0), "rho": round(as_des / (b * d), 5),
+        "a_mm": round(a, 1), "c_mm": round(c, 1), "eps_t": round(et, 4),
+        "tension_controlled": et >= 0.005, "phi_Mn_kNm": round(phi_mn, 1),
+        "status": "PASS" if phi_mn >= mu - 0.5 else "FAIL",
+    }
+
+
+def check_rc_beam_shear_component(
+    b_mm: float, d_mm: float, fc_MPa: float, fy_MPa: float, Vu_kN: float, phi: float = 0.75
+) -> dict[str, float | str]:
+    """SBC 304-18 / ACI 318-14 22.5.5.1 Vc + 9.6.3.3 minimum stirrups."""
+    b, d, fc, fy, vu = float(b_mm), float(d_mm), float(fc_MPa), float(fy_MPa), float(Vu_kN)
+    vc = 0.17 * math.sqrt(fc) * b * d / 1000.0
+    vs_req = max(vu / phi - vc, 0.0)
+    avs_req = vs_req * 1000.0 / (fy * d)
+    avs_min = max(0.062 * math.sqrt(fc) * b / fy, 0.35 * b / fy)
+    avs = max(avs_req, avs_min)
+    return {
+        "Vc_kN": round(vc, 1), "Vs_req_kN": round(vs_req, 1),
+        "Av_over_s_req": round(avs_req, 4), "Av_over_s_min": round(avs_min, 4),
+        "Av_over_s": round(avs, 4), "governs": "strength" if avs_req >= avs_min else "minimum",
+    }
+
+
+def check_rc_column_axial_component(
+    Ag_mm2: float, Ast_mm2: float, fc_MPa: float, fy_MPa: float, phi: float = 0.65
+) -> dict[str, float | bool]:
+    """SBC 304-18 / ACI 318-14 22.4.2.1 tied column concentric axial capacity 0.80*Po."""
+    ag, ast, fc, fy = float(Ag_mm2), float(Ast_mm2), float(fc_MPa), float(fy_MPa)
+    po = 0.85 * fc * (ag - ast) + fy * ast
+    phi_pn = phi * 0.80 * po / 1000.0
+    rho = ast / ag
+    return {
+        "Po_kN": round(po / 1000.0, 1), "phi_Pn_max_kN": round(phi_pn, 1),
+        "rho": round(rho, 4), "rho_ok": (0.01 <= rho <= 0.08),
+    }

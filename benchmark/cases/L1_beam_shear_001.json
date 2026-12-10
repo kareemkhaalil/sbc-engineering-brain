@@ -4,7 +4,7 @@
   "category": "beam_shear",
   "description": "Welded I-beam 500x200x16x8, S275, factored shear at support 180 kN.",
   "sbc_clauses": [
-    "SBC 306 (steel member design) - clause no. TO_VERIFY; aligned with AISC 360-16 G2"
+    "SBC 306-24 Ch.7 Sec. 7.2 (aligned with AISC 360-16 G2)"
   ],
   "input": {
     "section": {

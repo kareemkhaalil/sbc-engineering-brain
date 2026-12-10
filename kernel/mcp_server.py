@@ -10,9 +10,31 @@ from typing import Any, Callable, Optional
 
 from pydantic import TypeAdapter
 
-from .design.aci318 import check_rc_model
-from .design.aisc360 import check_steel_model
-from .design.foundations import check_footing_stability_and_shear
+from .design.aci318 import (
+    check_rc_beam_flexure_component,
+    check_rc_beam_shear_component,
+    check_rc_column_axial_component,
+    check_rc_model,
+)
+from .design.aisc360 import (
+    builtup_i_section_props,
+    check_steel_compression_e3,
+    check_steel_flexure_f2,
+    check_steel_model,
+    check_steel_shear_g2,
+)
+from .design.base_plate import check_base_plate_dg1
+from .design.foundations import (
+    check_footing_stability_and_shear,
+    check_pad_punching_and_oneway,
+    size_square_pad_footing,
+)
+from .design.sbc301_loads import (
+    approx_fundamental_period,
+    compute_seismic_elf,
+    compute_wind_qz,
+    compute_wind_wall_pressure,
+)
 from .exporters.safe import export_f2k
 from .exporters.sap2000 import export_s2k
 from .ir.schema import (
@@ -266,16 +288,24 @@ class AtomicStructuralMCPServer:
     ) -> dict[str, Any]:
         m, sres = self._get_or_solve(model_id)
 
-        steel_res = (
-            [r.model_dump(mode="json") for r in check_steel_model(m, sres)]
-            if any(s.kind.startswith("STEEL") for s in m.sections.values())
-            else []
-        )
-        rc_res = (
-            [r.model_dump(mode="json") for r in check_rc_model(m, sres)]
-            if any(s.kind.startswith("RC") for s in m.sections.values())
-            else []
-        )
+        steel_res: list[dict[str, Any]] = []
+        if any(s.kind.startswith("STEEL") for s in m.sections.values()):
+            for r in check_steel_model(m, sres):
+                d = r.model_dump(mode="json")
+                d["dc_ratio"] = d.get("governing_dc", 0.0)
+                steel_res.append(d)
+
+        rc_res: list[dict[str, Any]] = []
+        if any(s.kind.startswith("RC") for s in m.sections.values()):
+            rc_beams, rc_cols = check_rc_model(m, sres)
+            for r in rc_beams:
+                d = r.model_dump(mode="json")
+                d["dc_ratio"] = d.get("shear_dc", 0.0)
+                rc_res.append(d)
+            for r in rc_cols:
+                d = r.model_dump(mode="json")
+                d["dc_ratio"] = d.get("biaxial_dc", 0.0)
+                rc_res.append(d)
         fdn_res: list[dict[str, Any]] = []
         if m.supports and m.site.soil_bearing_kpa:
             qa = m.site.soil_bearing_kpa
@@ -431,18 +461,16 @@ class AtomicStructuralMCPServer:
                 "missing_inputs": missing,
                 "review_status": "PENDING_LICENSED_ENGINEER_REVIEW",
             }
-        from benchmark.scripts.refmath import kz, wind_qz, wind_wall_pressure
-
-        kz_val = kz(float(z_m), str(exposure).upper())
-        qz = wind_qz(float(V_ms), float(z_m), str(exposure).upper(), Kzt=float(Kzt), Kd=float(Kd), Ke=float(Ke))
-        p_ww = wind_wall_pressure(qz, float(G), float(Cp_windward), GCpi=float(GCpi))
-        p_lw = wind_wall_pressure(qz, float(G), float(Cp_leeward), GCpi=float(GCpi))
+        qz_res = compute_wind_qz(float(V_ms), float(z_m), str(exposure).upper(), Kzt=float(Kzt), Kd=float(Kd), Ke=float(Ke))
+        qz_val = float(qz_res["qz_kPa"])
+        p_ww = compute_wind_wall_pressure(qz_val, float(G), float(Cp_windward), GCpi=float(GCpi))
+        p_lw = compute_wind_wall_pressure(qz_val, float(G), float(Cp_leeward), GCpi=float(GCpi))
         return {
             "status": "PASS",
-            "Kz": kz_val,
-            "qz_kPa": qz,
-            "p_windward_kPa": p_ww,
-            "p_leeward_kPa": p_lw,
+            "Kz": qz_res["Kz"],
+            "qz_kPa": qz_val,
+            "p_windward_kPa": p_ww["p_kPa"],
+            "p_leeward_kPa": p_lw["p_kPa"],
             "review_status": "PENDING_LICENSED_ENGINEER_REVIEW",
         }
 
@@ -467,10 +495,8 @@ class AtomicStructuralMCPServer:
                 "missing_inputs": missing,
                 "review_status": "PENDING_LICENSED_ENGINEER_REVIEW",
             }
-        from benchmark.scripts.refmath import approx_T, asce_elf
-
-        t_eff = float(T_s) if T_s is not None else approx_T(float(h_n_m), system=system)
-        res = asce_elf(float(SDS), float(SD1), float(R), float(Ie), t_eff, float(W_kN), TL=float(TL))
+        t_eff = float(T_s) if T_s is not None else approx_fundamental_period(float(h_n_m), system=system)
+        res = compute_seismic_elf(float(SDS), float(SD1), float(R), float(Ie), t_eff, float(W_kN), TL=float(TL))
         return {
             "status": "PASS",
             "T_s": round(t_eff, 4),
@@ -496,18 +522,16 @@ class AtomicStructuralMCPServer:
         r_min_mm: Optional[float] = None,
     ) -> dict[str, Any]:
         """Deterministic AISC 360-16 / SBC 306 steel member check (flexure+LTB, shear, or compression)."""
-        from benchmark.scripts.refmath import aisc_e3_compression, aisc_f2_flexure, aisc_g2_shear, isec
-
-        sec = isec(float(h_mm), float(bf_mm), float(tf_mm), float(tw_mm))
+        sec = builtup_i_section_props(float(h_mm), float(bf_mm), float(tf_mm), float(tw_mm))
         ct = check_type.lower()
         if ct == "flexure":
-            res = aisc_f2_flexure(sec, float(Fy_MPa), float(Mu_kNm), float(Lb_m), Cb=float(Cb))
+            res = check_steel_flexure_f2(sec, float(Fy_MPa), float(Mu_kNm), float(Lb_m), Cb=float(Cb))
         elif ct == "shear":
-            res = aisc_g2_shear(sec, float(Fy_MPa), float(Vu_kN))
+            res = check_steel_shear_g2(sec, float(Fy_MPa), float(Vu_kN))
         elif ct == "compression":
             a_eff = float(A_mm2) if A_mm2 is not None else sec["A"]
             r_eff = float(r_min_mm) if r_min_mm is not None else sec["ry"]
-            res = aisc_e3_compression(a_eff, r_eff, float(Fy_MPa), float(KL_m), float(Pu_kN))
+            res = check_steel_compression_e3(a_eff, r_eff, float(Fy_MPa), float(KL_m), float(Pu_kN))
         else:
             raise ValueError(f"Unsupported check_type '{check_type}'. Use 'flexure', 'shear', or 'compression'.")
         return {**res, "review_status": "PENDING_LICENSED_ENGINEER_REVIEW"}
@@ -526,19 +550,17 @@ class AtomicStructuralMCPServer:
         Pu_kN: float = 0.0,
     ) -> dict[str, Any]:
         """Deterministic SBC 304-18 / ACI 318-14 RC beam flexure/shear or RC column axial check."""
-        from benchmark.scripts.refmath import rc_beam_flexure, rc_beam_shear, rc_column_axial
-
         mt = member_type.lower()
         d_eff = float(d_mm) if d_mm is not None else (float(h_mm) - 50.0)
         if mt == "beam_flexure":
-            res = rc_beam_flexure(float(b_mm), d_eff, float(fc_MPa), float(fy_MPa), float(Mu_kNm))
+            res = check_rc_beam_flexure_component(float(b_mm), d_eff, float(fc_MPa), float(fy_MPa), float(Mu_kNm))
         elif mt == "beam_shear":
-            res = rc_beam_shear(float(b_mm), d_eff, float(fc_MPa), float(fy_MPa), float(Vu_kN))
+            res = check_rc_beam_shear_component(float(b_mm), d_eff, float(fc_MPa), float(fy_MPa), float(Vu_kN))
         elif mt == "column":
             ag = float(b_mm) * float(h_mm)
-            res = rc_column_axial(ag, float(Ast_mm2), float(fc_MPa), float(fy_MPa))
+            res = check_rc_column_axial_component(ag, float(Ast_mm2), float(fc_MPa), float(fy_MPa))
             if Pu_kN > 0:
-                dc = round(float(Pu_kN) / max(res["phi_Pn_kN"], 1e-6), 3)
+                dc = round(float(Pu_kN) / max(float(res["phi_Pn_max_kN"]), 1e-6), 3)
                 res["dc_ratio"] = dc
                 res["status"] = "PASS" if dc <= 1.0 else "FAIL"
         else:
@@ -557,9 +579,7 @@ class AtomicStructuralMCPServer:
         A2_over_A1: float = 1.0,
     ) -> dict[str, Any]:
         """Deterministic AISC Design Guide 1 base plate bearing & thickness check (max(m, n, lambda*n'))."""
-        from benchmark.scripts.refmath import base_plate
-
-        res = base_plate(
+        res = check_base_plate_dg1(
             float(Pu_kN), float(B_mm), float(N_mm), float(fc_MPa), float(Fy_MPa),
             float(d_col_mm), A2_over_A1=float(A2_over_A1), bf_col_mm=bf_col_mm,
         )
@@ -586,14 +606,11 @@ class AtomicStructuralMCPServer:
                 "missing_inputs": ["qa_kPa"],
                 "review_status": "PENDING_LICENSED_ENGINEER_REVIEW",
             }
-        from benchmark.scripts.refmath import footing_oneway, footing_punching, footing_size
-
-        sz = footing_size(float(P_service_kN), float(M_service_kNm), float(qa_kPa), square=square, thk_m=float(thk_m))
-        b_eff = float(B_m) if B_m is not None else sz["B_m"]
+        sz = size_square_pad_footing(float(P_service_kN), float(M_service_kNm), float(qa_kPa), thk_m=float(thk_m))
+        b_eff = float(B_m) if B_m is not None else float(sz["B_m"])
         d_mm = max(float(thk_m) * 1000.0 - 75.0, 200.0)
         pu = float(Pu_kN) if Pu_kN is not None else 1.4 * float(P_service_kN)
-        punch = footing_punching(pu, b_eff, float(c1_mm), float(c2_mm), d_mm, float(fc_MPa))
-        oneway = footing_oneway(pu, b_eff, float(c1_mm), d_mm, float(fc_MPa))
+        punch, oneway = check_pad_punching_and_oneway(pu, b_eff, float(c1_mm), float(c2_mm), d_mm, float(fc_MPa))
         status = "PASS" if (punch["status"] == "PASS" and oneway["status"] == "PASS" and b_eff <= 5.0) else "FAIL"
         return {
             **sz,

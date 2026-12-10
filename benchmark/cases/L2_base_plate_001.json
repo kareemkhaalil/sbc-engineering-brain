@@ -4,7 +4,7 @@
   "category": "base_plate",
   "description": "Base plate 400x400 mm under a 300x300 mm I-shape column, factored axial 1200 kN, f'c=30 MPa, S275 plate, concrete pedestal A2/A1=2. Check bearing and required plate thickness.",
   "sbc_clauses": [
-    "SBC 306 (steel) - clause TO_VERIFY; aligned with AISC Design Guide 1 + AISC 360-16 J3"
+    "SBC 306-24 Ch.10 Sec. 10.3 & 10.8 (aligned with AISC DG1 & AISC 360-16 J3/J8)"
   ],
   "input": {
     "Pu_kN": 1200.0,

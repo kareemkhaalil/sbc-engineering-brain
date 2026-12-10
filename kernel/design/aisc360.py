@@ -267,3 +267,101 @@ def check_steel_model(model: StructModel, solver_res: SolverResults) -> list[Ste
             )
         )
     return results
+
+
+# ── Standalone Component Checkers (AISC 360-16 F2, G2, E3) ────────────────────
+
+def builtup_i_section_props(h_mm: float, bf_mm: float, tf_mm: float, tw_mm: float) -> dict[str, float]:
+    """Compute doubly-symmetric welded I-section geometric properties (mm, mm², mm³, mm⁴)."""
+    h, bf, tf, tw = float(h_mm), float(bf_mm), float(tf_mm), float(tw_mm)
+    hw = h - 2.0 * tf
+    a = 2.0 * bf * tf + hw * tw
+    ix = (bf * h ** 3 - (bf - tw) * hw ** 3) / 12.0
+    iy = (2.0 * tf * bf ** 3 + hw * tw ** 3) / 12.0
+    sx = ix / (h / 2.0)
+    zx = bf * tf * (h - tf) + tw * hw ** 2 / 4.0
+    return {
+        "h": h, "bf": bf, "tf": tf, "tw": tw, "hw": hw, "A": a,
+        "Ix": ix, "Iy": iy, "Sx": sx, "Zx": zx,
+        "rx": math.sqrt(ix / a), "ry": math.sqrt(iy / a),
+    }
+
+
+def check_steel_flexure_f2(
+    sec: dict[str, float], Fy_MPa: float, Mu_kNm: float, Lb_m: float, Cb: float = 1.0, E_MPa: float = 200000.0
+) -> dict[str, float | bool | str]:
+    """AISC 360-16 F2 compact doubly-symmetric I-section flexure (F2-1 yielding, F2-2/F2-3 LTB)."""
+    fy, mu, lb_mm, cb, e = float(Fy_MPa), float(Mu_kNm), float(Lb_m) * 1000.0, float(Cb), float(E_MPa)
+    ho = sec["h"] - sec["tf"]
+    cw = sec["Iy"] * ho ** 2 / 4.0
+    j = (2.0 * sec["bf"] * sec["tf"] ** 3 + sec["hw"] * sec["tw"] ** 3) / 3.0
+    rts = math.sqrt(math.sqrt(sec["Iy"] * cw) / sec["Sx"])
+    lp = 1.76 * sec["ry"] * math.sqrt(e / fy)
+    jc_sxho = j / (sec["Sx"] * ho)
+    term = 0.7 * fy / e
+    lr = 1.95 * rts * (e / (0.7 * fy)) * math.sqrt(jc_sxho + math.sqrt(jc_sxho ** 2 + 6.76 * term ** 2))
+    lam_f = sec["bf"] / (2.0 * sec["tf"])
+    lam_w = sec["hw"] / sec["tw"]
+    lam_pf = 0.38 * math.sqrt(e / fy)
+    lam_pw = 3.76 * math.sqrt(e / fy)
+    mp = fy * sec["Zx"] / 1e6
+    if lb_mm <= lp:
+        mn, governs = mp, "yielding (F2-1, Lb<=Lp)"
+    elif lb_mm <= lr:
+        mn = min(mp, cb * (mp - (mp - 0.7 * fy * sec["Sx"] / 1e6) * ((lb_mm - lp) / (lr - lp))))
+        governs = "inelastic LTB (F2-2)"
+    else:
+        sl = lb_mm / rts
+        fcr = (cb * math.pi ** 2 * e / sl ** 2) * math.sqrt(1.0 + 0.078 * jc_sxho * sl ** 2)
+        mn = min(mp, fcr * sec["Sx"] / 1e6)
+        governs = "elastic LTB (F2-3)"
+    phi_mn = 0.90 * mn
+    return {
+        "Lp_mm": round(lp, 1), "Lr_mm": round(lr, 1), "Lb_mm": round(lb_mm, 0), "rts_mm": round(rts, 1),
+        "Cb": cb, "lambda_flange": round(lam_f, 2), "lambda_flange_p": round(lam_pf, 2),
+        "lambda_web": round(lam_w, 2), "lambda_web_p": round(lam_pw, 2),
+        "compact": (lam_f <= lam_pf and lam_w <= lam_pw),
+        "Zx_mm3": round(sec["Zx"], 0), "Mp_kNm": round(mp, 2), "Mn_kNm": round(mn, 2),
+        "phi_Mn_kNm": round(phi_mn, 2), "dc_ratio": round(mu / phi_mn, 3),
+        "status": "PASS" if mu <= phi_mn else "FAIL", "governs": governs,
+    }
+
+
+def check_steel_shear_g2(
+    sec: dict[str, float], Fy_MPa: float, Vu_kN: float, E_MPa: float = 200000.0
+) -> dict[str, float | str]:
+    """AISC 360-16 G2.1 built-up web shear: Aw = d*tw, Cv1 = 1.0 when h/tw <= 1.10*sqrt(5.34*E/Fy)."""
+    fy, vu, e = float(Fy_MPa), float(Vu_kN), float(E_MPa)
+    aw = sec["h"] * sec["tw"]
+    lim = 1.10 * math.sqrt(5.34 * e / fy)
+    h_tw = sec["hw"] / sec["tw"]
+    cv = 1.0 if h_tw <= lim else min(1.0, lim / h_tw)
+    vn = 0.6 * fy * aw * cv / 1000.0
+    phi_vn = 0.90 * vn
+    return {
+        "Aw_mm2": round(aw, 0), "h_over_tw": round(h_tw, 2), "h_over_tw_limit": round(lim, 2),
+        "Cv": round(cv, 3), "Vn_kN": round(vn, 2), "phi_Vn_kN": round(phi_vn, 2),
+        "dc_ratio": round(vu / phi_vn, 3), "status": "PASS" if vu <= phi_vn else "FAIL",
+    }
+
+
+def check_steel_compression_e3(
+    A_mm2: float, r_mm: float, Fy_MPa: float, KL_m: float, Pu_kN: float, E_MPa: float = 200000.0
+) -> dict[str, float | bool | str]:
+    """AISC 360-16 E3 flexural buckling of a compression member."""
+    a, r, fy, kl_mm, pu, e = float(A_mm2), float(r_mm), float(Fy_MPa), float(KL_m) * 1000.0, float(Pu_kN), float(E_MPa)
+    lam = kl_mm / r
+    fe = math.pi ** 2 * e / (lam ** 2)
+    if fy / fe <= 2.25:
+        fcr, branch = (0.658 ** (fy / fe)) * fy, "inelastic (E3-2)"
+    else:
+        fcr, branch = 0.877 * fe, "elastic (E3-3)"
+    pn = fcr * a / 1000.0
+    phi_pn = 0.90 * pn
+    return {
+        "KL_over_r": round(lam, 1), "lambda_limit": round(4.71 * math.sqrt(e / fy), 1),
+        "Fe_MPa": round(fe, 1), "Fcr_MPa": round(fcr, 2), "branch": branch,
+        "Pn_kN": round(pn, 2), "phi_Pn_kN": round(phi_pn, 2),
+        "dc_ratio": round(pu / phi_pn, 3), "slenderness_ok": lam <= 200.0,
+        "status": "PASS" if pu <= phi_pn else "FAIL",
+    }

@@ -4,7 +4,7 @@
   "category": "beam_flexure",
   "description": "Overload case: welded I-beam 300x150x10x6, span 8.0 m, factored UDL 30 kN/m, braced at 2.0 m. Expected to be overstressed (D/C > 1.0).",
   "sbc_clauses": [
-    "SBC 306 (steel member design) - clause no. TO_VERIFY; aligned with AISC 360-16 F2"
+    "SBC 306-24 Ch.6 Sec. 6.2 (aligned with AISC 360-16 F2)"
   ],
   "input": {
     "span_m": 8.0,
