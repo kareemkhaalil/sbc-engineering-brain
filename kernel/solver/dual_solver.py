@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -415,10 +416,11 @@ def _run_opensees(model: StructModel, combo_loads: dict[str, dict[str, Any]]) ->
         import openseespy.opensees as _ops  # noqa: F401
         return solve_opensees_from_payload(payload)
     except (ImportError, RuntimeError):
-        if not VENV312_PYTHON.exists():
-            raise RuntimeError("OpenSeesPy not importable in current env and engine/.venv312 not found.")
+        ops_py = Path(os.environ["OPENSEES_PYTHON"]) if os.environ.get("OPENSEES_PYTHON") else VENV312_PYTHON
+        if not ops_py.exists():
+            raise RuntimeError(f"OpenSeesPy not importable in current env and worker python '{ops_py}' not found.")
         proc = subprocess.run(
-            [str(VENV312_PYTHON), str(Path(__file__).with_name("opensees_worker.py"))],
+            [str(ops_py), str(Path(__file__).with_name("opensees_worker.py"))],
             input=json.dumps(payload),
             capture_output=True,
             text=True,
