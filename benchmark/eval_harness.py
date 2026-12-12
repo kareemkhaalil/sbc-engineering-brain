@@ -694,8 +694,18 @@ def _extract_json_block(text: str) -> dict[str, Any]:
                 break
     start, end = s.find("{"), s.rfind("}")
     if start != -1 and end > start:
-        return json.loads(s[start : end + 1])
-    return {"status": "ERROR", "raw": text[:200]}
+        try:
+            obj = json.loads(s[start : end + 1])
+            if isinstance(obj, dict):
+                return obj
+        except json.JSONDecodeError:
+            try:
+                obj, _ = json.JSONDecoder().raw_decode(s, start)
+                if isinstance(obj, dict):
+                    return obj
+            except json.JSONDecodeError:
+                pass
+    return {"status": "ERROR", "error": "invalid_json", "raw": text[:200]}
 
 
 def _extract_python_block(text: str) -> str:
@@ -1020,28 +1030,33 @@ def _run_tier_with_checkpoint(
                 rec = json.loads(line)
                 preds[rec["case_id"]] = rec["prediction"]
 
+    total = len(cases)
     with ckpt_path.open("a", encoding="utf-8") as fp:
-        for c in cases:
+        for idx, c in enumerate(cases, start=1):
             if c.case_id in preds:
                 continue
-            if tier == "B2":
-                p = run_b2_case_with_retries(
-                    c,
-                    lambda msgs: _call_openai_chat_full(msgs, base_url=base_url, model=model, api_key=api_key),
-                )
-            elif tier in ("B3-Live", "B3_LIVE"):
-                p = run_b3_live_case(
-                    c,
-                    lambda msgs, tls: _call_openai_chat_full(msgs, base_url=base_url, model=model, api_key=api_key, tools=tls),
-                )
-            else:
-                prompt = build_prompt_for_case(c, tier)
-                r = _call_openai_chat_full([{"role": "user", "content": prompt}], base_url=base_url, model=model, api_key=api_key)
-                p = _extract_json_block(r["content"])
-                p["_meta"] = {"tokens": r["total_tokens"]}
+            try:
+                if tier == "B2":
+                    p = run_b2_case_with_retries(
+                        c,
+                        lambda msgs: _call_openai_chat_full(msgs, base_url=base_url, model=model, api_key=api_key),
+                    )
+                elif tier in ("B3-Live", "B3_LIVE"):
+                    p = run_b3_live_case(
+                        c,
+                        lambda msgs, tls: _call_openai_chat_full(msgs, base_url=base_url, model=model, api_key=api_key, tools=tls),
+                    )
+                else:
+                    prompt = build_prompt_for_case(c, tier)
+                    r = _call_openai_chat_full([{"role": "user", "content": prompt}], base_url=base_url, model=model, api_key=api_key)
+                    p = _extract_json_block(r["content"])
+                    p["_meta"] = {"tokens": r["total_tokens"]}
+            except Exception as exc:
+                p = {"status": "ERROR", "error": str(exc)[:300]}
             preds[c.case_id] = p
             fp.write(json.dumps({"case_id": c.case_id, "prediction": p}, ensure_ascii=False) + "\n")
             fp.flush()
+            print(f"[{tier}] {idx}/{total} {c.case_id} -> {p.get('status')}", flush=True)
     return preds
 
 
