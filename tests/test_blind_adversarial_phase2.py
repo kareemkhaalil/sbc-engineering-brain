@@ -266,7 +266,7 @@ def test_adv03_net_uplift_and_overturning_trap():
 
 def test_adv04_3d_cantilever_space_truss():
     """12 m 3D steel cantilever truss: axial chord/web check (Ch. D & E) + service deflection."""
-    from tests.test_kernel_ir import _build_pratt_cantilever_truss
+    from benchmark.fixtures import _build_pratt_cantilever_truss
 
     m = _build_pratt_cantilever_truss(wind_speed_kmh=160.0)
     # Add service combination for deflection check

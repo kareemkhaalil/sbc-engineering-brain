@@ -571,7 +571,7 @@ def _run_adv_case_real(
         return {"status": "PASS" if fc.passed else "FAIL", "overturning_fail": not fc.stability_passed, "overturning_fs": fc.overturning_fs}
 
     if case_id == "ADV-04":
-        from tests.test_kernel_ir import _build_pratt_cantilever_truss
+        from benchmark.fixtures import _build_pratt_cantilever_truss
 
         m = _build_pratt_cantilever_truss(wind_speed_kmh=160.0)
         m.model_id = "ADV-04"
