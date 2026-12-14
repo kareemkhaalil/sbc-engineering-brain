@@ -1,6 +1,10 @@
 # Atomic Structural MCP Kernel (`SBC_Engineering_Brain`)
 
+[![Preprint DOI](https://img.shields.io/badge/Preprint%20DOI-10.6084%2Fm9.figshare.35320138-blue)](https://doi.org/10.6084/m9.figshare.35320138)
+
 **Versioned Canonical IR, Topology & Mechanism Validators, Dual-Solver 3D FEA (`PyniteFEA` + `OpenSeesPy`), Deterministic Code Compliance (`SBC 301/303/304/306`, `AISC 360-16`, `ACI 318-14`), and CSI Round-Trip Interoperability (`.s2k` / `.f2k`)**
+
+> **Stage-1 Preprint:** *From Silent False-PASS to Deterministic Refusal: An Atomic Structural MCP Kernel and Safety-First Benchmark for LLM-Orchestrated Structural Engineering* — [https://doi.org/10.6084/m9.figshare.35320138](https://doi.org/10.6084/m9.figshare.35320138)
 
 ---
 
