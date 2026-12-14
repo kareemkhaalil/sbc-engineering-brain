@@ -1,7 +1,7 @@
 section,configuration,full_case_pass_pct,numeric_field_acc_pct,mean_rel_error_pct,false_pass_unsafe_pct,refusal_precision_pct,refusal_recall_pct,repeatability_pct
 Baseline,B3-Oracle (Kernel Ceiling),100.0,100.0,0.01,0.0,100.0,100.0,100.0
 Ablation,Full Atomic Kernel (B3),100.0,100.0,0.01,0.0,100.0,100.0,100.0
-Ablation,w/o Topology & Mechanism Validators,93.85,100.0,0.01,17.65,100.0,57.14,100.0
+Ablation,w/o Topology & Mechanism Validators,93.85,100.0,0.01,11.76,100.0,57.14,100.0
 Ablation,w/o No-Silent-Assumptions Gate,93.85,100.0,0.01,23.53,100.0,42.86,100.0
 Ablation,w/o DesignGroup Separation,98.46,100.0,0.01,5.88,100.0,100.0,100.0
 Ablation,Single Solver Only (no Dual-Solver parity gate),98.46,100.0,0.01,0.0,100.0,100.0,100.0

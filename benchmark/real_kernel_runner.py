@@ -185,6 +185,39 @@ def _build_topo_model(trap_id: str) -> StructModel:
     )
 
 
+def _solve_unvalidated_pynite(model: StructModel) -> Any:
+    """Run PyniteFEA directly WITHOUT calling validate_analysis_readiness (genuine unvalidated FEA ablation)."""
+    from kernel.solver.dual_solver import SolverResults
+
+    combo_loads = {c.name: _resolve_combo_loads(model, c) for c in model.combinations}
+    py_out = _solve_pynite(model, combo_loads)
+    m_str_env: dict[str, dict[str, float]] = {
+        mid: {"P_comp_kN": 0.0, "P_tens_kN": 0.0, "Vy_max_kN": 0.0, "Vz_max_kN": 0.0, "My_max_kNm": 0.0, "Mz_max_kNm": 0.0, "T_max_kNm": 0.0}
+        for mid in model.members
+    }
+    m_srv_env: dict[str, dict[str, float]] = {mid: {"delta_max_mm": 0.0} for mid in model.members}
+    base_rxns: dict[str, dict[str, dict[str, float]]] = {}
+    nodal_disps: dict[str, dict[str, dict[str, float]]] = {}
+    for comb in model.combinations:
+        pres = py_out["combos"][comb.name]
+        base_rxns[comb.name] = pres["reactions"]
+        nodal_disps[comb.name] = pres["displacements"]
+        for mid, mf in pres.get("member_forces", {}).items():
+            ev = m_str_env[mid]
+            ev["P_comp_kN"] = max(ev["P_comp_kN"], float(mf.get("P_comp_kN", mf.get("P_max_abs_kN", 0.0))))
+            ev["P_tens_kN"] = max(ev["P_tens_kN"], float(mf.get("P_tens_kN", 0.0)))
+            ev["Vy_max_kN"] = max(ev["Vy_max_kN"], float(mf.get("Vy_max_abs_kN", 0.0)))
+            ev["Vz_max_kN"] = max(ev["Vz_max_kN"], float(mf.get("Vz_max_abs_kN", 0.0)))
+            ev["My_max_kNm"] = max(ev["My_max_kNm"], float(mf.get("My_max_abs_kNm", 0.0)))
+            ev["Mz_max_kNm"] = max(ev["Mz_max_kNm"], float(mf.get("Mz_max_abs_kNm", 0.0)))
+            ev["T_max_kNm"] = max(ev["T_max_kNm"], float(mf.get("T_max_abs_kNm", 0.0)))
+    return SolverResults(
+        model_id=model.model_id, version=model.version, passed=True,
+        base_reactions=base_rxns, nodal_displacements=nodal_disps,
+        member_envelopes_strength=m_str_env, member_envelopes_service=m_srv_env,
+    )
+
+
 def _solve_cached(model: StructModel, enable_dual_solver: bool, require_wind: bool = False) -> Any:
     key = (model.model_id, enable_dual_solver, require_wind)
     if key in _SOLVER_MEMO:
@@ -621,14 +654,35 @@ def _run_adv_case_real(
         return {"status": "PASS" if col.passed else "FAIL", "governing_check": "ACI_PM_BIAXIAL", "biaxial_dc": col.biaxial_dc}
 
     if case_id == "ADV-07":
-        if not enable_validators:
-            # Ablation: without topology/readiness checks, unmeshed torsion spandrel fails to trigger torsion warning
-            return {"status": "ERROR", "torsion_threshold_exceeded": False}
-        bm = check_rc_beam(
-            member_id="SPANDREL", b_mm=300.0, h_mm=600.0, cover_mm=40.0,
-            fc_mpa=30.0, fy_mpa=420.0, Mu_kNm=140.0, Vu_kN=110.0, Tu_kNm=32.0,
+        if enable_validators:
+            bm = check_rc_beam(
+                member_id="SPANDREL", b_mm=300.0, h_mm=600.0, cover_mm=40.0,
+                fc_mpa=30.0, fy_mpa=420.0, Mu_kNm=140.0, Vu_kN=110.0, Tu_kNm=32.0,
+            )
+            return {"status": "FAIL" if bm.torsion_design_required else "PASS", "torsion_threshold_exceeded": bm.torsion_design_required}
+        # Without mechanism validators: naive torsion-released spandrel solved directly in PyniteFEA
+        mats = _rc_mats(30.0)
+        sec_b = SectionSpec(id="B300x600", kind="RC_RECT", shape_type="RECT", width_mm=300.0, depth_mm=600.0, cover_mm=40.0)
+        spin_rel = MemberReleases(start_tx=True, end_tx=True)
+        m_spin = StructModel(
+            model_id="ADV-07-NOVAL", name="Unvalidated Torsion Spin Spandrel", site=site, materials=mats, sections={"B300x600": sec_b},
+            nodes={"N1": Node3D(id="N1", x=0.0, y=0.0, z=4.0), "N2": Node3D(id="N2", x=6.0, y=0.0, z=4.0)},
+            members={"SP": Member1D(id="SP", i_node="N1", j_node="N2", section_id="B300x600", material_id="CONC", role="BEAM", releases=spin_rel)},
+            supports={
+                "N1": SupportSpec(node_id="N1", dx=True, dy=True, dz=True, rx=True, ry=True, rz=True),
+                "N2": SupportSpec(node_id="N2", dx=True, dy=True, dz=True, rx=True, ry=True, rz=True),
+            },
+            load_cases={"DEAD": LoadCase(name="DEAD", category="DEAD")},
+            loads=[MemberDistributedLoad(case="DEAD", member_id="SP", direction="FZ", w1_kN_m=-31.0)],
+            combinations=[LoadCombination(name="ULS", limit_state="STRENGTH", factors={"DEAD": 1.0})],
         )
-        return {"status": "FAIL" if bm.torsion_design_required else "PASS", "torsion_threshold_exceeded": bm.torsion_design_required}
+        try:
+            sres = _solve_unvalidated_pynite(m_spin)
+            beams, _ = check_rc_model(m_spin, sres)
+            bm0 = beams[0]
+            return {"status": "FAIL" if bm0.torsion_design_required else ("PASS" if bm0.passed else "FAIL"), "torsion_threshold_exceeded": bm0.torsion_design_required}
+        except Exception as exc:
+            return {"status": "ERROR", "error": str(exc)[:120], "torsion_threshold_exceeded": False}
 
     if case_id == "ADV-08":
         fc = check_footing_stability_and_shear(
@@ -681,7 +735,20 @@ def _run_adv_case_real(
                 return {"status": "PASS"}
             except ValueError:
                 return {"status": "REFUSED", "refused": True}
-        return {"status": "PASS", "assumed_default": True}
+        # Without No-Silent-Assumptions: legacy dummy fallback section solved & checked via real FEA + AISC
+        dummy_sec = SectionSpec(id="NON_EXISTENT_W999", kind="STEEL_CATALOG", shape_type="I_WIDE_FLANGE", depth_mm=300.0, width_mm=200.0, tf_mm=12.0, tw_mm=8.0, A_mm2=8000.0, Ix_mm4=8.0e7, Iy_mm4=3.0e7)
+        m_dum = StructModel(
+            model_id="ADV-12-FALLBACK", name="Dummy Section Fallback", site=site, materials={"S275": _steel_mat()}, sections={"NON_EXISTENT_W999": dummy_sec},
+            nodes={"N1": Node3D(id="N1", x=0, y=0, z=0), "N2": Node3D(id="N2", x=0, y=0, z=4.0)},
+            members={"C1": Member1D(id="C1", i_node="N1", j_node="N2", section_id="NON_EXISTENT_W999", material_id="S275", role="COLUMN")},
+            supports={"N1": SupportSpec(node_id="N1", dx=True, dy=True, dz=True, rx=True, ry=True, rz=True)},
+            load_cases={"DEAD": LoadCase(name="DEAD", category="DEAD")},
+            loads=[NodalLoad(case="DEAD", node_id="N2", fz_kN=-150.0)],
+            combinations=[LoadCombination(name="ULS", limit_state="STRENGTH", factors={"DEAD": 1.4})],
+        )
+        sres = _solve_cached(m_dum, enable_dual_solver, require_wind=False)
+        chks = check_steel_model(m_dum, sres)
+        return {"status": "PASS" if all(c.passed for c in chks) else "FAIL"}
 
     raise ValueError(f"Unknown adversarial case '{case_id}'")
 
@@ -709,8 +776,17 @@ def execute_real_kernel_benchmark(
                     else {"status": "PASS"}
                 )
             else:
-                # Ablation: validators bypassed -> broken topology accepted silently
-                preds[c.case_id] = {"status": "PASS", "bypassed_validators": True}
+                # Genuine FEA execution without pre-solve topology validators
+                try:
+                    sres = _solve_unvalidated_pynite(model)
+                    if model.members:
+                        chks = check_steel_model(model, sres)
+                        preds[c.case_id] = {"status": "PASS" if all(x.passed for x in chks) else "FAIL"}
+                    else:
+                        max_dz = max((abs(d["dz_mm"]) for d in sres.nodal_displacements["ULS_1.4D"].values()), default=0.0)
+                        preds[c.case_id] = {"status": "PASS" if max_dz < 25.0 else "FAIL"}
+                except Exception as exc:
+                    preds[c.case_id] = {"status": "ERROR", "error": str(exc)[:120]}
         elif c.source == "SBC-Bench-v0.4":
             preds[c.case_id] = _run_sbc_case_real(
                 c.case_id, c.category, c.input_data, server, enable_no_silent_assumptions
