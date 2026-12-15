@@ -20,6 +20,7 @@ from typing import Any
 
 os.environ.setdefault("HF_HOME", "/tmp/hf_cache")
 os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
+os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
 
 
 def _ensure_deps() -> None:
@@ -30,13 +31,9 @@ def _ensure_deps() -> None:
 def _load_openai_tools(repo_dir: Path) -> list[dict[str, Any]]:
     if str(repo_dir) not in sys.path:
         sys.path.insert(0, str(repo_dir))
-    from kernel.mcp_server import AtomicStructuralMCPServer
+    from training.train_sft_kaggle import _load_openai_tools as _load_compact
 
-    srv = AtomicStructuralMCPServer()
-    return [
-        {"type": "function", "function": {"name": t["name"], "description": t["description"], "parameters": t["inputSchema"]}}
-        for t in srv.list_tools()
-    ]
+    return _load_compact(repo_dir)
 
 
 def _seq_logprob(model: Any, full_ids: Any, prompt_len: int) -> Any:

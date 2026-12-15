@@ -18,11 +18,44 @@ from typing import Any
 # Redirect large HF caches to /tmp on Kaggle so /kaggle/working stays clean (<20 GB limit)
 os.environ.setdefault("HF_HOME", "/tmp/hf_cache")
 os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
+os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
 
 
 def _ensure_deps() -> None:
     pkgs = ["peft>=0.13.0", "bitsandbytes>=0.44.0", "accelerate>=1.0.0", "huggingface_hub>=0.25.0", "pydantic>=2.0", "PyniteFEA"]
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", *pkgs], check=True)
+
+
+_ACTIVE_TOOLS = {
+    "build_struct_model",
+    "add_supports",
+    "validate_model",
+    "solve_model",
+    "check_code_compliance",
+    "compute_wind_pressure_sbc301",
+    "compute_seismic_base_shear_sbc301",
+    "check_steel_member_aisc360",
+    "check_rc_member_sbc304",
+    "check_base_plate_aisc",
+    "check_pad_footing_sbc303",
+}
+
+
+def _compact_schema(schema: dict[str, Any]) -> dict[str, Any]:
+    """Keep property names, types, and required list while trimming verbose descriptions."""
+    out: dict[str, Any] = {"type": schema.get("type", "object")}
+    if "required" in schema:
+        out["required"] = schema["required"]
+    props = schema.get("properties")
+    if isinstance(props, dict):
+        cprops: dict[str, Any] = {}
+        for k, v in props.items():
+            if isinstance(v, dict):
+                cprops[k] = {kk: vv for kk, vv in v.items() if kk in ("type", "enum")}
+            else:
+                cprops[k] = v
+        out["properties"] = cprops
+    return out
 
 
 def _load_openai_tools(repo_dir: Path) -> list[dict[str, Any]]:
@@ -32,8 +65,16 @@ def _load_openai_tools(repo_dir: Path) -> list[dict[str, Any]]:
 
     srv = AtomicStructuralMCPServer()
     return [
-        {"type": "function", "function": {"name": t["name"], "description": t["description"], "parameters": t["inputSchema"]}}
+        {
+            "type": "function",
+            "function": {
+                "name": t["name"],
+                "description": str(t["description"]).split("\n")[0][:100],
+                "parameters": _compact_schema(t["inputSchema"]),
+            },
+        }
         for t in srv.list_tools()
+        if t["name"] in _ACTIVE_TOOLS
     ]
 
 
@@ -122,8 +163,8 @@ def main() -> None:
 
     start_seq = tokenizer.encode("<|im_start|>assistant\n", add_special_tokens=False)
     end_id = tokenizer.convert_tokens_to_ids("<|im_end|>")
-    max_len = 4096
-    print(f"Tokenizing with max_len={max_len}, start_seq={start_seq}, end_id={end_id}", flush=True)
+    max_len = 2560
+    print(f"Tokenizing with max_len={max_len}, n_tools={len(openai_tools)}, start_seq={start_seq}, end_id={end_id}", flush=True)
 
     def load_split(path: Path) -> list[dict[str, list[int]]]:
         rows: list[dict[str, list[int]]] = []
@@ -209,19 +250,20 @@ def main() -> None:
     ckpt_dir = Path("/tmp/sft_checkpoints")
     args = TrainingArguments(
         output_dir=str(ckpt_dir),
-        num_train_epochs=2,
+        num_train_epochs=1,
         per_device_train_batch_size=1,
         per_device_eval_batch_size=1,
         gradient_accumulation_steps=8,
+        eval_accumulation_steps=4,
         learning_rate=2e-4,
         lr_scheduler_type="cosine",
-        warmup_steps=18,
+        warmup_steps=12,
         optim="paged_adamw_8bit",
         fp16=True,
         bf16=False,
-        logging_steps=15,
+        logging_steps=10,
         eval_strategy="steps",
-        eval_steps=60,
+        eval_steps=45,
         save_strategy="no",
         report_to="none",
         gradient_checkpointing=True,
