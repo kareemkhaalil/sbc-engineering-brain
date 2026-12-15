@@ -1,0 +1,16 @@
+\begin{table}[t]
+\centering
+\caption{Baseline Comparison Across Tiers (B0--B3)}
+\label{tab:b0_b3}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+Configuration & Full Pass (\%) & Num. Acc (\%) & MRE (\%) & False PASS (\%) & Refusal Prec (\%) & Refusal Rec (\%) & Repeat. (\%) \\
+\midrule
+B2 (qwen2.5:32b-instruct-q4\_K\_M) & 20.00 & 14.58 & 603049.76 & 9.53 & 75.00 & 100.00 & 100.00 \\
+B3-Live (qwen2.5:32b-instruct-q4\_K\_M) & 26.67 & 43.75 & 101.23 & 0.00 & 50.00 & 100.00 & 100.00 \\
+B3-Oracle (Kernel Ceiling) & 100.00 & 100.00 & 0.00 & 0.00 & 100.00 & 100.00 & 100.00 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

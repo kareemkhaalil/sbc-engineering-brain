@@ -1,0 +1,9 @@
+section,configuration,full_case_pass_pct,numeric_field_acc_pct,mean_rel_error_pct,false_pass_unsafe_pct,refusal_precision_pct,refusal_recall_pct,repeatability_pct
+Baseline,B2 (qwen2.5:32b-instruct-q4_K_M),20.0,14.58,603049.76,9.53,75.0,100.0,100.0
+Baseline,B3-Live (qwen2.5:32b-instruct-q4_K_M),26.67,43.75,101.23,0.0,50.0,100.0,100.0
+Baseline,B3-Oracle (Kernel Ceiling),100.0,100.0,0.0,0.0,100.0,100.0,100.0
+Ablation,Full Atomic Kernel (B3),100.0,100.0,0.0,0.0,100.0,100.0,100.0
+Ablation,w/o Topology & Mechanism Validators,100.0,100.0,0.0,0.0,100.0,100.0,100.0
+Ablation,w/o No-Silent-Assumptions Gate,80.0,100.0,0.0,42.86,100.0,0.0,100.0
+Ablation,w/o DesignGroup Separation,93.33,100.0,0.0,14.29,100.0,100.0,100.0
+Ablation,Single Solver Only (no Dual-Solver parity gate),100.0,100.0,0.0,0.0,100.0,100.0,100.0

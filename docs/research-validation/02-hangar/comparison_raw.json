@@ -1,0 +1,744 @@
+[
+  {
+    "case": "riyadh-section-clean",
+    "city": "riyadh",
+    "revision_type": "section",
+    "fault": "clean",
+    "expected_affected_file": "",
+    "qa_flag": false,
+    "direct_flag": false,
+    "revision_flag": false,
+    "direct_identified_file": false,
+    "revision_identified_file": false,
+    "qa": "PASS",
+    "direct": [],
+    "revision": [],
+    "milliseconds": {
+      "qa": 56.49970000376925,
+      "direct_extra": 2.82839999999851,
+      "revision_extra": 8.31470001139678
+    }
+  },
+  {
+    "case": "riyadh-section-stale",
+    "city": "riyadh",
+    "revision_type": "section",
+    "fault": "stale",
+    "expected_affected_file": "sap2000_model.s2k",
+    "qa_flag": true,
+    "direct_flag": true,
+    "revision_flag": true,
+    "direct_identified_file": true,
+    "revision_identified_file": true,
+    "qa": "FAIL",
+    "direct": [
+      {
+        "file": "sap2000_model.s2k",
+        "check": "purlins",
+        "expected": [
+          "IPE140"
+        ],
+        "actual": [
+          "Z200x2.0"
+        ],
+        "status": "DIFFERENT"
+      }
+    ],
+    "revision": [
+      {
+        "file": "sap2000_model.s2k",
+        "check": "revision",
+        "status": "DIFFERENT",
+        "expected": "riyadh-section",
+        "actual": "riyadh-r0"
+      },
+      {
+        "file": "sap2000_model.s2k",
+        "check": "source_input",
+        "status": "DIFFERENT",
+        "expected": "a5ff68373751deeede659c5a05ca96d3468664a8fed9f6c6b751c45c81fb28fb",
+        "actual": "ae1785e0342f8f6c17c6e3fc57ce99cb4274fbf773589fb9b07c61698708495e"
+      }
+    ],
+    "milliseconds": {
+      "qa": 47.237199993105605,
+      "direct_extra": 2.7738999924622476,
+      "revision_extra": 8.861299982527271
+    }
+  },
+  {
+    "case": "riyadh-section-value",
+    "city": "riyadh",
+    "revision_type": "section",
+    "fault": "value",
+    "expected_affected_file": "boq_and_cost_estimate.json",
+    "qa_flag": false,
+    "direct_flag": true,
+    "revision_flag": true,
+    "direct_identified_file": true,
+    "revision_identified_file": true,
+    "qa": "PASS",
+    "direct": [
+      {
+        "file": "boq_and_cost_estimate.json",
+        "check": "steel_base_tonnes",
+        "expected": 28.55,
+        "actual": 29.8,
+        "status": "DIFFERENT"
+      }
+    ],
+    "revision": [
+      {
+        "file": "boq_and_cost_estimate.json",
+        "check": "content_hash",
+        "status": "DIFFERENT",
+        "expected": "caedf3e2e01980b223d31e85efd9de5b457cc3cfe49a01053b46c3824e88b660",
+        "actual": "71696b70f5e3a8369704d6112bab630b6eac5fe2b4726f15d463147d855c375f"
+      }
+    ],
+    "milliseconds": {
+      "qa": 32.81299999798648,
+      "direct_extra": 8.552699990104884,
+      "revision_extra": 3.2494000042788684
+    }
+  },
+  {
+    "case": "riyadh-section-missing",
+    "city": "riyadh",
+    "revision_type": "section",
+    "fault": "missing",
+    "expected_affected_file": "opensees_comparison.json",
+    "qa_flag": false,
+    "direct_flag": true,
+    "revision_flag": true,
+    "direct_identified_file": true,
+    "revision_identified_file": true,
+    "qa": "PASS",
+    "direct": [
+      {
+        "file": "opensees_comparison.json",
+        "check": "required",
+        "status": "MISSING"
+      }
+    ],
+    "revision": [],
+    "milliseconds": {
+      "qa": 31.192599999485537,
+      "direct_extra": 0.3265999839641154,
+      "revision_extra": 10.58750000083819
+    }
+  },
+  {
+    "case": "riyadh-material-clean",
+    "city": "riyadh",
+    "revision_type": "material",
+    "fault": "clean",
+    "expected_affected_file": "",
+    "qa_flag": false,
+    "direct_flag": false,
+    "revision_flag": false,
+    "direct_identified_file": false,
+    "revision_identified_file": false,
+    "qa": "PASS",
+    "direct": [],
+    "revision": [],
+    "milliseconds": {
+      "qa": 39.34519999893382,
+      "direct_extra": 2.986999985296279,
+      "revision_extra": 7.6942000014241785
+    }
+  },
+  {
+    "case": "riyadh-material-stale",
+    "city": "riyadh",
+    "revision_type": "material",
+    "fault": "stale",
+    "expected_affected_file": "boq_and_cost_estimate.json",
+    "qa_flag": false,
+    "direct_flag": true,
+    "revision_flag": true,
+    "direct_identified_file": true,
+    "revision_identified_file": true,
+    "qa": "PASS",
+    "direct": [
+      {
+        "file": "boq_and_cost_estimate.json",
+        "check": "concrete_grade",
+        "expected": "C35",
+        "actual": "C30",
+        "status": "DIFFERENT"
+      }
+    ],
+    "revision": [
+      {
+        "file": "boq_and_cost_estimate.json",
+        "check": "revision",
+        "status": "DIFFERENT",
+        "expected": "riyadh-material",
+        "actual": "riyadh-r0"
+      },
+      {
+        "file": "boq_and_cost_estimate.json",
+        "check": "source_input",
+        "status": "DIFFERENT",
+        "expected": "c31235564a0f7b020204e15e572b8e964b92c35c09b2488c19b2b3be56a64433",
+        "actual": "ae1785e0342f8f6c17c6e3fc57ce99cb4274fbf773589fb9b07c61698708495e"
+      }
+    ],
+    "milliseconds": {
+      "qa": 42.971899994881824,
+      "direct_extra": 3.731300006620586,
+      "revision_extra": 11.571799986995757
+    }
+  },
+  {
+    "case": "riyadh-material-value",
+    "city": "riyadh",
+    "revision_type": "material",
+    "fault": "value",
+    "expected_affected_file": "foundation_and_connections.json",
+    "qa_flag": false,
+    "direct_flag": true,
+    "revision_flag": true,
+    "direct_identified_file": true,
+    "revision_identified_file": true,
+    "qa": "PASS",
+    "direct": [
+      {
+        "file": "foundation_and_connections.json",
+        "check": "strength_mpa",
+        "expected": 35,
+        "actual": 40,
+        "status": "DIFFERENT"
+      }
+    ],
+    "revision": [
+      {
+        "file": "foundation_and_connections.json",
+        "check": "content_hash",
+        "status": "DIFFERENT",
+        "expected": "deda5c7c658cb1f9199012438477f07776d256a87e6132b27f88ad193e4669f8",
+        "actual": "7dcdccf7b662f6cd895121472786c8d7b5ac987ad7345a0180c1accf7f6c1b9a"
+      }
+    ],
+    "milliseconds": {
+      "qa": 37.04150000703521,
+      "direct_extra": 3.0667999817524105,
+      "revision_extra": 4.471000022022054
+    }
+  },
+  {
+    "case": "riyadh-material-missing",
+    "city": "riyadh",
+    "revision_type": "material",
+    "fault": "missing",
+    "expected_affected_file": "opensees_comparison.json",
+    "qa_flag": false,
+    "direct_flag": true,
+    "revision_flag": true,
+    "direct_identified_file": true,
+    "revision_identified_file": true,
+    "qa": "PASS",
+    "direct": [
+      {
+        "file": "opensees_comparison.json",
+        "check": "required",
+        "status": "MISSING"
+      }
+    ],
+    "revision": [],
+    "milliseconds": {
+      "qa": 35.57170002022758,
+      "direct_extra": 0.2964999875985086,
+      "revision_extra": 8.632399985799566
+    }
+  },
+  {
+    "case": "riyadh-wind-clean",
+    "city": "riyadh",
+    "revision_type": "wind",
+    "fault": "clean",
+    "expected_affected_file": "",
+    "qa_flag": false,
+    "direct_flag": false,
+    "revision_flag": false,
+    "direct_identified_file": false,
+    "revision_identified_file": false,
+    "qa": "PASS",
+    "direct": [],
+    "revision": [],
+    "milliseconds": {
+      "qa": 38.11150000547059,
+      "direct_extra": 3.01059999037534,
+      "revision_extra": 7.527600013418123
+    }
+  },
+  {
+    "case": "riyadh-wind-stale",
+    "city": "riyadh",
+    "revision_type": "wind",
+    "fault": "stale",
+    "expected_affected_file": "opensees_comparison.json",
+    "qa_flag": false,
+    "direct_flag": false,
+    "revision_flag": true,
+    "direct_identified_file": false,
+    "revision_identified_file": true,
+    "qa": "PASS",
+    "direct": [],
+    "revision": [
+      {
+        "file": "opensees_comparison.json",
+        "check": "revision",
+        "status": "DIFFERENT",
+        "expected": "riyadh-wind",
+        "actual": "riyadh-r0"
+      },
+      {
+        "file": "opensees_comparison.json",
+        "check": "source_input",
+        "status": "DIFFERENT",
+        "expected": "52dbc4cc0bf75d1670233cd1bb7d9db6d651cb7851421b33d0d9c876225ca312",
+        "actual": "ae1785e0342f8f6c17c6e3fc57ce99cb4274fbf773589fb9b07c61698708495e"
+      }
+    ],
+    "milliseconds": {
+      "qa": 32.0378000033088,
+      "direct_extra": 2.6326999941375107,
+      "revision_extra": 8.282800001325086
+    }
+  },
+  {
+    "case": "riyadh-wind-value",
+    "city": "riyadh",
+    "revision_type": "wind",
+    "fault": "value",
+    "expected_affected_file": "structural_results.json",
+    "qa_flag": false,
+    "direct_flag": true,
+    "revision_flag": true,
+    "direct_identified_file": true,
+    "revision_identified_file": true,
+    "qa": "PASS",
+    "direct": [
+      {
+        "file": "structural_results.json",
+        "check": "wind_m_s",
+        "expected": 50.72,
+        "actual": 53.22,
+        "status": "DIFFERENT"
+      }
+    ],
+    "revision": [
+      {
+        "file": "structural_results.json",
+        "check": "content_hash",
+        "status": "DIFFERENT",
+        "expected": "000c049a7586ea7c25679b4a7631c003d2d5df1fb5c797c8eab6d0cb105d711d",
+        "actual": "4ead4c750b1b52626eba849b1e6817d2505db466afad1ec6fafed5f223f625ce"
+      }
+    ],
+    "milliseconds": {
+      "qa": 37.89009997854009,
+      "direct_extra": 3.235100011806935,
+      "revision_extra": 4.346200003055856
+    }
+  },
+  {
+    "case": "riyadh-wind-missing",
+    "city": "riyadh",
+    "revision_type": "wind",
+    "fault": "missing",
+    "expected_affected_file": "opensees_comparison.json",
+    "qa_flag": false,
+    "direct_flag": true,
+    "revision_flag": true,
+    "direct_identified_file": true,
+    "revision_identified_file": true,
+    "qa": "PASS",
+    "direct": [
+      {
+        "file": "opensees_comparison.json",
+        "check": "required",
+        "status": "MISSING"
+      }
+    ],
+    "revision": [],
+    "milliseconds": {
+      "qa": 29.435899981763214,
+      "direct_extra": 0.3347999881953001,
+      "revision_extra": 10.149600013392046
+    }
+  },
+  {
+    "case": "dammam-section-clean",
+    "city": "dammam",
+    "revision_type": "section",
+    "fault": "clean",
+    "expected_affected_file": "",
+    "qa_flag": false,
+    "direct_flag": false,
+    "revision_flag": false,
+    "direct_identified_file": false,
+    "revision_identified_file": false,
+    "qa": "PASS",
+    "direct": [],
+    "revision": [],
+    "milliseconds": {
+      "qa": 44.94140000315383,
+      "direct_extra": 3.7683999980799854,
+      "revision_extra": 12.14459998300299
+    }
+  },
+  {
+    "case": "dammam-section-stale",
+    "city": "dammam",
+    "revision_type": "section",
+    "fault": "stale",
+    "expected_affected_file": "sap2000_model.s2k",
+    "qa_flag": true,
+    "direct_flag": true,
+    "revision_flag": true,
+    "direct_identified_file": true,
+    "revision_identified_file": true,
+    "qa": "FAIL",
+    "direct": [
+      {
+        "file": "sap2000_model.s2k",
+        "check": "purlins",
+        "expected": [
+          "IPE140"
+        ],
+        "actual": [
+          "Z200x2.0"
+        ],
+        "status": "DIFFERENT"
+      }
+    ],
+    "revision": [
+      {
+        "file": "sap2000_model.s2k",
+        "check": "revision",
+        "status": "DIFFERENT",
+        "expected": "dammam-section",
+        "actual": "dammam-r0"
+      },
+      {
+        "file": "sap2000_model.s2k",
+        "check": "source_input",
+        "status": "DIFFERENT",
+        "expected": "ff5187cff069c41b229866d29b827fe2aeb563a246cbc18e3a73838bf9f94829",
+        "actual": "d296eeff412d56307c66cfd13da6ea6468ba6e169be8d54b3489b6ba84f152b5"
+      }
+    ],
+    "milliseconds": {
+      "qa": 53.64709999412298,
+      "direct_extra": 2.8156999906059355,
+      "revision_extra": 8.377999998629093
+    }
+  },
+  {
+    "case": "dammam-section-value",
+    "city": "dammam",
+    "revision_type": "section",
+    "fault": "value",
+    "expected_affected_file": "boq_and_cost_estimate.json",
+    "qa_flag": false,
+    "direct_flag": true,
+    "revision_flag": true,
+    "direct_identified_file": true,
+    "revision_identified_file": true,
+    "qa": "PASS",
+    "direct": [
+      {
+        "file": "boq_and_cost_estimate.json",
+        "check": "steel_base_tonnes",
+        "expected": 48.16,
+        "actual": 49.41,
+        "status": "DIFFERENT"
+      }
+    ],
+    "revision": [
+      {
+        "file": "boq_and_cost_estimate.json",
+        "check": "content_hash",
+        "status": "DIFFERENT",
+        "expected": "e9198108df823e4b9227181d8c80b92851832b3cbb23b5eb0e1f0a1bd4176a4b",
+        "actual": "4c0b881542f920d581a6834832f4b4e780c78fbd3c528000c4379a659331151e"
+      }
+    ],
+    "milliseconds": {
+      "qa": 33.01290000672452,
+      "direct_extra": 8.39759997325018,
+      "revision_extra": 3.1362000154331326
+    }
+  },
+  {
+    "case": "dammam-section-missing",
+    "city": "dammam",
+    "revision_type": "section",
+    "fault": "missing",
+    "expected_affected_file": "opensees_comparison.json",
+    "qa_flag": false,
+    "direct_flag": true,
+    "revision_flag": true,
+    "direct_identified_file": true,
+    "revision_identified_file": true,
+    "qa": "PASS",
+    "direct": [
+      {
+        "file": "opensees_comparison.json",
+        "check": "required",
+        "status": "MISSING"
+      }
+    ],
+    "revision": [],
+    "milliseconds": {
+      "qa": 43.10330000589602,
+      "direct_extra": 0.4251999780535698,
+      "revision_extra": 12.37579999724403
+    }
+  },
+  {
+    "case": "dammam-material-clean",
+    "city": "dammam",
+    "revision_type": "material",
+    "fault": "clean",
+    "expected_affected_file": "",
+    "qa_flag": false,
+    "direct_flag": false,
+    "revision_flag": false,
+    "direct_identified_file": false,
+    "revision_identified_file": false,
+    "qa": "PASS",
+    "direct": [],
+    "revision": [],
+    "milliseconds": {
+      "qa": 47.13430002448149,
+      "direct_extra": 3.214800002751872,
+      "revision_extra": 9.565700020175427
+    }
+  },
+  {
+    "case": "dammam-material-stale",
+    "city": "dammam",
+    "revision_type": "material",
+    "fault": "stale",
+    "expected_affected_file": "boq_and_cost_estimate.json",
+    "qa_flag": false,
+    "direct_flag": true,
+    "revision_flag": true,
+    "direct_identified_file": true,
+    "revision_identified_file": true,
+    "qa": "PASS",
+    "direct": [
+      {
+        "file": "boq_and_cost_estimate.json",
+        "check": "concrete_grade",
+        "expected": "C30",
+        "actual": "C35",
+        "status": "DIFFERENT"
+      }
+    ],
+    "revision": [
+      {
+        "file": "boq_and_cost_estimate.json",
+        "check": "revision",
+        "status": "DIFFERENT",
+        "expected": "dammam-material",
+        "actual": "dammam-r0"
+      },
+      {
+        "file": "boq_and_cost_estimate.json",
+        "check": "source_input",
+        "status": "DIFFERENT",
+        "expected": "fa84409968e9b31d9bede35d4746028d8708dc0bd07da9e8874546956fe806ff",
+        "actual": "d296eeff412d56307c66cfd13da6ea6468ba6e169be8d54b3489b6ba84f152b5"
+      }
+    ],
+    "milliseconds": {
+      "qa": 40.28070002095774,
+      "direct_extra": 3.0427000019699335,
+      "revision_extra": 8.89720002305694
+    }
+  },
+  {
+    "case": "dammam-material-value",
+    "city": "dammam",
+    "revision_type": "material",
+    "fault": "value",
+    "expected_affected_file": "foundation_and_connections.json",
+    "qa_flag": false,
+    "direct_flag": true,
+    "revision_flag": true,
+    "direct_identified_file": true,
+    "revision_identified_file": true,
+    "qa": "PASS",
+    "direct": [
+      {
+        "file": "foundation_and_connections.json",
+        "check": "strength_mpa",
+        "expected": 30,
+        "actual": 35,
+        "status": "DIFFERENT"
+      }
+    ],
+    "revision": [
+      {
+        "file": "foundation_and_connections.json",
+        "check": "content_hash",
+        "status": "DIFFERENT",
+        "expected": "61f546555b6629fd2e614d30ebd53fd71b228a00d11fe564c8e1b5fce42091ef",
+        "actual": "98257f6739ab803d77ed9c2df5bcaad51037c20f08e644d08ee75e239e173aba"
+      }
+    ],
+    "milliseconds": {
+      "qa": 46.12959999940358,
+      "direct_extra": 3.1621999805793166,
+      "revision_extra": 3.268700005719438
+    }
+  },
+  {
+    "case": "dammam-material-missing",
+    "city": "dammam",
+    "revision_type": "material",
+    "fault": "missing",
+    "expected_affected_file": "opensees_comparison.json",
+    "qa_flag": false,
+    "direct_flag": true,
+    "revision_flag": true,
+    "direct_identified_file": true,
+    "revision_identified_file": true,
+    "qa": "PASS",
+    "direct": [
+      {
+        "file": "opensees_comparison.json",
+        "check": "required",
+        "status": "MISSING"
+      }
+    ],
+    "revision": [],
+    "milliseconds": {
+      "qa": 33.63069999613799,
+      "direct_extra": 0.3671000013127923,
+      "revision_extra": 11.662699980661273
+    }
+  },
+  {
+    "case": "dammam-wind-clean",
+    "city": "dammam",
+    "revision_type": "wind",
+    "fault": "clean",
+    "expected_affected_file": "",
+    "qa_flag": false,
+    "direct_flag": false,
+    "revision_flag": false,
+    "direct_identified_file": false,
+    "revision_identified_file": false,
+    "qa": "PASS",
+    "direct": [],
+    "revision": [],
+    "milliseconds": {
+      "qa": 37.981599976774305,
+      "direct_extra": 3.3943000016734004,
+      "revision_extra": 7.667500001844019
+    }
+  },
+  {
+    "case": "dammam-wind-stale",
+    "city": "dammam",
+    "revision_type": "wind",
+    "fault": "stale",
+    "expected_affected_file": "opensees_comparison.json",
+    "qa_flag": false,
+    "direct_flag": false,
+    "revision_flag": true,
+    "direct_identified_file": false,
+    "revision_identified_file": true,
+    "qa": "PASS",
+    "direct": [],
+    "revision": [
+      {
+        "file": "opensees_comparison.json",
+        "check": "revision",
+        "status": "DIFFERENT",
+        "expected": "dammam-wind",
+        "actual": "dammam-r0"
+      },
+      {
+        "file": "opensees_comparison.json",
+        "check": "source_input",
+        "status": "DIFFERENT",
+        "expected": "3b58fc262940694df985cc37dbdbc870dd9390ac76aaf79b32d96b31ffa4b73c",
+        "actual": "d296eeff412d56307c66cfd13da6ea6468ba6e169be8d54b3489b6ba84f152b5"
+      }
+    ],
+    "milliseconds": {
+      "qa": 33.13580001122318,
+      "direct_extra": 3.0919999990146607,
+      "revision_extra": 8.792699984041974
+    }
+  },
+  {
+    "case": "dammam-wind-value",
+    "city": "dammam",
+    "revision_type": "wind",
+    "fault": "value",
+    "expected_affected_file": "structural_results.json",
+    "qa_flag": false,
+    "direct_flag": true,
+    "revision_flag": true,
+    "direct_identified_file": true,
+    "revision_identified_file": true,
+    "qa": "PASS",
+    "direct": [
+      {
+        "file": "structural_results.json",
+        "check": "wind_m_s",
+        "expected": 53.47,
+        "actual": 55.97,
+        "status": "DIFFERENT"
+      }
+    ],
+    "revision": [
+      {
+        "file": "structural_results.json",
+        "check": "content_hash",
+        "status": "DIFFERENT",
+        "expected": "1c6d678bad239eec03ad3679411761eb320ba044a03a409e0363813b390f8d5c",
+        "actual": "5762f3ddef79c0742163775e9a47e3ed86193373f577ba3666038e5c0c22768e"
+      }
+    ],
+    "milliseconds": {
+      "qa": 33.23800000362098,
+      "direct_extra": 2.9878000204917043,
+      "revision_extra": 3.5453999880701303
+    }
+  },
+  {
+    "case": "dammam-wind-missing",
+    "city": "dammam",
+    "revision_type": "wind",
+    "fault": "missing",
+    "expected_affected_file": "opensees_comparison.json",
+    "qa_flag": false,
+    "direct_flag": true,
+    "revision_flag": true,
+    "direct_identified_file": true,
+    "revision_identified_file": true,
+    "qa": "PASS",
+    "direct": [
+      {
+        "file": "opensees_comparison.json",
+        "check": "required",
+        "status": "MISSING"
+      }
+    ],
+    "revision": [],
+    "milliseconds": {
+      "qa": 37.057000008644536,
+      "direct_extra": 0.515200023073703,
+      "revision_extra": 9.140399983152747
+    }
+  }
+]

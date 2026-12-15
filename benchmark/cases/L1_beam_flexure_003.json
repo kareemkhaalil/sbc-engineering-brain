@@ -4,7 +4,7 @@
   "category": "beam_flexure",
   "description": "Simply supported welded I-beam 600x250x20x12, S355, span 9.0 m, factored central point load 120 kN, braced at 3.0 m.",
   "sbc_clauses": [
-    "SBC 306 (steel member design) - clause no. TO_VERIFY; aligned with AISC 360-16 F2"
+    "SBC 306-24 Ch.6 Sec. 6.2 (aligned with AISC 360-16 F2)"
   ],
   "input": {
     "span_m": 9.0,
@@ -20,6 +20,7 @@
     "load_type": "point",
     "point_load_kn": 120.0,
     "Lb_m": 3.0,
+    "Cb": 1.0,
     "support_conditions": "simply_supported"
   },
   "expected_output": {
@@ -29,7 +30,7 @@
     "dc_ratio": 0.233,
     "status": "PASS"
   },
-  "reference_source": "AISC 360-16 F2.1 (Mp = Fy Zx, phi_b = 0.90) - computed in scripts/refmath.py",
+  "reference_source": "AISC 360-16 F2.1/F2.2 (yielding & LTB with Cb=1.0, phi_b = 0.90) - computed in scripts/refmath.py",
   "tolerance_pct": 2.0,
   "split": "test",
   "reference_status": "PROVISIONAL - engineer verification required"

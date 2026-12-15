@@ -1,0 +1,17 @@
+[
+  {
+    "file": "braced-frame-2d.ifcfem",
+    "sha256": "2882fac9a56006280509bb62e11f943e428cde76e939d6be583d481487fb705f",
+    "url": "https://raw.githubusercontent.com/OpenAEC-Foundation/open-fem-studio-mechanics/064f4077c7447105938546de6ee952c110f801ee/examples/braced-frame-2d.ifcfem"
+  },
+  {
+    "file": "steel-hall.ifcfem",
+    "sha256": "0710dd068c67a691db4b47b480a9a3e4f3ac11498d2bfd32fc97a7ea3ab7cc21",
+    "url": "https://raw.githubusercontent.com/OpenAEC-Foundation/open-fem-studio-mechanics/064f4077c7447105938546de6ee952c110f801ee/examples/steel-hall.ifcfem"
+  },
+  {
+    "file": "bim4eeb-fin.ifc",
+    "sha256": "dc58869b12b33b322dbd14a22559aa6b54614baa516288a4c10e60f50bfbc6ab",
+    "url": "https://zenodo.org/records/6685810/files/BIM4EEB_DEMONSTRATION_BLDG_FIN.ifc?download=1"
+  }
+]

@@ -4,7 +4,7 @@
   "category": "building_steel",
   "description": "L-shaped steel roof (24x12 main + 12x12 wing) on 8 columns with unequal tributary areas: DL 1.8 kPa, LL 1.5 kPa. Tests irregular geometry and total gravity equilibrium.",
   "sbc_clauses": [
-    "SBC 301 (loads) + SBC 306 (steel) + SBC 303 (foundations) - clauses TO_VERIFY"
+    "SBC 301-18 Sec. 2.3.2 (LRFD combos) + SBC 306-24 Ch.5/6/12 (AISC 360-16) + SBC 303-18 Ch.4 Sec. 4.2 (bearing)"
   ],
   "input": {
     "plan": "L-shape: 24x12 m main wing + 12x12 m side wing",

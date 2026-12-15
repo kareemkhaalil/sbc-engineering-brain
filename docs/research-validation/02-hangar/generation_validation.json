@@ -1,0 +1,38 @@
+[
+  {
+    "city": "riyadh",
+    "purlin": [
+      "Z200x2.0",
+      "IPE140"
+    ],
+    "qz_kpa": [
+      1.029,
+      1.245
+    ],
+    "foundation_mpa": [
+      30.0,
+      35
+    ],
+    "purlin_changed": true,
+    "wind_pressure_increased": true,
+    "expected_material_strength": true
+  },
+  {
+    "city": "dammam",
+    "purlin": [
+      "Z200x2.0",
+      "IPE140"
+    ],
+    "qz_kpa": [
+      1.176,
+      1.423
+    ],
+    "foundation_mpa": [
+      35.0,
+      30
+    ],
+    "purlin_changed": true,
+    "wind_pressure_increased": true,
+    "expected_material_strength": true
+  }
+]

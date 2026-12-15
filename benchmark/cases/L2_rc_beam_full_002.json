@@ -4,7 +4,7 @@
   "category": "rc_beam_full",
   "description": "Design a 350x700 RC beam (d=630): Mu=520 kNm, Vu=260 kN, f'c=35, fy=420, 2-leg dia.12 stirrups.",
   "sbc_clauses": [
-    "SBC 304 (RC) - clauses TO_VERIFY; aligned with ACI 318-19 9.6 / 22.5"
+    "SBC 304-18 Sec. 9.6.1.2, 9.6.3.3, 22.2 & 22.5.5.1 (aligned with ACI 318-14)"
   ],
   "input": {
     "b_mm": 350,
@@ -23,7 +23,7 @@
     "stirrup_spacing_mm": 300.0,
     "status": "PASS"
   },
-  "reference_source": "ACI 318-19 22.2 flexure + 22.5.5.1 Vc + 9.6.3.3 minimum stirrups",
+  "reference_source": "SBC 304-18 / ACI 318-14 22.2 flexure + 22.5.5.1 Vc + 9.6.3.3 minimum stirrups",
   "tolerance_pct": 4.0,
   "split": "dev",
   "reference_status": "PROVISIONAL - engineer verification required"

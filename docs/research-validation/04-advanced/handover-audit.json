@@ -1,0 +1,232 @@
+{
+  "Medical-Dental Clinic": {
+    "models": {
+      "Clinic_Architectural.ifc": {
+        "schema": "IFC2X3",
+        "elements": 3023,
+        "length_unit_to_m": 1.0,
+        "repeated_id_keys": 0,
+        "counts": {
+          "IfcBeam": 0,
+          "IfcColumn": 0,
+          "IfcFlowSegment": 0,
+          "IfcSpace": 269,
+          "IfcElementQuantity": 269,
+          "IfcStructuralAnalysisModel": 0
+        }
+      },
+      "Clinic_Electrical.ifc": {
+        "schema": "IFC2X3",
+        "elements": 2118,
+        "length_unit_to_m": 1.0,
+        "repeated_id_keys": 0,
+        "counts": {
+          "IfcBeam": 0,
+          "IfcColumn": 0,
+          "IfcFlowSegment": 0,
+          "IfcSpace": 266,
+          "IfcElementQuantity": 266,
+          "IfcStructuralAnalysisModel": 0
+        }
+      },
+      "Clinic_HVAC.ifc": {
+        "schema": "IFC2X3",
+        "elements": 3704,
+        "length_unit_to_m": 0.001,
+        "repeated_id_keys": 0,
+        "counts": {
+          "IfcBeam": 0,
+          "IfcColumn": 0,
+          "IfcFlowSegment": 1548,
+          "IfcSpace": 263,
+          "IfcElementQuantity": 260,
+          "IfcStructuralAnalysisModel": 0
+        }
+      },
+      "Clinic_Plumbing.ifc": {
+        "schema": "IFC2X3",
+        "elements": 6587,
+        "length_unit_to_m": 0.001,
+        "repeated_id_keys": 0,
+        "counts": {
+          "IfcBeam": 0,
+          "IfcColumn": 0,
+          "IfcFlowSegment": 2893,
+          "IfcSpace": 0,
+          "IfcElementQuantity": 0,
+          "IfcStructuralAnalysisModel": 0
+        }
+      },
+      "Clinic_Structural.ifc": {
+        "schema": "IFC2X3",
+        "elements": 1094,
+        "length_unit_to_m": 1.0,
+        "repeated_id_keys": 0,
+        "counts": {
+          "IfcBeam": 738,
+          "IfcColumn": 195,
+          "IfcFlowSegment": 0,
+          "IfcSpace": 0,
+          "IfcElementQuantity": 0,
+          "IfcStructuralAnalysisModel": 0
+        }
+      }
+    },
+    "sheets": {
+      "2013-10-09-Clinic-Design-v14-WORKING-01.xlsx": {
+        "component_rows": 5071,
+        "duplicate_name_keys": 0,
+        "usable_guid_rows": 3891,
+        "resolved_in_selected_ifc": 2853,
+        "unresolved_in_selected_ifc": 1038,
+        "ids_in_multiple_files": 0,
+        "unresolved_space_refs": 0,
+        "unresolved_type_refs": 0,
+        "no_space_value": 0,
+        "no_type_value": 0,
+        "serial_reported": 0,
+        "installation_date_reported": 0,
+        "space_samples": [],
+        "type_samples": []
+      },
+      "2013-10-09-Clinic-Handover-v14.xlsx": {
+        "component_rows": 5071,
+        "duplicate_name_keys": 0,
+        "usable_guid_rows": 3891,
+        "resolved_in_selected_ifc": 2853,
+        "unresolved_in_selected_ifc": 1038,
+        "ids_in_multiple_files": 0,
+        "unresolved_space_refs": 0,
+        "unresolved_type_refs": 0,
+        "no_space_value": 0,
+        "no_type_value": 0,
+        "serial_reported": 2173,
+        "installation_date_reported": 5071,
+        "space_samples": [],
+        "type_samples": []
+      }
+    },
+    "shared_component_names": 5071,
+    "design_only_names": 0,
+    "handover_only_names": 0,
+    "serial_newly_present": 2173,
+    "installation_newly_present": 5071,
+    "global_ids_seen_in_multiple_files": 2,
+    "shared_ids_with_mixed_element_class": 0
+  },
+  "Duplex Apartment": {
+    "models": {
+      "Duplex_A_20110907.ifc": {
+        "schema": "IFC2X3",
+        "elements": 268,
+        "length_unit_to_m": 1.0,
+        "repeated_id_keys": 0,
+        "counts": {
+          "IfcBeam": 8,
+          "IfcColumn": 0,
+          "IfcFlowSegment": 0,
+          "IfcSpace": 21,
+          "IfcElementQuantity": 21,
+          "IfcStructuralAnalysisModel": 0
+        }
+      },
+      "Duplex_Electrical_20121207.ifc": {
+        "schema": "IFC2X3",
+        "elements": 103,
+        "length_unit_to_m": 0.3048,
+        "repeated_id_keys": 0,
+        "counts": {
+          "IfcBeam": 0,
+          "IfcColumn": 0,
+          "IfcFlowSegment": 0,
+          "IfcSpace": 1,
+          "IfcElementQuantity": 1,
+          "IfcStructuralAnalysisModel": 0
+        }
+      },
+      "Duplex_M_20111024_ROOMS_AND_SPACES.ifc": {
+        "schema": "IFC2X3",
+        "elements": 487,
+        "length_unit_to_m": 1.0,
+        "repeated_id_keys": 0,
+        "counts": {
+          "IfcBeam": 0,
+          "IfcColumn": 0,
+          "IfcFlowSegment": 246,
+          "IfcSpace": 37,
+          "IfcElementQuantity": 37,
+          "IfcStructuralAnalysisModel": 0
+        }
+      },
+      "Duplex_MEP_20110907.ifc": {
+        "schema": "IFC2X3",
+        "elements": 926,
+        "length_unit_to_m": 1.0,
+        "repeated_id_keys": 0,
+        "counts": {
+          "IfcBeam": 0,
+          "IfcColumn": 0,
+          "IfcFlowSegment": 427,
+          "IfcSpace": 42,
+          "IfcElementQuantity": 42,
+          "IfcStructuralAnalysisModel": 0
+        }
+      },
+      "Duplex_Plumbing_20121113.ifc": {
+        "schema": "IFC2X3",
+        "elements": 498,
+        "length_unit_to_m": 0.001,
+        "repeated_id_keys": 0,
+        "counts": {
+          "IfcBeam": 0,
+          "IfcColumn": 0,
+          "IfcFlowSegment": 231,
+          "IfcSpace": 1,
+          "IfcElementQuantity": 1,
+          "IfcStructuralAnalysisModel": 0
+        }
+      }
+    },
+    "sheets": {
+      "2012-03-23-Duplex-Design.xlsx": {
+        "component_rows": 232,
+        "duplicate_name_keys": 0,
+        "usable_guid_rows": 232,
+        "resolved_in_selected_ifc": 232,
+        "unresolved_in_selected_ifc": 0,
+        "ids_in_multiple_files": 104,
+        "unresolved_space_refs": 0,
+        "unresolved_type_refs": 0,
+        "no_space_value": 0,
+        "no_type_value": 0,
+        "serial_reported": 0,
+        "installation_date_reported": 0,
+        "space_samples": [],
+        "type_samples": []
+      },
+      "2012-03-23-Duplex-Handover.xlsx": {
+        "component_rows": 232,
+        "duplicate_name_keys": 0,
+        "usable_guid_rows": 232,
+        "resolved_in_selected_ifc": 232,
+        "unresolved_in_selected_ifc": 0,
+        "ids_in_multiple_files": 104,
+        "unresolved_space_refs": 0,
+        "unresolved_type_refs": 0,
+        "no_space_value": 0,
+        "no_type_value": 0,
+        "serial_reported": 232,
+        "installation_date_reported": 232,
+        "space_samples": [],
+        "type_samples": []
+      }
+    },
+    "shared_component_names": 232,
+    "design_only_names": 0,
+    "handover_only_names": 0,
+    "serial_newly_present": 232,
+    "installation_newly_present": 232,
+    "global_ids_seen_in_multiple_files": 373,
+    "shared_ids_with_mixed_element_class": 4
+  }
+}

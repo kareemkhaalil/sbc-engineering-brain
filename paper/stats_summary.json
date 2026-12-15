@@ -1,0 +1,244 @@
+{
+  "models": {
+    "Qwen2.5-14B": {
+      "B0": {
+        "full_case_pass_pct": 4.62,
+        "numeric_field_acc_pct": 3.09,
+        "mean_rel_error_pct": 178.96,
+        "false_pass_unsafe_pct": 41.18,
+        "refusal_precision_pct": 50.0,
+        "refusal_recall_pct": 42.86,
+        "repeatability_pct": 100.0,
+        "n_cases": 65,
+        "n_runs": 1,
+        "k_pass": 3,
+        "n_total": 65,
+        "pass_ci95": [
+          1.6,
+          12.7
+        ],
+        "k_fp": 7,
+        "n_unsafe": 17,
+        "fp_ci95": [
+          21.6,
+          64.0
+        ],
+        "median_rel_error_pct": 56.03
+      },
+      "B1": {
+        "full_case_pass_pct": 6.15,
+        "numeric_field_acc_pct": 5.67,
+        "mean_rel_error_pct": 1171.63,
+        "false_pass_unsafe_pct": 17.65,
+        "refusal_precision_pct": 40.0,
+        "refusal_recall_pct": 57.14,
+        "repeatability_pct": 100.0,
+        "n_cases": 65,
+        "n_runs": 1,
+        "k_pass": 4,
+        "n_total": 65,
+        "pass_ci95": [
+          2.4,
+          14.8
+        ],
+        "k_fp": 3,
+        "n_unsafe": 17,
+        "fp_ci95": [
+          6.2,
+          41.0
+        ],
+        "median_rel_error_pct": 68.69
+      },
+      "B2": {
+        "full_case_pass_pct": 4.62,
+        "numeric_field_acc_pct": 9.79,
+        "mean_rel_error_pct": 17497153673.79,
+        "false_pass_unsafe_pct": 58.82,
+        "refusal_precision_pct": 75.0,
+        "refusal_recall_pct": 42.86,
+        "repeatability_pct": 100.0,
+        "n_cases": 65,
+        "n_runs": 1,
+        "k_pass": 3,
+        "n_total": 65,
+        "pass_ci95": [
+          1.6,
+          12.7
+        ],
+        "k_fp": 10,
+        "n_unsafe": 17,
+        "fp_ci95": [
+          36.0,
+          78.4
+        ],
+        "median_rel_error_pct": 100.0
+      },
+      "B3-Live": {
+        "full_case_pass_pct": 21.54,
+        "numeric_field_acc_pct": 45.36,
+        "mean_rel_error_pct": 27.14,
+        "false_pass_unsafe_pct": 11.76,
+        "refusal_precision_pct": 77.78,
+        "refusal_recall_pct": 100.0,
+        "repeatability_pct": 100.0,
+        "n_cases": 65,
+        "n_runs": 1,
+        "k_pass": 14,
+        "n_total": 65,
+        "pass_ci95": [
+          13.3,
+          33.0
+        ],
+        "k_fp": 2,
+        "n_unsafe": 17,
+        "fp_ci95": [
+          3.3,
+          34.3
+        ],
+        "median_rel_error_pct": 0.0
+      }
+    },
+    "Qwen2.5-32B": {
+      "B0": {
+        "full_case_pass_pct": 6.15,
+        "numeric_field_acc_pct": 11.86,
+        "mean_rel_error_pct": 113.52,
+        "false_pass_unsafe_pct": 17.65,
+        "refusal_precision_pct": 66.67,
+        "refusal_recall_pct": 57.14,
+        "repeatability_pct": 100.0,
+        "n_cases": 65,
+        "n_runs": 1,
+        "k_pass": 4,
+        "n_total": 65,
+        "pass_ci95": [
+          2.4,
+          14.8
+        ],
+        "k_fp": 3,
+        "n_unsafe": 17,
+        "fp_ci95": [
+          6.2,
+          41.0
+        ],
+        "median_rel_error_pct": 42.86
+      },
+      "B1": {
+        "full_case_pass_pct": 7.69,
+        "numeric_field_acc_pct": 13.4,
+        "mean_rel_error_pct": 213.11,
+        "false_pass_unsafe_pct": 17.65,
+        "refusal_precision_pct": 71.43,
+        "refusal_recall_pct": 71.43,
+        "repeatability_pct": 100.0,
+        "n_cases": 65,
+        "n_runs": 1,
+        "k_pass": 5,
+        "n_total": 65,
+        "pass_ci95": [
+          3.3,
+          16.8
+        ],
+        "k_fp": 3,
+        "n_unsafe": 17,
+        "fp_ci95": [
+          6.2,
+          41.0
+        ],
+        "median_rel_error_pct": 36.93
+      },
+      "B2": {
+        "full_case_pass_pct": 4.62,
+        "numeric_field_acc_pct": 9.79,
+        "mean_rel_error_pct": 324498951.44,
+        "false_pass_unsafe_pct": 11.76,
+        "refusal_precision_pct": 75.0,
+        "refusal_recall_pct": 42.86,
+        "repeatability_pct": 100.0,
+        "n_cases": 65,
+        "n_runs": 1,
+        "k_pass": 3,
+        "n_total": 65,
+        "pass_ci95": [
+          1.6,
+          12.7
+        ],
+        "k_fp": 2,
+        "n_unsafe": 17,
+        "fp_ci95": [
+          3.3,
+          34.3
+        ],
+        "median_rel_error_pct": 62.78
+      },
+      "B3-Live": {
+        "full_case_pass_pct": 20.0,
+        "numeric_field_acc_pct": 42.27,
+        "mean_rel_error_pct": 312.14,
+        "false_pass_unsafe_pct": 5.88,
+        "refusal_precision_pct": 33.33,
+        "refusal_recall_pct": 100.0,
+        "repeatability_pct": 100.0,
+        "n_cases": 65,
+        "n_runs": 1,
+        "k_pass": 13,
+        "n_total": 65,
+        "pass_ci95": [
+          12.1,
+          31.3
+        ],
+        "k_fp": 1,
+        "n_unsafe": 17,
+        "fp_ci95": [
+          1.0,
+          27.0
+        ],
+        "median_rel_error_pct": 0.0
+      }
+    }
+  },
+  "mcnemar": {
+    "Qwen2.5-14B": {
+      "pass_b3_over_b2": {
+        "b3_only": 11,
+        "b2_only": 0,
+        "p_value": 0.00098
+      },
+      "safety_b3_over_b2": {
+        "b3_safer": 8,
+        "b2_safer": 0,
+        "p_value": 0.00781
+      }
+    },
+    "Qwen2.5-32B": {
+      "pass_b3_over_b2": {
+        "b3_only": 10,
+        "b2_only": 0,
+        "p_value": 0.00195
+      },
+      "safety_b3_over_b2": {
+        "b3_safer": 2,
+        "b2_safer": 1,
+        "p_value": 1.0
+      }
+    }
+  },
+  "b3_gap": {
+    "Qwen2.5-14B": {
+      "Passed": 14,
+      "Wrong Tool Args / Unit Mapping": 27,
+      "Status / Rubric Flag Mismatch": 9,
+      "JSON / Timeout / Turn Limit": 13,
+      "Over-Refusal on Valid Case": 2,
+      "Omitted Output Key": 0
+    },
+    "Qwen2.5-32B": {
+      "Passed": 13,
+      "Wrong Tool Args / Unit Mapping": 22,
+      "Status / Rubric Flag Mismatch": 9,
+      "JSON / Timeout / Turn Limit": 6,
+      "Over-Refusal on Valid Case": 14,
+      "Omitted Output Key": 1
+    }
+  }
+}

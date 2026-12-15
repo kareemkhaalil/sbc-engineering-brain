@@ -1,0 +1,376 @@
+[
+  {
+    "id": "riyadh-r0",
+    "city": "riyadh",
+    "revision": "r0",
+    "inputs": {
+      "input_architectural_plan.dxf": "c1a3f15ab588c5eb107fa36d6401417a4f2f409cf33839908b387e9de37f819c",
+      "design_parameters.json": "ae1785e0342f8f6c17c6e3fc57ce99cb4274fbf773589fb9b07c61698708495e"
+    },
+    "changes": {},
+    "engine_base": "cd118c8dde53a592db49c4992cdf5592272607d8",
+    "elapsed_s": 538.29,
+    "returncode": 0,
+    "optimizer_passed": true,
+    "sections": {
+      "columns": "HEA280",
+      "main_beams": "IPE400",
+      "purlins": "Z200x2.0",
+      "purlins_count": 65,
+      "bracing": "L70x70x7",
+      "bracing_count": 8
+    },
+    "wind": {
+      "basic_wind_speed_m_s": 46.11,
+      "qz_kpa": 1.029,
+      "p_net_wind_kpa": 1.137,
+      "p_roof_uplift_kpa": -0.797,
+      "p_roof_windward_kpa": -0.797,
+      "p_roof_leeward_kpa": -0.622,
+      "Cs": 0.0305,
+      "W_seismic_kn": 510.0,
+      "Base_Shear_V_kn": 15.54
+    },
+    "opensees": "PASS",
+    "qa": "PASS",
+    "artifacts": {
+      "structural_results.json": "c265f9fc0f9fa4aa274b0803fd56a4c0b9f8c369ace6e37c196557cbc3808e32",
+      "foundation_and_connections.json": "76a99380d19c030cc1a7d3116815432ce9031b360511acb8cd1c6d559c6b6c22",
+      "boq_and_cost_estimate.json": "3b1eaf7e8dfdd77f2d9db74a9a09407fa6bf9af6c9cb5a00ecab938faf22dab0",
+      "opensees_comparison.json": "7f77aedb1e43064f820919ed0b98011068c5cf12690e14af8f384d735b0c9b87",
+      "sap2000_model.s2k": "3d918adc2650df41a7ba71b5acacd6ce90640d693d7d432a97cfa68fa159fd09",
+      "safe_foundation_model.f2k": "4a92d286b315317c524c2cc3022162a1f560e49593e11268840d55584321e6d7"
+    }
+  },
+  {
+    "id": "dammam-r0",
+    "city": "dammam",
+    "revision": "r0",
+    "inputs": {
+      "geometry_graph.json": "b4e874fbe0025ccd3976a1763b48fd834f9ec480e4110a903aaee7178fc6f2f6",
+      "design_parameters.json": "d296eeff412d56307c66cfd13da6ea6468ba6e169be8d54b3489b6ba84f152b5"
+    },
+    "changes": {},
+    "engine_base": "cd118c8dde53a592db49c4992cdf5592272607d8",
+    "elapsed_s": 564.09,
+    "returncode": 0,
+    "optimizer_passed": true,
+    "sections": {
+      "columns": "HEA320",
+      "main_beams": "IPE450",
+      "purlins": "Z200x2.0",
+      "purlins_count": 119,
+      "bracing": "L70x70x7",
+      "bracing_count": 8
+    },
+    "wind": {
+      "basic_wind_speed_m_s": 48.61,
+      "qz_kpa": 1.176,
+      "p_net_wind_kpa": 1.299,
+      "p_roof_uplift_kpa": -0.911,
+      "p_roof_windward_kpa": -0.911,
+      "p_roof_leeward_kpa": -0.711,
+      "Cs": 0.0305,
+      "W_seismic_kn": 856.8,
+      "Base_Shear_V_kn": 26.11
+    },
+    "opensees": "PASS",
+    "qa": "PASS",
+    "artifacts": {
+      "structural_results.json": "cbe79426dcd6d10560620d403b41818200b439328aebf73bc6922dd390679223",
+      "foundation_and_connections.json": "b94e28c6538bec674b889f93697fbe5b4e02a25b4a90e60f222651c16aac8a18",
+      "boq_and_cost_estimate.json": "93a5fa70770ed21bcd2f3e7e73a19b3e048fa9440b8fea08dc1f59f8793f2596",
+      "opensees_comparison.json": "fd221c44d54d612ce9ea7592d7f5ec402b3d974df7a1db339e84ec1eff01e5cc",
+      "sap2000_model.s2k": "04b7dc4ded0124edbe435ecbd2d0efb59fc24c6cfae1da1d10e082fc0eaa1802",
+      "safe_foundation_model.f2k": "cd75cae85e765188f36febd0de73350f6a218910a762a8a800af379d58c77ac4"
+    }
+  },
+  {
+    "id": "riyadh-section",
+    "city": "riyadh",
+    "revision": "section",
+    "inputs": {
+      "input_architectural_plan.dxf": "c1a3f15ab588c5eb107fa36d6401417a4f2f409cf33839908b387e9de37f819c",
+      "design_parameters.json": "a5ff68373751deeede659c5a05ca96d3468664a8fed9f6c6b751c45c81fb28fb"
+    },
+    "changes": {
+      "purlin_type": [
+        "cold_formed_z",
+        "hot_rolled"
+      ]
+    },
+    "engine_base": "cd118c8dde53a592db49c4992cdf5592272607d8",
+    "elapsed_s": 268.45,
+    "returncode": 0,
+    "optimizer_passed": true,
+    "sections": {
+      "columns": "HEA280",
+      "main_beams": "IPE400",
+      "purlins": "IPE140",
+      "purlins_count": 65,
+      "bracing": "L70x70x7",
+      "bracing_count": 8
+    },
+    "wind": {
+      "basic_wind_speed_m_s": 46.11,
+      "qz_kpa": 1.029,
+      "p_net_wind_kpa": 1.137,
+      "p_roof_uplift_kpa": -0.797,
+      "p_roof_windward_kpa": -0.797,
+      "p_roof_leeward_kpa": -0.622,
+      "Cs": 0.0305,
+      "W_seismic_kn": 510.0,
+      "Base_Shear_V_kn": 15.54
+    },
+    "opensees": "PASS",
+    "qa": "PASS",
+    "artifacts": {
+      "structural_results.json": "43c510e5235fb4cf3dbedff2b2c252c6f76299dda2a08fe410f30088bed51adc",
+      "foundation_and_connections.json": "9484d2ad613b8a27fedf3c9a4147a50828ffc69fc94803d8693764e2a886923e",
+      "boq_and_cost_estimate.json": "caedf3e2e01980b223d31e85efd9de5b457cc3cfe49a01053b46c3824e88b660",
+      "opensees_comparison.json": "c7a20d8209e7dfb9bb08ba159a8f3d8ccd774e8abe4a0950b3ff34ec7fdd37e9",
+      "sap2000_model.s2k": "5c3406ddf6340bbd77498b4623be0f573031e30862d6cc29d33e488537225466",
+      "safe_foundation_model.f2k": "436ae791e4bcb3f4ea55fd3aeb94b4356673e874e1a8db86eaf9115c3661024e"
+    }
+  },
+  {
+    "id": "dammam-section",
+    "city": "dammam",
+    "revision": "section",
+    "inputs": {
+      "geometry_graph.json": "b4e874fbe0025ccd3976a1763b48fd834f9ec480e4110a903aaee7178fc6f2f6",
+      "design_parameters.json": "ff5187cff069c41b229866d29b827fe2aeb563a246cbc18e3a73838bf9f94829"
+    },
+    "changes": {
+      "purlin_type": [
+        "cold_formed_z",
+        "hot_rolled"
+      ]
+    },
+    "engine_base": "cd118c8dde53a592db49c4992cdf5592272607d8",
+    "elapsed_s": 416.44,
+    "returncode": 0,
+    "optimizer_passed": true,
+    "sections": {
+      "columns": "HEA320",
+      "main_beams": "IPE450",
+      "purlins": "IPE140",
+      "purlins_count": 119,
+      "bracing": "L70x70x7",
+      "bracing_count": 8
+    },
+    "wind": {
+      "basic_wind_speed_m_s": 48.61,
+      "qz_kpa": 1.176,
+      "p_net_wind_kpa": 1.299,
+      "p_roof_uplift_kpa": -0.911,
+      "p_roof_windward_kpa": -0.911,
+      "p_roof_leeward_kpa": -0.711,
+      "Cs": 0.0305,
+      "W_seismic_kn": 856.8,
+      "Base_Shear_V_kn": 26.11
+    },
+    "opensees": "PASS",
+    "qa": "PASS",
+    "artifacts": {
+      "structural_results.json": "04e56379833c8222aaef214b8556f5e30194329a13b3e831cf6c78d4af181d67",
+      "foundation_and_connections.json": "b61aa4af47339bb118a59d735e7334d6fac9984e81d1cc04680e514b9b27374c",
+      "boq_and_cost_estimate.json": "715cfd411954ab3bd6b59cd40ea9a0b73cf88c2db95b70d683260760d289e9e3",
+      "opensees_comparison.json": "7777202ee5220e620ee371997087a40165ff3bc6d0a864adaebf465e56b3af48",
+      "sap2000_model.s2k": "0c7749051b42fccf2583efdca85e1ad7599f3ef157e93259e57d154063e46422",
+      "safe_foundation_model.f2k": "081621ce471788f64306c0c55890917aa7b8cfce19a173c19b1a6208cd13503a"
+    }
+  },
+  {
+    "id": "riyadh-material",
+    "city": "riyadh",
+    "revision": "material",
+    "inputs": {
+      "input_architectural_plan.dxf": "c1a3f15ab588c5eb107fa36d6401417a4f2f409cf33839908b387e9de37f819c",
+      "design_parameters.json": "c31235564a0f7b020204e15e572b8e964b92c35c09b2488c19b2b3be56a64433"
+    },
+    "changes": {
+      "foundation_strength_mpa": [
+        30.0,
+        35
+      ]
+    },
+    "engine_base": "cd118c8dde53a592db49c4992cdf5592272607d8",
+    "elapsed_s": 558.46,
+    "returncode": 0,
+    "optimizer_passed": true,
+    "sections": {
+      "columns": "HEA280",
+      "main_beams": "IPE400",
+      "purlins": "Z200x2.0",
+      "purlins_count": 65,
+      "bracing": "L70x70x7",
+      "bracing_count": 8
+    },
+    "wind": {
+      "basic_wind_speed_m_s": 46.11,
+      "qz_kpa": 1.029,
+      "p_net_wind_kpa": 1.137,
+      "p_roof_uplift_kpa": -0.797,
+      "p_roof_windward_kpa": -0.797,
+      "p_roof_leeward_kpa": -0.622,
+      "Cs": 0.0305,
+      "W_seismic_kn": 510.0,
+      "Base_Shear_V_kn": 15.54
+    },
+    "opensees": "PASS",
+    "qa": "PASS",
+    "artifacts": {
+      "structural_results.json": "c265f9fc0f9fa4aa274b0803fd56a4c0b9f8c369ace6e37c196557cbc3808e32",
+      "foundation_and_connections.json": "deda5c7c658cb1f9199012438477f07776d256a87e6132b27f88ad193e4669f8",
+      "boq_and_cost_estimate.json": "3b1eaf7e8dfdd77f2d9db74a9a09407fa6bf9af6c9cb5a00ecab938faf22dab0",
+      "opensees_comparison.json": "7f77aedb1e43064f820919ed0b98011068c5cf12690e14af8f384d735b0c9b87",
+      "sap2000_model.s2k": "3d918adc2650df41a7ba71b5acacd6ce90640d693d7d432a97cfa68fa159fd09",
+      "safe_foundation_model.f2k": "1f1cc3ea87804c2bfb89e00f85ad93bd978c95727e27ec88fe96f5d07f641932"
+    }
+  },
+  {
+    "id": "dammam-material",
+    "city": "dammam",
+    "revision": "material",
+    "inputs": {
+      "geometry_graph.json": "b4e874fbe0025ccd3976a1763b48fd834f9ec480e4110a903aaee7178fc6f2f6",
+      "design_parameters.json": "fa84409968e9b31d9bede35d4746028d8708dc0bd07da9e8874546956fe806ff"
+    },
+    "changes": {
+      "foundation_strength_mpa": [
+        35.0,
+        30
+      ]
+    },
+    "engine_base": "cd118c8dde53a592db49c4992cdf5592272607d8",
+    "elapsed_s": 638.83,
+    "returncode": 0,
+    "optimizer_passed": true,
+    "sections": {
+      "columns": "HEA320",
+      "main_beams": "IPE450",
+      "purlins": "Z200x2.0",
+      "purlins_count": 119,
+      "bracing": "L70x70x7",
+      "bracing_count": 8
+    },
+    "wind": {
+      "basic_wind_speed_m_s": 48.61,
+      "qz_kpa": 1.176,
+      "p_net_wind_kpa": 1.299,
+      "p_roof_uplift_kpa": -0.911,
+      "p_roof_windward_kpa": -0.911,
+      "p_roof_leeward_kpa": -0.711,
+      "Cs": 0.0305,
+      "W_seismic_kn": 856.8,
+      "Base_Shear_V_kn": 26.11
+    },
+    "opensees": "PASS",
+    "qa": "PASS",
+    "artifacts": {
+      "structural_results.json": "cbe79426dcd6d10560620d403b41818200b439328aebf73bc6922dd390679223",
+      "foundation_and_connections.json": "a680f6a72305e35079b4ea74084eb39cd34504097adeb4ef3f4f67e0aeb457e8",
+      "boq_and_cost_estimate.json": "93a5fa70770ed21bcd2f3e7e73a19b3e048fa9440b8fea08dc1f59f8793f2596",
+      "opensees_comparison.json": "fd221c44d54d612ce9ea7592d7f5ec402b3d974df7a1db339e84ec1eff01e5cc",
+      "sap2000_model.s2k": "04b7dc4ded0124edbe435ecbd2d0efb59fc24c6cfae1da1d10e082fc0eaa1802",
+      "safe_foundation_model.f2k": "2270858038f8e8871143cedea6aaa1faab5bab2d5467b19c2a804d99985fab78"
+    }
+  },
+  {
+    "id": "riyadh-wind",
+    "city": "riyadh",
+    "revision": "wind",
+    "inputs": {
+      "input_architectural_plan.dxf": "c1a3f15ab588c5eb107fa36d6401417a4f2f409cf33839908b387e9de37f819c",
+      "design_parameters.json": "52dbc4cc0bf75d1670233cd1bb7d9db6d651cb7851421b33d0d9c876225ca312"
+    },
+    "changes": {
+      "wind_km_h": [
+        166.0,
+        182.6
+      ]
+    },
+    "engine_base": "cd118c8dde53a592db49c4992cdf5592272607d8",
+    "elapsed_s": 633.59,
+    "returncode": 0,
+    "optimizer_passed": true,
+    "sections": {
+      "columns": "HEA300",
+      "main_beams": "IPE400",
+      "purlins": "Z200x2.0",
+      "purlins_count": 65,
+      "bracing": "L70x70x7",
+      "bracing_count": 8
+    },
+    "wind": {
+      "basic_wind_speed_m_s": 50.72,
+      "qz_kpa": 1.245,
+      "p_net_wind_kpa": 1.375,
+      "p_roof_uplift_kpa": -0.965,
+      "p_roof_windward_kpa": -0.965,
+      "p_roof_leeward_kpa": -0.753,
+      "Cs": 0.0305,
+      "W_seismic_kn": 510.0,
+      "Base_Shear_V_kn": 15.54
+    },
+    "opensees": "PASS",
+    "qa": "PASS",
+    "artifacts": {
+      "structural_results.json": "000c049a7586ea7c25679b4a7631c003d2d5df1fb5c797c8eab6d0cb105d711d",
+      "foundation_and_connections.json": "7f46993e7f3d70beff411cb9fdac191e035cd02b0ef207f258ab0ccc9c3cc295",
+      "boq_and_cost_estimate.json": "21d71c007d945252ebadb6a1b715bb4f755f6589b152bc1e9f4f82726d988f5b",
+      "opensees_comparison.json": "78a3020650248ed1e4b8e978be3baa51a100e0e50ca01b91743a26fc986b2c43",
+      "sap2000_model.s2k": "4c8af869557795087eff1043a733063f26d6afe1607992427dc53efa9e58caf2",
+      "safe_foundation_model.f2k": "2ff2a2d66d5c5aabac3434d0f15d71be488e10c19a920c2a912d1ad7561bc31d"
+    }
+  },
+  {
+    "id": "dammam-wind",
+    "city": "dammam",
+    "revision": "wind",
+    "inputs": {
+      "geometry_graph.json": "b4e874fbe0025ccd3976a1763b48fd834f9ec480e4110a903aaee7178fc6f2f6",
+      "design_parameters.json": "3b58fc262940694df985cc37dbdbc870dd9390ac76aaf79b32d96b31ffa4b73c"
+    },
+    "changes": {
+      "wind_km_h": [
+        175.0,
+        192.5
+      ]
+    },
+    "engine_base": "cd118c8dde53a592db49c4992cdf5592272607d8",
+    "elapsed_s": 673.01,
+    "returncode": 0,
+    "optimizer_passed": true,
+    "sections": {
+      "columns": "HEB300",
+      "main_beams": "IPE500",
+      "purlins": "Z200x2.5",
+      "purlins_count": 119,
+      "bracing": "L70x70x7",
+      "bracing_count": 8
+    },
+    "wind": {
+      "basic_wind_speed_m_s": 53.47,
+      "qz_kpa": 1.423,
+      "p_net_wind_kpa": 1.572,
+      "p_roof_uplift_kpa": -1.103,
+      "p_roof_windward_kpa": -1.103,
+      "p_roof_leeward_kpa": -0.861,
+      "Cs": 0.0305,
+      "W_seismic_kn": 856.8,
+      "Base_Shear_V_kn": 26.11
+    },
+    "opensees": "PASS",
+    "qa": "PASS",
+    "artifacts": {
+      "structural_results.json": "1c6d678bad239eec03ad3679411761eb320ba044a03a409e0363813b390f8d5c",
+      "foundation_and_connections.json": "7ecb47c3b779f76af4e0553000236d7117afeaa1319ad690c4d3d05e96c4ce9c",
+      "boq_and_cost_estimate.json": "9d179de23b3a0bc982900ca5f1c1c6d2f92e295004d7483afbd377628815fc0e",
+      "opensees_comparison.json": "c1d44863f3d4f0af24b8ba41232e60b10c3289bb03502717734bc86ddbaffc3b",
+      "sap2000_model.s2k": "6956008113ceeca4a580942acb3b25d7d1cfcf6d051e023512c3de654ca4f5fd",
+      "safe_foundation_model.f2k": "11a0e8d5c2030c5f606b0fc07a54e92be576560217112d16ece07ca48d859514"
+    }
+  }
+]

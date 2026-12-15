@@ -1,0 +1,86 @@
+[
+  {
+    "file": "Medical-Dental Clinic\\2013-10-09-Clinic-Design-v14-WORKING-01.xlsx",
+    "url": "https://raw.githubusercontent.com/buildingsmart-community/Community-Sample-Test-Files/31eb1dd0a0406fb9ebf0ebd823b48e1ec95afc08/IFC%202.3.0.1%20(IFC%202x3)/Medical-Dental%20Clinic/2013-10-09-Clinic-Design-v14-WORKING-01.xlsx",
+    "sha256": "ceef8f581a5244fe4de66ab9f1c89e5706f6c57868eeccd4f942f92e429fe5f1",
+    "size": 1418464
+  },
+  {
+    "file": "Medical-Dental Clinic\\2013-10-09-Clinic-Handover-v14.xlsx",
+    "url": "https://raw.githubusercontent.com/buildingsmart-community/Community-Sample-Test-Files/31eb1dd0a0406fb9ebf0ebd823b48e1ec95afc08/IFC%202.3.0.1%20(IFC%202x3)/Medical-Dental%20Clinic/2013-10-09-Clinic-Handover-v14.xlsx",
+    "sha256": "cc539fe27e3a8df5c80bc6710c17f96f329c3d5d1b023b4246536333bcd77b7a",
+    "size": 1547559
+  },
+  {
+    "file": "Medical-Dental Clinic\\Clinic_Architectural.ifc",
+    "url": "https://media.githubusercontent.com/media/buildingsmart-community/Community-Sample-Test-Files/31eb1dd0a0406fb9ebf0ebd823b48e1ec95afc08/IFC%202.3.0.1%20(IFC%202x3)/Medical-Dental%20Clinic/Clinic_Architectural.ifc",
+    "sha256": "2ac970ce065ecac4e0c9e5f453a257169e90d0067f419b7e33533a64ef837880",
+    "size": 13003205
+  },
+  {
+    "file": "Medical-Dental Clinic\\Clinic_Electrical.ifc",
+    "url": "https://media.githubusercontent.com/media/buildingsmart-community/Community-Sample-Test-Files/31eb1dd0a0406fb9ebf0ebd823b48e1ec95afc08/IFC%202.3.0.1%20(IFC%202x3)/Medical-Dental%20Clinic/Clinic_Electrical.ifc",
+    "sha256": "70c436de1f1e8a860acfba61b68da1c9243d18dcbbddb98b88b550a642d95d32",
+    "size": 6800204
+  },
+  {
+    "file": "Medical-Dental Clinic\\Clinic_HVAC.ifc",
+    "url": "https://media.githubusercontent.com/media/buildingsmart-community/Community-Sample-Test-Files/31eb1dd0a0406fb9ebf0ebd823b48e1ec95afc08/IFC%202.3.0.1%20(IFC%202x3)/Medical-Dental%20Clinic/Clinic_HVAC.ifc",
+    "sha256": "39c88a79f48fbe56da86afb0fb3ebd188f8930df3df7dbfbd9ecaa535aaeab9b",
+    "size": 26914597
+  },
+  {
+    "file": "Medical-Dental Clinic\\Clinic_Plumbing.ifc",
+    "url": "https://media.githubusercontent.com/media/buildingsmart-community/Community-Sample-Test-Files/31eb1dd0a0406fb9ebf0ebd823b48e1ec95afc08/IFC%202.3.0.1%20(IFC%202x3)/Medical-Dental%20Clinic/Clinic_Plumbing.ifc",
+    "sha256": "e662a8d0273694b745a313fc18ee8d4916db03453caa8f9d00d4d80b62bb6e23",
+    "size": 55834520
+  },
+  {
+    "file": "Medical-Dental Clinic\\Clinic_Structural.ifc",
+    "url": "https://media.githubusercontent.com/media/buildingsmart-community/Community-Sample-Test-Files/31eb1dd0a0406fb9ebf0ebd823b48e1ec95afc08/IFC%202.3.0.1%20(IFC%202x3)/Medical-Dental%20Clinic/Clinic_Structural.ifc",
+    "sha256": "325287b375f154dc79504c4bbf67b40c501f458f23a8c4ba13b27171e00533d8",
+    "size": 19058175
+  },
+  {
+    "file": "Duplex Apartment\\2012-03-23-Duplex-Design.xlsx",
+    "url": "https://raw.githubusercontent.com/buildingsmart-community/Community-Sample-Test-Files/31eb1dd0a0406fb9ebf0ebd823b48e1ec95afc08/IFC%202.3.0.1%20(IFC%202x3)/Duplex%20Apartment/2012-03-23-Duplex-Design.xlsx",
+    "sha256": "ff7dde2cf3c71da2f7854ca8e21b5b73c513b2acc219d5eaf19aeaba8423bf9e",
+    "size": 197832
+  },
+  {
+    "file": "Duplex Apartment\\2012-03-23-Duplex-Handover.xlsx",
+    "url": "https://raw.githubusercontent.com/buildingsmart-community/Community-Sample-Test-Files/31eb1dd0a0406fb9ebf0ebd823b48e1ec95afc08/IFC%202.3.0.1%20(IFC%202x3)/Duplex%20Apartment/2012-03-23-Duplex-Handover.xlsx",
+    "sha256": "26cdaf0bbf34b67f0f68c78de5bc3c1c3a285df97223c2704c9175b1936fdd4a",
+    "size": 233186
+  },
+  {
+    "file": "Duplex Apartment\\Duplex_A_20110907.ifc",
+    "url": "https://media.githubusercontent.com/media/buildingsmart-community/Community-Sample-Test-Files/31eb1dd0a0406fb9ebf0ebd823b48e1ec95afc08/IFC%202.3.0.1%20(IFC%202x3)/Duplex%20Apartment/Duplex_A_20110907.ifc",
+    "sha256": "b347a2c8aa8fff6db896a4417a9c50c22ac0ccd7c5cfc22b99b8d29336c606ed",
+    "size": 2380763
+  },
+  {
+    "file": "Duplex Apartment\\Duplex_Electrical_20121207.ifc",
+    "url": "https://media.githubusercontent.com/media/buildingsmart-community/Community-Sample-Test-Files/31eb1dd0a0406fb9ebf0ebd823b48e1ec95afc08/IFC%202.3.0.1%20(IFC%202x3)/Duplex%20Apartment/Duplex_Electrical_20121207.ifc",
+    "sha256": "d47b014ed5b3428496683ee75e4664013f6df8237ea571b8d13f877cea0b7a94",
+    "size": 1602758
+  },
+  {
+    "file": "Duplex Apartment\\Duplex_MEP_20110907.ifc",
+    "url": "https://media.githubusercontent.com/media/buildingsmart-community/Community-Sample-Test-Files/31eb1dd0a0406fb9ebf0ebd823b48e1ec95afc08/IFC%202.3.0.1%20(IFC%202x3)/Duplex%20Apartment/Duplex_MEP_20110907.ifc",
+    "sha256": "13976a8e223f177a6d7123679e4b02e750cd90c13f7bb20c593be125d9407119",
+    "size": 17871432
+  },
+  {
+    "file": "Duplex Apartment\\Duplex_M_20111024_ROOMS_AND_SPACES.ifc",
+    "url": "https://media.githubusercontent.com/media/buildingsmart-community/Community-Sample-Test-Files/31eb1dd0a0406fb9ebf0ebd823b48e1ec95afc08/IFC%202.3.0.1%20(IFC%202x3)/Duplex%20Apartment/Duplex_M_20111024_ROOMS_AND_SPACES.ifc",
+    "sha256": "3cd577ecff9daf91632789a408070251a431b198de7be47f64e01c7fda1be92b",
+    "size": 8781887
+  },
+  {
+    "file": "Duplex Apartment\\Duplex_Plumbing_20121113.ifc",
+    "url": "https://media.githubusercontent.com/media/buildingsmart-community/Community-Sample-Test-Files/31eb1dd0a0406fb9ebf0ebd823b48e1ec95afc08/IFC%202.3.0.1%20(IFC%202x3)/Duplex%20Apartment/Duplex_Plumbing_20121113.ifc",
+    "sha256": "abfaf5c0979b6b4b05182aec7ada8945374bdb414db76c763724d549b41b212b",
+    "size": 31556138
+  }
+]

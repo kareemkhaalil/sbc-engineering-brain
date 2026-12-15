@@ -8,12 +8,12 @@ import refmath as R
 from cases_l1 import mk, SBC, SRC
 
 SBC.update({
-    "building_steel": "SBC 301 (loads) + SBC 306 (steel) + SBC 303 (foundations) - clauses TO_VERIFY",
-    "building_rc": "SBC 301 Ch.9 (seismic) + SBC 304 (RC) - clauses TO_VERIFY",
-    "edge_missing_input": "SBC 301 Ch.6 (wind) - default/assumption rules TO_VERIFY",
-    "edge_overload": "SBC 301 Ch.4 (live loads) + SBC 306 - clauses TO_VERIFY",
-    "edge_weak_soil": "SBC 303 Ch.4 (foundations) - clauses TO_VERIFY",
-    "edge_coastal_wind": "SBC 301 Ch.6 wind + durability requirements - clauses TO_VERIFY",
+    "building_steel": "SBC 301-18 (loads) + SBC 306-18 (steel) + SBC 303-18 (foundations) - clauses TO_VERIFY",
+    "building_rc": "SBC 301-18 Ch.12 (seismic) + SBC 304-18 (RC) - clauses TO_VERIFY",
+    "edge_missing_input": "SBC 301-18 Ch.26 (wind) - default/assumption rules TO_VERIFY",
+    "edge_overload": "SBC 301-18 Ch.4 (live loads) + SBC 306-18 - clauses TO_VERIFY",
+    "edge_weak_soil": "SBC 303-18 Ch.4 (foundations) - clauses TO_VERIFY",
+    "edge_coastal_wind": "SBC 301-18 Ch.26-27 wind + durability requirements - clauses TO_VERIFY",
 })
 SRC.update({
     "building_steel": "tributary-area gravity take-down + ASCE 7-16 Eq.27.3-1 wind + AISC 360 E3 - scripts/refmath.py",
@@ -35,9 +35,10 @@ def build():
     A_roof = 12.0 * 12.0
     wu = 1.2 * 1.5 + 1.6 * 1.0
     Pu = wu * A_roof / 4.0
+    Ps_col = (1.5 + 1.0) * (A_roof / 4.0)
     sec = R.shs(200, 10)
     col = R.aisc_e3_compression(sec["A"], sec["r"], 275.0, 5.0, Pu)
-    foot = R.footing_size(Pu + 8.0, 0.0, 200.0, thk_m=0.5)
+    foot = R.footing_size(Ps_col, 0.0, 200.0, thk_m=0.5)
     inp = {"plan_m": [12.0, 12.0], "columns": 4, "roof_dead_kPa": 1.5,
            "roof_live_kPa": 1.0, "column_height_m": 5.0, "column_section": "SHS 200x200x10",
            "steel_grade": "S275", "qa_kPa": 200.0, "load_combination": "1.2D + 1.6L"}
@@ -69,41 +70,43 @@ def build():
     span, length, eave, rise = 20.0, 30.0, 6.0, 2.0
     slope = math.sqrt((span / 2) ** 2 + rise ** 2)
     roof_area = 2 * slope * length
-    wu3 = 1.2 * 0.9 + 1.6 * 0.6
-    total_g = wu3 * roof_area
+    plan_area = span * length
+    total_g = 1.2 * 0.9 * roof_area + 1.6 * 0.6 * plan_area
+    h_mean = eave + rise / 2.0
     V = 45.0
-    q = R.wind_qz(V, eave, "C")
-    F_base = q["qz_kPa"] * 0.85 * (0.8 + 0.5) * (span * eave)
+    q = R.wind_qz(V, h_mean, "C")
+    F_base = q["qz_kPa"] * 0.85 * (0.8 + 0.5) * (length * eave)
     inp = {"span_m": span, "length_m": length, "eave_m": eave, "ridge_rise_m": rise,
            "columns": 12, "roof_dead_kPa": 0.9, "roof_live_kPa": 0.6,
            "V_ms": V, "exposure": "C", "qa_kPa": 150.0}
     exp = {"roof_area_m2": round(roof_area, 1),
            "total_factored_gravity_kN": round(total_g, 1),
-           "qz_at_eave_kPa": q["qz_kPa"], "wind_base_shear_kN": round(F_base, 1)}
+           "qh_at_mean_roof_kPa": q["qz_kPa"], "wind_base_shear_kN": round(F_base, 1)}
     out.append(mk("L3_steel_gable_12col", 3, "building_steel",
-                  "Gable-frame hanger 20x30 m, eave 6 m, ridge rise 2 m, 12 columns: roof DL 0.9, LL 0.6 kPa, V=45 m/s Exposure C. Tests sloped geometry, uplift awareness and wind base shear.",
+                  "Gable-frame hanger 20x30 m, eave 6 m, ridge rise 2 m, 12 columns: roof DL 0.9, LL 0.6 kPa, V=45 m/s Exposure C. Tests sloped geometry, uplift awareness and broadside wind base shear.",
                   inp, exp, tol=10.0,
                   detail={"slope_length_m": round(slope, 3), "roof_area_m2": round(roof_area, 1),
-                          "wu_kPa": wu3, "wind_qz": q, "wind_base_shear_kN": round(F_base, 1),
-                          "note": "base shear uses wall Cp 0.8 + 0.5 with internal pressure cancelling on opposite walls"},
+                          "h_mean_m": h_mean, "wind_qz": q, "wind_base_shear_kN": round(F_base, 1),
+                          "note": "uniform qh at h_mean=7.0 m on actual vertical walls (length * eave = 180 m2) with wall Cp 0.8 + 0.5 (-1.8% vs exact ASCE 7-16 Ch.27 wall+roof Case B thrust 198.4 kN); Lr applied on horizontal plan 600 m2"},
                   extra_notes=L3_NOTE))
 
     # ------------------------------------------- L3 RC 3-storey 12 columns
     floor_area, floors, hn = 600.0, 3, 10.5
     DL, LL = 6.0, 3.0
-    W = floors * floor_area * (DL + 0.25 * LL)
+    W = floors * floor_area * DL
     T = R.approx_T(hn, "rc_mrf")
     elf = R.asce_elf(1.00, 0.60, 8.0, 1.0, T, W)
     inp = {"floor_area_m2": floor_area, "stories": floors, "height_m": hn,
-           "dead_kPa": DL, "live_kPa": LL, "SDS": 1.00, "SD1": 0.60, "R": 8.0,
+           "dead_kPa": DL, "live_kPa": LL, "occupancy": "office",
+           "SDS": 1.00, "SD1": 0.60, "R": 8.0,
            "Ie": 1.0, "system": "RC special moment frame", "columns": 12}
     exp = {"seismic_weight_kN": round(W, 1), "T_approx_s": round(T, 3),
            "Cs": elf["Cs"], "V_kN": elf["V_kN"]}
     out.append(mk("L3_rc_3story_12col", 3, "building_rc",
-                  "3-storey RC moment frame, 600 m2 per floor, height 10.5 m, DL 6.0 + LL 3.0 kPa, SDS 1.0 / SD1 0.6, R=8, 12 columns. Tests seismic weight, approximate period and ELF base shear.",
+                  "3-storey RC office moment frame, 600 m2 per floor, height 10.5 m, DL 6.0 + LL 3.0 kPa, SDS 1.0 / SD1 0.6, R=8, 12 columns. Tests seismic weight, approximate period and ELF base shear.",
                   inp, exp, tol=10.0,
                   detail={"W_kN": round(W, 1), "T_s": round(T, 3), "elf": elf,
-                          "note": "T from Table 12.8-2 Ct=0.0466, x=0.9; W = D + 0.25L per 12.7.2"},
+                          "note": "T from Table 12.8-2 Ct=0.0466, x=0.9; W = D (office occupancy, no 0.25L storage addition per 12.7.2)"},
                   extra_notes=L3_NOTE))
 
     # ------------------------------------------- L3 edge: missing wind input

@@ -2,14 +2,15 @@
   "case_id": "L1_wind_pressure_003",
   "level": 1,
   "category": "wind_pressure",
-  "description": "Coastal site: V=52 m/s, Exposure D, wall at z=20 m, plan L/B >= 2 (leeward Cp = -0.3).",
+  "description": "Coastal site: V=52 m/s, Exposure D, mean roof height h=20 m, wall at z=20 m, plan L/B >= 2 (leeward Cp = -0.3).",
   "sbc_clauses": [
-    "SBC 301 Ch.6 (wind loads) - clause/table no. TO_VERIFY; aligned with ASCE 7-16 Ch.26-27"
+    "SBC 301-18 Sec. 26.10-1 & Sec. 27.3-1 (aligned with ASCE 7-16 Eq. 26.10-1 & 27.3-1)"
   ],
   "input": {
     "V_ms": 52.0,
     "exposure": "D",
     "z_m": 20.0,
+    "h_m": 20.0,
     "Kzt": 1.0,
     "Kd": 0.85,
     "Ke": 1.0,
@@ -23,7 +24,7 @@
   "expected_output": {
     "Kz": 1.332,
     "qz_kPa": 1.876,
-    "p_windward_kPa": 0.938,
+    "p_windward_kPa": 1.613,
     "p_leeward_kPa": -0.816,
     "p_net_horizontal_kPa": 1.754
   },

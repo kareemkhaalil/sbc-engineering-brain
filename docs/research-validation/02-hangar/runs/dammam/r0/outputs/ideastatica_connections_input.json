@@ -1,0 +1,75 @@
+{
+  "project_info": {
+    "name": "PRJ-005_Dammam_Logistics_Hangar_24x42",
+    "standard": "AISC 360-16 / SBC 306",
+    "units": "Metric"
+  },
+  "connections": [
+    {
+      "connection_id": "CONN-01_BasePlate_Col_HEA320",
+      "connected_members": [
+        {
+          "id": "Column",
+          "section": "HEA320",
+          "material": "S275JR"
+        }
+      ],
+      "base_plate": {
+        "length": 510.0,
+        "width": 500.0,
+        "thickness": 20.0,
+        "material": "S275JR"
+      },
+      "concrete_block": {
+        "length": 650,
+        "width": 650,
+        "depth": 1200,
+        "material": "C35"
+      },
+      "anchors": {
+        "count": 4,
+        "diameter": 24,
+        "grade": "8.8",
+        "embedment": 350
+      },
+      "design_forces": {
+        "N_axial_kN": 130.18,
+        "Vx_shear_kN": 104.54,
+        "Vy_shear_kN": 82.58,
+        "Mx_kNm": 82.86,
+        "My_kNm": 303.66
+      }
+    },
+    {
+      "connection_id": "CONN-02_Moment_Beam_IPE450_To_Col_HEA320",
+      "column": {
+        "section": "HEA320",
+        "material": "S275JR"
+      },
+      "beam": {
+        "section": "IPE450",
+        "material": "S275JR"
+      },
+      "end_plate": {
+        "height": 570.0,
+        "width": 240.0,
+        "thickness": 20.0,
+        "material": "S275JR"
+      },
+      "bolts": {
+        "count": 8,
+        "size": "M22",
+        "grade": "10.9"
+      },
+      "welds": {
+        "flange_throat_mm": 8.0,
+        "web_throat_mm": 6.0
+      },
+      "design_forces": {
+        "M_moment_kNm": 319.28,
+        "V_shear_kN": 86.37,
+        "N_axial_kN": 0.0
+      }
+    }
+  ]
+}

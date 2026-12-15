@@ -3,7 +3,7 @@
   "provisional": true,
   "computed_by": "scripts/build_bench.py -> refmath.py (deterministic, stdlib only)",
   "method": "hand-calculable formula, no software",
-  "formula_source": "AISC 360-16 F2.1 (Mp = Fy Zx, phi_b = 0.90) - computed in scripts/refmath.py",
+  "formula_source": "AISC 360-16 F2.1/F2.2 (yielding & LTB with Cb=1.0, phi_b = 0.90) - computed in scripts/refmath.py",
   "sbc_clause_to_verify": "SBC 306 (steel member design) - clause no. TO_VERIFY; aligned with AISC 360-16 F2",
   "steps": {
     "Lp_mm": 1646.2,

@@ -4,7 +4,7 @@
   "category": "edge_overload",
   "description": "Heavy warehouse floor: LL 15 kPa, DL 4 kPa, 600 m2 on 12 columns, SHS 180x8 S275. The column is genuinely overstressed; the pipeline must detect and report it.",
   "sbc_clauses": [
-    "SBC 301 Ch.4 (live loads) + SBC 306 - clauses TO_VERIFY"
+    "SBC 301-18 Ch.4 Table 4.3-1 (storage live loads) & Sec. 2.3.2 + SBC 306-24 Ch.5 Sec. 5.3 (AISC 360-16 E3)"
   ],
   "input": {
     "floor_area_m2": 600.0,

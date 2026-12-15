@@ -81,9 +81,9 @@ def aisc_f2_flexure(sec, Fy, Mu_kNm, Lb_m, Cb=1.0):
 
 
 def aisc_g2_shear(sec, Fy, Vu_kN):
-    """AISC 360-16 G2.1, stiffened web, Cv = 1.0 when h/tw <= 2.24 sqrt(E/Fy)."""
-    Aw = sec["hw"] * sec["tw"]
-    lim = 2.24 * math.sqrt(E_STEEL / Fy)
+    """AISC 360-16 G2.1, welded built-up web: Aw = d*tw, Cv1 = 1.0 when h/tw <= 1.10*sqrt(5.34*E/Fy)."""
+    Aw = sec["h"] * sec["tw"]
+    lim = 1.10 * math.sqrt(5.34 * E_STEEL / Fy)
     Cv = 1.0 if sec["hw"] / sec["tw"] <= lim else None
     if Cv is None:
         raise ValueError("h/tw beyond the Cv=1.0 range; case not supported")
@@ -134,10 +134,11 @@ def wind_qz(V_ms, z_m, exposure, Kzt=1.0, Kd=0.85, Ke=1.0):
 
 
 def wind_wall_pressure(qz_kPa, G, Cp, GCpi=0.18, qi_kPa=None):
-    """ASCE 7-16 Eq. 27.3-1: p = q G Cp - qi (GCpi)."""
+    """ASCE 7-16 Eq.27.3-1: governing sign of +/-GCpi for windward (Cp>=0 -> -GCpi) and leeward (Cp<0 -> +GCpi)."""
     qi = qz_kPa if qi_kPa is None else qi_kPa
-    return dict(G=G, Cp=Cp, GCpi=GCpi,
-                p_kPa=_r(qz_kPa * G * Cp - qi * GCpi, 3))
+    signed_gcpi = -GCpi if Cp >= 0 else GCpi
+    return dict(G=G, Cp=Cp, GCpi=signed_gcpi,
+                p_kPa=_r(qz_kPa * G * Cp - qi * signed_gcpi, 3))
 
 
 def asce_elf(SDS, SD1, R, Ie, T_s, W_kN, TL=6.0):
@@ -211,7 +212,7 @@ def footing_oneway(Pu_kN, B_m, c_mm, d_mm, fc, phi=0.75):
 
 # ------------------------------------------------------------------------- ACI
 def beta1(fc):
-    return max(0.85 - 0.05 * (fc - 28.0) / 7.0, 0.65)
+    return min(0.85, max(0.85 - 0.05 * (fc - 28.0) / 7.0, 0.65))
 
 
 def rc_beam_flexure(b_mm, d_mm, fc, fy, Mu_kNm, phi=0.90):
@@ -266,17 +267,33 @@ def bar_area(dia):
 
 
 # ----------------------------------------------------------------- base plate
-def base_plate(Pu_kN, B_mm, N_mm, fc, Fy, d_col_mm, A2_over_A1=1.0, phi_c=0.65):
-    """AISC DG1: concrete bearing + plate thickness for uniform bearing."""
+def base_plate(Pu_kN, B_mm, N_mm, fc, Fy, d_col_mm, A2_over_A1=1.0, phi_c=0.65, bf_col_mm=None):
+    """AISC DG1 Section 3.1.2: concrete bearing + plate thickness l = max(m, n, lambda*n')."""
     A1 = B_mm * N_mm
     Pp = 0.85 * fc * A1 * min(math.sqrt(A2_over_A1), 2.0)
     phiPp = phi_c * Pp / 1000.0
     fp = Pu_kN * 1000.0 / A1                     # MPa
     m = (N_mm - 0.95 * d_col_mm) / 2.0
-    tp = math.sqrt(2.0 * fp * m ** 2 / (0.90 * Fy))
-    return dict(A1_mm2=_r(A1, 0), phi_Pp_kN=_r(phiPp, 1), fp_MPa=_r(fp, 3),
-                m_mm=_r(m, 1), tp_req_mm=_r(tp, 1),
-                status="PASS" if Pu_kN <= phiPp else "FAIL")
+    if bf_col_mm is not None:
+        n = (B_mm - 0.80 * bf_col_mm) / 2.0
+        X = (4.0 * d_col_mm * bf_col_mm / ((d_col_mm + bf_col_mm) ** 2)) * (Pu_kN / phiPp)
+        X = min(max(X, 0.0), 1.0)
+        lam = min(1.0, 2.0 * math.sqrt(X) / (1.0 + math.sqrt(max(1.0 - X, 0.0))))
+        n_prime = math.sqrt(d_col_mm * bf_col_mm) / 4.0
+        lam_n_prime = lam * n_prime
+        l_gov = max(m, n, lam_n_prime)
+    else:
+        n = None
+        lam_n_prime = None
+        l_gov = m
+    tp = math.sqrt(2.0 * fp * l_gov ** 2 / (0.90 * Fy))
+    out = dict(A1_mm2=_r(A1, 0), phi_Pp_kN=_r(phiPp, 1), fp_MPa=_r(fp, 3),
+               m_mm=_r(m, 1))
+    if bf_col_mm is not None:
+        out.update(n_mm=_r(n, 1), lambda_n_prime_mm=_r(lam_n_prime, 1))
+    out.update(l_gov_mm=_r(l_gov, 1), tp_req_mm=_r(tp, 1),
+               status="PASS" if Pu_kN <= phiPp else "FAIL")
+    return out
 
 
 def deflection_udl(w_kN_m, L_m, I_mm4, limit_ratio=250.0):

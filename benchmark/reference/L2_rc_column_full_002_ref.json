@@ -3,8 +3,8 @@
   "provisional": true,
   "computed_by": "scripts/build_bench.py -> refmath.py (deterministic, stdlib only)",
   "method": "hand-calculable formula, no software",
-  "formula_source": "ACI 318-19 22.4.2.1 (phi Pn,max) with rho limits 10.6.1.1",
-  "sbc_clause_to_verify": "SBC 304 (RC) - clauses TO_VERIFY; aligned with ACI 318-19 10.6 / 22.4",
+  "formula_source": "SBC 304-18 / ACI 318-14 22.4.2.1 (phi Pn,max) with rho limits 10.6.1.1",
+  "sbc_clause_to_verify": "SBC 304-18 (RC) - clauses TO_VERIFY; aligned with ACI 318-14 10.6 / 22.4",
   "steps": {
     "Po_req_kN": 8653.8,
     "Ast_req_mm2": 3117.0,

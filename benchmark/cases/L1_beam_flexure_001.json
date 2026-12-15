@@ -4,7 +4,7 @@
   "category": "beam_flexure",
   "description": "Simply supported welded I-beam 500x200x16x10, span 6.0 m, factored UDL 25 kN/m, laterally braced at 2.0 m.",
   "sbc_clauses": [
-    "SBC 306 (steel member design) - clause no. TO_VERIFY; aligned with AISC 360-16 F2"
+    "SBC 306-24 Ch.6 Sec. 6.2 (aligned with AISC 360-16 F2)"
   ],
   "input": {
     "span_m": 6.0,
@@ -20,6 +20,7 @@
     "load_type": "udl",
     "udl_kn_m": 25.0,
     "Lb_m": 2.0,
+    "Cb": 1.0,
     "support_conditions": "simply_supported"
   },
   "expected_output": {
@@ -29,7 +30,7 @@
     "dc_ratio": 0.217,
     "status": "PASS"
   },
-  "reference_source": "AISC 360-16 F2.1 (Mp = Fy Zx, phi_b = 0.90) - computed in scripts/refmath.py",
+  "reference_source": "AISC 360-16 F2.1/F2.2 (yielding & LTB with Cb=1.0, phi_b = 0.90) - computed in scripts/refmath.py",
   "tolerance_pct": 2.0,
   "split": "test",
   "reference_status": "PROVISIONAL - engineer verification required"

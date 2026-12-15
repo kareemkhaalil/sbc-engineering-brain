@@ -4,7 +4,7 @@
   "computed_by": "scripts/build_bench.py -> refmath.py (deterministic, stdlib only)",
   "method": "hand-calculable formula, no software",
   "formula_source": "ASCE 7-16 Eq.26.10-1 with Exposure D + Eq.27.3-1 - scripts/refmath.py",
-  "sbc_clause_to_verify": "SBC 301 Ch.6 wind + durability requirements - clauses TO_VERIFY",
+  "sbc_clause_to_verify": "SBC 301-18 Ch.26-27 wind + durability requirements - clauses TO_VERIFY",
   "steps": {
     "wind_qz": {
       "Kz": 1.218,

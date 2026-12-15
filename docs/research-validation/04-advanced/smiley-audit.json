@@ -1,0 +1,101 @@
+{
+  "source": "https://publications.rwth-aachen.de/record/794978/files/794978.pdf#page=160",
+  "spaces_total": 140,
+  "spaces_meshed": 140,
+  "confirmed_published_example_ids_discovered": [
+    "0bJ1uLaIzFOvpvhkN$XOpn",
+    "0qf1mmZjTBMRMW8ttJqleG"
+  ],
+  "published_example_ids_not_discovered": [],
+  "repeated_guid_keys": 0,
+  "coincident_geometry_groups": 7,
+  "extra_instances_above_one_per_coincident_group": 7,
+  "coincident_extra_geometry_footprint_m2": 99.06764715172456,
+  "published_duplicate_area_m2": 137.6,
+  "groups": [
+    [
+      {
+        "guid": "35yKaUayr2LPWpST3GOIZw",
+        "name": "3.2.3",
+        "geometry_footprint_m2": 14.152521021675005
+      },
+      {
+        "guid": "2tQbNfNw5ErBlIFlcWbE2S",
+        "name": "3.2.4",
+        "geometry_footprint_m2": 14.152521021675003
+      }
+    ],
+    [
+      {
+        "guid": "3B4IVY1mL1OB855TfGPpKl",
+        "name": "2.2.3",
+        "geometry_footprint_m2": 14.1525210216747
+      },
+      {
+        "guid": "2Uh4jhm8f4_vL1M3gaiGgj",
+        "name": "2.2.4",
+        "geometry_footprint_m2": 14.152521021674882
+      }
+    ],
+    [
+      {
+        "guid": "0bJ1uLaIzFOvpvhkN$XOpn",
+        "name": "1.2.4",
+        "geometry_footprint_m2": 14.152521021674884
+      },
+      {
+        "guid": "0qf1mmZjTBMRMW8ttJqleG",
+        "name": "1.2.3",
+        "geometry_footprint_m2": 14.152521021675
+      }
+    ],
+    [
+      {
+        "guid": "0wX3Bl_XTAJ8lER5kq87y0",
+        "name": "3.2.3",
+        "geometry_footprint_m2": 14.152521021675005
+      },
+      {
+        "guid": "1dFkzi10v3yRLoKy5ClqDV",
+        "name": "3.2.4",
+        "geometry_footprint_m2": 14.152521021675003
+      }
+    ],
+    [
+      {
+        "guid": "1kXAW24bT8ehxAhZCgepH3",
+        "name": "4.2.3",
+        "geometry_footprint_m2": 14.152521021674701
+      },
+      {
+        "guid": "2n8EbY$rj1RQ$ya9rrqSXX",
+        "name": "4.2.4",
+        "geometry_footprint_m2": 14.152521021674874
+      }
+    ],
+    [
+      {
+        "guid": "2ksjHtO5DDGhKmT4AUwUI0",
+        "name": "2.2.3",
+        "geometry_footprint_m2": 14.152521021674687
+      },
+      {
+        "guid": "3sjLk6T$b3_OpDigmhkMCw",
+        "name": "2.2.4",
+        "geometry_footprint_m2": 14.15252102167489
+      }
+    ],
+    [
+      {
+        "guid": "19AFpizAX06gIjmlbRQDfk",
+        "name": "5.2.3",
+        "geometry_footprint_m2": 14.152521021674902
+      },
+      {
+        "guid": "0V95TNYbX1PfwH1RlgqMqt",
+        "name": "5.2.4",
+        "geometry_footprint_m2": 14.152521021674902
+      }
+    ]
+  ]
+}

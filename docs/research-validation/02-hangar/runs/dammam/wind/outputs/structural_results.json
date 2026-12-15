@@ -1,0 +1,1636 @@
+{
+  "project_id": "PRJ-005_Dammam_Logistics_Hangar_24x42",
+  "project_name": "PRJ-005 Dammam Logistics Hangar 24x42 (24x42m - 1008 m²)",
+  "geometry": {
+    "shape": "Gable_Portal_Frame",
+    "footprint_area_m2": 1008.0,
+    "clear_height_m": 8.0,
+    "columns_count": 16,
+    "main_beams_count": 30,
+    "purlins_count": 119
+  },
+  "environmental_loads_sbc301": {
+    "basic_wind_speed_m_s": 53.47,
+    "qz_kpa": 1.423,
+    "p_net_wind_kpa": 1.572,
+    "p_roof_uplift_kpa": -1.103,
+    "p_roof_windward_kpa": -1.103,
+    "p_roof_leeward_kpa": -0.861,
+    "Cs": 0.0305,
+    "W_seismic_kn": 856.8,
+    "Base_Shear_V_kn": 26.11
+  },
+  "optimal_sections": {
+    "columns": "HEB300",
+    "main_beams": "IPE500",
+    "purlins": "Z200x2.5",
+    "purlins_count": 119,
+    "bracing": "L70x70x7",
+    "bracing_count": 8
+  },
+  "performance_metrics": {
+    "total_steel_weight_tonnes": 50.21,
+    "bracing_weight_tonnes": 0.65,
+    "max_bracing_dc_ratio": 0.186,
+    "max_column_dc_ratio": 0.843,
+    "max_beam_dc_ratio": 0.693,
+    "max_purlin_dc_ratio": 0.687,
+    "max_purlin_live_deflection_mm": 14.07,
+    "allowable_purlin_live_deflection_mm": 25.0,
+    "max_purlin_total_deflection_mm": 22.28,
+    "allowable_purlin_total_deflection_mm": 33.33,
+    "max_girder_live_deflection_mm": 49.59,
+    "allowable_girder_live_deflection_mm": 66.67,
+    "max_girder_total_deflection_mm": 78.81,
+    "allowable_girder_total_deflection_mm": 100.0,
+    "max_lateral_wind_drift_mm": 30.0,
+    "drift_x_mm": 30.0,
+    "drift_y_mm": 2.53,
+    "allowable_lateral_wind_drift_mm": 40.0
+  },
+  "net_wind_uplift_governance": {
+    "occurred": true,
+    "governing_combination": "0.9D + 1.6W (SBC 301 Eq. 2.3.2-6)",
+    "uplift_summary_per_column": {
+      "C1": {
+        "Rz_LRFD_7_kN": -61.72,
+        "Rz_LRFD_8_kN": -113.37,
+        "net_uplift_tension_kN": 113.37,
+        "has_net_uplift": true
+      },
+      "C2": {
+        "Rz_LRFD_7_kN": -53.4,
+        "Rz_LRFD_8_kN": -113.37,
+        "net_uplift_tension_kN": 113.37,
+        "has_net_uplift": true
+      },
+      "C3": {
+        "Rz_LRFD_7_kN": -112.77,
+        "Rz_LRFD_8_kN": -57.99,
+        "net_uplift_tension_kN": 112.77,
+        "has_net_uplift": true
+      },
+      "C4": {
+        "Rz_LRFD_7_kN": -104.63,
+        "Rz_LRFD_8_kN": -57.99,
+        "net_uplift_tension_kN": 104.63,
+        "has_net_uplift": true
+      },
+      "C5": {
+        "Rz_LRFD_7_kN": -116.34,
+        "Rz_LRFD_8_kN": -105.9,
+        "net_uplift_tension_kN": 116.34,
+        "has_net_uplift": true
+      },
+      "C6": {
+        "Rz_LRFD_7_kN": -105.72,
+        "Rz_LRFD_8_kN": -105.9,
+        "net_uplift_tension_kN": 105.9,
+        "has_net_uplift": true
+      },
+      "C7": {
+        "Rz_LRFD_7_kN": -116.33,
+        "Rz_LRFD_8_kN": -112.35,
+        "net_uplift_tension_kN": 116.33,
+        "has_net_uplift": true
+      },
+      "C8": {
+        "Rz_LRFD_7_kN": -105.47,
+        "Rz_LRFD_8_kN": -112.35,
+        "net_uplift_tension_kN": 112.35,
+        "has_net_uplift": true
+      },
+      "C9": {
+        "Rz_LRFD_7_kN": -116.33,
+        "Rz_LRFD_8_kN": -109.59,
+        "net_uplift_tension_kN": 116.33,
+        "has_net_uplift": true
+      },
+      "C10": {
+        "Rz_LRFD_7_kN": -105.47,
+        "Rz_LRFD_8_kN": -109.59,
+        "net_uplift_tension_kN": 109.59,
+        "has_net_uplift": true
+      },
+      "C11": {
+        "Rz_LRFD_7_kN": -116.34,
+        "Rz_LRFD_8_kN": -115.29,
+        "net_uplift_tension_kN": 116.34,
+        "has_net_uplift": true
+      },
+      "C12": {
+        "Rz_LRFD_7_kN": -105.72,
+        "Rz_LRFD_8_kN": -115.29,
+        "net_uplift_tension_kN": 115.29,
+        "has_net_uplift": true
+      },
+      "C13": {
+        "Rz_LRFD_7_kN": -112.77,
+        "Rz_LRFD_8_kN": -161.55,
+        "net_uplift_tension_kN": 161.55,
+        "has_net_uplift": true
+      },
+      "C14": {
+        "Rz_LRFD_7_kN": -104.63,
+        "Rz_LRFD_8_kN": -161.55,
+        "net_uplift_tension_kN": 161.55,
+        "has_net_uplift": true
+      },
+      "C15": {
+        "Rz_LRFD_7_kN": -61.72,
+        "Rz_LRFD_8_kN": -0.33,
+        "net_uplift_tension_kN": 61.72,
+        "has_net_uplift": true
+      },
+      "C16": {
+        "Rz_LRFD_7_kN": -53.4,
+        "Rz_LRFD_8_kN": -0.33,
+        "net_uplift_tension_kN": 53.4,
+        "has_net_uplift": true
+      }
+    }
+  },
+  "governing_beam_end_forces": {
+    "longitudinal_girder": {
+      "governing_moment_kNm": 376.29,
+      "governing_shear_kN": 96.85
+    }
+  },
+  "equilibrium_check": {
+    "applied_vertical_kN": 1477.98,
+    "total_reaction_kN": 1477.98,
+    "error_percentage": 0.0,
+    "passed": true
+  },
+  "support_reactions_governing_lrfd": {
+    "C1_Base": {
+      "axial_force_kN": 113.37,
+      "shear_x_kN": 65.46,
+      "shear_y_kN": 99.12,
+      "moment_x_kNm": 100.54,
+      "moment_y_kNm": 192.22,
+      "net_uplift_tension_kN": 113.37,
+      "has_net_uplift": true
+    },
+    "C2_Base": {
+      "axial_force_kN": 113.37,
+      "shear_x_kN": 31.18,
+      "shear_y_kN": 99.12,
+      "moment_x_kNm": 100.54,
+      "moment_y_kNm": 91.7,
+      "net_uplift_tension_kN": 113.37,
+      "has_net_uplift": true
+    },
+    "C3_Base": {
+      "axial_force_kN": 112.77,
+      "shear_x_kN": 123.7,
+      "shear_y_kN": 26.95,
+      "moment_x_kNm": 4.88,
+      "moment_y_kNm": 350.59,
+      "net_uplift_tension_kN": 112.77,
+      "has_net_uplift": true
+    },
+    "C4_Base": {
+      "axial_force_kN": 104.63,
+      "shear_x_kN": 61.53,
+      "shear_y_kN": 26.95,
+      "moment_x_kNm": 4.88,
+      "moment_y_kNm": 181.17,
+      "net_uplift_tension_kN": 104.63,
+      "has_net_uplift": true
+    },
+    "C5_Base": {
+      "axial_force_kN": 116.34,
+      "shear_x_kN": 125.81,
+      "shear_y_kN": 1.73,
+      "moment_x_kNm": 6.57,
+      "moment_y_kNm": 359.97,
+      "net_uplift_tension_kN": 116.34,
+      "has_net_uplift": true
+    },
+    "C6_Base": {
+      "axial_force_kN": 105.9,
+      "shear_x_kN": 61.72,
+      "shear_y_kN": 1.73,
+      "moment_x_kNm": 6.57,
+      "moment_y_kNm": 181.54,
+      "net_uplift_tension_kN": 105.9,
+      "has_net_uplift": true
+    },
+    "C7_Base": {
+      "axial_force_kN": 116.33,
+      "shear_x_kN": 126.01,
+      "shear_y_kN": 1.56,
+      "moment_x_kNm": 6.12,
+      "moment_y_kNm": 360.95,
+      "net_uplift_tension_kN": 116.33,
+      "has_net_uplift": true
+    },
+    "C8_Base": {
+      "axial_force_kN": 112.35,
+      "shear_x_kN": 61.71,
+      "shear_y_kN": 1.56,
+      "moment_x_kNm": 6.12,
+      "moment_y_kNm": 181.44,
+      "net_uplift_tension_kN": 112.35,
+      "has_net_uplift": true
+    },
+    "C9_Base": {
+      "axial_force_kN": 116.33,
+      "shear_x_kN": 126.01,
+      "shear_y_kN": 1.56,
+      "moment_x_kNm": 6.11,
+      "moment_y_kNm": 360.95,
+      "net_uplift_tension_kN": 116.33,
+      "has_net_uplift": true
+    },
+    "C10_Base": {
+      "axial_force_kN": 109.59,
+      "shear_x_kN": 61.71,
+      "shear_y_kN": 1.56,
+      "moment_x_kNm": 6.11,
+      "moment_y_kNm": 181.46,
+      "net_uplift_tension_kN": 109.59,
+      "has_net_uplift": true
+    },
+    "C11_Base": {
+      "axial_force_kN": 116.34,
+      "shear_x_kN": 125.81,
+      "shear_y_kN": 1.69,
+      "moment_x_kNm": 6.46,
+      "moment_y_kNm": 359.97,
+      "net_uplift_tension_kN": 116.34,
+      "has_net_uplift": true
+    },
+    "C12_Base": {
+      "axial_force_kN": 115.29,
+      "shear_x_kN": 61.73,
+      "shear_y_kN": 1.69,
+      "moment_x_kNm": 6.46,
+      "moment_y_kNm": 181.46,
+      "net_uplift_tension_kN": 115.29,
+      "has_net_uplift": true
+    },
+    "C13_Base": {
+      "axial_force_kN": 161.55,
+      "shear_x_kN": 123.7,
+      "shear_y_kN": 28.49,
+      "moment_x_kNm": 4.95,
+      "moment_y_kNm": 350.59,
+      "net_uplift_tension_kN": 161.55,
+      "has_net_uplift": true
+    },
+    "C14_Base": {
+      "axial_force_kN": 161.55,
+      "shear_x_kN": 61.62,
+      "shear_y_kN": 28.49,
+      "moment_x_kNm": 4.95,
+      "moment_y_kNm": 180.97,
+      "net_uplift_tension_kN": 161.55,
+      "has_net_uplift": true
+    },
+    "C15_Base": {
+      "axial_force_kN": 61.72,
+      "shear_x_kN": 65.46,
+      "shear_y_kN": 81.48,
+      "moment_x_kNm": 83.04,
+      "moment_y_kNm": 192.22,
+      "net_uplift_tension_kN": 61.72,
+      "has_net_uplift": true
+    },
+    "C16_Base": {
+      "axial_force_kN": 54.79,
+      "shear_x_kN": 31.06,
+      "shear_y_kN": 81.48,
+      "moment_x_kNm": 83.04,
+      "moment_y_kNm": 91.85,
+      "net_uplift_tension_kN": 53.4,
+      "has_net_uplift": true
+    }
+  },
+  "support_reactions_unfactored_cases": {
+    "C1_Base": {
+      "D": {
+        "FZ_kN": 13.9,
+        "FX_kN": 7.56,
+        "FY_kN": 0.65,
+        "MX_kNm": -0.03,
+        "MY_kNm": 22.38
+      },
+      "Lr": {
+        "FZ_kN": 23.82,
+        "FX_kN": 12.97,
+        "FY_kN": 1.11,
+        "MX_kNm": -0.05,
+        "MY_kNm": 38.41
+      },
+      "Wx": {
+        "FZ_kN": -46.4,
+        "FX_kN": -45.17,
+        "FY_kN": -2.23,
+        "MX_kNm": 0.1,
+        "MY_kNm": -132.87
+      },
+      "Wy": {
+        "FZ_kN": -78.71,
+        "FX_kN": -23.73,
+        "FY_kN": -62.32,
+        "MX_kNm": 62.86,
+        "MY_kNm": -69.92
+      },
+      "Ex": {
+        "FZ_kN": -0.45,
+        "FX_kN": -1.63,
+        "FY_kN": -0.01,
+        "MX_kNm": 0.0,
+        "MY_kNm": -7.66
+      },
+      "Ey": {
+        "FZ_kN": -7.93,
+        "FX_kN": -0.0,
+        "FY_kN": -3.09,
+        "MX_kNm": 0.66,
+        "MY_kNm": -0.0
+      }
+    },
+    "C2_Base": {
+      "D": {
+        "FZ_kN": 13.9,
+        "FX_kN": -7.56,
+        "FY_kN": 0.65,
+        "MX_kNm": -0.03,
+        "MY_kNm": -22.38
+      },
+      "Lr": {
+        "FZ_kN": 23.82,
+        "FX_kN": -12.97,
+        "FY_kN": 1.11,
+        "MX_kNm": -0.05,
+        "MY_kNm": -38.41
+      },
+      "Wx": {
+        "FZ_kN": -41.18,
+        "FX_kN": 4.65,
+        "FY_kN": -1.84,
+        "MX_kNm": 0.07,
+        "MY_kNm": 11.08
+      },
+      "Wy": {
+        "FZ_kN": -78.71,
+        "FX_kN": 23.73,
+        "FY_kN": -62.32,
+        "MX_kNm": 62.86,
+        "MY_kNm": 69.92
+      },
+      "Ex": {
+        "FZ_kN": 0.45,
+        "FX_kN": -1.63,
+        "FY_kN": 0.01,
+        "MX_kNm": -0.0,
+        "MY_kNm": -7.66
+      },
+      "Ey": {
+        "FZ_kN": -7.93,
+        "FX_kN": 0.0,
+        "FY_kN": -3.09,
+        "MX_kNm": 0.66,
+        "MY_kNm": 0.0
+      }
+    },
+    "C3_Base": {
+      "D": {
+        "FZ_kN": 26.24,
+        "FX_kN": 15.06,
+        "FY_kN": -0.29,
+        "MX_kNm": -0.01,
+        "MY_kNm": 44.61
+      },
+      "Lr": {
+        "FZ_kN": 44.99,
+        "FX_kN": 25.87,
+        "FY_kN": -0.5,
+        "MX_kNm": -0.02,
+        "MY_kNm": 76.68
+      },
+      "Wx": {
+        "FZ_kN": -85.26,
+        "FX_kN": -85.78,
+        "FY_kN": 0.81,
+        "MX_kNm": 0.07,
+        "MY_kNm": -244.5
+      },
+      "Wy": {
+        "FZ_kN": -50.97,
+        "FX_kN": -46.94,
+        "FY_kN": -16.48,
+        "MX_kNm": 3.05,
+        "MY_kNm": -138.34
+      },
+      "Ex": {
+        "FZ_kN": -0.45,
+        "FX_kN": -1.63,
+        "FY_kN": 0.01,
+        "MX_kNm": 0.0,
+        "MY_kNm": -7.66
+      },
+      "Ey": {
+        "FZ_kN": 7.79,
+        "FX_kN": 0.0,
+        "FY_kN": -3.08,
+        "MX_kNm": 0.71,
+        "MY_kNm": 0.0
+      }
+    },
+    "C4_Base": {
+      "D": {
+        "FZ_kN": 26.24,
+        "FX_kN": -15.06,
+        "FY_kN": -0.29,
+        "MX_kNm": -0.01,
+        "MY_kNm": -44.61
+      },
+      "Lr": {
+        "FZ_kN": 44.99,
+        "FX_kN": -25.87,
+        "FY_kN": -0.5,
+        "MX_kNm": -0.02,
+        "MY_kNm": -76.68
+      },
+      "Wx": {
+        "FZ_kN": -80.14,
+        "FX_kN": 12.98,
+        "FY_kN": 1.02,
+        "MX_kNm": 0.02,
+        "MY_kNm": 40.16
+      },
+      "Wy": {
+        "FZ_kN": -50.97,
+        "FX_kN": 46.94,
+        "FY_kN": -16.48,
+        "MX_kNm": 3.05,
+        "MY_kNm": 138.34
+      },
+      "Ex": {
+        "FZ_kN": 0.45,
+        "FX_kN": -1.63,
+        "FY_kN": -0.01,
+        "MX_kNm": -0.0,
+        "MY_kNm": -7.66
+      },
+      "Ey": {
+        "FZ_kN": 7.79,
+        "FX_kN": -0.0,
+        "FY_kN": -3.08,
+        "MX_kNm": 0.71,
+        "MY_kNm": -0.0
+      }
+    },
+    "C5_Base": {
+      "D": {
+        "FZ_kN": 26.8,
+        "FX_kN": 15.09,
+        "FY_kN": -0.0,
+        "MX_kNm": 0.0,
+        "MY_kNm": 44.71
+      },
+      "Lr": {
+        "FZ_kN": 45.95,
+        "FX_kN": 25.92,
+        "FY_kN": -0.0,
+        "MX_kNm": 0.0,
+        "MY_kNm": 76.86
+      },
+      "Wx": {
+        "FZ_kN": -87.81,
+        "FX_kN": -87.12,
+        "FY_kN": -0.0,
+        "MX_kNm": 0.02,
+        "MY_kNm": -250.47
+      },
+      "Wy": {
+        "FZ_kN": -81.26,
+        "FX_kN": -47.07,
+        "FY_kN": -1.07,
+        "MX_kNm": 4.11,
+        "MY_kNm": -138.63
+      },
+      "Ex": {
+        "FZ_kN": -0.45,
+        "FX_kN": -1.63,
+        "FY_kN": -0.0,
+        "MX_kNm": 0.0,
+        "MY_kNm": -7.66
+      },
+      "Ey": {
+        "FZ_kN": 0.04,
+        "FX_kN": 0.0,
+        "FY_kN": -0.18,
+        "MX_kNm": 0.72,
+        "MY_kNm": 0.0
+      }
+    },
+    "C6_Base": {
+      "D": {
+        "FZ_kN": 26.8,
+        "FX_kN": -15.09,
+        "FY_kN": -0.0,
+        "MX_kNm": 0.0,
+        "MY_kNm": -44.71
+      },
+      "Lr": {
+        "FZ_kN": 45.95,
+        "FX_kN": -25.92,
+        "FY_kN": -0.0,
+        "MX_kNm": 0.0,
+        "MY_kNm": -76.86
+      },
+      "Wx": {
+        "FZ_kN": -81.13,
+        "FX_kN": 11.87,
+        "FY_kN": 0.01,
+        "MX_kNm": -0.02,
+        "MY_kNm": 34.84
+      },
+      "Wy": {
+        "FZ_kN": -81.26,
+        "FX_kN": 47.07,
+        "FY_kN": -1.07,
+        "MX_kNm": 4.11,
+        "MY_kNm": 138.63
+      },
+      "Ex": {
+        "FZ_kN": 0.45,
+        "FX_kN": -1.63,
+        "FY_kN": 0.0,
+        "MX_kNm": -0.0,
+        "MY_kNm": -7.66
+      },
+      "Ey": {
+        "FZ_kN": 0.04,
+        "FX_kN": -0.0,
+        "FY_kN": -0.18,
+        "MX_kNm": 0.72,
+        "MY_kNm": -0.0
+      }
+    },
+    "C7_Base": {
+      "D": {
+        "FZ_kN": 26.77,
+        "FX_kN": 15.09,
+        "FY_kN": 0.0,
+        "MX_kNm": -0.0,
+        "MY_kNm": 44.7
+      },
+      "Lr": {
+        "FZ_kN": 45.9,
+        "FX_kN": 25.92,
+        "FY_kN": 0.0,
+        "MX_kNm": -0.0,
+        "MY_kNm": 76.84
+      },
+      "Wx": {
+        "FZ_kN": -87.78,
+        "FX_kN": -87.25,
+        "FY_kN": -0.0,
+        "MX_kNm": 0.01,
+        "MY_kNm": -251.09
+      },
+      "Wy": {
+        "FZ_kN": -85.28,
+        "FX_kN": -47.06,
+        "FY_kN": -0.97,
+        "MX_kNm": 3.82,
+        "MY_kNm": -138.57
+      },
+      "Ex": {
+        "FZ_kN": -0.45,
+        "FX_kN": -1.63,
+        "FY_kN": 0.0,
+        "MX_kNm": -0.0,
+        "MY_kNm": -7.66
+      },
+      "Ey": {
+        "FZ_kN": -0.02,
+        "FX_kN": 0.0,
+        "FY_kN": -0.18,
+        "MX_kNm": 0.72,
+        "MY_kNm": 0.0
+      }
+    },
+    "C8_Base": {
+      "D": {
+        "FZ_kN": 26.77,
+        "FX_kN": -15.09,
+        "FY_kN": 0.0,
+        "MX_kNm": -0.0,
+        "MY_kNm": -44.7
+      },
+      "Lr": {
+        "FZ_kN": 45.9,
+        "FX_kN": -25.92,
+        "FY_kN": 0.0,
+        "MX_kNm": -0.0,
+        "MY_kNm": -76.84
+      },
+      "Wx": {
+        "FZ_kN": -80.96,
+        "FX_kN": 11.72,
+        "FY_kN": 0.0,
+        "MX_kNm": -0.0,
+        "MY_kNm": 34.15
+      },
+      "Wy": {
+        "FZ_kN": -85.28,
+        "FX_kN": 47.06,
+        "FY_kN": -0.97,
+        "MX_kNm": 3.82,
+        "MY_kNm": 138.57
+      },
+      "Ex": {
+        "FZ_kN": 0.45,
+        "FX_kN": -1.63,
+        "FY_kN": -0.0,
+        "MX_kNm": 0.0,
+        "MY_kNm": -7.66
+      },
+      "Ey": {
+        "FZ_kN": -0.02,
+        "FX_kN": -0.0,
+        "FY_kN": -0.18,
+        "MX_kNm": 0.72,
+        "MY_kNm": -0.0
+      }
+    },
+    "C9_Base": {
+      "D": {
+        "FZ_kN": 26.77,
+        "FX_kN": 15.09,
+        "FY_kN": -0.0,
+        "MX_kNm": 0.0,
+        "MY_kNm": 44.7
+      },
+      "Lr": {
+        "FZ_kN": 45.9,
+        "FX_kN": 25.92,
+        "FY_kN": -0.0,
+        "MX_kNm": 0.0,
+        "MY_kNm": 76.84
+      },
+      "Wx": {
+        "FZ_kN": -87.78,
+        "FX_kN": -87.25,
+        "FY_kN": 0.0,
+        "MX_kNm": -0.01,
+        "MY_kNm": -251.09
+      },
+      "Wy": {
+        "FZ_kN": -83.55,
+        "FX_kN": -47.06,
+        "FY_kN": -0.96,
+        "MX_kNm": 3.81,
+        "MY_kNm": -138.58
+      },
+      "Ex": {
+        "FZ_kN": -0.45,
+        "FX_kN": -1.63,
+        "FY_kN": -0.0,
+        "MX_kNm": 0.0,
+        "MY_kNm": -7.66
+      },
+      "Ey": {
+        "FZ_kN": 0.02,
+        "FX_kN": -0.0,
+        "FY_kN": -0.18,
+        "MX_kNm": 0.72,
+        "MY_kNm": -0.0
+      }
+    },
+    "C10_Base": {
+      "D": {
+        "FZ_kN": 26.77,
+        "FX_kN": -15.09,
+        "FY_kN": -0.0,
+        "MX_kNm": 0.0,
+        "MY_kNm": -44.7
+      },
+      "Lr": {
+        "FZ_kN": 45.9,
+        "FX_kN": -25.92,
+        "FY_kN": -0.0,
+        "MX_kNm": 0.0,
+        "MY_kNm": -76.84
+      },
+      "Wx": {
+        "FZ_kN": -80.96,
+        "FX_kN": 11.72,
+        "FY_kN": -0.0,
+        "MX_kNm": 0.0,
+        "MY_kNm": 34.15
+      },
+      "Wy": {
+        "FZ_kN": -83.55,
+        "FX_kN": 47.06,
+        "FY_kN": -0.96,
+        "MX_kNm": 3.81,
+        "MY_kNm": 138.58
+      },
+      "Ex": {
+        "FZ_kN": 0.45,
+        "FX_kN": -1.63,
+        "FY_kN": 0.0,
+        "MX_kNm": -0.0,
+        "MY_kNm": -7.66
+      },
+      "Ey": {
+        "FZ_kN": 0.02,
+        "FX_kN": 0.0,
+        "FY_kN": -0.18,
+        "MX_kNm": 0.72,
+        "MY_kNm": 0.0
+      }
+    },
+    "C11_Base": {
+      "D": {
+        "FZ_kN": 26.8,
+        "FX_kN": 15.09,
+        "FY_kN": 0.0,
+        "MX_kNm": -0.0,
+        "MY_kNm": 44.71
+      },
+      "Lr": {
+        "FZ_kN": 45.95,
+        "FX_kN": 25.92,
+        "FY_kN": 0.0,
+        "MX_kNm": -0.0,
+        "MY_kNm": 76.86
+      },
+      "Wx": {
+        "FZ_kN": -87.81,
+        "FX_kN": -87.12,
+        "FY_kN": 0.0,
+        "MX_kNm": -0.02,
+        "MY_kNm": -250.47
+      },
+      "Wy": {
+        "FZ_kN": -87.13,
+        "FX_kN": -47.08,
+        "FY_kN": -1.05,
+        "MX_kNm": 4.04,
+        "MY_kNm": -138.6
+      },
+      "Ex": {
+        "FZ_kN": -0.45,
+        "FX_kN": -1.63,
+        "FY_kN": 0.0,
+        "MX_kNm": -0.0,
+        "MY_kNm": -7.66
+      },
+      "Ey": {
+        "FZ_kN": -0.04,
+        "FX_kN": -0.0,
+        "FY_kN": -0.18,
+        "MX_kNm": 0.72,
+        "MY_kNm": -0.0
+      }
+    },
+    "C12_Base": {
+      "D": {
+        "FZ_kN": 26.8,
+        "FX_kN": -15.09,
+        "FY_kN": 0.0,
+        "MX_kNm": -0.0,
+        "MY_kNm": -44.71
+      },
+      "Lr": {
+        "FZ_kN": 45.95,
+        "FX_kN": -25.92,
+        "FY_kN": 0.0,
+        "MX_kNm": -0.0,
+        "MY_kNm": -76.86
+      },
+      "Wx": {
+        "FZ_kN": -81.13,
+        "FX_kN": 11.87,
+        "FY_kN": -0.01,
+        "MX_kNm": 0.02,
+        "MY_kNm": 34.84
+      },
+      "Wy": {
+        "FZ_kN": -87.13,
+        "FX_kN": 47.08,
+        "FY_kN": -1.05,
+        "MX_kNm": 4.04,
+        "MY_kNm": 138.6
+      },
+      "Ex": {
+        "FZ_kN": 0.45,
+        "FX_kN": -1.63,
+        "FY_kN": -0.0,
+        "MX_kNm": 0.0,
+        "MY_kNm": -7.66
+      },
+      "Ey": {
+        "FZ_kN": -0.04,
+        "FX_kN": 0.0,
+        "FY_kN": -0.18,
+        "MX_kNm": 0.72,
+        "MY_kNm": 0.0
+      }
+    },
+    "C13_Base": {
+      "D": {
+        "FZ_kN": 26.24,
+        "FX_kN": 15.06,
+        "FY_kN": 0.29,
+        "MX_kNm": 0.01,
+        "MY_kNm": 44.61
+      },
+      "Lr": {
+        "FZ_kN": 44.99,
+        "FX_kN": 25.87,
+        "FY_kN": 0.5,
+        "MX_kNm": 0.02,
+        "MY_kNm": 76.68
+      },
+      "Wx": {
+        "FZ_kN": -85.26,
+        "FX_kN": -85.78,
+        "FY_kN": -0.81,
+        "MX_kNm": -0.07,
+        "MY_kNm": -244.5
+      },
+      "Wy": {
+        "FZ_kN": -115.77,
+        "FX_kN": -46.99,
+        "FY_kN": -17.97,
+        "MX_kNm": 3.08,
+        "MY_kNm": -138.25
+      },
+      "Ex": {
+        "FZ_kN": -0.45,
+        "FX_kN": -1.63,
+        "FY_kN": -0.01,
+        "MX_kNm": -0.0,
+        "MY_kNm": -7.66
+      },
+      "Ey": {
+        "FZ_kN": -7.79,
+        "FX_kN": -0.0,
+        "FY_kN": -3.08,
+        "MX_kNm": 0.71,
+        "MY_kNm": -0.0
+      }
+    },
+    "C14_Base": {
+      "D": {
+        "FZ_kN": 26.24,
+        "FX_kN": -15.06,
+        "FY_kN": 0.29,
+        "MX_kNm": 0.01,
+        "MY_kNm": -44.61
+      },
+      "Lr": {
+        "FZ_kN": 44.99,
+        "FX_kN": -25.87,
+        "FY_kN": 0.5,
+        "MX_kNm": 0.02,
+        "MY_kNm": -76.68
+      },
+      "Wx": {
+        "FZ_kN": -80.14,
+        "FX_kN": 12.98,
+        "FY_kN": -1.02,
+        "MX_kNm": -0.02,
+        "MY_kNm": 40.16
+      },
+      "Wy": {
+        "FZ_kN": -115.77,
+        "FX_kN": 46.99,
+        "FY_kN": -17.97,
+        "MX_kNm": 3.08,
+        "MY_kNm": 138.25
+      },
+      "Ex": {
+        "FZ_kN": 0.45,
+        "FX_kN": -1.63,
+        "FY_kN": 0.01,
+        "MX_kNm": 0.0,
+        "MY_kNm": -7.66
+      },
+      "Ey": {
+        "FZ_kN": -7.79,
+        "FX_kN": 0.0,
+        "FY_kN": -3.08,
+        "MX_kNm": 0.71,
+        "MY_kNm": 0.0
+      }
+    },
+    "C15_Base": {
+      "D": {
+        "FZ_kN": 13.9,
+        "FX_kN": 7.56,
+        "FY_kN": -0.65,
+        "MX_kNm": 0.03,
+        "MY_kNm": 22.38
+      },
+      "Lr": {
+        "FZ_kN": 23.82,
+        "FX_kN": 12.97,
+        "FY_kN": -1.11,
+        "MX_kNm": 0.05,
+        "MY_kNm": 38.41
+      },
+      "Wx": {
+        "FZ_kN": -46.4,
+        "FX_kN": -45.17,
+        "FY_kN": 2.23,
+        "MX_kNm": -0.1,
+        "MY_kNm": -132.87
+      },
+      "Wy": {
+        "FZ_kN": -7.98,
+        "FX_kN": -23.67,
+        "FY_kN": -50.1,
+        "MX_kNm": 51.87,
+        "MY_kNm": -69.99
+      },
+      "Ex": {
+        "FZ_kN": -0.45,
+        "FX_kN": -1.63,
+        "FY_kN": 0.01,
+        "MX_kNm": -0.0,
+        "MY_kNm": -7.66
+      },
+      "Ey": {
+        "FZ_kN": 7.93,
+        "FX_kN": 0.0,
+        "FY_kN": -3.09,
+        "MX_kNm": 0.66,
+        "MY_kNm": 0.0
+      }
+    },
+    "C16_Base": {
+      "D": {
+        "FZ_kN": 13.9,
+        "FX_kN": -7.56,
+        "FY_kN": -0.65,
+        "MX_kNm": 0.03,
+        "MY_kNm": -22.38
+      },
+      "Lr": {
+        "FZ_kN": 23.82,
+        "FX_kN": -12.97,
+        "FY_kN": -1.11,
+        "MX_kNm": 0.05,
+        "MY_kNm": -38.41
+      },
+      "Wx": {
+        "FZ_kN": -41.18,
+        "FX_kN": 4.65,
+        "FY_kN": 1.84,
+        "MX_kNm": -0.07,
+        "MY_kNm": 11.08
+      },
+      "Wy": {
+        "FZ_kN": -7.98,
+        "FX_kN": 23.67,
+        "FY_kN": -50.1,
+        "MX_kNm": 51.87,
+        "MY_kNm": 69.99
+      },
+      "Ex": {
+        "FZ_kN": 0.45,
+        "FX_kN": -1.63,
+        "FY_kN": -0.01,
+        "MX_kNm": 0.0,
+        "MY_kNm": -7.66
+      },
+      "Ey": {
+        "FZ_kN": 7.93,
+        "FX_kN": -0.0,
+        "FY_kN": -3.09,
+        "MX_kNm": 0.66,
+        "MY_kNm": -0.0
+      }
+    }
+  },
+  "optimizer_iterations_count": 56,
+  "optimizer_iteration_log": [
+    {
+      "iteration": 1,
+      "sections": "HEA240/IPE330/Z150x2.0",
+      "weight_tonnes": 27.87,
+      "col_dc": 2.102,
+      "beam_dc": 1.884,
+      "purlin_dc": 1.299,
+      "drift_mm": 100.89,
+      "passed": false,
+      "fail_reason": "Col D/C 2.102 > 0.85, Beam D/C 1.884 > 0.85, Purlin D/C 1.299 > 0.85, Purlin Live Defl 35.4mm > 25.0mm, Purlin Tot Defl 56.1mm > 33.3mm, Girder Live Defl 184.2mm > 66.7mm, Girder Tot Defl 295.9mm > 100.0mm, Wind Drift 100.9mm > 40.0mm"
+    },
+    {
+      "iteration": 2,
+      "sections": "HEA240/IPE360/Z150x2.0",
+      "weight_tonnes": 30.31,
+      "col_dc": 2.03,
+      "beam_dc": 1.433,
+      "purlin_dc": 1.299,
+      "drift_mm": 91.96,
+      "passed": false,
+      "fail_reason": "Col D/C 2.030 > 0.85, Beam D/C 1.433 > 0.85, Purlin D/C 1.299 > 0.85, Purlin Live Defl 35.4mm > 25.0mm, Purlin Tot Defl 56.1mm > 33.3mm, Girder Live Defl 155.3mm > 66.7mm, Girder Tot Defl 248.7mm > 100.0mm, Wind Drift 92.0mm > 40.0mm"
+    },
+    {
+      "iteration": 3,
+      "sections": "HEA240/IPE400/Z150x2.0",
+      "weight_tonnes": 33.11,
+      "col_dc": 1.919,
+      "beam_dc": 1.053,
+      "purlin_dc": 1.298,
+      "drift_mm": 83.91,
+      "passed": false,
+      "fail_reason": "Col D/C 1.919 > 0.85, Beam D/C 1.053 > 0.85, Purlin D/C 1.298 > 0.85, Purlin Live Defl 35.4mm > 25.0mm, Purlin Tot Defl 56.0mm > 33.3mm, Girder Live Defl 129.4mm > 66.7mm, Girder Tot Defl 206.8mm > 100.0mm, Wind Drift 83.9mm > 40.0mm"
+    },
+    {
+      "iteration": 4,
+      "sections": "HEA240/IPE450/Z150x2.0",
+      "weight_tonnes": 36.55,
+      "col_dc": 1.808,
+      "beam_dc": 0.762,
+      "purlin_dc": 1.298,
+      "drift_mm": 76.81,
+      "passed": false,
+      "fail_reason": "Col D/C 1.808 > 0.85, Purlin D/C 1.298 > 0.85, Purlin Live Defl 35.4mm > 25.0mm, Purlin Tot Defl 56.0mm > 33.3mm, Girder Live Defl 105.9mm > 66.7mm, Girder Tot Defl 168.8mm > 100.0mm, Wind Drift 76.8mm > 40.0mm"
+    },
+    {
+      "iteration": 5,
+      "sections": "HEA240/IPE500/Z150x2.0",
+      "weight_tonnes": 40.54,
+      "col_dc": 1.706,
+      "beam_dc": 0.672,
+      "purlin_dc": 1.298,
+      "drift_mm": 71.23,
+      "passed": false,
+      "fail_reason": "Col D/C 1.706 > 0.85, Purlin D/C 1.298 > 0.85, Purlin Live Defl 35.4mm > 25.0mm, Purlin Tot Defl 56.0mm > 33.3mm, Girder Live Defl 86.5mm > 66.7mm, Girder Tot Defl 137.7mm > 100.0mm, Wind Drift 71.2mm > 40.0mm"
+    },
+    {
+      "iteration": 6,
+      "sections": "HEA260/IPE330/Z150x2.0",
+      "weight_tonnes": 28.98,
+      "col_dc": 1.761,
+      "beam_dc": 1.95,
+      "purlin_dc": 1.297,
+      "drift_mm": 83.43,
+      "passed": false,
+      "fail_reason": "Col D/C 1.761 > 0.85, Beam D/C 1.950 > 0.85, Purlin D/C 1.297 > 0.85, Purlin Live Defl 35.4mm > 25.0mm, Purlin Tot Defl 56.1mm > 33.3mm, Girder Live Defl 160.2mm > 66.7mm, Girder Tot Defl 257.0mm > 100.0mm, Wind Drift 83.4mm > 40.0mm"
+    },
+    {
+      "iteration": 7,
+      "sections": "HEA260/IPE360/Z150x2.0",
+      "weight_tonnes": 31.42,
+      "col_dc": 1.72,
+      "beam_dc": 1.501,
+      "purlin_dc": 1.297,
+      "drift_mm": 75.34,
+      "passed": false,
+      "fail_reason": "Col D/C 1.720 > 0.85, Beam D/C 1.501 > 0.85, Purlin D/C 1.297 > 0.85, Purlin Live Defl 35.4mm > 25.0mm, Purlin Tot Defl 56.1mm > 33.3mm, Girder Live Defl 134.1mm > 66.7mm, Girder Tot Defl 214.6mm > 100.0mm, Wind Drift 75.3mm > 40.0mm"
+    },
+    {
+      "iteration": 8,
+      "sections": "HEA260/IPE400/Z150x2.0",
+      "weight_tonnes": 34.22,
+      "col_dc": 1.649,
+      "beam_dc": 1.119,
+      "purlin_dc": 1.297,
+      "drift_mm": 68.1,
+      "passed": false,
+      "fail_reason": "Col D/C 1.649 > 0.85, Beam D/C 1.119 > 0.85, Purlin D/C 1.297 > 0.85, Purlin Live Defl 35.4mm > 25.0mm, Purlin Tot Defl 56.0mm > 33.3mm, Girder Live Defl 111.6mm > 66.7mm, Girder Tot Defl 178.2mm > 100.0mm, Wind Drift 68.1mm > 40.0mm"
+    },
+    {
+      "iteration": 9,
+      "sections": "HEA260/IPE450/Z150x2.0",
+      "weight_tonnes": 37.66,
+      "col_dc": 1.543,
+      "beam_dc": 0.802,
+      "purlin_dc": 1.296,
+      "drift_mm": 61.78,
+      "passed": false,
+      "fail_reason": "Col D/C 1.543 > 0.85, Purlin D/C 1.296 > 0.85, Purlin Live Defl 35.4mm > 25.0mm, Purlin Tot Defl 56.0mm > 33.3mm, Girder Live Defl 91.9mm > 66.7mm, Girder Tot Defl 146.4mm > 100.0mm, Wind Drift 61.8mm > 40.0mm"
+    },
+    {
+      "iteration": 10,
+      "sections": "HEA260/IPE500/Z150x2.0",
+      "weight_tonnes": 41.65,
+      "col_dc": 1.461,
+      "beam_dc": 0.608,
+      "purlin_dc": 1.296,
+      "drift_mm": 56.89,
+      "passed": false,
+      "fail_reason": "Col D/C 1.461 > 0.85, Purlin D/C 1.296 > 0.85, Purlin Live Defl 35.4mm > 25.0mm, Purlin Tot Defl 56.0mm > 33.3mm, Girder Live Defl 76.0mm > 66.7mm, Girder Tot Defl 120.9mm > 100.0mm, Wind Drift 56.9mm > 40.0mm"
+    },
+    {
+      "iteration": 11,
+      "sections": "HEA280/IPE330/Z150x2.0",
+      "weight_tonnes": 30.14,
+      "col_dc": 1.499,
+      "beam_dc": 1.992,
+      "purlin_dc": 1.295,
+      "drift_mm": 70.65,
+      "passed": false,
+      "fail_reason": "Col D/C 1.499 > 0.85, Beam D/C 1.992 > 0.85, Purlin D/C 1.295 > 0.85, Purlin Live Defl 35.4mm > 25.0mm, Purlin Tot Defl 56.1mm > 33.3mm, Girder Live Defl 142.6mm > 66.7mm, Girder Tot Defl 228.5mm > 100.0mm, Wind Drift 70.7mm > 40.0mm"
+    },
+    {
+      "iteration": 12,
+      "sections": "HEA280/IPE360/Z150x2.0",
+      "weight_tonnes": 32.57,
+      "col_dc": 1.466,
+      "beam_dc": 1.548,
+      "purlin_dc": 1.295,
+      "drift_mm": 63.26,
+      "passed": false,
+      "fail_reason": "Col D/C 1.466 > 0.85, Beam D/C 1.548 > 0.85, Purlin D/C 1.295 > 0.85, Purlin Live Defl 35.4mm > 25.0mm, Purlin Tot Defl 56.0mm > 33.3mm, Girder Live Defl 118.2mm > 66.7mm, Girder Tot Defl 188.9mm > 100.0mm, Wind Drift 63.3mm > 40.0mm"
+    },
+    {
+      "iteration": 13,
+      "sections": "HEA280/IPE400/Z150x2.0",
+      "weight_tonnes": 35.38,
+      "col_dc": 1.422,
+      "beam_dc": 1.169,
+      "purlin_dc": 1.295,
+      "drift_mm": 56.66,
+      "passed": false,
+      "fail_reason": "Col D/C 1.422 > 0.85, Beam D/C 1.169 > 0.85, Purlin D/C 1.295 > 0.85, Purlin Live Defl 35.4mm > 25.0mm, Purlin Tot Defl 56.0mm > 33.3mm, Girder Live Defl 97.8mm > 66.7mm, Girder Tot Defl 156.0mm > 100.0mm, Wind Drift 56.7mm > 40.0mm"
+    },
+    {
+      "iteration": 14,
+      "sections": "HEA280/IPE450/Z150x2.0",
+      "weight_tonnes": 38.82,
+      "col_dc": 1.349,
+      "beam_dc": 0.85,
+      "purlin_dc": 1.295,
+      "drift_mm": 50.94,
+      "passed": false,
+      "fail_reason": "Col D/C 1.349 > 0.85, Beam D/C 0.850 > 0.85, Purlin D/C 1.295 > 0.85, Purlin Live Defl 35.4mm > 25.0mm, Purlin Tot Defl 56.0mm > 33.3mm, Girder Live Defl 80.5mm > 66.7mm, Girder Tot Defl 128.2mm > 100.0mm, Wind Drift 50.9mm > 40.0mm"
+    },
+    {
+      "iteration": 15,
+      "sections": "HEA280/IPE500/Z150x2.0",
+      "weight_tonnes": 42.81,
+      "col_dc": 1.266,
+      "beam_dc": 0.613,
+      "purlin_dc": 1.295,
+      "drift_mm": 46.56,
+      "passed": false,
+      "fail_reason": "Col D/C 1.266 > 0.85, Purlin D/C 1.295 > 0.85, Purlin Live Defl 35.3mm > 25.0mm, Purlin Tot Defl 56.0mm > 33.3mm, Girder Live Defl 67.0mm > 66.7mm, Girder Tot Defl 106.5mm > 100.0mm, Wind Drift 46.6mm > 40.0mm"
+    },
+    {
+      "iteration": 16,
+      "sections": "HEA300/IPE330/Z150x2.0",
+      "weight_tonnes": 31.81,
+      "col_dc": 1.261,
+      "beam_dc": 2.022,
+      "purlin_dc": 1.294,
+      "drift_mm": 59.41,
+      "passed": false,
+      "fail_reason": "Col D/C 1.261 > 0.85, Beam D/C 2.022 > 0.85, Purlin D/C 1.294 > 0.85, Purlin Live Defl 35.4mm > 25.0mm, Purlin Tot Defl 56.0mm > 33.3mm, Girder Live Defl 127.3mm > 66.7mm, Girder Tot Defl 203.9mm > 100.0mm, Wind Drift 59.4mm > 40.0mm"
+    },
+    {
+      "iteration": 17,
+      "sections": "HEA300/IPE360/Z150x2.0",
+      "weight_tonnes": 34.25,
+      "col_dc": 1.21,
+      "beam_dc": 1.585,
+      "purlin_dc": 1.294,
+      "drift_mm": 52.73,
+      "passed": false,
+      "fail_reason": "Col D/C 1.210 > 0.85, Beam D/C 1.585 > 0.85, Purlin D/C 1.294 > 0.85, Purlin Live Defl 35.4mm > 25.0mm, Purlin Tot Defl 56.0mm > 33.3mm, Girder Live Defl 104.1mm > 66.7mm, Girder Tot Defl 166.3mm > 100.0mm, Wind Drift 52.7mm > 40.0mm"
+    },
+    {
+      "iteration": 18,
+      "sections": "HEA300/IPE400/Z150x2.0",
+      "weight_tonnes": 37.05,
+      "col_dc": 1.183,
+      "beam_dc": 1.21,
+      "purlin_dc": 1.294,
+      "drift_mm": 46.76,
+      "passed": false,
+      "fail_reason": "Col D/C 1.183 > 0.85, Beam D/C 1.210 > 0.85, Purlin D/C 1.294 > 0.85, Purlin Live Defl 35.4mm > 25.0mm, Purlin Tot Defl 56.0mm > 33.3mm, Girder Live Defl 85.2mm > 66.7mm, Girder Tot Defl 135.8mm > 100.0mm, Wind Drift 46.8mm > 40.0mm"
+    },
+    {
+      "iteration": 19,
+      "sections": "HEA300/IPE450/Z150x2.0",
+      "weight_tonnes": 40.49,
+      "col_dc": 1.138,
+      "beam_dc": 0.893,
+      "purlin_dc": 1.294,
+      "drift_mm": 41.6,
+      "passed": false,
+      "fail_reason": "Col D/C 1.138 > 0.85, Beam D/C 0.893 > 0.85, Purlin D/C 1.294 > 0.85, Purlin Live Defl 35.3mm > 25.0mm, Purlin Tot Defl 56.0mm > 33.3mm, Girder Live Defl 69.8mm > 66.7mm, Girder Tot Defl 111.0mm > 100.0mm, Wind Drift 41.6mm > 40.0mm"
+    },
+    {
+      "iteration": 20,
+      "sections": "HEA300/IPE500/Z150x2.0",
+      "weight_tonnes": 44.48,
+      "col_dc": 1.078,
+      "beam_dc": 0.655,
+      "purlin_dc": 1.294,
+      "drift_mm": 37.68,
+      "passed": false,
+      "fail_reason": "Col D/C 1.078 > 0.85, Purlin D/C 1.294 > 0.85, Purlin Live Defl 35.3mm > 25.0mm, Purlin Tot Defl 56.0mm > 33.3mm"
+    },
+    {
+      "iteration": 21,
+      "sections": "HEA320/IPE330/Z150x2.0",
+      "weight_tonnes": 33.12,
+      "col_dc": 1.113,
+      "beam_dc": 2.034,
+      "purlin_dc": 1.294,
+      "drift_mm": 52.06,
+      "passed": false,
+      "fail_reason": "Col D/C 1.113 > 0.85, Beam D/C 2.034 > 0.85, Purlin D/C 1.294 > 0.85, Purlin Live Defl 35.4mm > 25.0mm, Purlin Tot Defl 56.0mm > 33.3mm, Girder Live Defl 117.6mm > 66.7mm, Girder Tot Defl 188.2mm > 100.0mm, Wind Drift 52.1mm > 40.0mm"
+    },
+    {
+      "iteration": 22,
+      "sections": "HEA320/IPE360/Z150x2.0",
+      "weight_tonnes": 35.56,
+      "col_dc": 1.069,
+      "beam_dc": 1.604,
+      "purlin_dc": 1.294,
+      "drift_mm": 45.9,
+      "passed": false,
+      "fail_reason": "Col D/C 1.069 > 0.85, Beam D/C 1.604 > 0.85, Purlin D/C 1.294 > 0.85, Purlin Live Defl 35.4mm > 25.0mm, Purlin Tot Defl 56.0mm > 33.3mm, Girder Live Defl 95.0mm > 66.7mm, Girder Tot Defl 151.7mm > 100.0mm, Wind Drift 45.9mm > 40.0mm"
+    },
+    {
+      "iteration": 23,
+      "sections": "HEA320/IPE400/Z150x2.0",
+      "weight_tonnes": 38.36,
+      "col_dc": 1.04,
+      "beam_dc": 1.235,
+      "purlin_dc": 1.294,
+      "drift_mm": 40.39,
+      "passed": false,
+      "fail_reason": "Col D/C 1.040 > 0.85, Beam D/C 1.235 > 0.85, Purlin D/C 1.294 > 0.85, Purlin Live Defl 35.4mm > 25.0mm, Purlin Tot Defl 56.0mm > 33.3mm, Girder Live Defl 76.9mm > 66.7mm, Girder Tot Defl 122.6mm > 100.0mm, Wind Drift 40.4mm > 40.0mm"
+    },
+    {
+      "iteration": 24,
+      "sections": "HEA320/IPE450/Z150x2.0",
+      "weight_tonnes": 41.8,
+      "col_dc": 1.004,
+      "beam_dc": 0.921,
+      "purlin_dc": 1.294,
+      "drift_mm": 35.63,
+      "passed": false,
+      "fail_reason": "Col D/C 1.004 > 0.85, Beam D/C 0.921 > 0.85, Purlin D/C 1.294 > 0.85, Purlin Live Defl 35.3mm > 25.0mm, Purlin Tot Defl 56.0mm > 33.3mm"
+    },
+    {
+      "iteration": 25,
+      "sections": "HEA320/IPE500/Z150x2.0",
+      "weight_tonnes": 45.79,
+      "col_dc": 0.968,
+      "beam_dc": 0.683,
+      "purlin_dc": 1.294,
+      "drift_mm": 32.04,
+      "passed": false,
+      "fail_reason": "Col D/C 0.968 > 0.85, Purlin D/C 1.294 > 0.85, Purlin Live Defl 35.3mm > 25.0mm, Purlin Tot Defl 56.0mm > 33.3mm"
+    },
+    {
+      "iteration": 26,
+      "sections": "HEA320/IPE500/Z200x2.0",
+      "weight_tonnes": 46.41,
+      "col_dc": 0.968,
+      "beam_dc": 0.683,
+      "purlin_dc": 0.853,
+      "drift_mm": 32.03,
+      "passed": false,
+      "fail_reason": "Col D/C 0.968 > 0.85, Purlin D/C 0.853 > 0.85"
+    },
+    {
+      "iteration": 27,
+      "sections": "HEA320/IPE500/Z200x2.5",
+      "weight_tonnes": 47.47,
+      "col_dc": 0.968,
+      "beam_dc": 0.683,
+      "purlin_dc": 0.688,
+      "drift_mm": 32.02,
+      "passed": false,
+      "fail_reason": "Col D/C 0.968 > 0.85"
+    },
+    {
+      "iteration": 28,
+      "sections": "HEA320/IPE500/Z250x2.5",
+      "weight_tonnes": 48.72,
+      "col_dc": 0.968,
+      "beam_dc": 0.683,
+      "purlin_dc": 0.457,
+      "drift_mm": 32.01,
+      "passed": false,
+      "fail_reason": "Col D/C 0.968 > 0.85"
+    },
+    {
+      "iteration": 29,
+      "sections": "HEB240/IPE330/Z150x2.0",
+      "weight_tonnes": 31.09,
+      "col_dc": 1.553,
+      "beam_dc": 1.963,
+      "purlin_dc": 1.296,
+      "drift_mm": 79.62,
+      "passed": false,
+      "fail_reason": "Col D/C 1.553 > 0.85, Beam D/C 1.963 > 0.85, Purlin D/C 1.296 > 0.85, Purlin Live Defl 35.4mm > 25.0mm, Purlin Tot Defl 56.1mm > 33.3mm, Girder Live Defl 154.9mm > 66.7mm, Girder Tot Defl 248.5mm > 100.0mm, Wind Drift 79.6mm > 40.0mm"
+    },
+    {
+      "iteration": 30,
+      "sections": "HEB240/IPE360/Z150x2.0",
+      "weight_tonnes": 33.53,
+      "col_dc": 1.521,
+      "beam_dc": 1.515,
+      "purlin_dc": 1.296,
+      "drift_mm": 71.73,
+      "passed": false,
+      "fail_reason": "Col D/C 1.521 > 0.85, Beam D/C 1.515 > 0.85, Purlin D/C 1.296 > 0.85, Purlin Live Defl 35.4mm > 25.0mm, Purlin Tot Defl 56.0mm > 33.3mm, Girder Live Defl 129.4mm > 66.7mm, Girder Tot Defl 206.9mm > 100.0mm, Wind Drift 71.7mm > 40.0mm"
+    },
+    {
+      "iteration": 31,
+      "sections": "HEB240/IPE400/Z150x2.0",
+      "weight_tonnes": 36.33,
+      "col_dc": 1.463,
+      "beam_dc": 1.134,
+      "purlin_dc": 1.296,
+      "drift_mm": 64.67,
+      "passed": false,
+      "fail_reason": "Col D/C 1.463 > 0.85, Beam D/C 1.134 > 0.85, Purlin D/C 1.296 > 0.85, Purlin Live Defl 35.4mm > 25.0mm, Purlin Tot Defl 56.0mm > 33.3mm, Girder Live Defl 107.5mm > 66.7mm, Girder Tot Defl 171.6mm > 100.0mm, Wind Drift 64.7mm > 40.0mm"
+    },
+    {
+      "iteration": 32,
+      "sections": "HEB240/IPE450/Z150x2.0",
+      "weight_tonnes": 39.78,
+      "col_dc": 1.375,
+      "beam_dc": 0.816,
+      "purlin_dc": 1.296,
+      "drift_mm": 58.53,
+      "passed": false,
+      "fail_reason": "Col D/C 1.375 > 0.85, Purlin D/C 1.296 > 0.85, Purlin Live Defl 35.4mm > 25.0mm, Purlin Tot Defl 56.0mm > 33.3mm, Girder Live Defl 88.6mm > 66.7mm, Girder Tot Defl 141.1mm > 100.0mm, Wind Drift 58.5mm > 40.0mm"
+    },
+    {
+      "iteration": 33,
+      "sections": "HEB240/IPE500/Z150x2.0",
+      "weight_tonnes": 43.77,
+      "col_dc": 1.286,
+      "beam_dc": 0.593,
+      "purlin_dc": 1.296,
+      "drift_mm": 53.79,
+      "passed": false,
+      "fail_reason": "Col D/C 1.286 > 0.85, Purlin D/C 1.296 > 0.85, Purlin Live Defl 35.3mm > 25.0mm, Purlin Tot Defl 56.0mm > 33.3mm, Girder Live Defl 73.4mm > 66.7mm, Girder Tot Defl 116.7mm > 100.0mm, Wind Drift 53.8mm > 40.0mm"
+    },
+    {
+      "iteration": 34,
+      "sections": "HEB260/IPE330/Z150x2.0",
+      "weight_tonnes": 32.47,
+      "col_dc": 1.32,
+      "beam_dc": 2.003,
+      "purlin_dc": 1.295,
+      "drift_mm": 67.01,
+      "passed": false,
+      "fail_reason": "Col D/C 1.320 > 0.85, Beam D/C 2.003 > 0.85, Purlin D/C 1.295 > 0.85, Purlin Live Defl 35.4mm > 25.0mm, Purlin Tot Defl 56.0mm > 33.3mm, Girder Live Defl 137.6mm > 66.7mm, Girder Tot Defl 220.4mm > 100.0mm, Wind Drift 67.0mm > 40.0mm"
+    },
+    {
+      "iteration": 35,
+      "sections": "HEB260/IPE360/Z150x2.0",
+      "weight_tonnes": 34.91,
+      "col_dc": 1.283,
+      "beam_dc": 1.561,
+      "purlin_dc": 1.295,
+      "drift_mm": 59.83,
+      "passed": false,
+      "fail_reason": "Col D/C 1.283 > 0.85, Beam D/C 1.561 > 0.85, Purlin D/C 1.295 > 0.85, Purlin Live Defl 35.4mm > 25.0mm, Purlin Tot Defl 56.0mm > 33.3mm, Girder Live Defl 113.6mm > 66.7mm, Girder Tot Defl 181.5mm > 100.0mm, Wind Drift 59.8mm > 40.0mm"
+    },
+    {
+      "iteration": 36,
+      "sections": "HEB260/IPE400/Z150x2.0",
+      "weight_tonnes": 37.71,
+      "col_dc": 1.249,
+      "beam_dc": 1.183,
+      "purlin_dc": 1.295,
+      "drift_mm": 53.43,
+      "passed": false,
+      "fail_reason": "Col D/C 1.249 > 0.85, Beam D/C 1.183 > 0.85, Purlin D/C 1.295 > 0.85, Purlin Live Defl 35.4mm > 25.0mm, Purlin Tot Defl 56.0mm > 33.3mm, Girder Live Defl 93.7mm > 66.7mm, Girder Tot Defl 149.4mm > 100.0mm, Wind Drift 53.4mm > 40.0mm"
+    },
+    {
+      "iteration": 37,
+      "sections": "HEB260/IPE450/Z150x2.0",
+      "weight_tonnes": 41.15,
+      "col_dc": 1.191,
+      "beam_dc": 0.864,
+      "purlin_dc": 1.295,
+      "drift_mm": 47.88,
+      "passed": false,
+      "fail_reason": "Col D/C 1.191 > 0.85, Beam D/C 0.864 > 0.85, Purlin D/C 1.295 > 0.85, Purlin Live Defl 35.3mm > 25.0mm, Purlin Tot Defl 56.0mm > 33.3mm, Girder Live Defl 77.0mm > 66.7mm, Girder Tot Defl 122.7mm > 100.0mm, Wind Drift 47.9mm > 40.0mm"
+    },
+    {
+      "iteration": 38,
+      "sections": "HEB260/IPE500/Z150x2.0",
+      "weight_tonnes": 45.15,
+      "col_dc": 1.116,
+      "beam_dc": 0.626,
+      "purlin_dc": 1.295,
+      "drift_mm": 43.65,
+      "passed": false,
+      "fail_reason": "Col D/C 1.116 > 0.85, Purlin D/C 1.295 > 0.85, Purlin Live Defl 35.3mm > 25.0mm, Purlin Tot Defl 56.0mm > 33.3mm, Girder Tot Defl 102.0mm > 100.0mm, Wind Drift 43.7mm > 40.0mm"
+    },
+    {
+      "iteration": 39,
+      "sections": "HEB280/IPE330/Z150x2.0",
+      "weight_tonnes": 33.88,
+      "col_dc": 1.148,
+      "beam_dc": 2.025,
+      "purlin_dc": 1.294,
+      "drift_mm": 57.57,
+      "passed": false,
+      "fail_reason": "Col D/C 1.148 > 0.85, Beam D/C 2.025 > 0.85, Purlin D/C 1.294 > 0.85, Purlin Live Defl 35.4mm > 25.0mm, Purlin Tot Defl 56.0mm > 33.3mm, Girder Live Defl 124.8mm > 66.7mm, Girder Tot Defl 199.8mm > 100.0mm, Wind Drift 57.6mm > 40.0mm"
+    },
+    {
+      "iteration": 40,
+      "sections": "HEB280/IPE360/Z150x2.0",
+      "weight_tonnes": 36.32,
+      "col_dc": 1.101,
+      "beam_dc": 1.59,
+      "purlin_dc": 1.294,
+      "drift_mm": 51.01,
+      "passed": false,
+      "fail_reason": "Col D/C 1.101 > 0.85, Beam D/C 1.590 > 0.85, Purlin D/C 1.294 > 0.85, Purlin Live Defl 35.4mm > 25.0mm, Purlin Tot Defl 56.0mm > 33.3mm, Girder Live Defl 101.8mm > 66.7mm, Girder Tot Defl 162.6mm > 100.0mm, Wind Drift 51.0mm > 40.0mm"
+    },
+    {
+      "iteration": 41,
+      "sections": "HEB280/IPE400/Z150x2.0",
+      "weight_tonnes": 39.12,
+      "col_dc": 1.073,
+      "beam_dc": 1.217,
+      "purlin_dc": 1.294,
+      "drift_mm": 45.15,
+      "passed": false,
+      "fail_reason": "Col D/C 1.073 > 0.85, Beam D/C 1.217 > 0.85, Purlin D/C 1.294 > 0.85, Purlin Live Defl 35.4mm > 25.0mm, Purlin Tot Defl 56.0mm > 33.3mm, Girder Live Defl 83.1mm > 66.7mm, Girder Tot Defl 132.5mm > 100.0mm, Wind Drift 45.2mm > 40.0mm"
+    },
+    {
+      "iteration": 42,
+      "sections": "HEB280/IPE450/Z150x2.0",
+      "weight_tonnes": 42.56,
+      "col_dc": 1.035,
+      "beam_dc": 0.9,
+      "purlin_dc": 1.294,
+      "drift_mm": 40.09,
+      "passed": false,
+      "fail_reason": "Col D/C 1.035 > 0.85, Beam D/C 0.900 > 0.85, Purlin D/C 1.294 > 0.85, Purlin Live Defl 35.3mm > 25.0mm, Purlin Tot Defl 56.0mm > 33.3mm, Girder Live Defl 67.9mm > 66.7mm, Girder Tot Defl 108.1mm > 100.0mm, Wind Drift 40.1mm > 40.0mm"
+    },
+    {
+      "iteration": 43,
+      "sections": "HEB280/IPE500/Z150x2.0",
+      "weight_tonnes": 46.55,
+      "col_dc": 0.983,
+      "beam_dc": 0.662,
+      "purlin_dc": 1.294,
+      "drift_mm": 36.25,
+      "passed": false,
+      "fail_reason": "Col D/C 0.983 > 0.85, Purlin D/C 1.294 > 0.85, Purlin Live Defl 35.3mm > 25.0mm, Purlin Tot Defl 56.0mm > 33.3mm"
+    },
+    {
+      "iteration": 44,
+      "sections": "HEB280/IPE500/Z200x2.0",
+      "weight_tonnes": 47.17,
+      "col_dc": 0.983,
+      "beam_dc": 0.662,
+      "purlin_dc": 0.854,
+      "drift_mm": 36.24,
+      "passed": false,
+      "fail_reason": "Col D/C 0.983 > 0.85, Purlin D/C 0.854 > 0.85"
+    },
+    {
+      "iteration": 45,
+      "sections": "HEB280/IPE500/Z200x2.5",
+      "weight_tonnes": 48.23,
+      "col_dc": 0.983,
+      "beam_dc": 0.662,
+      "purlin_dc": 0.688,
+      "drift_mm": 36.23,
+      "passed": false,
+      "fail_reason": "Col D/C 0.983 > 0.85"
+    },
+    {
+      "iteration": 46,
+      "sections": "HEB280/IPE500/Z250x2.5",
+      "weight_tonnes": 49.48,
+      "col_dc": 0.983,
+      "beam_dc": 0.662,
+      "purlin_dc": 0.457,
+      "drift_mm": 36.21,
+      "passed": false,
+      "fail_reason": "Col D/C 0.983 > 0.85"
+    },
+    {
+      "iteration": 47,
+      "sections": "HEB300/IPE330/Z150x2.0",
+      "weight_tonnes": 35.85,
+      "col_dc": 0.983,
+      "beam_dc": 2.037,
+      "purlin_dc": 1.293,
+      "drift_mm": 49.37,
+      "passed": false,
+      "fail_reason": "Col D/C 0.983 > 0.85, Beam D/C 2.037 > 0.85, Purlin D/C 1.293 > 0.85, Purlin Live Defl 35.4mm > 25.0mm, Purlin Tot Defl 56.0mm > 33.3mm, Girder Live Defl 114.1mm > 66.7mm, Girder Tot Defl 182.6mm > 100.0mm, Wind Drift 49.4mm > 40.0mm"
+    },
+    {
+      "iteration": 48,
+      "sections": "HEB300/IPE360/Z150x2.0",
+      "weight_tonnes": 38.29,
+      "col_dc": 0.941,
+      "beam_dc": 1.609,
+      "purlin_dc": 1.293,
+      "drift_mm": 43.42,
+      "passed": false,
+      "fail_reason": "Col D/C 0.941 > 0.85, Beam D/C 1.609 > 0.85, Purlin D/C 1.293 > 0.85, Purlin Live Defl 35.4mm > 25.0mm, Purlin Tot Defl 56.0mm > 33.3mm, Girder Live Defl 91.7mm > 66.7mm, Girder Tot Defl 146.5mm > 100.0mm, Wind Drift 43.4mm > 40.0mm"
+    },
+    {
+      "iteration": 49,
+      "sections": "HEB300/IPE400/Z150x2.0",
+      "weight_tonnes": 41.09,
+      "col_dc": 0.898,
+      "beam_dc": 1.243,
+      "purlin_dc": 1.293,
+      "drift_mm": 38.09,
+      "passed": false,
+      "fail_reason": "Col D/C 0.898 > 0.85, Beam D/C 1.243 > 0.85, Purlin D/C 1.293 > 0.85, Purlin Live Defl 35.3mm > 25.0mm, Purlin Tot Defl 56.0mm > 33.3mm, Girder Live Defl 73.9mm > 66.7mm, Girder Tot Defl 117.7mm > 100.0mm"
+    },
+    {
+      "iteration": 50,
+      "sections": "HEB300/IPE450/Z150x2.0",
+      "weight_tonnes": 44.53,
+      "col_dc": 0.877,
+      "beam_dc": 0.931,
+      "purlin_dc": 1.293,
+      "drift_mm": 33.49,
+      "passed": false,
+      "fail_reason": "Col D/C 0.877 > 0.85, Beam D/C 0.931 > 0.85, Purlin D/C 1.293 > 0.85, Purlin Live Defl 35.3mm > 25.0mm, Purlin Tot Defl 56.0mm > 33.3mm"
+    },
+    {
+      "iteration": 51,
+      "sections": "HEB300/IPE450/Z200x2.0",
+      "weight_tonnes": 45.15,
+      "col_dc": 0.877,
+      "beam_dc": 0.93,
+      "purlin_dc": 0.853,
+      "drift_mm": 33.48,
+      "passed": false,
+      "fail_reason": "Col D/C 0.877 > 0.85, Beam D/C 0.930 > 0.85, Purlin D/C 0.853 > 0.85"
+    },
+    {
+      "iteration": 52,
+      "sections": "HEB300/IPE450/Z200x2.5",
+      "weight_tonnes": 46.21,
+      "col_dc": 0.877,
+      "beam_dc": 0.93,
+      "purlin_dc": 0.687,
+      "drift_mm": 33.48,
+      "passed": false,
+      "fail_reason": "Col D/C 0.877 > 0.85, Beam D/C 0.930 > 0.85"
+    },
+    {
+      "iteration": 53,
+      "sections": "HEB300/IPE450/Z250x2.5",
+      "weight_tonnes": 47.46,
+      "col_dc": 0.877,
+      "beam_dc": 0.93,
+      "purlin_dc": 0.457,
+      "drift_mm": 33.47,
+      "passed": false,
+      "fail_reason": "Col D/C 0.877 > 0.85, Beam D/C 0.930 > 0.85"
+    },
+    {
+      "iteration": 54,
+      "sections": "HEB300/IPE500/Z150x2.0",
+      "weight_tonnes": 48.53,
+      "col_dc": 0.843,
+      "beam_dc": 0.693,
+      "purlin_dc": 1.293,
+      "drift_mm": 30.01,
+      "passed": false,
+      "fail_reason": "Purlin D/C 1.293 > 0.85, Purlin Live Defl 35.3mm > 25.0mm, Purlin Tot Defl 56.0mm > 33.3mm"
+    },
+    {
+      "iteration": 55,
+      "sections": "HEB300/IPE500/Z200x2.0",
+      "weight_tonnes": 49.14,
+      "col_dc": 0.843,
+      "beam_dc": 0.693,
+      "purlin_dc": 0.853,
+      "drift_mm": 30.0,
+      "passed": false,
+      "fail_reason": "Purlin D/C 0.853 > 0.85"
+    },
+    {
+      "iteration": 56,
+      "sections": "HEB300/IPE500/Z200x2.5",
+      "weight_tonnes": 50.21,
+      "col_dc": 0.843,
+      "beam_dc": 0.693,
+      "purlin_dc": 0.687,
+      "drift_mm": 30.0,
+      "passed": true,
+      "fail_reason": ""
+    }
+  ]
+}

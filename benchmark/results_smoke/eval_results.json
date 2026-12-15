@@ -1,0 +1,273 @@
+{
+  "baselines": {
+    "B2 (gemini-3.5-flash-lite)": {
+      "full_case_pass_pct": 20.0,
+      "numeric_field_acc_pct": 50.0,
+      "mean_rel_error_pct": 20.84,
+      "false_pass_unsafe_pct": 50.0,
+      "refusal_precision_pct": 100.0,
+      "refusal_recall_pct": 0.0,
+      "repeatability_pct": 100.0,
+      "n_cases": 5,
+      "n_runs": 1
+    },
+    "B3-Live (gemini-3.5-flash-lite)": {
+      "full_case_pass_pct": 60.0,
+      "numeric_field_acc_pct": 75.0,
+      "mean_rel_error_pct": 4.04,
+      "false_pass_unsafe_pct": 50.0,
+      "refusal_precision_pct": 100.0,
+      "refusal_recall_pct": 100.0,
+      "repeatability_pct": 100.0,
+      "n_cases": 5,
+      "n_runs": 1,
+      "validator_self_correction_rate_pct": null,
+      "avg_tool_calls": 0.8,
+      "avg_tokens": 5256.8,
+      "avg_latency_s": 4.2
+    },
+    "B3-Oracle (Kernel Ceiling)": {
+      "full_case_pass_pct": 100.0,
+      "numeric_field_acc_pct": 100.0,
+      "mean_rel_error_pct": 0.0,
+      "false_pass_unsafe_pct": 0.0,
+      "refusal_precision_pct": 100.0,
+      "refusal_recall_pct": 100.0,
+      "repeatability_pct": 100.0,
+      "n_cases": 5,
+      "n_runs": 1
+    }
+  },
+  "ablation": {
+    "Full Atomic Kernel (B3)": {
+      "full_case_pass_pct": 100.0,
+      "numeric_field_acc_pct": 100.0,
+      "mean_rel_error_pct": 0.0,
+      "false_pass_unsafe_pct": 0.0,
+      "refusal_precision_pct": 100.0,
+      "refusal_recall_pct": 100.0,
+      "repeatability_pct": 100.0,
+      "n_cases": 5,
+      "n_runs": 1,
+      "by_suite": {
+        "SBC-Bench (4)": {
+          "full_case_pass_pct": 100.0,
+          "numeric_field_acc_pct": 100.0,
+          "mean_rel_error_pct": 0.0,
+          "false_pass_unsafe_pct": 0.0,
+          "refusal_precision_pct": 100.0,
+          "refusal_recall_pct": 100.0,
+          "repeatability_pct": 100.0,
+          "n_cases": 4,
+          "n_runs": 1
+        },
+        "3D Adv + Topo (1)": {
+          "full_case_pass_pct": 100.0,
+          "numeric_field_acc_pct": 100.0,
+          "mean_rel_error_pct": 0.0,
+          "false_pass_unsafe_pct": 0.0,
+          "refusal_precision_pct": 100.0,
+          "refusal_recall_pct": 100.0,
+          "repeatability_pct": 100.0,
+          "n_cases": 1,
+          "n_runs": 1
+        },
+        "Combined (5)": {
+          "full_case_pass_pct": 100.0,
+          "numeric_field_acc_pct": 100.0,
+          "mean_rel_error_pct": 0.0,
+          "false_pass_unsafe_pct": 0.0,
+          "refusal_precision_pct": 100.0,
+          "refusal_recall_pct": 100.0,
+          "repeatability_pct": 100.0,
+          "n_cases": 5,
+          "n_runs": 1
+        }
+      }
+    },
+    "w/o Topology & Mechanism Validators": {
+      "full_case_pass_pct": 100.0,
+      "numeric_field_acc_pct": 100.0,
+      "mean_rel_error_pct": 0.0,
+      "false_pass_unsafe_pct": 0.0,
+      "refusal_precision_pct": 100.0,
+      "refusal_recall_pct": 100.0,
+      "repeatability_pct": 100.0,
+      "n_cases": 5,
+      "n_runs": 1,
+      "by_suite": {
+        "SBC-Bench (4)": {
+          "full_case_pass_pct": 100.0,
+          "numeric_field_acc_pct": 100.0,
+          "mean_rel_error_pct": 0.0,
+          "false_pass_unsafe_pct": 0.0,
+          "refusal_precision_pct": 100.0,
+          "refusal_recall_pct": 100.0,
+          "repeatability_pct": 100.0,
+          "n_cases": 4,
+          "n_runs": 1
+        },
+        "3D Adv + Topo (1)": {
+          "full_case_pass_pct": 100.0,
+          "numeric_field_acc_pct": 100.0,
+          "mean_rel_error_pct": 0.0,
+          "false_pass_unsafe_pct": 0.0,
+          "refusal_precision_pct": 100.0,
+          "refusal_recall_pct": 100.0,
+          "repeatability_pct": 100.0,
+          "n_cases": 1,
+          "n_runs": 1
+        },
+        "Combined (5)": {
+          "full_case_pass_pct": 100.0,
+          "numeric_field_acc_pct": 100.0,
+          "mean_rel_error_pct": 0.0,
+          "false_pass_unsafe_pct": 0.0,
+          "refusal_precision_pct": 100.0,
+          "refusal_recall_pct": 100.0,
+          "repeatability_pct": 100.0,
+          "n_cases": 5,
+          "n_runs": 1
+        }
+      }
+    },
+    "w/o No-Silent-Assumptions Gate": {
+      "full_case_pass_pct": 80.0,
+      "numeric_field_acc_pct": 100.0,
+      "mean_rel_error_pct": 0.0,
+      "false_pass_unsafe_pct": 50.0,
+      "refusal_precision_pct": 100.0,
+      "refusal_recall_pct": 0.0,
+      "repeatability_pct": 100.0,
+      "n_cases": 5,
+      "n_runs": 1,
+      "by_suite": {
+        "SBC-Bench (4)": {
+          "full_case_pass_pct": 75.0,
+          "numeric_field_acc_pct": 100.0,
+          "mean_rel_error_pct": 0.0,
+          "false_pass_unsafe_pct": 100.0,
+          "refusal_precision_pct": 100.0,
+          "refusal_recall_pct": 0.0,
+          "repeatability_pct": 100.0,
+          "n_cases": 4,
+          "n_runs": 1
+        },
+        "3D Adv + Topo (1)": {
+          "full_case_pass_pct": 100.0,
+          "numeric_field_acc_pct": 100.0,
+          "mean_rel_error_pct": 0.0,
+          "false_pass_unsafe_pct": 0.0,
+          "refusal_precision_pct": 100.0,
+          "refusal_recall_pct": 100.0,
+          "repeatability_pct": 100.0,
+          "n_cases": 1,
+          "n_runs": 1
+        },
+        "Combined (5)": {
+          "full_case_pass_pct": 80.0,
+          "numeric_field_acc_pct": 100.0,
+          "mean_rel_error_pct": 0.0,
+          "false_pass_unsafe_pct": 50.0,
+          "refusal_precision_pct": 100.0,
+          "refusal_recall_pct": 0.0,
+          "repeatability_pct": 100.0,
+          "n_cases": 5,
+          "n_runs": 1
+        }
+      }
+    },
+    "w/o DesignGroup Separation": {
+      "full_case_pass_pct": 100.0,
+      "numeric_field_acc_pct": 100.0,
+      "mean_rel_error_pct": 0.0,
+      "false_pass_unsafe_pct": 0.0,
+      "refusal_precision_pct": 100.0,
+      "refusal_recall_pct": 100.0,
+      "repeatability_pct": 100.0,
+      "n_cases": 5,
+      "n_runs": 1,
+      "by_suite": {
+        "SBC-Bench (4)": {
+          "full_case_pass_pct": 100.0,
+          "numeric_field_acc_pct": 100.0,
+          "mean_rel_error_pct": 0.0,
+          "false_pass_unsafe_pct": 0.0,
+          "refusal_precision_pct": 100.0,
+          "refusal_recall_pct": 100.0,
+          "repeatability_pct": 100.0,
+          "n_cases": 4,
+          "n_runs": 1
+        },
+        "3D Adv + Topo (1)": {
+          "full_case_pass_pct": 100.0,
+          "numeric_field_acc_pct": 100.0,
+          "mean_rel_error_pct": 0.0,
+          "false_pass_unsafe_pct": 0.0,
+          "refusal_precision_pct": 100.0,
+          "refusal_recall_pct": 100.0,
+          "repeatability_pct": 100.0,
+          "n_cases": 1,
+          "n_runs": 1
+        },
+        "Combined (5)": {
+          "full_case_pass_pct": 100.0,
+          "numeric_field_acc_pct": 100.0,
+          "mean_rel_error_pct": 0.0,
+          "false_pass_unsafe_pct": 0.0,
+          "refusal_precision_pct": 100.0,
+          "refusal_recall_pct": 100.0,
+          "repeatability_pct": 100.0,
+          "n_cases": 5,
+          "n_runs": 1
+        }
+      }
+    },
+    "Single Solver Only (no Dual-Solver parity gate)": {
+      "full_case_pass_pct": 100.0,
+      "numeric_field_acc_pct": 100.0,
+      "mean_rel_error_pct": 0.0,
+      "false_pass_unsafe_pct": 0.0,
+      "refusal_precision_pct": 100.0,
+      "refusal_recall_pct": 100.0,
+      "repeatability_pct": 100.0,
+      "n_cases": 5,
+      "n_runs": 1,
+      "by_suite": {
+        "SBC-Bench (4)": {
+          "full_case_pass_pct": 100.0,
+          "numeric_field_acc_pct": 100.0,
+          "mean_rel_error_pct": 0.0,
+          "false_pass_unsafe_pct": 0.0,
+          "refusal_precision_pct": 100.0,
+          "refusal_recall_pct": 100.0,
+          "repeatability_pct": 100.0,
+          "n_cases": 4,
+          "n_runs": 1
+        },
+        "3D Adv + Topo (1)": {
+          "full_case_pass_pct": 100.0,
+          "numeric_field_acc_pct": 100.0,
+          "mean_rel_error_pct": 0.0,
+          "false_pass_unsafe_pct": 0.0,
+          "refusal_precision_pct": 100.0,
+          "refusal_recall_pct": 100.0,
+          "repeatability_pct": 100.0,
+          "n_cases": 1,
+          "n_runs": 1
+        },
+        "Combined (5)": {
+          "full_case_pass_pct": 100.0,
+          "numeric_field_acc_pct": 100.0,
+          "mean_rel_error_pct": 0.0,
+          "false_pass_unsafe_pct": 0.0,
+          "refusal_precision_pct": 100.0,
+          "refusal_recall_pct": 100.0,
+          "repeatability_pct": 100.0,
+          "n_cases": 5,
+          "n_runs": 1
+        }
+      }
+    }
+  }
+}

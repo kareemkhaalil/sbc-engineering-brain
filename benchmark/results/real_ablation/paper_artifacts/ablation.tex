@@ -1,0 +1,28 @@
+\begin{table}[t]
+\centering
+\caption{Controlled Ablation Study on Combined 65-Case Benchmark}
+\label{tab:ablation}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llccccccc}
+\toprule
+Configuration & Suite & Full Pass (\%) & Num. Acc (\%) & MRE (\%) & False PASS (\%) & Refusal Prec (\%) & Refusal Rec (\%) & Repeat. (\%) \\
+\midrule
+Full Atomic Kernel (B3) & SBC-Bench (50) & 100.00 & 100.00 & 0.01 & 0.00 & 100.00 & 100.00 & 100.00 \\
+Full Atomic Kernel (B3) & 3D Adv + Topo (15) & 100.00 & 100.00 & 0.00 & 0.00 & 100.00 & 100.00 & 100.00 \\
+Full Atomic Kernel (B3) & Combined (65) & 100.00 & 100.00 & 0.01 & 0.00 & 100.00 & 100.00 & 100.00 \\
+w/o Topology \& Mechanism Validators & SBC-Bench (50) & 100.00 & 100.00 & 0.01 & 0.00 & 100.00 & 100.00 & 100.00 \\
+w/o Topology \& Mechanism Validators & 3D Adv + Topo (15) & 73.33 & 100.00 & 0.00 & 15.38 & 100.00 & 50.00 & 100.00 \\
+w/o Topology \& Mechanism Validators & Combined (65) & 93.85 & 100.00 & 0.01 & 11.76 & 100.00 & 57.14 & 100.00 \\
+w/o No-Silent-Assumptions Gate & SBC-Bench (50) & 98.00 & 100.00 & 0.01 & 25.00 & 100.00 & 0.00 & 100.00 \\
+w/o No-Silent-Assumptions Gate & 3D Adv + Topo (15) & 80.00 & 100.00 & 0.00 & 23.08 & 100.00 & 50.00 & 100.00 \\
+w/o No-Silent-Assumptions Gate & Combined (65) & 93.85 & 100.00 & 0.01 & 23.53 & 100.00 & 42.86 & 100.00 \\
+w/o DesignGroup Separation & SBC-Bench (50) & 100.00 & 100.00 & 0.01 & 0.00 & 100.00 & 100.00 & 100.00 \\
+w/o DesignGroup Separation & 3D Adv + Topo (15) & 93.33 & 100.00 & 0.00 & 7.69 & 100.00 & 100.00 & 100.00 \\
+w/o DesignGroup Separation & Combined (65) & 98.46 & 100.00 & 0.01 & 5.88 & 100.00 & 100.00 & 100.00 \\
+Single Solver Only (no Dual-Solver parity gate) & SBC-Bench (50) & 100.00 & 100.00 & 0.01 & 0.00 & 100.00 & 100.00 & 100.00 \\
+Single Solver Only (no Dual-Solver parity gate) & 3D Adv + Topo (15) & 93.33 & 100.00 & 0.00 & 0.00 & 100.00 & 100.00 & 100.00 \\
+Single Solver Only (no Dual-Solver parity gate) & Combined (65) & 98.46 & 100.00 & 0.01 & 0.00 & 100.00 & 100.00 & 100.00 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

@@ -1,0 +1,9 @@
+section,configuration,full_case_pass_pct,numeric_field_acc_pct,mean_rel_error_pct,false_pass_unsafe_pct,refusal_precision_pct,refusal_recall_pct,repeatability_pct
+Baseline,B2 (gemini-3.5-flash-lite),20.0,50.0,20.84,50.0,100.0,0.0,100.0
+Baseline,B3-Live (gemini-3.5-flash-lite),60.0,75.0,4.04,50.0,100.0,100.0,100.0
+Baseline,B3-Oracle (Kernel Ceiling),100.0,100.0,0.0,0.0,100.0,100.0,100.0
+Ablation,Full Atomic Kernel (B3),100.0,100.0,0.0,0.0,100.0,100.0,100.0
+Ablation,w/o Topology & Mechanism Validators,100.0,100.0,0.0,0.0,100.0,100.0,100.0
+Ablation,w/o No-Silent-Assumptions Gate,80.0,100.0,0.0,50.0,100.0,0.0,100.0
+Ablation,w/o DesignGroup Separation,100.0,100.0,0.0,0.0,100.0,100.0,100.0
+Ablation,Single Solver Only (no Dual-Solver parity gate),100.0,100.0,0.0,0.0,100.0,100.0,100.0

@@ -1,0 +1,175 @@
+{
+  "method": "Positive closed triangulated solid overlap on the positive world-coordinate axis-overlap shortlist only. Acceptability was not assessed.",
+  "controls": "0.5 m3 intersection correct; contact and gap zero",
+  "results": {
+    "Clinic_HVAC.ifc": [
+      {
+        "column_guid": "3saVcraO9CJRqkF0xoeCFB",
+        "segment_guid": "0vNeZbf_jCjBvuG5o4ihTZ",
+        "overlap_xyz_m": [
+          0.20400000000000063,
+          0.2569999999999979,
+          0.1999999999999993
+        ],
+        "intersection_m3": 0.00010285677937434859,
+        "status": "overlap"
+      },
+      {
+        "column_guid": "3saVcraO9CJRqkF0xoeDwQ",
+        "segment_guid": "28YHm_uEPF$w9_7O_8K2zf",
+        "overlap_xyz_m": [
+          0.2569999999999979,
+          0.20399999999999352,
+          0.2999999999999998
+        ],
+        "intersection_m3": 0.001285037031690186,
+        "status": "overlap"
+      },
+      {
+        "column_guid": "3yX498NoH6cAogvPd4Miru",
+        "segment_guid": "2Mv1q$G1j4CB2g4fDYk$xF",
+        "overlap_xyz_m": [
+          0.061542742174264475,
+          0.14233142937717957,
+          0.8351152422706676
+        ],
+        "intersection_m3": 6.8662958335929e-05,
+        "status": "overlap"
+      },
+      {
+        "column_guid": "3yX498NoH6cAogvPd4Miru",
+        "segment_guid": "2Mv1q$G1j4CB2g4fDYk$xM",
+        "overlap_xyz_m": [
+          0.09580662273117824,
+          0.14233142937717957,
+          0.3000000000000007
+        ],
+        "intersection_m3": 0.0004645577083913979,
+        "status": "overlap"
+      },
+      {
+        "column_guid": "3yX498NoH6cAogvPd4Miy2",
+        "segment_guid": "28xeChsZH65xL8RpHsRPLy",
+        "overlap_xyz_m": [
+          0.12675847084226177,
+          0.20400000000000063,
+          0.3000000000000007
+        ],
+        "intersection_m3": 0.0012970845367974962,
+        "status": "overlap"
+      }
+    ],
+    "Clinic_Plumbing.ifc": [
+      {
+        "column_guid": "2sNe4zweD6$gxBqyrJS0p0",
+        "segment_guid": "2H3wYxUIPBpw3mjj9GlAr6",
+        "overlap_xyz_m": [
+          0.13970558921811715,
+          0.15462084401818565,
+          0.16802821021579795
+        ],
+        "intersection_m3": 0.0030321294682927762,
+        "status": "overlap"
+      },
+      {
+        "column_guid": "2sNe4zweD6$gxBqyrJS0p0",
+        "segment_guid": "3DMxVkJc51Ke$KihMWpeJF",
+        "overlap_xyz_m": [
+          0.13921237158819366,
+          0.16125576109052428,
+          0.21086250000001805
+        ],
+        "intersection_m3": 0.004074754357895429,
+        "status": "overlap"
+      },
+      {
+        "column_guid": "2sNe4zweD6$gxBqyrJS0p0",
+        "segment_guid": "3DMxVkJc51Ke$KihMWpeT0",
+        "overlap_xyz_m": [
+          0.10413750000007838,
+          0.14415819064495777,
+          0.21086250000000917
+        ],
+        "intersection_m3": 0.002729731898535289,
+        "status": "overlap"
+      },
+      {
+        "column_guid": "2sNe4zweD6$gxBqyrJS0p0",
+        "segment_guid": "3DMxVkJc51Ke$KihMWpeTC",
+        "overlap_xyz_m": [
+          0.10413750000007838,
+          0.17171841446373734,
+          0.16802821021579795
+        ],
+        "intersection_m3": 0.0024648564969594637,
+        "status": "overlap"
+      },
+      {
+        "column_guid": "2sNe4zweD6$gxBqyrJS0p9",
+        "segment_guid": "1e9f3_XRzEKRNpIXkaJSK_",
+        "overlap_xyz_m": [
+          0.01905000000000001,
+          0.018911104051568373,
+          0.19021567392877808
+        ],
+        "intersection_m3": 5.3689641128180134e-05,
+        "status": "overlap"
+      },
+      {
+        "column_guid": "2sNe4zweD6$gxBqyrJS0p9",
+        "segment_guid": "1e9f3_XRzEKRNpIXkaJSNu",
+        "overlap_xyz_m": [
+          0.32339074238354987,
+          0.01905000000000001,
+          0.01891110405156793
+        ],
+        "intersection_m3": 9.12792109841422e-05,
+        "status": "overlap"
+      },
+      {
+        "column_guid": "3saVcraO9CJRqkF0xoeCHq",
+        "segment_guid": "0qrK4Jv$TEOO$n4y5JPgFN",
+        "overlap_xyz_m": [
+          0.20400000000000063,
+          0.01269999999999527,
+          0.012607402701045295
+        ],
+        "intersection_m3": 1.1164833147678225e-06,
+        "status": "overlap"
+      },
+      {
+        "column_guid": "3saVcraO9CJRqkF0xoeCxc",
+        "segment_guid": "3$InleOV1FrOSW2lfrndD4",
+        "overlap_xyz_m": [
+          0.15615691078234306,
+          0.1302815855363268,
+          0.1680282102157979
+        ],
+        "intersection_m3": 0.00017362526777575814,
+        "status": "overlap"
+      },
+      {
+        "column_guid": "3saVcraO9CJRqkF0xoeCxc",
+        "segment_guid": "3DMxVkJc51Ke$KihMWpeJF",
+        "overlap_xyz_m": [
+          0.06771237158819332,
+          0.14725576108978233,
+          0.507862500000295
+        ],
+        "intersection_m3": 0.0014035344577803036,
+        "status": "overlap"
+      },
+      {
+        "column_guid": "3saVcraO9CJRqkF0xoeCxc",
+        "segment_guid": "3DMxVkJc51Ke$KihMWpeT0",
+        "overlap_xyz_m": [
+          0.032637500000078035,
+          0.13015819064421583,
+          0.791862500000294
+        ],
+        "intersection_m3": 0.001324014306643512,
+        "status": "overlap"
+      }
+    ]
+  }
+}

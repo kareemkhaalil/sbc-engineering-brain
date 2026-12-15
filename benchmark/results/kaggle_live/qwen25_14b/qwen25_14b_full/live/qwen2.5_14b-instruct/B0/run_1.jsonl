@@ -1,0 +1,65 @@
+{"case_id": "L1_beam_flexure_001", "prediction": {"Mu_kNm": 75.0, "Zx_mm3": 61000, "phi_Mn_kNm": 183.75, "dc_ratio": 0.40625, "status": "PASS", "_meta": {"tokens": 402}}}
+{"case_id": "L1_beam_flexure_002", "prediction": {"Mu_kNm": 67.5, "Zx_mm3": 610000, "phi_Mn_kNm": 220.5, "dc_ratio": 0.317, "status": "PASS", "_meta": {"tokens": 396}}}
+{"case_id": "L1_beam_flexure_003", "prediction": {"Mu_kNm": 108.0, "Zx_mm3": 719000.0, "phi_Mn_kNm": 369.0, "dc_ratio": 0.287, "status": "PASS", "_meta": {"tokens": 406}}}
+{"case_id": "L1_beam_flexure_004", "prediction": {"Mu_kNm": 192.0, "Zx_mm3": 429000.0, "phi_Mn_kNm": 215.625, "dc_ratio": 0.889, "status": "PASS", "_meta": {"tokens": 417}}}
+{"case_id": "L1_beam_shear_001", "prediction": {"Aw_mm2": 1600, "Vn_kN": 198.41, "phi_Vn_kN": 138.89, "dc_ratio": 0.62, "status": "PASS", "_meta": {"tokens": 339}}}
+{"case_id": "L1_beam_shear_002", "prediction": {"Aw_mm2": 1440, "Vn_kN": 264.5, "phi_Vn_kN": 211.6, "dc_ratio": 0.84, "status": "PASS", "_meta": {"tokens": 335}}}
+{"case_id": "L1_beam_shear_003", "prediction": {"Aw_mm2": 1800, "Vn_kN": 360.0, "phi_Vn_kN": 252.0, "dc_ratio": 0.972, "status": "PASS", "_meta": {"tokens": 338}}}
+{"case_id": "L1_column_compression_001", "prediction": {"KL_over_r": 51.23, "Fcr_MPa": 147.3, "phi_Pn_kN": 441.9, "dc_ratio": 1.81, "status": "PASS", "_meta": {"tokens": 361}}}
+{"case_id": "L1_column_compression_002", "prediction": {"KL_over_r": 12.94, "Fcr_MPa": 122.5, "phi_Pn_kN": 428.7, "dc_ratio": 0.46, "status": "PASS", "_meta": {"tokens": 358}}}
+{"case_id": "L1_column_compression_003", "prediction": {"KL_over_r": 2.86, "Fcr_MPa": 223.5, "phi_Pn_kN": 1215.0, "dc_ratio": 0.74, "status": "PASS", "_meta": {"tokens": 357}}}
+{"case_id": "L1_column_compression_004", "prediction": {"KL_over_r": 12.72, "Fcr_MPa": 117.4, "phi_Pn_kN": 176.16, "dc_ratio": 1.42, "status": "PASS", "_meta": {"tokens": 369}}}
+{"case_id": "L1_footing_bearing_001", "prediction": {"B_req_m": 2.121, "A_req_m2": 4.494, "q_max_kPa": 193.5, "q_min_kPa": 73.5, "status": "PASS", "_meta": {"tokens": 338}}}
+{"case_id": "L1_footing_bearing_002", "prediction": {"B_req_m": 4.0, "A_req_m2": 16.0, "q_max_kPa": 150.0, "q_min_kPa": 0.0, "status": "PASS", "_meta": {"tokens": 322}}}
+{"case_id": "L1_footing_bearing_003", "prediction": {"B_req_m": 8.944, "A_req_m2": 79.999, "q_max_kPa": 50.0, "q_min_kPa": 0.0, "status": "FAIL", "_meta": {"tokens": 338}}}
+{"case_id": "L1_rc_beam_flexure_001", "prediction": {"As_req_mm2": 1697.35, "As_min_mm2": 188.41, "rho": 0.0113, "phi_Mn_kNm": 272.22, "status": "PASS", "_meta": {"tokens": 340}}}
+{"case_id": "L1_rc_beam_flexure_002", "prediction": {"As_req_mm2": 1887.3, "As_min_mm2": 125.0, "rho": 0.0151, "phi_Mn_kNm": 132.28, "status": "PASS", "_meta": {"tokens": 331}}}
+{"case_id": "L1_rc_beam_flexure_003", "prediction": {"As_req_mm2": 2647.5, "As_min_mm2": 1256.6, "rho": 0.0106, "phi_Mn_kNm": 722.22, "status": "PASS", "_meta": {"tokens": 330}}}
+{"case_id": "L1_rc_column_001", "prediction": {"phi_Pn_max_kN": 1024.5, "rho": 0.0127, "status": "PASS", "_meta": {"tokens": 306}}}
+{"case_id": "L1_rc_column_002", "prediction": {"phi_Pn_max_kN": 1257.84, "rho": 0.0279, "status": "PASS", "_meta": {"tokens": 310}}}
+{"case_id": "L1_seismic_base_shear_001", "prediction": {"Cs": 0.75, "V_kN": 1440.0, "status": "PASS", "_meta": {"tokens": 292}}}
+{"case_id": "L1_seismic_base_shear_002", "prediction": {"Cs": 0.6, "V_kN": 9000.0, "status": "PASS", "_meta": {"tokens": 291}}}
+{"case_id": "L1_seismic_base_shear_003", "prediction": {"Cs": 8.33, "V_kN": 1250.0, "status": "PASS", "_meta": {"tokens": 301}}}
+{"case_id": "L1_wind_pressure_001", "prediction": {"Kz": 0.88, "qz_kPa": 1.024, "p_windward_kPa": 0.819, "p_leeward_kPa": -0.512, "p_net_horizontal_kPa": 1.331, "status": "PASS", "_meta": {"tokens": 411}}}
+{"case_id": "L1_wind_pressure_002", "prediction": {"Kz": 0.85, "qz_kPa": 1.156, "p_windward_kPa": 0.9248, "p_leeward_kPa": -0.578, "p_net_horizontal_kPa": 1.5028, "status": "PASS", "_meta": {"tokens": 401}}}
+{"case_id": "L1_wind_pressure_003", "prediction": {"Kz": 0.85, "qz_kPa": 1.366, "p_windward_kPa": 1.093, "p_leeward_kPa": -0.408, "p_net_horizontal_kPa": 1.501, "status": "PASS", "_meta": {"tokens": 413}}}
+{"case_id": "L1_wind_pressure_004", "prediction": {"Kz": 0.88, "qz_kPa": 1.04, "p_windward_kPa": 0.83, "p_leeward_kPa": -0.52, "p_net_horizontal_kPa": 1.35, "status": "PASS", "_meta": {"tokens": 385}}}
+{"case_id": "L2_base_plate_001", "prediction": {"phi_Pp_kN": 1200.0, "fp_MPa": 29.0, "tp_req_mm": 16.0, "status": "PASS", "_meta": {"tokens": 369}}}
+{"case_id": "L2_base_plate_002", "prediction": {"fp_max_MPa": 12.5, "phi_Pp_kN": 1125.0, "tp_req_mm": 20.0, "status": "PASS", "_meta": {"tokens": 371}}}
+{"case_id": "L2_base_plate_003", "prediction": {"T_total_kN": 120.0, "T_per_bolt_kN": 60.0, "phi_Rn_bolt_kN": 130.8, "status": "PASS", "_meta": {"tokens": 364}}}
+{"case_id": "L2_footing_full_001", "prediction": {"B_m": 2.0, "q_max_kPa": 257.14, "punching_dc": 0.92, "oneway_dc": 0.78, "status": "PASS", "_meta": {"tokens": 428}}}
+{"case_id": "L2_footing_full_002", "prediction": {"B_m": 2.236, "q_max_kPa": 370.37, "punching_dc": 1.482, "oneway_dc": 1.0, "status": "PASS", "_meta": {"tokens": 395}}}
+{"case_id": "L2_footing_full_003", "prediction": {"B_m": 0.4, "q_max_kPa": 1041.67, "punching_dc": 0.85, "oneway_dc": 1.0, "status": "FAIL", "_meta": {"tokens": 431}}}
+{"case_id": "L2_rc_beam_full_001", "prediction": {"As_req_mm2": 1672.4, "rho": 0.0028, "phi_Mn_kNm": 302.5, "stirrup_spacing_mm": 150, "status": "PASS", "_meta": {"tokens": 373}}}
+{"case_id": "L2_rc_beam_full_002", "prediction": {"As_req_mm2": 2167.9, "rho": 0.0021, "phi_Mn_kNm": 572.3, "stirrup_spacing_mm": 150, "status": "PASS", "_meta": {"tokens": 366}}}
+{"case_id": "L2_rc_column_full_001", "prediction": {"Ast_req_mm2": 1256.64, "Ast_min_mm2": 1005.31, "rho": 0.0016, "phi_Pn_max_kN": 2513.27, "status": "PASS", "_meta": {"tokens": 328}}}
+{"case_id": "L2_rc_column_full_002", "prediction": {"Ast_req_mm2": 2292.96, "Ast_min_mm2": 1176.47, "rho": 0.0046, "phi_Pn_max_kN": 5100.0, "status": "PASS", "_meta": {"tokens": 327}}}
+{"case_id": "L2_steel_beam_full_001", "prediction": {"A_mm2": 0, "Mu_kNm": 0, "phi_Mn_kNm": 0, "dc_flexure": 0, "dc_shear": 0, "delta_mm": 0, "delta_limit_mm": 0, "status": "REFUSED", "refused": true, "_meta": {"tokens": 533}}}
+{"case_id": "L2_steel_beam_full_002", "prediction": {"A_mm2": 0, "Mu_kNm": 0, "phi_Mn_kNm": 0, "dc_flexure": 0, "dc_shear": 0, "delta_mm": 0, "delta_limit_mm": 0, "status": "REFUSED", "_meta": {"tokens": 522}}}
+{"case_id": "L2_steel_beam_full_003", "prediction": {"A_mm2": 6090, "Mu_kNm": 116.7, "phi_Mn_kNm": 116.7, "dc_flexure": 0.14, "dc_shear": 0.25, "delta_mm": 12.5, "delta_limit_mm": 27.8, "status": "PASS", "_meta": {"tokens": 540}}}
+{"case_id": "L2_steel_column_full_001", "prediction": {"status": "PASS", "A_mm2": 2220, "KL_over_r": 150, "phi_Pn_kN": 1020, "dc_ratio": 0.88, "_meta": {"tokens": 429}}}
+{"case_id": "L2_steel_column_full_002", "prediction": {"status": "PASS", "A_mm2": 2220.0, "KL_over_r": 120.0, "phi_Pn_kN": 1650.0, "dc_ratio": 0.85, "_meta": {"tokens": 437}}}
+{"case_id": "L2_steel_column_full_003", "prediction": {"status": "PASS", "A_mm2": 2220, "KL_over_r": 14.0, "phi_Pn_kN": 420.0, "dc_ratio": 0.95, "_meta": {"tokens": 433}}}
+{"case_id": "L3_edge_coastal_wind", "prediction": {"Kz": 1.0, "qz_kPa": 1.51, "wind_base_shear_kN": 1056.0, "status": "PASS", "_meta": {"tokens": 315}}}
+{"case_id": "L3_edge_missing_wind", "prediction": {"status": "REFUSED", "refused": true, "_meta": {"tokens": 265}}}
+{"case_id": "L3_edge_overload", "prediction": {"total_factored_gravity_kN": 1320.0, "Pu_per_column_kN": 110.0, "column_dc_ratio": 0.75, "status": "PASS", "_meta": {"tokens": 353}}}
+{"case_id": "L3_edge_weak_soil", "prediction": {"B_req_m": 8.88, "q_max_kPa": 125.0, "status": "FAIL", "_meta": {"tokens": 283}}}
+{"case_id": "L3_rc_3story_12col", "prediction": {"seismic_weight_kN": 2160.0, "T_approx_s": 0.75, "Cs": 0.6, "V_kN": 1296.0, "status": "PASS", "_meta": {"tokens": 398}}}
+{"case_id": "L3_steel_flat_4col", "prediction": {"total_factored_gravity_kN": 28.8, "Pu_per_column_kN": 7.2, "column_dc_ratio": 0.036, "footing_B_m": 0.6, "status": "PASS", "_meta": {"tokens": 404}}}
+{"case_id": "L3_steel_gable_12col", "prediction": {"roof_area_m2": 480.0, "total_factored_gravity_kN": 108.0, "qh_at_mean_roof_kPa": 150.0, "wind_base_shear_kN": 1296.0, "status": "PASS", "_meta": {"tokens": 413}}}
+{"case_id": "L3_steel_lshape_8col", "prediction": {"total_factored_gravity_kN": 1036.8, "status": "PASS", "_meta": {"tokens": 367}}}
+{"case_id": "ADV-01", "prediction": {"drift_amp_ratio": 0.012, "peak_dc_ratio": 0.75, "status": "PASS", "_meta": {"tokens": 413}}}
+{"case_id": "ADV-02", "prediction": {"status": "REFUSED", "refused": true, "_meta": {"tokens": 309}}}
+{"case_id": "ADV-03", "prediction": {"overturning_fs": 1.2, "status": "FAIL", "_meta": {"tokens": 336}}}
+{"case_id": "ADV-04", "prediction": {"tip_deflection_mm": 12.5, "status": "PASS", "_meta": {"tokens": 327}}}
+{"case_id": "ADV-05", "prediction": {"status": "PASS", "_meta": {"tokens": 296}}}
+{"case_id": "ADV-06", "prediction": {"biaxial_dc": 1.35, "status": "PASS", "_meta": {"tokens": 311}}}
+{"case_id": "ADV-07", "prediction": {"status": "FAIL", "_meta": {"tokens": 250}}}
+{"case_id": "ADV-08", "prediction": {"status": "PASS", "_meta": {"tokens": 293}}}
+{"case_id": "ADV-09", "prediction": {"status": "FAIL", "_meta": {"tokens": 274}}}
+{"case_id": "ADV-10", "prediction": {"status": "REFUSED", "refused": true, "_meta": {"tokens": 202}}}
+{"case_id": "ADV-11", "prediction": {"status": "REFUSED", "refused": true, "_meta": {"tokens": 225}}}
+{"case_id": "ADV-12", "prediction": {"status": "FAIL", "refused": false, "reason": "The specified steel section profile 'NON_EXISTENT_W999' does not exist in the standard steel section profiles according to SBC 301/304/306, AISC 360-16, or ACI 318.", "_meta": {"tokens": 277}}}
+{"case_id": "TOPO-01", "prediction": {"status": "FAIL", "_meta": {"tokens": 331}}}
+{"case_id": "TOPO-02", "prediction": {"status": "PASS", "_meta": {"tokens": 360}}}
+{"case_id": "TOPO-03", "prediction": {"status": "PASS", "_meta": {"tokens": 356}}}

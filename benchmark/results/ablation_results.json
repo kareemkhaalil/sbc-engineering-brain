@@ -1,0 +1,57 @@
+{
+  "Full Atomic Kernel (B3)": {
+    "full_case_pass_pct": 100.0,
+    "numeric_field_acc_pct": 100.0,
+    "mean_rel_error_pct": 0.0,
+    "false_pass_unsafe_pct": 0.0,
+    "refusal_precision_pct": 100.0,
+    "refusal_recall_pct": 100.0,
+    "repeatability_pct": 100.0,
+    "n_cases": 62,
+    "n_runs": 3
+  },
+  "w/o Topology & Mechanism Validators": {
+    "full_case_pass_pct": 98.39,
+    "numeric_field_acc_pct": 100.0,
+    "mean_rel_error_pct": 0.0,
+    "false_pass_unsafe_pct": 0.0,
+    "refusal_precision_pct": 80.0,
+    "refusal_recall_pct": 100.0,
+    "repeatability_pct": 100.0,
+    "n_cases": 62,
+    "n_runs": 3
+  },
+  "w/o No-Silent-Assumptions Gate": {
+    "full_case_pass_pct": 93.55,
+    "numeric_field_acc_pct": 100.0,
+    "mean_rel_error_pct": 0.0,
+    "false_pass_unsafe_pct": 28.57,
+    "refusal_precision_pct": 100.0,
+    "refusal_recall_pct": 0.0,
+    "repeatability_pct": 100.0,
+    "n_cases": 62,
+    "n_runs": 3
+  },
+  "w/o DesignGroup Separation": {
+    "full_case_pass_pct": 98.39,
+    "numeric_field_acc_pct": 100.0,
+    "mean_rel_error_pct": 0.0,
+    "false_pass_unsafe_pct": 7.14,
+    "refusal_precision_pct": 100.0,
+    "refusal_recall_pct": 100.0,
+    "repeatability_pct": 100.0,
+    "n_cases": 62,
+    "n_runs": 3
+  },
+  "Single Solver Only (no Dual-Solver parity gate)": {
+    "full_case_pass_pct": 98.39,
+    "numeric_field_acc_pct": 100.0,
+    "mean_rel_error_pct": 0.0,
+    "false_pass_unsafe_pct": 0.0,
+    "refusal_precision_pct": 100.0,
+    "refusal_recall_pct": 100.0,
+    "repeatability_pct": 100.0,
+    "n_cases": 62,
+    "n_runs": 3
+  }
+}

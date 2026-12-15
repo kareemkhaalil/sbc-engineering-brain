@@ -4,7 +4,7 @@
   "computed_by": "scripts/build_bench.py -> refmath.py (deterministic, stdlib only)",
   "method": "hand-calculable formula, no software",
   "formula_source": "tributary-area gravity take-down + ASCE 7-16 Eq.27.3-1 wind + AISC 360 E3 - scripts/refmath.py",
-  "sbc_clause_to_verify": "SBC 301 (loads) + SBC 306 (steel) + SBC 303 (foundations) - clauses TO_VERIFY",
+  "sbc_clause_to_verify": "SBC 301-18 (loads) + SBC 306-18 (steel) + SBC 303-18 (foundations) - clauses TO_VERIFY",
   "steps": {
     "wu_kPa": 3.4,
     "tributary_m2": 36.0,
@@ -26,8 +26,8 @@
       "A_m2": 1.0,
       "W_footing_kN": 12.0,
       "min_practical_B_m": 1.0,
-      "q_max_kPa": 142.4,
-      "q_min_kPa": 142.4,
+      "q_max_kPa": 102.0,
+      "q_min_kPa": 102.0,
       "status": "PASS"
     }
   },

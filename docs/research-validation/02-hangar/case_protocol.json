@@ -1,0 +1,170 @@
+[
+  {
+    "city": "riyadh",
+    "revision": "section",
+    "fault": "clean",
+    "expected": "PASS",
+    "expected_file": null
+  },
+  {
+    "city": "riyadh",
+    "revision": "section",
+    "fault": "stale",
+    "expected": "FLAG",
+    "expected_file": "sap2000_model.s2k"
+  },
+  {
+    "city": "riyadh",
+    "revision": "section",
+    "fault": "value",
+    "expected": "FLAG",
+    "expected_file": "boq_and_cost_estimate.json"
+  },
+  {
+    "city": "riyadh",
+    "revision": "section",
+    "fault": "missing",
+    "expected": "FLAG",
+    "expected_file": "opensees_comparison.json"
+  },
+  {
+    "city": "riyadh",
+    "revision": "material",
+    "fault": "clean",
+    "expected": "PASS",
+    "expected_file": null
+  },
+  {
+    "city": "riyadh",
+    "revision": "material",
+    "fault": "stale",
+    "expected": "FLAG",
+    "expected_file": "boq_and_cost_estimate.json"
+  },
+  {
+    "city": "riyadh",
+    "revision": "material",
+    "fault": "value",
+    "expected": "FLAG",
+    "expected_file": "foundation_and_connections.json"
+  },
+  {
+    "city": "riyadh",
+    "revision": "material",
+    "fault": "missing",
+    "expected": "FLAG",
+    "expected_file": "opensees_comparison.json"
+  },
+  {
+    "city": "riyadh",
+    "revision": "wind",
+    "fault": "clean",
+    "expected": "PASS",
+    "expected_file": null
+  },
+  {
+    "city": "riyadh",
+    "revision": "wind",
+    "fault": "stale",
+    "expected": "FLAG",
+    "expected_file": "opensees_comparison.json"
+  },
+  {
+    "city": "riyadh",
+    "revision": "wind",
+    "fault": "value",
+    "expected": "FLAG",
+    "expected_file": "structural_results.json"
+  },
+  {
+    "city": "riyadh",
+    "revision": "wind",
+    "fault": "missing",
+    "expected": "FLAG",
+    "expected_file": "opensees_comparison.json"
+  },
+  {
+    "city": "dammam",
+    "revision": "section",
+    "fault": "clean",
+    "expected": "PASS",
+    "expected_file": null
+  },
+  {
+    "city": "dammam",
+    "revision": "section",
+    "fault": "stale",
+    "expected": "FLAG",
+    "expected_file": "sap2000_model.s2k"
+  },
+  {
+    "city": "dammam",
+    "revision": "section",
+    "fault": "value",
+    "expected": "FLAG",
+    "expected_file": "boq_and_cost_estimate.json"
+  },
+  {
+    "city": "dammam",
+    "revision": "section",
+    "fault": "missing",
+    "expected": "FLAG",
+    "expected_file": "opensees_comparison.json"
+  },
+  {
+    "city": "dammam",
+    "revision": "material",
+    "fault": "clean",
+    "expected": "PASS",
+    "expected_file": null
+  },
+  {
+    "city": "dammam",
+    "revision": "material",
+    "fault": "stale",
+    "expected": "FLAG",
+    "expected_file": "boq_and_cost_estimate.json"
+  },
+  {
+    "city": "dammam",
+    "revision": "material",
+    "fault": "value",
+    "expected": "FLAG",
+    "expected_file": "foundation_and_connections.json"
+  },
+  {
+    "city": "dammam",
+    "revision": "material",
+    "fault": "missing",
+    "expected": "FLAG",
+    "expected_file": "opensees_comparison.json"
+  },
+  {
+    "city": "dammam",
+    "revision": "wind",
+    "fault": "clean",
+    "expected": "PASS",
+    "expected_file": null
+  },
+  {
+    "city": "dammam",
+    "revision": "wind",
+    "fault": "stale",
+    "expected": "FLAG",
+    "expected_file": "opensees_comparison.json"
+  },
+  {
+    "city": "dammam",
+    "revision": "wind",
+    "fault": "value",
+    "expected": "FLAG",
+    "expected_file": "structural_results.json"
+  },
+  {
+    "city": "dammam",
+    "revision": "wind",
+    "fault": "missing",
+    "expected": "FLAG",
+    "expected_file": "opensees_comparison.json"
+  }
+]

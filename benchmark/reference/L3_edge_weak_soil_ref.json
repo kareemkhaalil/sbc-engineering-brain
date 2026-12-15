@@ -4,7 +4,7 @@
   "computed_by": "scripts/build_bench.py -> refmath.py (deterministic, stdlib only)",
   "method": "hand-calculable formula, no software",
   "formula_source": "q_max = (P+Wf)/A + 6M/(B L^2) <= qa - scripts/refmath.py",
-  "sbc_clause_to_verify": "SBC 303 Ch.4 (foundations) - clauses TO_VERIFY",
+  "sbc_clause_to_verify": "SBC 303-18 Ch.4 (foundations) - clauses TO_VERIFY",
   "steps": {
     "B_m": 7.4,
     "L_m": 7.4,

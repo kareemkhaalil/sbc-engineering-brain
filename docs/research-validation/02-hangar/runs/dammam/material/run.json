@@ -1,0 +1,48 @@
+{
+  "id": "dammam-material",
+  "city": "dammam",
+  "revision": "material",
+  "inputs": {
+    "geometry_graph.json": "b4e874fbe0025ccd3976a1763b48fd834f9ec480e4110a903aaee7178fc6f2f6",
+    "design_parameters.json": "fa84409968e9b31d9bede35d4746028d8708dc0bd07da9e8874546956fe806ff"
+  },
+  "changes": {
+    "foundation_strength_mpa": [
+      35.0,
+      30
+    ]
+  },
+  "engine_base": "cd118c8dde53a592db49c4992cdf5592272607d8",
+  "elapsed_s": 638.83,
+  "returncode": 0,
+  "optimizer_passed": true,
+  "sections": {
+    "columns": "HEA320",
+    "main_beams": "IPE450",
+    "purlins": "Z200x2.0",
+    "purlins_count": 119,
+    "bracing": "L70x70x7",
+    "bracing_count": 8
+  },
+  "wind": {
+    "basic_wind_speed_m_s": 48.61,
+    "qz_kpa": 1.176,
+    "p_net_wind_kpa": 1.299,
+    "p_roof_uplift_kpa": -0.911,
+    "p_roof_windward_kpa": -0.911,
+    "p_roof_leeward_kpa": -0.711,
+    "Cs": 0.0305,
+    "W_seismic_kn": 856.8,
+    "Base_Shear_V_kn": 26.11
+  },
+  "opensees": "PASS",
+  "qa": "PASS",
+  "artifacts": {
+    "structural_results.json": "cbe79426dcd6d10560620d403b41818200b439328aebf73bc6922dd390679223",
+    "foundation_and_connections.json": "a680f6a72305e35079b4ea74084eb39cd34504097adeb4ef3f4f67e0aeb457e8",
+    "boq_and_cost_estimate.json": "93a5fa70770ed21bcd2f3e7e73a19b3e048fa9440b8fea08dc1f59f8793f2596",
+    "opensees_comparison.json": "fd221c44d54d612ce9ea7592d7f5ec402b3d974df7a1db339e84ec1eff01e5cc",
+    "sap2000_model.s2k": "04b7dc4ded0124edbe435ecbd2d0efb59fc24c6cfae1da1d10e082fc0eaa1802",
+    "safe_foundation_model.f2k": "2270858038f8e8871143cedea6aaa1faab5bab2d5467b19c2a804d99985fab78"
+  }
+}

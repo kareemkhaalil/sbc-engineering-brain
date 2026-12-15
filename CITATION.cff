@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use the Atomic Structural MCP Kernel or SBC-Bench v0.4 in your research, please cite it using the metadata below."
+title: "From Silent False-PASS to Deterministic Refusal: An Atomic Structural MCP Kernel and Safety-First Benchmark for LLM-Orchestrated Structural Engineering"
+type: software
+authors:
+  - family-names: "Khalil"
+    given-names: "Kareem"
+version: "0.4.0"
+doi: "10.6084/m9.figshare.35320138"
+date-released: "2026-12-14"
+license: "MIT"
+repository-code: "https://github.com/kareemkhaalil/sbc-engineering-brain"
+keywords:
+  - "structural-engineering"
+  - "finite-element-analysis"
+  - "model-context-protocol"
+  - "saudi-building-code"
+  - "llm-safety"
+  - "benchmark"

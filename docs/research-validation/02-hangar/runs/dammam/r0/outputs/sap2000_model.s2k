@@ -1,0 +1,1245 @@
+TABLE:  "PROGRAM CONTROL"
+   ProgramName=SAP2000   Version=24.0.0   ProgLevel=Ultimate   LicenseOS=Yes   LicenseNum=0   CurrUnits="KN, m, C"   SteelCode="AISC 360-16"   ConcCode="ACI 318-19"
+
+TABLE:  "ACTIVE DEGREES OF FREEDOM"
+   UX=Yes   UY=Yes   UZ=Yes   RX=Yes   RY=Yes   RZ=Yes
+
+TABLE:  "MATERIAL PROPERTIES 01 - GENERAL"
+   Material="STEEL_S275"   Type=Steel   Color=Blue   Guid=""   Notes="Structural Steel S275 per SBC 306"
+
+TABLE:  "MATERIAL PROPERTIES 02 - BASIC MECHANICAL PROPERTIES"
+   Material="STEEL_S275"   UnitWeight=78.5   UnitMass=8.00   E1=200000000.0   G12=76923077.0   U12=0.3   A1=1.2e-05
+
+TABLE:  "MATERIAL PROPERTIES 03b - STEEL DATA"
+   Material="STEEL_S275"   Fy=275000.0   Fu=430000.0   EffFy=302500.0   EffFu=473000.0   SSMethod="Simple"   SSType="Kinematic"
+
+TABLE:  "FRAME SECTION PROPERTIES 01 - GENERAL"
+   SectionName="HEA320"   Material="STEEL_S275"   Shape="I/Wide Flange"   t3=0.3100   t2=0.3000   tf=0.0155   tw=0.0090   t2b=0.3000   tfb=0.0155   Color=Red   Notes=""
+   SectionName="IPE450"   Material="STEEL_S275"   Shape="I/Wide Flange"   t3=0.4500   t2=0.1900   tf=0.0146   tw=0.0094   t2b=0.1900   tfb=0.0146   Color=Green   Notes=""
+   SectionName="L70x70x7"   Material="STEEL_S275"   Shape="I/Wide Flange"   t3=0.0700   t2=0.0700   tf=0.0070   tw=0.0070   t2b=0.0700   tfb=0.0070   Color=Magenta   Notes=""
+   SectionName="Z200x2.0"   Material="STEEL_S275"   Shape="Cold Formed Z"   t3=0.2000   t2=0.0650   tf=0.0020   tw=0.0020   t2b=0.0650   tfb=0.0020   Color=Cyan   Notes=""
+
+TABLE:  "JOINT COORDINATES"
+   Joint="C1_Base"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=0.000   Y=0.000   Z=0.000   SpecialJt=No
+   Joint="C1_Top"    CoordSys=GLOBAL   CoordType=Cartesian   XorR=0.000   Y=0.000   Z=8.000   SpecialJt=No
+   Joint="C2_Base"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=24.000   Y=0.000   Z=0.000   SpecialJt=No
+   Joint="C2_Top"    CoordSys=GLOBAL   CoordType=Cartesian   XorR=24.000   Y=0.000   Z=8.000   SpecialJt=No
+   Joint="C3_Base"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=0.000   Y=6.000   Z=0.000   SpecialJt=No
+   Joint="C3_Top"    CoordSys=GLOBAL   CoordType=Cartesian   XorR=0.000   Y=6.000   Z=8.000   SpecialJt=No
+   Joint="C4_Base"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=24.000   Y=6.000   Z=0.000   SpecialJt=No
+   Joint="C4_Top"    CoordSys=GLOBAL   CoordType=Cartesian   XorR=24.000   Y=6.000   Z=8.000   SpecialJt=No
+   Joint="C5_Base"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=0.000   Y=12.000   Z=0.000   SpecialJt=No
+   Joint="C5_Top"    CoordSys=GLOBAL   CoordType=Cartesian   XorR=0.000   Y=12.000   Z=8.000   SpecialJt=No
+   Joint="C6_Base"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=24.000   Y=12.000   Z=0.000   SpecialJt=No
+   Joint="C6_Top"    CoordSys=GLOBAL   CoordType=Cartesian   XorR=24.000   Y=12.000   Z=8.000   SpecialJt=No
+   Joint="C7_Base"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=0.000   Y=18.000   Z=0.000   SpecialJt=No
+   Joint="C7_Top"    CoordSys=GLOBAL   CoordType=Cartesian   XorR=0.000   Y=18.000   Z=8.000   SpecialJt=No
+   Joint="C8_Base"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=24.000   Y=18.000   Z=0.000   SpecialJt=No
+   Joint="C8_Top"    CoordSys=GLOBAL   CoordType=Cartesian   XorR=24.000   Y=18.000   Z=8.000   SpecialJt=No
+   Joint="C9_Base"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=0.000   Y=24.000   Z=0.000   SpecialJt=No
+   Joint="C9_Top"    CoordSys=GLOBAL   CoordType=Cartesian   XorR=0.000   Y=24.000   Z=8.000   SpecialJt=No
+   Joint="C10_Base"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=24.000   Y=24.000   Z=0.000   SpecialJt=No
+   Joint="C10_Top"    CoordSys=GLOBAL   CoordType=Cartesian   XorR=24.000   Y=24.000   Z=8.000   SpecialJt=No
+   Joint="C11_Base"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=0.000   Y=30.000   Z=0.000   SpecialJt=No
+   Joint="C11_Top"    CoordSys=GLOBAL   CoordType=Cartesian   XorR=0.000   Y=30.000   Z=8.000   SpecialJt=No
+   Joint="C12_Base"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=24.000   Y=30.000   Z=0.000   SpecialJt=No
+   Joint="C12_Top"    CoordSys=GLOBAL   CoordType=Cartesian   XorR=24.000   Y=30.000   Z=8.000   SpecialJt=No
+   Joint="C13_Base"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=0.000   Y=36.000   Z=0.000   SpecialJt=No
+   Joint="C13_Top"    CoordSys=GLOBAL   CoordType=Cartesian   XorR=0.000   Y=36.000   Z=8.000   SpecialJt=No
+   Joint="C14_Base"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=24.000   Y=36.000   Z=0.000   SpecialJt=No
+   Joint="C14_Top"    CoordSys=GLOBAL   CoordType=Cartesian   XorR=24.000   Y=36.000   Z=8.000   SpecialJt=No
+   Joint="C15_Base"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=0.000   Y=42.000   Z=0.000   SpecialJt=No
+   Joint="C15_Top"    CoordSys=GLOBAL   CoordType=Cartesian   XorR=0.000   Y=42.000   Z=8.000   SpecialJt=No
+   Joint="C16_Base"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=24.000   Y=42.000   Z=0.000   SpecialJt=No
+   Joint="C16_Top"    CoordSys=GLOBAL   CoordType=Cartesian   XorR=24.000   Y=42.000   Z=8.000   SpecialJt=No
+   Joint="R1"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=12.000   Y=0.000   Z=9.200   SpecialJt=No
+   Joint="R2"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=12.000   Y=6.000   Z=9.200   SpecialJt=No
+   Joint="R3"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=12.000   Y=12.000   Z=9.200   SpecialJt=No
+   Joint="R4"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=12.000   Y=18.000   Z=9.200   SpecialJt=No
+   Joint="R5"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=12.000   Y=24.000   Z=9.200   SpecialJt=No
+   Joint="R6"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=12.000   Y=30.000   Z=9.200   SpecialJt=No
+   Joint="R7"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=12.000   Y=36.000   Z=9.200   SpecialJt=No
+   Joint="R8"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=12.000   Y=42.000   Z=9.200   SpecialJt=No
+   Joint="N_G_1_0000"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=1.500   Y=0.000   Z=8.150   SpecialJt=No
+   Joint="N_G_1_0600"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=1.500   Y=6.000   Z=8.150   SpecialJt=No
+   Joint="N_G_1_1200"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=1.500   Y=12.000   Z=8.150   SpecialJt=No
+   Joint="N_G_1_1800"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=1.500   Y=18.000   Z=8.150   SpecialJt=No
+   Joint="N_G_1_2400"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=1.500   Y=24.000   Z=8.150   SpecialJt=No
+   Joint="N_G_1_3000"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=1.500   Y=30.000   Z=8.150   SpecialJt=No
+   Joint="N_G_1_3600"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=1.500   Y=36.000   Z=8.150   SpecialJt=No
+   Joint="N_G_1_4200"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=1.500   Y=42.000   Z=8.150   SpecialJt=No
+   Joint="N_G_3_0000"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=3.000   Y=0.000   Z=8.300   SpecialJt=No
+   Joint="N_G_3_0600"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=3.000   Y=6.000   Z=8.300   SpecialJt=No
+   Joint="N_G_3_1200"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=3.000   Y=12.000   Z=8.300   SpecialJt=No
+   Joint="N_G_3_1800"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=3.000   Y=18.000   Z=8.300   SpecialJt=No
+   Joint="N_G_3_2400"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=3.000   Y=24.000   Z=8.300   SpecialJt=No
+   Joint="N_G_3_3000"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=3.000   Y=30.000   Z=8.300   SpecialJt=No
+   Joint="N_G_3_3600"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=3.000   Y=36.000   Z=8.300   SpecialJt=No
+   Joint="N_G_3_4200"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=3.000   Y=42.000   Z=8.300   SpecialJt=No
+   Joint="N_G_4_0000"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=4.500   Y=0.000   Z=8.450   SpecialJt=No
+   Joint="N_G_4_0600"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=4.500   Y=6.000   Z=8.450   SpecialJt=No
+   Joint="N_G_4_1200"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=4.500   Y=12.000   Z=8.450   SpecialJt=No
+   Joint="N_G_4_1800"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=4.500   Y=18.000   Z=8.450   SpecialJt=No
+   Joint="N_G_4_2400"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=4.500   Y=24.000   Z=8.450   SpecialJt=No
+   Joint="N_G_4_3000"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=4.500   Y=30.000   Z=8.450   SpecialJt=No
+   Joint="N_G_4_3600"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=4.500   Y=36.000   Z=8.450   SpecialJt=No
+   Joint="N_G_4_4200"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=4.500   Y=42.000   Z=8.450   SpecialJt=No
+   Joint="N_G_6_0000"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=6.000   Y=0.000   Z=8.600   SpecialJt=No
+   Joint="N_G_6_0600"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=6.000   Y=6.000   Z=8.600   SpecialJt=No
+   Joint="N_G_6_1200"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=6.000   Y=12.000   Z=8.600   SpecialJt=No
+   Joint="N_G_6_1800"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=6.000   Y=18.000   Z=8.600   SpecialJt=No
+   Joint="N_G_6_2400"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=6.000   Y=24.000   Z=8.600   SpecialJt=No
+   Joint="N_G_6_3000"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=6.000   Y=30.000   Z=8.600   SpecialJt=No
+   Joint="N_G_6_3600"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=6.000   Y=36.000   Z=8.600   SpecialJt=No
+   Joint="N_G_6_4200"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=6.000   Y=42.000   Z=8.600   SpecialJt=No
+   Joint="N_G_7_0000"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=7.500   Y=0.000   Z=8.750   SpecialJt=No
+   Joint="N_G_7_0600"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=7.500   Y=6.000   Z=8.750   SpecialJt=No
+   Joint="N_G_7_1200"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=7.500   Y=12.000   Z=8.750   SpecialJt=No
+   Joint="N_G_7_1800"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=7.500   Y=18.000   Z=8.750   SpecialJt=No
+   Joint="N_G_7_2400"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=7.500   Y=24.000   Z=8.750   SpecialJt=No
+   Joint="N_G_7_3000"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=7.500   Y=30.000   Z=8.750   SpecialJt=No
+   Joint="N_G_7_3600"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=7.500   Y=36.000   Z=8.750   SpecialJt=No
+   Joint="N_G_7_4200"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=7.500   Y=42.000   Z=8.750   SpecialJt=No
+   Joint="N_G_9_0000"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=9.000   Y=0.000   Z=8.900   SpecialJt=No
+   Joint="N_G_9_0600"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=9.000   Y=6.000   Z=8.900   SpecialJt=No
+   Joint="N_G_9_1200"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=9.000   Y=12.000   Z=8.900   SpecialJt=No
+   Joint="N_G_9_1800"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=9.000   Y=18.000   Z=8.900   SpecialJt=No
+   Joint="N_G_9_2400"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=9.000   Y=24.000   Z=8.900   SpecialJt=No
+   Joint="N_G_9_3000"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=9.000   Y=30.000   Z=8.900   SpecialJt=No
+   Joint="N_G_9_3600"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=9.000   Y=36.000   Z=8.900   SpecialJt=No
+   Joint="N_G_9_4200"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=9.000   Y=42.000   Z=8.900   SpecialJt=No
+   Joint="N_G_10_0000"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=10.500   Y=0.000   Z=9.050   SpecialJt=No
+   Joint="N_G_10_0600"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=10.500   Y=6.000   Z=9.050   SpecialJt=No
+   Joint="N_G_10_1200"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=10.500   Y=12.000   Z=9.050   SpecialJt=No
+   Joint="N_G_10_1800"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=10.500   Y=18.000   Z=9.050   SpecialJt=No
+   Joint="N_G_10_2400"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=10.500   Y=24.000   Z=9.050   SpecialJt=No
+   Joint="N_G_10_3000"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=10.500   Y=30.000   Z=9.050   SpecialJt=No
+   Joint="N_G_10_3600"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=10.500   Y=36.000   Z=9.050   SpecialJt=No
+   Joint="N_G_10_4200"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=10.500   Y=42.000   Z=9.050   SpecialJt=No
+   Joint="N_G_13_0000"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=13.500   Y=0.000   Z=9.050   SpecialJt=No
+   Joint="N_G_13_0600"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=13.500   Y=6.000   Z=9.050   SpecialJt=No
+   Joint="N_G_13_1200"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=13.500   Y=12.000   Z=9.050   SpecialJt=No
+   Joint="N_G_13_1800"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=13.500   Y=18.000   Z=9.050   SpecialJt=No
+   Joint="N_G_13_2400"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=13.500   Y=24.000   Z=9.050   SpecialJt=No
+   Joint="N_G_13_3000"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=13.500   Y=30.000   Z=9.050   SpecialJt=No
+   Joint="N_G_13_3600"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=13.500   Y=36.000   Z=9.050   SpecialJt=No
+   Joint="N_G_13_4200"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=13.500   Y=42.000   Z=9.050   SpecialJt=No
+   Joint="N_G_15_0000"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=15.000   Y=0.000   Z=8.900   SpecialJt=No
+   Joint="N_G_15_0600"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=15.000   Y=6.000   Z=8.900   SpecialJt=No
+   Joint="N_G_15_1200"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=15.000   Y=12.000   Z=8.900   SpecialJt=No
+   Joint="N_G_15_1800"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=15.000   Y=18.000   Z=8.900   SpecialJt=No
+   Joint="N_G_15_2400"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=15.000   Y=24.000   Z=8.900   SpecialJt=No
+   Joint="N_G_15_3000"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=15.000   Y=30.000   Z=8.900   SpecialJt=No
+   Joint="N_G_15_3600"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=15.000   Y=36.000   Z=8.900   SpecialJt=No
+   Joint="N_G_15_4200"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=15.000   Y=42.000   Z=8.900   SpecialJt=No
+   Joint="N_G_16_0000"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=16.500   Y=0.000   Z=8.750   SpecialJt=No
+   Joint="N_G_16_0600"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=16.500   Y=6.000   Z=8.750   SpecialJt=No
+   Joint="N_G_16_1200"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=16.500   Y=12.000   Z=8.750   SpecialJt=No
+   Joint="N_G_16_1800"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=16.500   Y=18.000   Z=8.750   SpecialJt=No
+   Joint="N_G_16_2400"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=16.500   Y=24.000   Z=8.750   SpecialJt=No
+   Joint="N_G_16_3000"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=16.500   Y=30.000   Z=8.750   SpecialJt=No
+   Joint="N_G_16_3600"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=16.500   Y=36.000   Z=8.750   SpecialJt=No
+   Joint="N_G_16_4200"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=16.500   Y=42.000   Z=8.750   SpecialJt=No
+   Joint="N_G_18_0000"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=18.000   Y=0.000   Z=8.600   SpecialJt=No
+   Joint="N_G_18_0600"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=18.000   Y=6.000   Z=8.600   SpecialJt=No
+   Joint="N_G_18_1200"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=18.000   Y=12.000   Z=8.600   SpecialJt=No
+   Joint="N_G_18_1800"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=18.000   Y=18.000   Z=8.600   SpecialJt=No
+   Joint="N_G_18_2400"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=18.000   Y=24.000   Z=8.600   SpecialJt=No
+   Joint="N_G_18_3000"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=18.000   Y=30.000   Z=8.600   SpecialJt=No
+   Joint="N_G_18_3600"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=18.000   Y=36.000   Z=8.600   SpecialJt=No
+   Joint="N_G_18_4200"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=18.000   Y=42.000   Z=8.600   SpecialJt=No
+   Joint="N_G_19_0000"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=19.500   Y=0.000   Z=8.450   SpecialJt=No
+   Joint="N_G_19_0600"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=19.500   Y=6.000   Z=8.450   SpecialJt=No
+   Joint="N_G_19_1200"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=19.500   Y=12.000   Z=8.450   SpecialJt=No
+   Joint="N_G_19_1800"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=19.500   Y=18.000   Z=8.450   SpecialJt=No
+   Joint="N_G_19_2400"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=19.500   Y=24.000   Z=8.450   SpecialJt=No
+   Joint="N_G_19_3000"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=19.500   Y=30.000   Z=8.450   SpecialJt=No
+   Joint="N_G_19_3600"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=19.500   Y=36.000   Z=8.450   SpecialJt=No
+   Joint="N_G_19_4200"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=19.500   Y=42.000   Z=8.450   SpecialJt=No
+   Joint="N_G_21_0000"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=21.000   Y=0.000   Z=8.300   SpecialJt=No
+   Joint="N_G_21_0600"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=21.000   Y=6.000   Z=8.300   SpecialJt=No
+   Joint="N_G_21_1200"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=21.000   Y=12.000   Z=8.300   SpecialJt=No
+   Joint="N_G_21_1800"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=21.000   Y=18.000   Z=8.300   SpecialJt=No
+   Joint="N_G_21_2400"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=21.000   Y=24.000   Z=8.300   SpecialJt=No
+   Joint="N_G_21_3000"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=21.000   Y=30.000   Z=8.300   SpecialJt=No
+   Joint="N_G_21_3600"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=21.000   Y=36.000   Z=8.300   SpecialJt=No
+   Joint="N_G_21_4200"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=21.000   Y=42.000   Z=8.300   SpecialJt=No
+   Joint="N_G_22_0000"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=22.500   Y=0.000   Z=8.150   SpecialJt=No
+   Joint="N_G_22_0600"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=22.500   Y=6.000   Z=8.150   SpecialJt=No
+   Joint="N_G_22_1200"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=22.500   Y=12.000   Z=8.150   SpecialJt=No
+   Joint="N_G_22_1800"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=22.500   Y=18.000   Z=8.150   SpecialJt=No
+   Joint="N_G_22_2400"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=22.500   Y=24.000   Z=8.150   SpecialJt=No
+   Joint="N_G_22_3000"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=22.500   Y=30.000   Z=8.150   SpecialJt=No
+   Joint="N_G_22_3600"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=22.500   Y=36.000   Z=8.150   SpecialJt=No
+   Joint="N_G_22_4200"   CoordSys=GLOBAL   CoordType=Cartesian   XorR=22.500   Y=42.000   Z=8.150   SpecialJt=No
+
+TABLE:  "JOINT RESTRAINT ASSIGNMENTS"
+   Joint="C1_Base"   U1=Yes   U2=Yes   U3=Yes   R1=Yes   R2=Yes   R3=Yes
+   Joint="C2_Base"   U1=Yes   U2=Yes   U3=Yes   R1=Yes   R2=Yes   R3=Yes
+   Joint="C3_Base"   U1=Yes   U2=Yes   U3=Yes   R1=Yes   R2=Yes   R3=Yes
+   Joint="C4_Base"   U1=Yes   U2=Yes   U3=Yes   R1=Yes   R2=Yes   R3=Yes
+   Joint="C5_Base"   U1=Yes   U2=Yes   U3=Yes   R1=Yes   R2=Yes   R3=Yes
+   Joint="C6_Base"   U1=Yes   U2=Yes   U3=Yes   R1=Yes   R2=Yes   R3=Yes
+   Joint="C7_Base"   U1=Yes   U2=Yes   U3=Yes   R1=Yes   R2=Yes   R3=Yes
+   Joint="C8_Base"   U1=Yes   U2=Yes   U3=Yes   R1=Yes   R2=Yes   R3=Yes
+   Joint="C9_Base"   U1=Yes   U2=Yes   U3=Yes   R1=Yes   R2=Yes   R3=Yes
+   Joint="C10_Base"   U1=Yes   U2=Yes   U3=Yes   R1=Yes   R2=Yes   R3=Yes
+   Joint="C11_Base"   U1=Yes   U2=Yes   U3=Yes   R1=Yes   R2=Yes   R3=Yes
+   Joint="C12_Base"   U1=Yes   U2=Yes   U3=Yes   R1=Yes   R2=Yes   R3=Yes
+   Joint="C13_Base"   U1=Yes   U2=Yes   U3=Yes   R1=Yes   R2=Yes   R3=Yes
+   Joint="C14_Base"   U1=Yes   U2=Yes   U3=Yes   R1=Yes   R2=Yes   R3=Yes
+   Joint="C15_Base"   U1=Yes   U2=Yes   U3=Yes   R1=Yes   R2=Yes   R3=Yes
+   Joint="C16_Base"   U1=Yes   U2=Yes   U3=Yes   R1=Yes   R2=Yes   R3=Yes
+
+TABLE:  "CONNECTIVITY - FRAME"
+   Frame="COL_1"   JointI="C1_Base"   JointJ="C1_Top"   IsCurved=No
+   Frame="COL_2"   JointI="C2_Base"   JointJ="C2_Top"   IsCurved=No
+   Frame="COL_3"   JointI="C3_Base"   JointJ="C3_Top"   IsCurved=No
+   Frame="COL_4"   JointI="C4_Base"   JointJ="C4_Top"   IsCurved=No
+   Frame="COL_5"   JointI="C5_Base"   JointJ="C5_Top"   IsCurved=No
+   Frame="COL_6"   JointI="C6_Base"   JointJ="C6_Top"   IsCurved=No
+   Frame="COL_7"   JointI="C7_Base"   JointJ="C7_Top"   IsCurved=No
+   Frame="COL_8"   JointI="C8_Base"   JointJ="C8_Top"   IsCurved=No
+   Frame="COL_9"   JointI="C9_Base"   JointJ="C9_Top"   IsCurved=No
+   Frame="COL_10"   JointI="C10_Base"   JointJ="C10_Top"   IsCurved=No
+   Frame="COL_11"   JointI="C11_Base"   JointJ="C11_Top"   IsCurved=No
+   Frame="COL_12"   JointI="C12_Base"   JointJ="C12_Top"   IsCurved=No
+   Frame="COL_13"   JointI="C13_Base"   JointJ="C13_Top"   IsCurved=No
+   Frame="COL_14"   JointI="C14_Base"   JointJ="C14_Top"   IsCurved=No
+   Frame="COL_15"   JointI="C15_Base"   JointJ="C15_Top"   IsCurved=No
+   Frame="COL_16"   JointI="C16_Base"   JointJ="C16_Top"   IsCurved=No
+   Frame="BM_1"   JointI="C1_Top"   JointJ="R1"   IsCurved=No
+   Frame="BM_2"   JointI="R1"   JointJ="C2_Top"   IsCurved=No
+   Frame="BM_3"   JointI="C3_Top"   JointJ="R2"   IsCurved=No
+   Frame="BM_4"   JointI="R2"   JointJ="C4_Top"   IsCurved=No
+   Frame="BM_5"   JointI="C5_Top"   JointJ="R3"   IsCurved=No
+   Frame="BM_6"   JointI="R3"   JointJ="C6_Top"   IsCurved=No
+   Frame="BM_7"   JointI="C7_Top"   JointJ="R4"   IsCurved=No
+   Frame="BM_8"   JointI="R4"   JointJ="C8_Top"   IsCurved=No
+   Frame="BM_9"   JointI="C9_Top"   JointJ="R5"   IsCurved=No
+   Frame="BM_10"   JointI="R5"   JointJ="C10_Top"   IsCurved=No
+   Frame="BM_11"   JointI="C11_Top"   JointJ="R6"   IsCurved=No
+   Frame="BM_12"   JointI="R6"   JointJ="C12_Top"   IsCurved=No
+   Frame="BM_13"   JointI="C13_Top"   JointJ="R7"   IsCurved=No
+   Frame="BM_14"   JointI="R7"   JointJ="C14_Top"   IsCurved=No
+   Frame="BM_15"   JointI="C15_Top"   JointJ="R8"   IsCurved=No
+   Frame="BM_16"   JointI="R8"   JointJ="C16_Top"   IsCurved=No
+   Frame="GIRDER_1"   JointI="C1_Top"   JointJ="C3_Top"   IsCurved=No
+   Frame="GIRDER_2"   JointI="C3_Top"   JointJ="C5_Top"   IsCurved=No
+   Frame="GIRDER_3"   JointI="C5_Top"   JointJ="C7_Top"   IsCurved=No
+   Frame="GIRDER_4"   JointI="C7_Top"   JointJ="C9_Top"   IsCurved=No
+   Frame="GIRDER_5"   JointI="C9_Top"   JointJ="C11_Top"   IsCurved=No
+   Frame="GIRDER_6"   JointI="C11_Top"   JointJ="C13_Top"   IsCurved=No
+   Frame="GIRDER_7"   JointI="C13_Top"   JointJ="C15_Top"   IsCurved=No
+   Frame="GIRDER_8"   JointI="C2_Top"   JointJ="C4_Top"   IsCurved=No
+   Frame="GIRDER_9"   JointI="C4_Top"   JointJ="C6_Top"   IsCurved=No
+   Frame="GIRDER_10"   JointI="C6_Top"   JointJ="C8_Top"   IsCurved=No
+   Frame="GIRDER_11"   JointI="C8_Top"   JointJ="C10_Top"   IsCurved=No
+   Frame="GIRDER_12"   JointI="C10_Top"   JointJ="C12_Top"   IsCurved=No
+   Frame="GIRDER_13"   JointI="C12_Top"   JointJ="C14_Top"   IsCurved=No
+   Frame="GIRDER_14"   JointI="C14_Top"   JointJ="C16_Top"   IsCurved=No
+   Frame="PUR_1"   JointI="C1_Top"   JointJ="C3_Top"   IsCurved=No
+   Frame="PUR_2"   JointI="C3_Top"   JointJ="C5_Top"   IsCurved=No
+   Frame="PUR_3"   JointI="C5_Top"   JointJ="C7_Top"   IsCurved=No
+   Frame="PUR_4"   JointI="C7_Top"   JointJ="C9_Top"   IsCurved=No
+   Frame="PUR_5"   JointI="C9_Top"   JointJ="C11_Top"   IsCurved=No
+   Frame="PUR_6"   JointI="C11_Top"   JointJ="C13_Top"   IsCurved=No
+   Frame="PUR_7"   JointI="C13_Top"   JointJ="C15_Top"   IsCurved=No
+   Frame="PUR_8"   JointI="N_G_1_0000"   JointJ="N_G_1_0600"   IsCurved=No
+   Frame="PUR_9"   JointI="N_G_1_0600"   JointJ="N_G_1_1200"   IsCurved=No
+   Frame="PUR_10"   JointI="N_G_1_1200"   JointJ="N_G_1_1800"   IsCurved=No
+   Frame="PUR_11"   JointI="N_G_1_1800"   JointJ="N_G_1_2400"   IsCurved=No
+   Frame="PUR_12"   JointI="N_G_1_2400"   JointJ="N_G_1_3000"   IsCurved=No
+   Frame="PUR_13"   JointI="N_G_1_3000"   JointJ="N_G_1_3600"   IsCurved=No
+   Frame="PUR_14"   JointI="N_G_1_3600"   JointJ="N_G_1_4200"   IsCurved=No
+   Frame="PUR_15"   JointI="N_G_3_0000"   JointJ="N_G_3_0600"   IsCurved=No
+   Frame="PUR_16"   JointI="N_G_3_0600"   JointJ="N_G_3_1200"   IsCurved=No
+   Frame="PUR_17"   JointI="N_G_3_1200"   JointJ="N_G_3_1800"   IsCurved=No
+   Frame="PUR_18"   JointI="N_G_3_1800"   JointJ="N_G_3_2400"   IsCurved=No
+   Frame="PUR_19"   JointI="N_G_3_2400"   JointJ="N_G_3_3000"   IsCurved=No
+   Frame="PUR_20"   JointI="N_G_3_3000"   JointJ="N_G_3_3600"   IsCurved=No
+   Frame="PUR_21"   JointI="N_G_3_3600"   JointJ="N_G_3_4200"   IsCurved=No
+   Frame="PUR_22"   JointI="N_G_4_0000"   JointJ="N_G_4_0600"   IsCurved=No
+   Frame="PUR_23"   JointI="N_G_4_0600"   JointJ="N_G_4_1200"   IsCurved=No
+   Frame="PUR_24"   JointI="N_G_4_1200"   JointJ="N_G_4_1800"   IsCurved=No
+   Frame="PUR_25"   JointI="N_G_4_1800"   JointJ="N_G_4_2400"   IsCurved=No
+   Frame="PUR_26"   JointI="N_G_4_2400"   JointJ="N_G_4_3000"   IsCurved=No
+   Frame="PUR_27"   JointI="N_G_4_3000"   JointJ="N_G_4_3600"   IsCurved=No
+   Frame="PUR_28"   JointI="N_G_4_3600"   JointJ="N_G_4_4200"   IsCurved=No
+   Frame="PUR_29"   JointI="N_G_6_0000"   JointJ="N_G_6_0600"   IsCurved=No
+   Frame="PUR_30"   JointI="N_G_6_0600"   JointJ="N_G_6_1200"   IsCurved=No
+   Frame="PUR_31"   JointI="N_G_6_1200"   JointJ="N_G_6_1800"   IsCurved=No
+   Frame="PUR_32"   JointI="N_G_6_1800"   JointJ="N_G_6_2400"   IsCurved=No
+   Frame="PUR_33"   JointI="N_G_6_2400"   JointJ="N_G_6_3000"   IsCurved=No
+   Frame="PUR_34"   JointI="N_G_6_3000"   JointJ="N_G_6_3600"   IsCurved=No
+   Frame="PUR_35"   JointI="N_G_6_3600"   JointJ="N_G_6_4200"   IsCurved=No
+   Frame="PUR_36"   JointI="N_G_7_0000"   JointJ="N_G_7_0600"   IsCurved=No
+   Frame="PUR_37"   JointI="N_G_7_0600"   JointJ="N_G_7_1200"   IsCurved=No
+   Frame="PUR_38"   JointI="N_G_7_1200"   JointJ="N_G_7_1800"   IsCurved=No
+   Frame="PUR_39"   JointI="N_G_7_1800"   JointJ="N_G_7_2400"   IsCurved=No
+   Frame="PUR_40"   JointI="N_G_7_2400"   JointJ="N_G_7_3000"   IsCurved=No
+   Frame="PUR_41"   JointI="N_G_7_3000"   JointJ="N_G_7_3600"   IsCurved=No
+   Frame="PUR_42"   JointI="N_G_7_3600"   JointJ="N_G_7_4200"   IsCurved=No
+   Frame="PUR_43"   JointI="N_G_9_0000"   JointJ="N_G_9_0600"   IsCurved=No
+   Frame="PUR_44"   JointI="N_G_9_0600"   JointJ="N_G_9_1200"   IsCurved=No
+   Frame="PUR_45"   JointI="N_G_9_1200"   JointJ="N_G_9_1800"   IsCurved=No
+   Frame="PUR_46"   JointI="N_G_9_1800"   JointJ="N_G_9_2400"   IsCurved=No
+   Frame="PUR_47"   JointI="N_G_9_2400"   JointJ="N_G_9_3000"   IsCurved=No
+   Frame="PUR_48"   JointI="N_G_9_3000"   JointJ="N_G_9_3600"   IsCurved=No
+   Frame="PUR_49"   JointI="N_G_9_3600"   JointJ="N_G_9_4200"   IsCurved=No
+   Frame="PUR_50"   JointI="N_G_10_0000"   JointJ="N_G_10_0600"   IsCurved=No
+   Frame="PUR_51"   JointI="N_G_10_0600"   JointJ="N_G_10_1200"   IsCurved=No
+   Frame="PUR_52"   JointI="N_G_10_1200"   JointJ="N_G_10_1800"   IsCurved=No
+   Frame="PUR_53"   JointI="N_G_10_1800"   JointJ="N_G_10_2400"   IsCurved=No
+   Frame="PUR_54"   JointI="N_G_10_2400"   JointJ="N_G_10_3000"   IsCurved=No
+   Frame="PUR_55"   JointI="N_G_10_3000"   JointJ="N_G_10_3600"   IsCurved=No
+   Frame="PUR_56"   JointI="N_G_10_3600"   JointJ="N_G_10_4200"   IsCurved=No
+   Frame="PUR_57"   JointI="R1"   JointJ="R2"   IsCurved=No
+   Frame="PUR_58"   JointI="R2"   JointJ="R3"   IsCurved=No
+   Frame="PUR_59"   JointI="R3"   JointJ="R4"   IsCurved=No
+   Frame="PUR_60"   JointI="R4"   JointJ="R5"   IsCurved=No
+   Frame="PUR_61"   JointI="R5"   JointJ="R6"   IsCurved=No
+   Frame="PUR_62"   JointI="R6"   JointJ="R7"   IsCurved=No
+   Frame="PUR_63"   JointI="R7"   JointJ="R8"   IsCurved=No
+   Frame="PUR_64"   JointI="N_G_13_0000"   JointJ="N_G_13_0600"   IsCurved=No
+   Frame="PUR_65"   JointI="N_G_13_0600"   JointJ="N_G_13_1200"   IsCurved=No
+   Frame="PUR_66"   JointI="N_G_13_1200"   JointJ="N_G_13_1800"   IsCurved=No
+   Frame="PUR_67"   JointI="N_G_13_1800"   JointJ="N_G_13_2400"   IsCurved=No
+   Frame="PUR_68"   JointI="N_G_13_2400"   JointJ="N_G_13_3000"   IsCurved=No
+   Frame="PUR_69"   JointI="N_G_13_3000"   JointJ="N_G_13_3600"   IsCurved=No
+   Frame="PUR_70"   JointI="N_G_13_3600"   JointJ="N_G_13_4200"   IsCurved=No
+   Frame="PUR_71"   JointI="N_G_15_0000"   JointJ="N_G_15_0600"   IsCurved=No
+   Frame="PUR_72"   JointI="N_G_15_0600"   JointJ="N_G_15_1200"   IsCurved=No
+   Frame="PUR_73"   JointI="N_G_15_1200"   JointJ="N_G_15_1800"   IsCurved=No
+   Frame="PUR_74"   JointI="N_G_15_1800"   JointJ="N_G_15_2400"   IsCurved=No
+   Frame="PUR_75"   JointI="N_G_15_2400"   JointJ="N_G_15_3000"   IsCurved=No
+   Frame="PUR_76"   JointI="N_G_15_3000"   JointJ="N_G_15_3600"   IsCurved=No
+   Frame="PUR_77"   JointI="N_G_15_3600"   JointJ="N_G_15_4200"   IsCurved=No
+   Frame="PUR_78"   JointI="N_G_16_0000"   JointJ="N_G_16_0600"   IsCurved=No
+   Frame="PUR_79"   JointI="N_G_16_0600"   JointJ="N_G_16_1200"   IsCurved=No
+   Frame="PUR_80"   JointI="N_G_16_1200"   JointJ="N_G_16_1800"   IsCurved=No
+   Frame="PUR_81"   JointI="N_G_16_1800"   JointJ="N_G_16_2400"   IsCurved=No
+   Frame="PUR_82"   JointI="N_G_16_2400"   JointJ="N_G_16_3000"   IsCurved=No
+   Frame="PUR_83"   JointI="N_G_16_3000"   JointJ="N_G_16_3600"   IsCurved=No
+   Frame="PUR_84"   JointI="N_G_16_3600"   JointJ="N_G_16_4200"   IsCurved=No
+   Frame="PUR_85"   JointI="N_G_18_0000"   JointJ="N_G_18_0600"   IsCurved=No
+   Frame="PUR_86"   JointI="N_G_18_0600"   JointJ="N_G_18_1200"   IsCurved=No
+   Frame="PUR_87"   JointI="N_G_18_1200"   JointJ="N_G_18_1800"   IsCurved=No
+   Frame="PUR_88"   JointI="N_G_18_1800"   JointJ="N_G_18_2400"   IsCurved=No
+   Frame="PUR_89"   JointI="N_G_18_2400"   JointJ="N_G_18_3000"   IsCurved=No
+   Frame="PUR_90"   JointI="N_G_18_3000"   JointJ="N_G_18_3600"   IsCurved=No
+   Frame="PUR_91"   JointI="N_G_18_3600"   JointJ="N_G_18_4200"   IsCurved=No
+   Frame="PUR_92"   JointI="N_G_19_0000"   JointJ="N_G_19_0600"   IsCurved=No
+   Frame="PUR_93"   JointI="N_G_19_0600"   JointJ="N_G_19_1200"   IsCurved=No
+   Frame="PUR_94"   JointI="N_G_19_1200"   JointJ="N_G_19_1800"   IsCurved=No
+   Frame="PUR_95"   JointI="N_G_19_1800"   JointJ="N_G_19_2400"   IsCurved=No
+   Frame="PUR_96"   JointI="N_G_19_2400"   JointJ="N_G_19_3000"   IsCurved=No
+   Frame="PUR_97"   JointI="N_G_19_3000"   JointJ="N_G_19_3600"   IsCurved=No
+   Frame="PUR_98"   JointI="N_G_19_3600"   JointJ="N_G_19_4200"   IsCurved=No
+   Frame="PUR_99"   JointI="N_G_21_0000"   JointJ="N_G_21_0600"   IsCurved=No
+   Frame="PUR_100"   JointI="N_G_21_0600"   JointJ="N_G_21_1200"   IsCurved=No
+   Frame="PUR_101"   JointI="N_G_21_1200"   JointJ="N_G_21_1800"   IsCurved=No
+   Frame="PUR_102"   JointI="N_G_21_1800"   JointJ="N_G_21_2400"   IsCurved=No
+   Frame="PUR_103"   JointI="N_G_21_2400"   JointJ="N_G_21_3000"   IsCurved=No
+   Frame="PUR_104"   JointI="N_G_21_3000"   JointJ="N_G_21_3600"   IsCurved=No
+   Frame="PUR_105"   JointI="N_G_21_3600"   JointJ="N_G_21_4200"   IsCurved=No
+   Frame="PUR_106"   JointI="N_G_22_0000"   JointJ="N_G_22_0600"   IsCurved=No
+   Frame="PUR_107"   JointI="N_G_22_0600"   JointJ="N_G_22_1200"   IsCurved=No
+   Frame="PUR_108"   JointI="N_G_22_1200"   JointJ="N_G_22_1800"   IsCurved=No
+   Frame="PUR_109"   JointI="N_G_22_1800"   JointJ="N_G_22_2400"   IsCurved=No
+   Frame="PUR_110"   JointI="N_G_22_2400"   JointJ="N_G_22_3000"   IsCurved=No
+   Frame="PUR_111"   JointI="N_G_22_3000"   JointJ="N_G_22_3600"   IsCurved=No
+   Frame="PUR_112"   JointI="N_G_22_3600"   JointJ="N_G_22_4200"   IsCurved=No
+   Frame="PUR_113"   JointI="C2_Top"   JointJ="C4_Top"   IsCurved=No
+   Frame="PUR_114"   JointI="C4_Top"   JointJ="C6_Top"   IsCurved=No
+   Frame="PUR_115"   JointI="C6_Top"   JointJ="C8_Top"   IsCurved=No
+   Frame="PUR_116"   JointI="C8_Top"   JointJ="C10_Top"   IsCurved=No
+   Frame="PUR_117"   JointI="C10_Top"   JointJ="C12_Top"   IsCurved=No
+   Frame="PUR_118"   JointI="C12_Top"   JointJ="C14_Top"   IsCurved=No
+   Frame="PUR_119"   JointI="C14_Top"   JointJ="C16_Top"   IsCurved=No
+   Frame="BR_1A"   JointI="C1_Base"   JointJ="C3_Top"   IsCurved=No
+   Frame="BR_2B"   JointI="C3_Base"   JointJ="C1_Top"   IsCurved=No
+   Frame="BR_3A"   JointI="C2_Base"   JointJ="C4_Top"   IsCurved=No
+   Frame="BR_4B"   JointI="C4_Base"   JointJ="C2_Top"   IsCurved=No
+   Frame="BR_5A"   JointI="C13_Base"   JointJ="C15_Top"   IsCurved=No
+   Frame="BR_6B"   JointI="C15_Base"   JointJ="C13_Top"   IsCurved=No
+   Frame="BR_7A"   JointI="C14_Base"   JointJ="C16_Top"   IsCurved=No
+   Frame="BR_8B"   JointI="C16_Base"   JointJ="C14_Top"   IsCurved=No
+
+TABLE:  "FRAME SECTION ASSIGNMENTS"
+   Frame="COL_1"   SectionName="HEA320"   AutoSelect=No   MatProp=Default
+   Frame="COL_2"   SectionName="HEA320"   AutoSelect=No   MatProp=Default
+   Frame="COL_3"   SectionName="HEA320"   AutoSelect=No   MatProp=Default
+   Frame="COL_4"   SectionName="HEA320"   AutoSelect=No   MatProp=Default
+   Frame="COL_5"   SectionName="HEA320"   AutoSelect=No   MatProp=Default
+   Frame="COL_6"   SectionName="HEA320"   AutoSelect=No   MatProp=Default
+   Frame="COL_7"   SectionName="HEA320"   AutoSelect=No   MatProp=Default
+   Frame="COL_8"   SectionName="HEA320"   AutoSelect=No   MatProp=Default
+   Frame="COL_9"   SectionName="HEA320"   AutoSelect=No   MatProp=Default
+   Frame="COL_10"   SectionName="HEA320"   AutoSelect=No   MatProp=Default
+   Frame="COL_11"   SectionName="HEA320"   AutoSelect=No   MatProp=Default
+   Frame="COL_12"   SectionName="HEA320"   AutoSelect=No   MatProp=Default
+   Frame="COL_13"   SectionName="HEA320"   AutoSelect=No   MatProp=Default
+   Frame="COL_14"   SectionName="HEA320"   AutoSelect=No   MatProp=Default
+   Frame="COL_15"   SectionName="HEA320"   AutoSelect=No   MatProp=Default
+   Frame="COL_16"   SectionName="HEA320"   AutoSelect=No   MatProp=Default
+   Frame="BM_1"   SectionName="IPE450"   AutoSelect=No   MatProp=Default
+   Frame="BM_2"   SectionName="IPE450"   AutoSelect=No   MatProp=Default
+   Frame="BM_3"   SectionName="IPE450"   AutoSelect=No   MatProp=Default
+   Frame="BM_4"   SectionName="IPE450"   AutoSelect=No   MatProp=Default
+   Frame="BM_5"   SectionName="IPE450"   AutoSelect=No   MatProp=Default
+   Frame="BM_6"   SectionName="IPE450"   AutoSelect=No   MatProp=Default
+   Frame="BM_7"   SectionName="IPE450"   AutoSelect=No   MatProp=Default
+   Frame="BM_8"   SectionName="IPE450"   AutoSelect=No   MatProp=Default
+   Frame="BM_9"   SectionName="IPE450"   AutoSelect=No   MatProp=Default
+   Frame="BM_10"   SectionName="IPE450"   AutoSelect=No   MatProp=Default
+   Frame="BM_11"   SectionName="IPE450"   AutoSelect=No   MatProp=Default
+   Frame="BM_12"   SectionName="IPE450"   AutoSelect=No   MatProp=Default
+   Frame="BM_13"   SectionName="IPE450"   AutoSelect=No   MatProp=Default
+   Frame="BM_14"   SectionName="IPE450"   AutoSelect=No   MatProp=Default
+   Frame="BM_15"   SectionName="IPE450"   AutoSelect=No   MatProp=Default
+   Frame="BM_16"   SectionName="IPE450"   AutoSelect=No   MatProp=Default
+   Frame="GIRDER_1"   SectionName="IPE450"   AutoSelect=No   MatProp=Default
+   Frame="GIRDER_2"   SectionName="IPE450"   AutoSelect=No   MatProp=Default
+   Frame="GIRDER_3"   SectionName="IPE450"   AutoSelect=No   MatProp=Default
+   Frame="GIRDER_4"   SectionName="IPE450"   AutoSelect=No   MatProp=Default
+   Frame="GIRDER_5"   SectionName="IPE450"   AutoSelect=No   MatProp=Default
+   Frame="GIRDER_6"   SectionName="IPE450"   AutoSelect=No   MatProp=Default
+   Frame="GIRDER_7"   SectionName="IPE450"   AutoSelect=No   MatProp=Default
+   Frame="GIRDER_8"   SectionName="IPE450"   AutoSelect=No   MatProp=Default
+   Frame="GIRDER_9"   SectionName="IPE450"   AutoSelect=No   MatProp=Default
+   Frame="GIRDER_10"   SectionName="IPE450"   AutoSelect=No   MatProp=Default
+   Frame="GIRDER_11"   SectionName="IPE450"   AutoSelect=No   MatProp=Default
+   Frame="GIRDER_12"   SectionName="IPE450"   AutoSelect=No   MatProp=Default
+   Frame="GIRDER_13"   SectionName="IPE450"   AutoSelect=No   MatProp=Default
+   Frame="GIRDER_14"   SectionName="IPE450"   AutoSelect=No   MatProp=Default
+   Frame="PUR_1"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_2"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_3"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_4"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_5"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_6"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_7"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_8"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_9"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_10"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_11"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_12"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_13"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_14"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_15"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_16"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_17"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_18"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_19"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_20"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_21"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_22"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_23"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_24"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_25"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_26"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_27"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_28"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_29"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_30"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_31"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_32"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_33"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_34"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_35"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_36"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_37"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_38"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_39"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_40"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_41"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_42"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_43"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_44"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_45"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_46"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_47"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_48"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_49"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_50"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_51"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_52"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_53"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_54"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_55"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_56"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_57"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_58"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_59"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_60"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_61"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_62"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_63"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_64"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_65"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_66"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_67"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_68"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_69"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_70"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_71"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_72"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_73"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_74"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_75"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_76"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_77"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_78"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_79"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_80"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_81"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_82"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_83"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_84"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_85"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_86"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_87"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_88"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_89"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_90"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_91"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_92"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_93"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_94"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_95"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_96"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_97"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_98"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_99"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_100"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_101"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_102"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_103"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_104"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_105"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_106"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_107"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_108"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_109"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_110"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_111"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_112"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_113"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_114"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_115"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_116"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_117"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_118"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="PUR_119"   SectionName="Z200x2.0"   AutoSelect=No   MatProp=Default
+   Frame="BR_1A"   SectionName="L70x70x7"   AutoSelect=No   MatProp=Default
+   Frame="BR_2B"   SectionName="L70x70x7"   AutoSelect=No   MatProp=Default
+   Frame="BR_3A"   SectionName="L70x70x7"   AutoSelect=No   MatProp=Default
+   Frame="BR_4B"   SectionName="L70x70x7"   AutoSelect=No   MatProp=Default
+   Frame="BR_5A"   SectionName="L70x70x7"   AutoSelect=No   MatProp=Default
+   Frame="BR_6B"   SectionName="L70x70x7"   AutoSelect=No   MatProp=Default
+   Frame="BR_7A"   SectionName="L70x70x7"   AutoSelect=No   MatProp=Default
+   Frame="BR_8B"   SectionName="L70x70x7"   AutoSelect=No   MatProp=Default
+
+TABLE:  "FRAME RELEASE ASSIGNMENTS 1 - GENERAL"
+   Frame="PUR_1"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_2"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_3"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_4"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_5"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_6"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_7"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_8"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_9"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_10"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_11"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_12"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_13"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_14"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_15"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_16"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_17"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_18"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_19"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_20"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_21"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_22"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_23"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_24"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_25"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_26"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_27"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_28"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_29"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_30"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_31"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_32"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_33"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_34"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_35"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_36"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_37"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_38"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_39"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_40"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_41"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_42"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_43"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_44"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_45"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_46"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_47"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_48"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_49"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_50"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_51"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_52"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_53"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_54"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_55"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_56"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_57"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_58"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_59"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_60"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_61"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_62"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_63"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_64"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_65"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_66"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_67"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_68"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_69"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_70"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_71"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_72"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_73"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_74"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_75"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_76"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_77"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_78"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_79"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_80"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_81"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_82"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_83"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_84"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_85"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_86"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_87"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_88"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_89"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_90"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_91"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_92"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_93"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_94"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_95"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_96"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_97"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_98"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_99"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_100"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_101"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_102"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_103"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_104"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_105"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_106"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_107"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_108"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_109"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_110"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_111"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_112"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_113"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_114"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_115"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_116"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_117"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_118"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="PUR_119"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="BR_1A"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="BR_2B"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="BR_3A"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="BR_4B"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="BR_5A"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="BR_6B"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="BR_7A"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+   Frame="BR_8B"   M3I=Yes   M3J=Yes   M2I=Yes   M2J=Yes
+
+TABLE:  "LOAD PATTERN DEFINITIONS"
+   LoadPat="DEAD"   DesignType=Dead   SelfWtMult=1.0
+   LoadPat="LIVE"   DesignType="Roof Live"   SelfWtMult=0.0
+   LoadPat="WIND_X"   DesignType=Wind   SelfWtMult=0.0
+   LoadPat="WIND_Y"   DesignType=Wind   SelfWtMult=0.0
+   LoadPat="SEISMIC_X"   DesignType=Quake   SelfWtMult=0.0
+   LoadPat="SEISMIC_Y"   DesignType=Quake   SelfWtMult=0.0
+
+TABLE:  "LOAD CASE DEFINITIONS"
+   Case="DEAD"   Type=LinStatic   InitialCond=Zero   DesignType=Dead   DesTypeOpt=Program   AutoType=None
+   Case="LIVE"   Type=LinStatic   InitialCond=Zero   DesignType="Roof Live"   DesTypeOpt=Program   AutoType=None
+   Case="WIND_X"   Type=LinStatic   InitialCond=Zero   DesignType=Wind   DesTypeOpt=Program   AutoType=None
+   Case="WIND_Y"   Type=LinStatic   InitialCond=Zero   DesignType=Wind   DesTypeOpt=Program   AutoType=None
+   Case="SEISMIC_X"   Type=LinStatic   InitialCond=Zero   DesignType=Quake   DesTypeOpt=Program   AutoType=None
+   Case="SEISMIC_Y"   Type=LinStatic   InitialCond=Zero   DesignType=Quake   DesTypeOpt=Program   AutoType=None
+
+TABLE:  "CASE - STATIC 1 - LOAD ASSIGNMENTS"
+   Case="DEAD"   LoadType="Load pattern"   LoadName="DEAD"   LoadSF=1.0
+   Case="LIVE"   LoadType="Load pattern"   LoadName="LIVE"   LoadSF=1.0
+   Case="WIND_X"   LoadType="Load pattern"   LoadName="WIND_X"   LoadSF=1.0
+   Case="WIND_Y"   LoadType="Load pattern"   LoadName="WIND_Y"   LoadSF=1.0
+   Case="SEISMIC_X"   LoadType="Load pattern"   LoadName="SEISMIC_X"   LoadSF=1.0
+   Case="SEISMIC_Y"   LoadType="Load pattern"   LoadName="SEISMIC_Y"   LoadSF=1.0
+
+TABLE:  "FRAME LOAD ASSIGNMENTS - DISTRIBUTED"
+   Frame="PUR_1"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_1"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_1"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_1"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_2"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_2"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_2"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_2"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_3"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_3"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_3"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_3"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_4"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_4"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_4"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_4"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_5"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_5"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_5"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_5"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_6"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_6"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_6"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_6"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_7"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_7"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_7"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_7"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_8"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_8"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_8"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_8"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_9"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_9"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_9"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_9"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_10"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_10"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_10"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_10"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_11"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_11"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_11"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_11"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_12"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_12"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_12"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_12"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_13"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_13"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_13"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_13"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_14"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_14"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_14"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_14"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_15"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_15"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_15"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_15"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_16"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_16"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_16"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_16"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_17"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_17"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_17"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_17"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_18"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_18"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_18"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_18"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_19"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_19"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_19"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_19"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_20"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_20"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_20"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_20"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_21"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_21"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_21"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_21"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_22"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_22"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_22"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_22"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_23"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_23"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_23"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_23"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_24"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_24"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_24"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_24"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_25"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_25"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_25"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_25"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_26"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_26"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_26"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_26"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_27"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_27"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_27"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_27"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_28"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_28"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_28"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_28"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_29"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_29"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_29"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_29"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_30"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_30"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_30"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_30"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_31"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_31"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_31"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_31"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_32"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_32"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_32"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_32"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_33"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_33"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_33"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_33"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_34"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_34"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_34"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_34"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_35"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_35"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_35"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_35"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_36"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_36"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_36"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_36"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_37"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_37"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_37"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_37"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_38"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_38"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_38"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_38"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_39"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_39"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_39"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_39"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_40"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_40"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_40"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_40"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_41"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_41"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_41"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_41"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_42"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_42"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_42"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_42"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_43"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_43"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_43"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_43"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_44"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_44"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_44"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_44"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_45"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_45"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_45"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_45"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_46"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_46"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_46"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_46"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_47"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_47"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_47"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_47"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_48"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_48"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_48"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_48"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_49"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_49"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_49"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_49"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_50"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_50"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_50"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_50"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_51"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_51"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_51"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_51"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_52"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_52"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_52"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_52"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_53"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_53"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_53"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_53"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_54"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_54"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_54"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_54"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_55"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_55"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_55"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_55"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_56"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_56"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_56"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_56"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_57"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_57"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_57"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_57"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_58"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_58"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_58"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_58"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_59"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_59"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_59"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_59"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_60"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_60"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_60"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_60"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_61"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_61"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_61"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_61"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_62"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_62"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_62"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_62"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_63"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_63"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_63"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_63"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_64"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_64"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_64"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_64"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_65"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_65"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_65"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_65"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_66"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_66"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_66"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_66"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_67"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_67"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_67"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_67"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_68"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_68"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_68"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_68"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_69"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_69"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_69"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_69"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_70"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_70"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_70"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_70"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_71"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_71"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_71"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_71"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_72"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_72"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_72"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_72"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_73"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_73"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_73"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_73"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_74"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_74"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_74"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_74"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_75"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_75"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_75"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_75"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_76"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_76"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_76"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_76"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_77"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_77"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_77"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_77"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_78"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_78"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_78"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_78"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_79"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_79"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_79"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_79"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_80"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_80"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_80"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_80"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_81"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_81"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_81"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_81"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_82"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_82"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_82"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_82"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_83"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_83"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_83"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_83"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_84"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_84"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_84"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_84"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_85"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_85"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_85"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_85"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_86"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_86"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_86"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_86"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_87"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_87"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_87"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_87"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_88"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_88"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_88"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_88"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_89"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_89"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_89"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_89"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_90"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_90"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_90"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_90"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_91"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_91"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_91"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_91"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_92"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_92"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_92"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_92"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_93"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_93"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_93"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_93"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_94"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_94"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_94"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_94"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_95"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_95"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_95"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_95"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_96"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_96"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_96"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_96"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_97"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_97"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_97"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_97"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_98"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_98"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_98"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_98"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_99"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_99"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_99"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_99"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_100"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_100"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_100"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_100"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_101"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_101"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_101"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_101"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_102"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_102"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_102"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_102"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_103"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_103"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_103"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_103"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_104"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_104"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_104"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_104"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_105"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_105"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_105"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_105"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_106"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_106"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_106"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_106"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_107"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_107"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_107"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_107"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_108"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_108"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_108"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_108"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_109"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_109"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_109"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_109"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_110"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_110"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_110"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_110"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_111"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_111"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_111"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_111"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_112"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_112"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_112"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_112"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_113"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_113"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_113"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_113"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_114"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_114"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_114"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_114"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_115"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_115"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_115"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_115"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_116"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_116"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_116"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_116"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_117"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_117"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_117"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_117"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_118"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_118"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_118"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_118"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_119"   LoadPat="DEAD"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.5250   Val2=0.5250   RelDist=Yes
+   Frame="PUR_119"   LoadPat="LIVE"   CoordSys=GLOBAL   Type=Force   Dir=Gravity   Dist1=0.0   Dist2=1.0   Val1=0.9000   Val2=0.9000   RelDist=Yes
+   Frame="PUR_119"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="PUR_119"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Z   Dist1=0.0   Dist2=1.0   Val1=1.3665   Val2=1.3665   RelDist=Yes
+   Frame="COL_1"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=X   Dist1=0.0   Dist2=1.0   Val1=2.1433   Val2=2.1433   RelDist=Yes
+   Frame="COL_1"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Y   Dist1=0.0   Dist2=1.0   Val1=8.5734   Val2=8.5734   RelDist=Yes
+   Frame="COL_2"   LoadPat="WIND_Y"   CoordSys=GLOBAL   Type=Force   Dir=Y   Dist1=0.0   Dist2=1.0   Val1=8.5734   Val2=8.5734   RelDist=Yes
+   Frame="COL_3"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=X   Dist1=0.0   Dist2=1.0   Val1=4.2867   Val2=4.2867   RelDist=Yes
+   Frame="COL_5"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=X   Dist1=0.0   Dist2=1.0   Val1=4.2867   Val2=4.2867   RelDist=Yes
+   Frame="COL_7"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=X   Dist1=0.0   Dist2=1.0   Val1=4.2867   Val2=4.2867   RelDist=Yes
+   Frame="COL_9"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=X   Dist1=0.0   Dist2=1.0   Val1=4.2867   Val2=4.2867   RelDist=Yes
+   Frame="COL_11"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=X   Dist1=0.0   Dist2=1.0   Val1=4.2867   Val2=4.2867   RelDist=Yes
+   Frame="COL_13"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=X   Dist1=0.0   Dist2=1.0   Val1=4.2867   Val2=4.2867   RelDist=Yes
+   Frame="COL_15"   LoadPat="WIND_X"   CoordSys=GLOBAL   Type=Force   Dir=X   Dist1=0.0   Dist2=1.0   Val1=2.1433   Val2=2.1433   RelDist=Yes
+
+TABLE:  "JOINT LOAD ASSIGNMENTS - FORCE"
+   Joint="C1_Top"   LoadPat="SEISMIC_X"   CoordSys=GLOBAL   F1=1.632   F2=0.0   F3=0.0   M1=0.0   M2=0.0   M3=0.0
+   Joint="C1_Top"   LoadPat="SEISMIC_Y"   CoordSys=GLOBAL   F1=0.0   F2=1.632   F3=0.0   M1=0.0   M2=0.0   M3=0.0
+   Joint="C2_Top"   LoadPat="SEISMIC_X"   CoordSys=GLOBAL   F1=1.632   F2=0.0   F3=0.0   M1=0.0   M2=0.0   M3=0.0
+   Joint="C2_Top"   LoadPat="SEISMIC_Y"   CoordSys=GLOBAL   F1=0.0   F2=1.632   F3=0.0   M1=0.0   M2=0.0   M3=0.0
+   Joint="C3_Top"   LoadPat="SEISMIC_X"   CoordSys=GLOBAL   F1=1.632   F2=0.0   F3=0.0   M1=0.0   M2=0.0   M3=0.0
+   Joint="C3_Top"   LoadPat="SEISMIC_Y"   CoordSys=GLOBAL   F1=0.0   F2=1.632   F3=0.0   M1=0.0   M2=0.0   M3=0.0
+   Joint="C4_Top"   LoadPat="SEISMIC_X"   CoordSys=GLOBAL   F1=1.632   F2=0.0   F3=0.0   M1=0.0   M2=0.0   M3=0.0
+   Joint="C4_Top"   LoadPat="SEISMIC_Y"   CoordSys=GLOBAL   F1=0.0   F2=1.632   F3=0.0   M1=0.0   M2=0.0   M3=0.0
+   Joint="C5_Top"   LoadPat="SEISMIC_X"   CoordSys=GLOBAL   F1=1.632   F2=0.0   F3=0.0   M1=0.0   M2=0.0   M3=0.0
+   Joint="C5_Top"   LoadPat="SEISMIC_Y"   CoordSys=GLOBAL   F1=0.0   F2=1.632   F3=0.0   M1=0.0   M2=0.0   M3=0.0
+   Joint="C6_Top"   LoadPat="SEISMIC_X"   CoordSys=GLOBAL   F1=1.632   F2=0.0   F3=0.0   M1=0.0   M2=0.0   M3=0.0
+   Joint="C6_Top"   LoadPat="SEISMIC_Y"   CoordSys=GLOBAL   F1=0.0   F2=1.632   F3=0.0   M1=0.0   M2=0.0   M3=0.0
+   Joint="C7_Top"   LoadPat="SEISMIC_X"   CoordSys=GLOBAL   F1=1.632   F2=0.0   F3=0.0   M1=0.0   M2=0.0   M3=0.0
+   Joint="C7_Top"   LoadPat="SEISMIC_Y"   CoordSys=GLOBAL   F1=0.0   F2=1.632   F3=0.0   M1=0.0   M2=0.0   M3=0.0
+   Joint="C8_Top"   LoadPat="SEISMIC_X"   CoordSys=GLOBAL   F1=1.632   F2=0.0   F3=0.0   M1=0.0   M2=0.0   M3=0.0
+   Joint="C8_Top"   LoadPat="SEISMIC_Y"   CoordSys=GLOBAL   F1=0.0   F2=1.632   F3=0.0   M1=0.0   M2=0.0   M3=0.0
+   Joint="C9_Top"   LoadPat="SEISMIC_X"   CoordSys=GLOBAL   F1=1.632   F2=0.0   F3=0.0   M1=0.0   M2=0.0   M3=0.0
+   Joint="C9_Top"   LoadPat="SEISMIC_Y"   CoordSys=GLOBAL   F1=0.0   F2=1.632   F3=0.0   M1=0.0   M2=0.0   M3=0.0
+   Joint="C10_Top"   LoadPat="SEISMIC_X"   CoordSys=GLOBAL   F1=1.632   F2=0.0   F3=0.0   M1=0.0   M2=0.0   M3=0.0
+   Joint="C10_Top"   LoadPat="SEISMIC_Y"   CoordSys=GLOBAL   F1=0.0   F2=1.632   F3=0.0   M1=0.0   M2=0.0   M3=0.0
+   Joint="C11_Top"   LoadPat="SEISMIC_X"   CoordSys=GLOBAL   F1=1.632   F2=0.0   F3=0.0   M1=0.0   M2=0.0   M3=0.0
+   Joint="C11_Top"   LoadPat="SEISMIC_Y"   CoordSys=GLOBAL   F1=0.0   F2=1.632   F3=0.0   M1=0.0   M2=0.0   M3=0.0
+   Joint="C12_Top"   LoadPat="SEISMIC_X"   CoordSys=GLOBAL   F1=1.632   F2=0.0   F3=0.0   M1=0.0   M2=0.0   M3=0.0
+   Joint="C12_Top"   LoadPat="SEISMIC_Y"   CoordSys=GLOBAL   F1=0.0   F2=1.632   F3=0.0   M1=0.0   M2=0.0   M3=0.0
+   Joint="C13_Top"   LoadPat="SEISMIC_X"   CoordSys=GLOBAL   F1=1.632   F2=0.0   F3=0.0   M1=0.0   M2=0.0   M3=0.0
+   Joint="C13_Top"   LoadPat="SEISMIC_Y"   CoordSys=GLOBAL   F1=0.0   F2=1.632   F3=0.0   M1=0.0   M2=0.0   M3=0.0
+   Joint="C14_Top"   LoadPat="SEISMIC_X"   CoordSys=GLOBAL   F1=1.632   F2=0.0   F3=0.0   M1=0.0   M2=0.0   M3=0.0
+   Joint="C14_Top"   LoadPat="SEISMIC_Y"   CoordSys=GLOBAL   F1=0.0   F2=1.632   F3=0.0   M1=0.0   M2=0.0   M3=0.0
+   Joint="C15_Top"   LoadPat="SEISMIC_X"   CoordSys=GLOBAL   F1=1.632   F2=0.0   F3=0.0   M1=0.0   M2=0.0   M3=0.0
+   Joint="C15_Top"   LoadPat="SEISMIC_Y"   CoordSys=GLOBAL   F1=0.0   F2=1.632   F3=0.0   M1=0.0   M2=0.0   M3=0.0
+   Joint="C16_Top"   LoadPat="SEISMIC_X"   CoordSys=GLOBAL   F1=1.632   F2=0.0   F3=0.0   M1=0.0   M2=0.0   M3=0.0
+   Joint="C16_Top"   LoadPat="SEISMIC_Y"   CoordSys=GLOBAL   F1=0.0   F2=1.632   F3=0.0   M1=0.0   M2=0.0   M3=0.0
+
+TABLE:  "COMBINATION DEFINITIONS"
+   ComboName="LRFD_1"   ComboType="Linear Add"   AutoDesign=No   CaseName="DEAD"   ScaleFactor=1.40
+   ComboName="LRFD_2"   ComboType="Linear Add"   AutoDesign=No   CaseName="DEAD"   ScaleFactor=1.20
+   ComboName="LRFD_2"   ComboType="Linear Add"   AutoDesign=No   CaseName="LIVE"   ScaleFactor=1.60
+   ComboName="LRFD_3"   ComboType="Linear Add"   AutoDesign=No   CaseName="DEAD"   ScaleFactor=1.20
+   ComboName="LRFD_3"   ComboType="Linear Add"   AutoDesign=No   CaseName="LIVE"   ScaleFactor=0.50
+   ComboName="LRFD_3"   ComboType="Linear Add"   AutoDesign=No   CaseName="WIND_X"   ScaleFactor=1.60
+   ComboName="LRFD_4"   ComboType="Linear Add"   AutoDesign=No   CaseName="DEAD"   ScaleFactor=1.20
+   ComboName="LRFD_4"   ComboType="Linear Add"   AutoDesign=No   CaseName="LIVE"   ScaleFactor=0.50
+   ComboName="LRFD_4"   ComboType="Linear Add"   AutoDesign=No   CaseName="WIND_Y"   ScaleFactor=1.60
+   ComboName="LRFD_5"   ComboType="Linear Add"   AutoDesign=No   CaseName="DEAD"   ScaleFactor=1.20
+   ComboName="LRFD_5"   ComboType="Linear Add"   AutoDesign=No   CaseName="LIVE"   ScaleFactor=0.50
+   ComboName="LRFD_5"   ComboType="Linear Add"   AutoDesign=No   CaseName="SEISMIC_X"   ScaleFactor=1.00
+   ComboName="LRFD_6"   ComboType="Linear Add"   AutoDesign=No   CaseName="DEAD"   ScaleFactor=1.20
+   ComboName="LRFD_6"   ComboType="Linear Add"   AutoDesign=No   CaseName="LIVE"   ScaleFactor=0.50
+   ComboName="LRFD_6"   ComboType="Linear Add"   AutoDesign=No   CaseName="SEISMIC_Y"   ScaleFactor=1.00
+   ComboName="LRFD_7_UPLIFT_X"   ComboType="Linear Add"   AutoDesign=No   CaseName="DEAD"   ScaleFactor=0.90
+   ComboName="LRFD_7_UPLIFT_X"   ComboType="Linear Add"   AutoDesign=No   CaseName="WIND_X"   ScaleFactor=1.60
+   ComboName="LRFD_8_UPLIFT_Y"   ComboType="Linear Add"   AutoDesign=No   CaseName="DEAD"   ScaleFactor=0.90
+   ComboName="LRFD_8_UPLIFT_Y"   ComboType="Linear Add"   AutoDesign=No   CaseName="WIND_Y"   ScaleFactor=1.60
+   ComboName="SERV_TOTAL"   ComboType="Linear Add"   AutoDesign=No   CaseName="DEAD"   ScaleFactor=1.00
+   ComboName="SERV_TOTAL"   ComboType="Linear Add"   AutoDesign=No   CaseName="LIVE"   ScaleFactor=1.00
+   ComboName="SERV_LIVE"   ComboType="Linear Add"   AutoDesign=No   CaseName="LIVE"   ScaleFactor=1.00
+   ComboName="SERV_WIND_X"   ComboType="Linear Add"   AutoDesign=No   CaseName="WIND_X"   ScaleFactor=1.00
+   ComboName="SERV_WIND_Y"   ComboType="Linear Add"   AutoDesign=No   CaseName="WIND_Y"   ScaleFactor=1.00
+
+END TABLE DATA
