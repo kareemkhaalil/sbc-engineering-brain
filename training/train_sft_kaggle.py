@@ -21,7 +21,7 @@ os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
 
 
 def _ensure_deps() -> None:
-    pkgs = ["peft>=0.13.0", "bitsandbytes>=0.44.0", "accelerate>=1.0.0", "huggingface_hub>=0.25.0", "pydantic>=2.0"]
+    pkgs = ["peft>=0.13.0", "bitsandbytes>=0.44.0", "accelerate>=1.0.0", "huggingface_hub>=0.25.0", "pydantic>=2.0", "PyniteFEA"]
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", *pkgs], check=True)
 
 
