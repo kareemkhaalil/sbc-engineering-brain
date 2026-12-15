@@ -1,0 +1,26 @@
+{
+  "total": 1600,
+  "train": 1440,
+  "val": 160,
+  "seed": 20261215,
+  "eval_benchmark_overlap": 0,
+  "category_counts": {
+    "3d_self_correction": 33,
+    "3d_topology_refusal": 27,
+    "base_plate": 257,
+    "footing": 163,
+    "footing_refusal": 46,
+    "footing_weak": 47,
+    "rc_beam_flexure": 86,
+    "rc_beam_shear": 89,
+    "rc_column": 82,
+    "seismic": 209,
+    "seismic_refusal": 48,
+    "steel_compression": 75,
+    "steel_flexure": 98,
+    "steel_shear": 84,
+    "wind": 144,
+    "wind_coastal": 58,
+    "wind_refusal": 54
+  }
+}

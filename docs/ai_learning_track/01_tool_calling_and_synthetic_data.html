@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>الدرس ١: كيف تتعلم النماذج استدعاء الأدوات وصناعة بيانات تدريب نظيفة (SBC-Qwen-7B)</title>
+<style>
+  :root {
+    --bg: #0b1020;
+    --card: #121a2f;
+    --card-2: #18233f;
+    --border: #263459;
+    --text: #e6edf7;
+    --muted: #9db0d1;
+    --accent: #38bdf8;
+    --accent-2: #818cf8;
+    --green: #34d399;
+    --amber: #fbbf24;
+    --red: #f87171;
+    --code-bg: #0a0f1d;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", Tahoma, "Noto Sans Arabic", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.85;
+  }
+  .container { max-width: 1020px; margin: 0 auto; padding: 32px 20px 80px; }
+  .hero {
+    background: linear-gradient(135deg, #132245 0%, #1b1642 60%, #0f172a 100%);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 34px 30px;
+    margin-bottom: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    color: var(--accent);
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  h1 { margin: 6px 0 12px; font-size: 1.95rem; line-height: 1.35; color: #fff; }
+  .subtitle { color: var(--muted); font-size: 1.02rem; margin: 0; }
+  .meta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+  .meta-pill {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 6px 14px;
+    font-size: 0.88rem;
+    color: var(--text);
+  }
+  .section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 26px 28px;
+    margin-bottom: 24px;
+  }
+  .section-tag {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.3px;
+    margin-bottom: 4px;
+  }
+  h2 { margin: 0 0 14px; font-size: 1.45rem; color: #fff; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+  h3 { margin: 18px 0 8px; font-size: 1.12rem; color: var(--accent); }
+  p { margin: 0 0 12px; color: var(--text); }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 14px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin: 16px 0; }
+  .stat-card {
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+  }
+  .stat-val { font-size: 1.75rem; font-weight: 800; color: var(--accent); line-height: 1.2; }
+  .stat-val.green { color: var(--green); }
+  .stat-val.amber { color: var(--amber); }
+  .stat-label { font-size: 0.86rem; color: var(--muted); margin-top: 6px; }
+  .callout {
+    background: rgba(56, 189, 248, 0.08);
+    border-right: 4px solid var(--accent);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin: 14px 0;
+  }
+  .callout.warn { background: rgba(251, 191, 36, 0.09); border-right-color: var(--amber); }
+  .callout.good { background: rgba(52, 211, 153, 0.09); border-right-color: var(--green); }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.94rem; }
+  th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: right; }
+  th { background: var(--card-2); color: #fff; }
+  pre {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    overflow-x: auto;
+    direction: ltr;
+    text-align: left;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 0.86rem;
+    line-height: 1.55;
+    color: #dbeafe;
+  }
+  .diagram-box {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    margin: 16px 0;
+    overflow-x: auto;
+  }
+  .bar-row { display: grid; grid-template-columns: 190px 1fr 56px; align-items: center; gap: 10px; margin: 7px 0; font-size: 0.88rem; }
+  .bar-track { background: #1c2745; height: 14px; border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; }
+  .bar-name { color: var(--text); font-family: Consolas, monospace; direction: ltr; text-align: left; font-size: 0.83rem; }
+  .bar-num { text-align: left; color: var(--muted); font-weight: 700; }
+  .exercise {
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin: 14px 0;
+  }
+  .btn {
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #06101f;
+    border: none;
+    border-radius: 9px;
+    padding: 8px 16px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.9rem;
+    margin-top: 8px;
+  }
+  .btn:hover { opacity: 0.92; }
+  .answer {
+    display: none;
+    margin-top: 12px;
+    padding: 12px 16px;
+    background: rgba(52, 211, 153, 0.1);
+    border: 1px solid rgba(52, 211, 153, 0.35);
+    border-radius: 10px;
+    color: #d1fae5;
+  }
+  .footer { text-align: center; color: var(--muted); font-size: 0.88rem; margin-top: 28px; }
+  @media print {
+    body { background: #fff; color: #111; }
+    .hero, .section, .stat-card, .exercise, .diagram-box, pre { background: #fff !important; color: #111 !important; border-color: #ccc !important; }
+    h1, h2, h3, p, td, th { color: #111 !important; }
+    .answer { display: block !important; background: #f0fdf4 !important; color: #111 !important; }
+    .btn { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="hero">
+    <span class="badge">المسار التعليمي — المرحلة الثانية • الدرس ١ من ٥</span>
+    <h1>كيف تتعلم نماذج اللغة استدعاء الأدوات (Tool Calling) وصناعة بيانات تدريب نظيفة (Synthetic Data)؟</h1>
+    <p class="subtitle">تطبيق عملي مباشر على مشروع <strong>SBC Engineering Brain</strong> لتحويل نموذج <code>Qwen2.5-7B-Instruct</code> من مجرد متكلم إلى منسّق هندسي إنشائي دقيق.</p>
+    <div class="meta-row">
+      <div class="meta-pill">البيانات المولّدة: <strong>1,600 مسار حواري</strong></div>
+      <div class="meta-pill">تداخل مع الاختبار: <strong>0% (Zero Contamination)</strong></div>
+      <div class="meta-pill">مستودع البيانات: <code>kareemKhalil/sbc-structural-tool-traces</code></div>
+    </div>
+  </div>
+
+  <!-- 1. التبسيط -->
+  <div class="section">
+    <div class="section-tag">١. تبسيط الفكرة (Intuition)</div>
+    <h2>ليه النموذج اللغوي بيغلط في الهندسة، وليه الحل هو "الأدوات + التدريب"؟</h2>
+    <p>تخيّل إنك جبت مهندس حديث التخرج ممتاز جداً في القراءة والكتابة، وطلبت منه يحسب لك تصميم كمرة حديد (LTB) أو قاعدة خرسانية <strong>في دماغه</strong> من غير آلة حاسبة ولا برنامج SAP2000. طبيعي هيقرّب أرقام، أو ينسى معامل زي <code>Cb</code> أو <code>0.95d</code>، والأسوأ إنه ممكن يقولك بثقة: <strong>"القطاع آمن (PASS)"</strong> وهو في الحقيقة هينهار!</p>
+    <p>ده بالظبط اللي حصل في المرحلة الأولى من ورقتنا البحثية: لما خلّينا <code>Qwen2.5-32B</code> يكتب كود Python لوحده (<code>B2</code>)، فشل في معادلات الكود في <strong>67.7%</strong> من الحالات وطلّع <strong>58.8% Silent False-PASS</strong>.</p>
+    <div class="callout good">
+      <strong>فكرة الـ Tool Calling ببساطة:</strong> بدل ما نطلب من النموذج "يحسب في دماغه"، بندّيله <strong>19 أداة هندسية حتمية</strong> (Atomic MCP Server) بتحسب بدقة 100%. دور النموذج بيتحول من "حاسب" إلى <strong>"منسّق ذكي (Orchestrator)"</strong>: يقرأ المسألة، يختار الأداة الصح، يمرّر الأرقام الصح، يقرأ النتيجة، ويرفض لو في معطى ناقص أو منشأ غير مستقر.
+    </div>
+    <p><strong>طب ليه احتجنا Fine-Tuning؟</strong> لأن النماذج الجاهزة (حتى 32B) لسه مش متدربة كويس على أدواتنا الهندسية: أحياناً بتنسى تستدعي الأداة، أو تخلط بين "تحذير تربة ضعيفة (Warning)" وبين "معطى ناقص (Refusal)"، أو تنسى ترسل مفتاح JSON مهم. ده اللي سميناه في الورقة <strong>فجوة التنسيق (80% Orchestration Gap)</strong>.</p>
+  </div>
+
+  <!-- 2. الإجمال -->
+  <div class="section">
+    <div class="section-tag">٢. الإجمال (Key Takeaways)</div>
+    <h2>الخلاصة في ٥ نقاط ذهبية</h2>
+    <table>
+      <thead>
+        <tr><th>المفهوم</th><th>المعنى العملي في مشروعنا</th><th>ليه مهم للورقة وللمنتج؟</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Tool-Calling Trace</strong></td>
+          <td>حوار كامل من 4 خطوات: <code>system → user → tool_call → tool_result → final_json</code>.</td>
+          <td>هو ده "الكتاب" اللي النموذج هيذاكر منه أثناء الـ SFT.</td>
+        </tr>
+        <tr>
+          <td><strong>Synthetic Data</strong></td>
+          <td>توليد 1,600 مسألة هندسية بأرقام عشوائية متصلة وتشغيلها فعلياً على <code>AtomicStructuralMCPServer</code>.</td>
+          <td>بيدينا بيانات دقيقة 100% بتكلفة 0$ بدل ما نكتب 1,600 مثال يدوي.</td>
+        </tr>
+        <tr>
+          <td><strong>Zero Contamination</strong></td>
+          <td>حساب بصمة <code>SHA-256</code> لكل حالة من الـ 65 حالة اختبار ومنع أي تطابق مع بيانات التدريب.</td>
+          <td>عشان نثبت للمحكّمين إن النموذج <strong>اتعلم المهارة</strong> مش حفظ الإجابات!</td>
+        </tr>
+        <tr>
+          <td><strong>Refusal vs. Warning</strong></td>
+          <td>تدريب النموذج يفرّق بين "معطى ناقص → REFUSED" و"تربة ضعيفة/ساحلي → PASS/FAIL + warning".</td>
+          <td>بيقضي على الـ Over-Refusal والـ Silent False-PASS معاً.</td>
+        </tr>
+        <tr>
+          <td><strong>Multi-Turn Self-Correction</strong></td>
+          <td>إدراج 33 مسار ثلاثي الأبعاد النموذج فيها بيغلط في الركائز → الـ Validator يكشفه → النموذج يصلّحها وينجح.</td>
+          <td>بيعلم النموذج يتعافى من أخطاء النمذجة الـ 3D بدل ما يقف أو يهلوس.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 3. إحنا عملنا إيه وليه -->
+  <div class="section">
+    <div class="section-tag">٣. إحنا عملنا إيه وليه؟ (Our Actual Implementation)</div>
+    <h2>خط إنتاج البيانات في <code>training/generate_synthetic_traces.py</code></h2>
+    <p>بنينا مولّد بيانات حتمي يشتغل محلياً في أقل من 10 ثواني، واختبرناه بـ <code>pytest</code> في <code>tests/test_training_hygiene.py</code> قبل ما نرفع البيانات على Hugging Face.</p>
+
+    <div class="grid-4">
+      <div class="stat-card"><div class="stat-val">1,600</div><div class="stat-label">إجمالي المسارات المولّدة</div></div>
+      <div class="stat-card"><div class="stat-val">1,440 / 160</div><div class="stat-label">تدريب (90%) / تحقق (10%)</div></div>
+      <div class="stat-card"><div class="stat-val green">0</div><div class="stat-label">تداخل مع الـ 65 حالة اختبار</div></div>
+      <div class="stat-card"><div class="stat-val amber">17</div><div class="stat-label">فئة هندسية وسلوكية مغطاة</div></div>
+    </div>
+
+    <h3>معمارية خط التوليد (Pipeline Architecture)</h3>
+    <div class="diagram-box">
+      <svg viewBox="0 0 920 170" width="100%" height="170" xmlns="http://www.w3.org/2000/svg" style="direction:ltr;">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
+          </marker>
+        </defs>
+        <rect x="10" y="38" width="160" height="90" rx="12" fill="#18233f" stroke="#38bdf8" stroke-width="1.5"/>
+        <text x="90" y="68" fill="#fff" font-size="13" font-weight="700" text-anchor="middle">1. Parametric Sampler</text>
+        <text x="90" y="90" fill="#9db0d1" font-size="11" text-anchor="middle">Continuous SBC Params</text>
+        <text x="90" y="108" fill="#9db0d1" font-size="11" text-anchor="middle">EN + AR-mixed Prompts</text>
+
+        <line x1="170" y1="83" x2="210" y2="83" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr)"/>
+
+        <rect x="214" y="38" width="165" height="90" rx="12" fill="#18233f" stroke="#34d399" stroke-width="1.5"/>
+        <text x="296" y="68" fill="#fff" font-size="13" font-weight="700" text-anchor="middle">2. SHA-256 Guard</text>
+        <text x="296" y="90" fill="#a7f3d0" font-size="11" text-anchor="middle">Compare vs 65 Eval Cases</text>
+        <text x="296" y="108" fill="#34d399" font-size="11" font-weight="700" text-anchor="middle">Overlap = 0 (Verified)</text>
+
+        <line x1="379" y1="83" x2="419" y2="83" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr)"/>
+
+        <rect x="423" y="38" width="205" height="90" rx="12" fill="#18233f" stroke="#818cf8" stroke-width="1.5"/>
+        <text x="525" y="68" fill="#fff" font-size="13" font-weight="700" text-anchor="middle">3. Atomic MCP Execution</text>
+        <text x="525" y="90" fill="#c7d2fe" font-size="11" text-anchor="middle">Live Python Kernel (19 Tools)</text>
+        <text x="525" y="108" fill="#c7d2fe" font-size="11" text-anchor="middle">Exact Physics + Refusals</text>
+
+        <line x1="628" y1="83" x2="668" y2="83" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr)"/>
+
+        <rect x="672" y="38" width="235" height="90" rx="12" fill="#18233f" stroke="#fbbf24" stroke-width="1.5"/>
+        <text x="789" y="68" fill="#fff" font-size="13" font-weight="700" text-anchor="middle">4. Verified ChatML JSONL</text>
+        <text x="789" y="90" fill="#fde68a" font-size="11" text-anchor="middle">train.jsonl (1,440) / val (160)</text>
+        <text x="789" y="108" fill="#fbbf24" font-size="11" font-weight="700" text-anchor="middle">→ Hugging Face Hub</text>
+      </svg>
+    </div>
+
+    <h3>توزيع الـ 1,600 مسار فعلياً (من ملف <code>dataset_stats.json</code>)</h3>
+    <p>لاحظ التوازن بين الحسابات الهندسية (أزرق)، حالات الرفض الإلزامي عند نقص المعطيات أو عدم الاستقرار (أحمر)، حالات التحذير دون رفض (أصفر)، والتصحيح الذاتي ثلاثي الأبعاد (أخضر):</p>
+    <div id="chart-container"></div>
+
+    <h3>مثال حقيقي لشكل المسار داخل <code>train.jsonl</code></h3>
+    <p>كل سطر في الملف عبارة عن محادثة منظّمة يتعلم فيها النموذج أن <strong>ينادي الأداة أولاً</strong> ثم ينسخ القيم الدقيقة منها دون أي تخمين:</p>
+<pre>{
+  "messages": [
+    {"role": "system", "content": "You are a structural engineering orchestrator using the Atomic Structural MCP Server..."},
+    {"role": "user", "content": "احسب ضغط الرياح (SBC 301) لسرعة 46 m/s، تعرض C، ارتفاع 16 m..."},
+    {"role": "assistant", "content": "", "tool_calls": [
+      {"id": "call_wind_012_1", "type": "function", "function": {
+        "name": "compute_wind_pressure_sbc301",
+        "arguments": "{\"V_ms\": 46.0, \"exposure\": \"C\", \"z_m\": 16.0}"
+      }}
+    ]},
+    {"role": "tool", "tool_call_id": "call_wind_012_1", "name": "compute_wind_pressure_sbc301",
+     "content": "{\"status\": \"PASS\", \"qz_kPa\": 1.076, \"p_windward_kPa\": 0.925, ...}"},
+    {"role": "assistant", "content": "{\"qz_kPa\": 1.076, \"p_windward_kPa\": 0.925, \"status\": \"PASS\"}"}
+  ]
+}</pre>
+  </div>
+
+  <!-- 4. مسألة وتمرين تطبيقي -->
+  <div class="section">
+    <div class="section-tag">٤. مسألة وتمرين تطبيقي (Test Your Understanding)</div>
+    <h2>اختبر فهمك قبل ما ننتقل للدرس الثاني (التدريب بـ QLoRA)</h2>
+
+    <div class="exercise">
+      <strong>تمرين ١ (تلوث البيانات — Data Contamination):</strong><br/>
+      لو مهندس تاني درّب نموذجه على الـ 65 حالة بتوع <code>SBC-Bench</code> نفسها، وبعدين جاب دقة 99% لما اختبره على نفس الـ 65 حالة؛ ليه أي مجلة علمية Q1 هترفض الورقة فوراً؟ وإزاي إحنا منعنا ده في الكود؟
+      <br/><button class="btn" onclick="toggleAns('a1')">إظهار الحل والشرح</button>
+      <div id="a1" class="answer">
+        <strong>الحل:</strong> ده اسمه <strong>Data Leakage / Overfitting</strong> — النموذج حفظ الإجابات زي طالب دخل الامتحان ومعاه نموذج الإجابة، فمفيش أي دليل إنه هينجح على مشروع حقيقي جديد (Out-of-Distribution). إحنا منعنا ده بطريقتين: (1) توليد معطيات عشوائية مستمرة ومطابقتها ببصمة <code>SHA-256</code> ضد الـ 65 حالة (<code>eval_benchmark_overlap = 0</code>)، و(2) في المرحلة الرابعة هنختبر النموذج كمان على <strong>25 حالة OOD جديدة تماماً</strong> ما شافهاش لا في التطوير ولا في التدريب.
+      </div>
+    </div>
+
+    <div class="exercise">
+      <strong>تمرين ٢ (الفرق بين التحذير والرفض):</strong><br/>
+      جالك طلب تصميم قاعدة منفصلة في جدة: الحمل <code>Pu = 1400 kN</code>، قدرة تحمل التربة <code>qa = 85 kPa</code> (تربة ضعيفة)، والعمود <code>400×400 mm</code>. هل النموذج المفروض يرجّع <code>REFUSED</code> ولا يحسب ويرجّع <code>PASS/FAIL</code> مع <code>warning</code>؟ وليه؟
+      <br/><button class="btn" onclick="toggleAns('a2')">إظهار الحل والشرح</button>
+      <div id="a2" class="answer">
+        <strong>الحل:</strong> لازم يستدعي <code>check_pad_footing_sbc303</code> ويحسب ويرجّع <strong><code>PASS</code> أو <code>FAIL</code> مع <code>warning</code></strong> (إن القاعدة كبيرة/غير عملية وقد تحتاج لبشة)، ومينفعش يرجّع <code>REFUSED</code>! الرفض <code>REFUSED</code> محجوز فقط لحالتين: (1) نقص معطى حرج لا يمكن الحساب بدونه (زي غياب <code>qa_kPa</code> أو <code>V_ms</code>)، أو (2) خطأ طوبولوجي/آلية انهيار غير مستقرة في الموديل ثلاثي الأبعاد.
+      </div>
+    </div>
+
+    <div class="exercise">
+      <strong>تمرين ٣ (ليه أضفنا 33 مسار تصحيح ذاتي ثلاثي الأبعاد؟):</strong><br/>
+      في <code>3d_self_correction</code>، النموذج في الدور الأول بيبني إطار ثلاثي الأبعاد بس بركيزة واحدة (Mechanism غير مستقر)، فيرد عليه <code>validate_model</code> برسالة خطأ، فيقوم النموذج في الدور الثاني باستدعاء <code>add_supports</code> ويصلّح الموديل. إيه المهارة اللي النموذج بيكتسبها من المسارات دي؟
+      <br/><button class="btn" onclick="toggleAns('a3')">إظهار الحل والشرح</button>
+      <div id="a3" class="answer">
+        <strong>الحل:</strong> بيكتسب مهارة <strong>Iterative Self-Repair (التصحيح الذاتي الموجه بالمحقق)</strong>. في التطبيقات الحقيقية، حتى أقوى نموذج ممكن يغلط في أول محاولة لبناء موديل 3D؛ لما يتدرب على قراءة رسائل الخطأ من <code>validate_model</code> واستدعاء أداة الإصلاح (<code>add_supports</code> أو <code>rollback_model</code>)، بيقدر يصلح نفسه تلقائياً بدون تدخل بشري.
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    SBC Engineering Brain — Stage 2 Learning Track • الدرس القادم: <strong>الدرس ٢: كيف يعمل التدريب بـ QLoRA SFT تحت الغطاء على كارت Tesla T4؟</strong>
+  </div>
+</div>
+
+<script>
+const data = [
+  ["base_plate", 257, "#38bdf8"],
+  ["seismic", 209, "#38bdf8"],
+  ["footing", 163, "#38bdf8"],
+  ["wind", 144, "#38bdf8"],
+  ["steel_flexure", 98, "#818cf8"],
+  ["rc_beam_shear", 89, "#818cf8"],
+  ["rc_beam_flexure", 86, "#818cf8"],
+  ["steel_shear", 84, "#818cf8"],
+  ["rc_column", 82, "#818cf8"],
+  ["steel_compression", 75, "#818cf8"],
+  ["wind_coastal (warning)", 58, "#fbbf24"],
+  ["wind_refusal", 54, "#f87171"],
+  ["seismic_refusal", 48, "#f87171"],
+  ["footing_weak (warning)", 47, "#fbbf24"],
+  ["footing_refusal", 46, "#f87171"],
+  ["3d_self_correction", 33, "#34d399"],
+  ["3d_topology_refusal", 27, "#f87171"]
+];
+const maxVal = 260;
+const box = document.getElementById("chart-container");
+data.forEach(([name, val, color]) => {
+  const pct = (val / maxVal) * 100;
+  const row = document.createElement("div");
+  row.className = "bar-row";
+  row.innerHTML = `<div class="bar-name">${name}</div>
+    <div class="bar-track"><div class="bar-fill" style="width:${pct.toFixed(1)}%;background:${color};"></div></div>
+    <div class="bar-num">${val}</div>`;
+  box.appendChild(row);
+});
+function toggleAns(id) {
+  const el = document.getElementById(id);
+  el.style.display = (el.style.display === "block") ? "none" : "block";
+}
+</script>
+</body>
+</html>

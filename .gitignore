@@ -39,3 +39,8 @@ SAAAPPP*
 Thumbs.db
 
 dist/
+
+# Stage-2 large training JSONL datasets (hosted on HF: kareemKhalil/sbc-structural-tool-traces)
+training/data/*.jsonl
+training/sft_out/
+training/grpo_out/
