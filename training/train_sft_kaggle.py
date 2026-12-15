@@ -122,11 +122,13 @@ def main() -> None:
 
     start_seq = tokenizer.encode("<|im_start|>assistant\n", add_special_tokens=False)
     end_id = tokenizer.convert_tokens_to_ids("<|im_end|>")
-    max_len = 2048
+    max_len = 4096
+    print(f"Tokenizing with max_len={max_len}, start_seq={start_seq}, end_id={end_id}", flush=True)
 
     def load_split(path: Path) -> list[dict[str, list[int]]]:
         rows: list[dict[str, list[int]]] = []
         skipped = 0
+        lens: list[int] = []
         for line in path.read_text(encoding="utf-8").splitlines():
             if not line.strip():
                 continue
@@ -138,12 +140,17 @@ def main() -> None:
             if all(v == -100 for v in labels):
                 skipped += 1
                 continue
+            lens.append(len(ids))
             rows.append({"input_ids": ids, "attention_mask": [1] * len(ids), "labels": labels})
-        print(f"Loaded {path.name}: {len(rows)} examples (skipped {skipped})", flush=True)
+        mean_l = sum(lens) / max(len(lens), 1)
+        max_l_seen = max(lens) if lens else 0
+        print(f"Loaded {path.name}: {len(rows)} examples (skipped {skipped}, mean_tok={mean_l:.0f}, max_tok={max_l_seen})", flush=True)
         return rows
 
     train_rows = load_split(train_path)
     val_rows = load_split(val_path)
+    assert len(train_rows) > 1000, f"Too few train rows after masking: {len(train_rows)}"
+    assert len(val_rows) > 100, f"Too few val rows after masking: {len(val_rows)}"
 
     class TraceDataset(Dataset):
         def __init__(self, items: list[dict[str, list[int]]]):
@@ -208,7 +215,7 @@ def main() -> None:
         gradient_accumulation_steps=8,
         learning_rate=2e-4,
         lr_scheduler_type="cosine",
-        warmup_ratio=0.05,
+        warmup_steps=18,
         optim="paged_adamw_8bit",
         fp16=True,
         bf16=False,
