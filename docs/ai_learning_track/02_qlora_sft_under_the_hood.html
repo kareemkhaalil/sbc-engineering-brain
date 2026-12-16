@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>الدرس ٢: كيف يعمل التدريب بـ QLoRA SFT تحت الغطاء على كارت Tesla T4؟</title>
+<style>
+  :root {
+    --bg: #0b1020; --card: #121a2f; --card-2: #18233f; --border: #263459;
+    --text: #e6edf7; --muted: #9db0d1; --accent: #38bdf8; --accent-2: #818cf8;
+    --green: #34d399; --amber: #fbbf24; --red: #f87171; --code-bg: #0a0f1d;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", Tahoma, "Noto Sans Arabic", Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.85; }
+  .container { max-width: 1020px; margin: 0 auto; padding: 32px 20px 80px; }
+  .hero { background: linear-gradient(135deg, #172554 0%, #312e81 60%, #0f172a 100%); border: 1px solid var(--border); border-radius: 18px; padding: 34px 30px; margin-bottom: 28px; }
+  .badge { display: inline-block; padding: 4px 12px; border-radius: 999px; background: rgba(52, 211, 153, 0.14); border: 1px solid rgba(52, 211, 153, 0.45); color: var(--green); font-size: 0.85rem; font-weight: 700; margin-bottom: 12px; }
+  h1 { margin: 6px 0 12px; font-size: 1.92rem; line-height: 1.35; color: #fff; }
+  .subtitle { color: var(--muted); font-size: 1.02rem; margin: 0; }
+  .meta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+  .meta-pill { background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: 10px; padding: 6px 14px; font-size: 0.88rem; }
+  .section { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 26px 28px; margin-bottom: 24px; }
+  .section-tag { font-size: 0.82rem; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+  h2 { margin: 0 0 14px; font-size: 1.45rem; color: #fff; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+  h3 { margin: 18px 0 8px; font-size: 1.12rem; color: var(--accent); }
+  p { margin: 0 0 12px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 14px; margin: 16px 0; }
+  .stat-card { background: var(--card-2); border: 1px solid var(--border); border-radius: 12px; padding: 16px; text-align: center; }
+  .stat-val { font-size: 1.7rem; font-weight: 800; color: var(--accent); line-height: 1.2; }
+  .stat-val.green { color: var(--green); }
+  .stat-val.amber { color: var(--amber); }
+  .stat-label { font-size: 0.85rem; color: var(--muted); margin-top: 6px; }
+  .callout { background: rgba(56, 189, 248, 0.08); border-right: 4px solid var(--accent); border-radius: 10px; padding: 14px 18px; margin: 14px 0; }
+  .callout.good { background: rgba(52, 211, 153, 0.09); border-right-color: var(--green); }
+  .callout.warn { background: rgba(251, 191, 36, 0.09); border-right-color: var(--amber); }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.94rem; }
+  th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: right; }
+  th { background: var(--card-2); color: #fff; }
+  .diagram-box { background: var(--code-bg); border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin: 16px 0; overflow-x: auto; }
+  pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 12px; padding: 16px; overflow-x: auto; direction: ltr; text-align: left; font-family: Consolas, monospace; font-size: 0.86rem; color: #dbeafe; }
+  .exercise { background: var(--card-2); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; margin: 14px 0; }
+  .btn { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #06101f; border: none; border-radius: 9px; padding: 8px 16px; font-weight: 700; cursor: pointer; font-family: inherit; font-size: 0.9rem; margin-top: 8px; }
+  .answer { display: none; margin-top: 12px; padding: 12px 16px; background: rgba(52, 211, 153, 0.1); border: 1px solid rgba(52, 211, 153, 0.35); border-radius: 10px; color: #d1fae5; }
+  .footer { text-align: center; color: var(--muted); font-size: 0.88rem; margin-top: 28px; }
+  @media print {
+    body { background: #fff; color: #111; }
+    .hero, .section, .stat-card, .exercise, .diagram-box, pre { background: #fff !important; color: #111 !important; border-color: #ccc !important; }
+    h1, h2, h3, p, td, th { color: #111 !important; }
+    .answer { display: block !important; background: #f0fdf4 !important; color: #111 !important; }
+    .btn { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="hero">
+    <span class="badge">المسار التعليمي — المرحلة الثانية • الدرس ٢ من ٥ (تم التنفيذ فعلياً ✓)</span>
+    <h1>كيف يعمل التدريب بـ QLoRA SFT تحت الغطاء على كارت Tesla T4؟</h1>
+    <p class="subtitle">كيف درّبنا نموذج <strong>7.66 مليار باراميتر</strong> (<code>Qwen2.5-7B-Instruct</code>) داخل <strong>6.9 GB VRAM فقط</strong>، وخفضنا خسارة التحقق (Validation Loss) إلى <strong>0.00651</strong> بدون أي Overfitting!</p>
+    <div class="meta-row">
+      <div class="meta-pill">المحوّل المرفوع: <code>kareemKhalil/sbc-qwen2.5-7b-sft</code></div>
+      <div class="meta-pill">أقصى VRAM: <strong>6.90 GB</strong></div>
+      <div class="meta-pill">نسبة الأوزان المدربة: <strong>0.53% (40.37M)</strong></div>
+    </div>
+  </div>
+
+  <!-- 1. التبسيط -->
+  <div class="section">
+    <div class="section-tag">١. تبسيط الفكرة (Intuition)</div>
+    <h2>إزاي تدرّب نموذج 7 مليار باراميتر على كارت شاشة مجاني 15 GB؟</h2>
+    <p>نموذج <code>Qwen2.5-7B-Instruct</code> فيه <strong>7.66 مليار رقم (Weight)</strong>. لو فتحتهم للتدريب الكامل (Full Fine-Tuning) بدقة 16-bit + حالات الـ Optimizer (AdamW)، هتحتاج أكتر من <strong>60 GB VRAM</strong> — يعني كارت A100 بـ 15,000 دولار!</p>
+    <p><strong>QLoRA (Quantized Low-Rank Adaptation)</strong> بيحل المشكلة بحيلتين عبقريتين مع بعض:</p>
+    <div class="callout good">
+      <strong>١) التكميم الرباعي (4-bit NF4 Quantization):</strong> بنضغط الـ 7.66 مليار وزن الأصليين من 16-bit إلى <strong>4-bit فقط</strong> ونجمّدهم (Frozen) بحيث يقرأ منهم الكارت فقط — ده بيقلل حجم النموذج في الذاكرة من 15 GB إلى <strong>~4.8 GB</strong>!<br/>
+      <strong>٢) مصفوفات LoRA الصغيرة (r=16, alpha=32):</strong> بدل ما نعدل مصفوفة ضخمة <code>W</code> (مثلاً <code>4096×4096 = 16.7 مليون رقم</code>)، بنلزق جنبها مصفوفتين صغيرتين جداً <code>B (4096×16)</code> و<code>A (16×4096)</code> مجموعهم <strong>131 ألف رقم فقط</strong>، وتصبح المعادلة:
+      <code style="display:block;direction:ltr;text-align:center;margin-top:8px;font-size:1.05rem;">W_new = W_frozen_4bit + (alpha / r) · (B × A)</code>
+    </div>
+    <p><strong>٣) حجب الخسارة (Assistant-Only Loss Masking):</strong> أثناء التدريب بنحط علامة <code>-100</code> على كل كلام الـ System والـ User والـ Tool Result عشان النموذج <strong>يتعلم فقط يكتب إجابات المساعد واستدعاءات الأدوات</strong>، مش يحفظ نص الأسئلة!</p>
+  </div>
+
+  <!-- 2. الإجمال -->
+  <div class="section">
+    <div class="section-tag">٢. الإجمال (Real Measured Results)</div>
+    <h2>نتائجنا الحقيقية من ملف <code>sft_metrics.json</code> بعد انتهاء تدريب Kaggle</h2>
+    <div class="grid-4">
+      <div class="stat-card"><div class="stat-val green">0.00651</div><div class="stat-label">أقل Validation Loss (160 حالة)</div></div>
+      <div class="stat-card"><div class="stat-val">0.53%</div><div class="stat-label">نسبة الأوزان المدرّبة (40.37M)</div></div>
+      <div class="stat-card"><div class="stat-val amber">6.90 GB</div><div class="stat-label">أقصى استهلاك VRAM على T4</div></div>
+      <div class="stat-card"><div class="stat-val">180</div><div class="stat-label">خطوة تحسين (1 Epoch = 1,440 مسار)</div></div>
+    </div>
+    <table>
+      <thead><tr><th>الإعداد (Hyperparameter)</th><th>القيمة المستخدمة في مشروعنا</th><th>ليه اخترنا القيمة دي؟</th></tr></thead>
+      <tbody>
+        <tr><td><code>r = 16, alpha = 32</code></td><td>7 طبقات Linear (Attention + MLP)</td><td>سعة كافية لتعلم قواعد 11 أداة MCP بدون حفظ زائد (Overfitting).</td></tr>
+        <tr><td><code>fp16 = True, bf16 = False</code></td><td>Tesla T4 (معمارية Turing sm_75)</td><td>كارت T4 لا يدعم <code>bf16</code> عتادياً، فـ <code>fp16</code> أسرع وأثبت.</td></tr>
+        <tr><td><code>batch = 1, grad_accum = 8</code></td><td>Effective Batch Size = 8</td><td>يحافظ على VRAM منخفض جداً مع تدرج (Gradient) مستقر.</td></tr>
+        <tr><td><code>lr = 2e-4 (Cosine)</code></td><td><code>warmup_steps = 12</code></td><td>معدل التعلم القياسي لـ QLoRA مع هبوط ناعم في نهاية التدريب.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 3. إحنا عملنا إيه وليه -->
+  <div class="section">
+    <div class="section-tag">٣. إحنا عملنا إيه وليه؟ (Real Training Curve + Real OOM Lesson)</div>
+    <h2>منحنى التعلم الفعلي (Train Loss vs. Validation Loss)</h2>
+    <p>لاحظ في الرسم البياني الحقيقي بالأسفل إن خسارة التدريب هبطت بسرعة مذهلة من <strong>0.1483</strong> عند الخطوة 10 إلى <strong>0.0085</strong> عند الخطوة 180، بينما خسارة التحقق على الـ 160 حالة الجديدة تماماً هبطت بانتظام في كل نقطة: <code>0.01124 → 0.00788 → 0.00671 → 0.00651</code> (دليل قاطع على <strong>عدم وجود Overfitting</strong>).</p>
+
+    <div class="diagram-box">
+      <svg id="loss-svg" viewBox="0 0 880 310" width="100%" height="310" xmlns="http://www.w3.org/2000/svg" style="direction:ltr;"></svg>
+    </div>
+
+    <div class="callout warn">
+      <strong>درس هندسي عملي حقيقي عشناه في النسخة ٣ و٤:</strong><br/>
+      في النسخة ٣، لما مرّرنا تعريف الـ <strong>20 أداة كاملة</strong> بوصفها الطويل، وصل متوسط طول المثال إلى <strong>3,209 توكن</strong> (والأقصى 4,096)، فضربت الذاكرة في <code>CUDA OutOfMemoryError</code> عند الخطوة 4 (لأن مصفوفة الـ Logits لوحدها <code>4096 × 152,064 × 4B ≈ 2.5 GB</code>!).<br/>
+      لما ضغطنا التعريفات لـ <strong>11 أداة نشطة مختصرة</strong> و<code>max_len = 2560</code> + <code>expandable_segments:True</code>، هبط أقصى استهلاك VRAM إلى <strong>6.90 GB فقط</strong> (أقل من نص الكارت!) وخلص التدريب بنجاح تام!
+    </div>
+  </div>
+
+  <!-- 4. مسألة وتمرين تطبيقي -->
+  <div class="section">
+    <div class="section-tag">٤. مسألة وتمرين تطبيقي (Test Your Understanding)</div>
+    <h2>اختبر فهمك لـ QLoRA SFT قبل ما نبدأ الدرس الثالث (GRPO)</h2>
+
+    <div class="exercise">
+      <strong>مسألة ١ (حساب باراميترات LoRA بيدك):</strong><br/>
+      لو عندنا طبقة Linear مقاسها <code>4096 × 4096</code> وأضفنا لها LoRA برتبة <code>r = 16</code>. كم عدد الباراميترات القابلة للتدريب في هذه الطبقة (<code>B</code> + <code>A</code>)، وكم نسبتها المئوية من المصفوفة الأصلية؟
+      <br/><button class="btn" onclick="toggleAns('a1')">إظهار الحل والشرح</button>
+      <div id="a1" class="answer">
+        <strong>الحل:</strong><br/>
+        • المصفوفة الأصلية <code>W</code>: <code>4096 × 4096 = 16,777,216</code> باراميتر.<br/>
+        • مصفوفة <code>A (16 × 4096)</code> + مصفوفة <code>B (4096 × 16)</code> = <code>2 × 16 × 4096 = 131,072</code> باراميتر.<br/>
+        • النسبة = <code>131,072 / 16,777,216 = 0.78%</code> فقط! وده السبب إن كامل محوّلنا في Qwen2.5-7B احتاج فقط <code>0.53%</code> من الأوزان (حوالي 160 MB ملف safetensors بدل 15 GB!).
+      </div>
+    </div>
+
+    <div class="exercise">
+      <strong>مسألة ٢ (قراءة منحنى الخسارة):</strong><br/>
+      لو شفت في تجربة تانية إن <code>Train Loss</code> وصلت لـ <code>0.002</code> لكن <code>Validation Loss</code> بدأت تطلع لفوق من <code>0.008</code> إلى <code>0.035</code>. إيه الظاهرة اللي حصلت، وإيه الحل؟
+      <br/><button class="btn" onclick="toggleAns('a2')">إظهار الحل والشرح</button>
+      <div id="a2" class="answer">
+        <strong>الحل:</strong> دي ظاهرة <strong>Overfitting (فرط التخصيص/الحفظ)</strong>: النموذج بدأ يحفظ أمثلة التدريب حرفياً وضعفت قدرته على التعميم. الحل: إيقاف التدريب مبكراً (Early Stopping عند 1 Epoch)، تقليل <code>learning_rate</code>، أو زيادة تنوع البيانات. في تجربتنا <code>Eval Loss</code> نزلت باستمرار حتى الخطوة الأخيرة (<code>0.00651</code>)، فمفيش Overfitting.
+      </div>
+    </div>
+
+    <div class="exercise">
+      <strong>مسألة ٣ (ليه SFT لوحده مش كفاية ونحتاج GRPO في المرحلة ٣؟):</strong><br/>
+      في الـ SFT النموذج بيتعلم يقلّد الأمثلة الصح فقط (Cross-Entropy)، فكل خطأ في حرف JSON بياخد نفس العقوبة تقريباً. إيه المشكلة الهندسية في ده؟
+      <br/><button class="btn" onclick="toggleAns('a3')">إظهار الحل والشرح</button>
+      <div id="a3" class="answer">
+        <strong>الحل:</strong> في الهندسة الإنشائية، خطأ فاصلة في JSON أقل خطورة بكتير من خطأ إن النموذج يكتب <code>"PASS"</code> مكان <code>"FAIL"</code> (Silent False-PASS)! الـ SFT بيعامل الكلمتين كأنهم مجرد توكن مختلف بنفس الوزن تقريباً؛ أما في <strong>المرحلة ٣ (GRPO / RLVR)</strong> فبندي عقوبة <code>-2.0</code> قاسية على الـ Silent False-PASS ومكافأة <code>+1.4</code> على الاستدعاء الصحيح!
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    SBC Engineering Brain — Stage 2 Learning Track • الدرس القادم: <strong>الدرس ٣: كيف يعمل GRPO والتعلم بالتعزيز بمكافآت النواة الهندسية (RLVR)؟</strong>
+  </div>
+</div>
+
+<script>
+const trainPts = [
+  [10,0.14831],[20,0.04489],[30,0.01961],[40,0.01392],[50,0.01009],[60,0.01250],
+  [70,0.01120],[80,0.00760],[90,0.00669],[100,0.00623],[110,0.01317],[120,0.01353],
+  [130,0.01039],[140,0.00793],[150,0.00472],[160,0.00726],[170,0.00558],[180,0.00853]
+];
+const evalPts = [[45,0.01124],[90,0.00788],[135,0.00671],[180,0.00651]];
+
+const svg = document.getElementById("loss-svg");
+const W = 880, H = 310, padL = 65, padR = 25, padT = 30, padB = 45;
+const xMap = s => padL + (s / 185) * (W - padL - padR);
+const yMap = v => H - padB - (v / 0.16) * (H - padT - padB);
+
+let html = "";
+for (let yv = 0; yv <= 0.16; yv += 0.04) {
+  const y = yMap(yv);
+  html += `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="#1e293b" stroke-width="1"/>`;
+  html += `<text x="${padL-8}" y="${y+4}" fill="#9db0d1" font-size="11" text-anchor="end">${yv.toFixed(2)}</text>`;
+}
+for (let xv = 0; xv <= 180; xv += 30) {
+  const x = xMap(xv);
+  html += `<line x1="${x}" y1="${padT}" x2="${x}" y2="${H-padB}" stroke="#1e293b" stroke-width="1"/>`;
+  html += `<text x="${x}" y="${H-padB+18}" fill="#9db0d1" font-size="11" text-anchor="middle">Step ${xv}</text>`;
+}
+const tPath = trainPts.map(([s,v],i) => `${i===0?'M':'L'}${xMap(s).toFixed(1)},${yMap(v).toFixed(1)}`).join(" ");
+html += `<path d="${tPath}" fill="none" stroke="#38bdf8" stroke-width="2.6"/>`;
+trainPts.forEach(([s,v]) => {
+  html += `<circle cx="${xMap(s).toFixed(1)}" cy="${yMap(v).toFixed(1)}" r="3.5" fill="#38bdf8"/>`;
+});
+const ePath = evalPts.map(([s,v],i) => `${i===0?'M':'L'}${xMap(s).toFixed(1)},${yMap(v).toFixed(1)}`).join(" ");
+html += `<path d="${ePath}" fill="none" stroke="#34d399" stroke-width="2.8" stroke-dasharray="6,3"/>`;
+evalPts.forEach(([s,v]) => {
+  html += `<circle cx="${xMap(s).toFixed(1)}" cy="${yMap(v).toFixed(1)}" r="5" fill="#34d399" stroke="#0b1020" stroke-width="1.5"/>`;
+  html += `<text x="${xMap(s).toFixed(1)}" y="${(yMap(v)-10).toFixed(1)}" fill="#34d399" font-size="11" font-weight="700" text-anchor="middle">${v.toFixed(4)}</text>`;
+});
+html += `<rect x="${W-290}" y="12" width="260" height="46" rx="8" fill="#121a2f" stroke="#263459"/>`;
+html += `<line x1="${W-275}" y1="28" x2="${W-245}" y2="28" stroke="#38bdf8" stroke-width="2.6"/><text x="${W-238}" y="32" fill="#e6edf7" font-size="11">Train Loss (Assistant-Only)</text>`;
+html += `<line x1="${W-275}" y1="46" x2="${W-245}" y2="46" stroke="#34d399" stroke-width="2.8" stroke-dasharray="5,2"/><text x="${W-238}" y="50" fill="#e6edf7" font-size="11">Validation Loss (160 Held-out)</text>`;
+svg.innerHTML = html;
+
+function toggleAns(id) {
+  const el = document.getElementById(id);
+  el.style.display = (el.style.display === "block") ? "none" : "block";
+}
+</script>
+</body>
+</html>

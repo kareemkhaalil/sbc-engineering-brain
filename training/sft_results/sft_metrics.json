@@ -1,0 +1,109 @@
+{
+  "base_model": "Qwen/Qwen2.5-7B-Instruct",
+  "dataset": "kareemKhalil/sbc-structural-tool-traces",
+  "train_examples": 1440,
+  "val_examples": 160,
+  "trainable_params": 40370176,
+  "total_params": 7655986688,
+  "trainable_pct": 0.5273,
+  "final_train_loss": 0.01956,
+  "final_eval_loss": 0.00651,
+  "peak_vram_gb": 6.9,
+  "wall_time_min": 388.15,
+  "train_curve": [
+    {
+      "step": 10,
+      "loss": 0.14831
+    },
+    {
+      "step": 20,
+      "loss": 0.04489
+    },
+    {
+      "step": 30,
+      "loss": 0.01961
+    },
+    {
+      "step": 40,
+      "loss": 0.01392
+    },
+    {
+      "step": 50,
+      "loss": 0.01009
+    },
+    {
+      "step": 60,
+      "loss": 0.0125
+    },
+    {
+      "step": 70,
+      "loss": 0.0112
+    },
+    {
+      "step": 80,
+      "loss": 0.0076
+    },
+    {
+      "step": 90,
+      "loss": 0.00669
+    },
+    {
+      "step": 100,
+      "loss": 0.00623
+    },
+    {
+      "step": 110,
+      "loss": 0.01317
+    },
+    {
+      "step": 120,
+      "loss": 0.01353
+    },
+    {
+      "step": 130,
+      "loss": 0.01039
+    },
+    {
+      "step": 140,
+      "loss": 0.00793
+    },
+    {
+      "step": 150,
+      "loss": 0.00472
+    },
+    {
+      "step": 160,
+      "loss": 0.00726
+    },
+    {
+      "step": 170,
+      "loss": 0.00558
+    },
+    {
+      "step": 180,
+      "loss": 0.00853
+    }
+  ],
+  "eval_curve": [
+    {
+      "step": 45,
+      "eval_loss": 0.01124
+    },
+    {
+      "step": 90,
+      "eval_loss": 0.00788
+    },
+    {
+      "step": 135,
+      "eval_loss": 0.00671
+    },
+    {
+      "step": 180,
+      "eval_loss": 0.00651
+    },
+    {
+      "step": 180,
+      "eval_loss": 0.00651
+    }
+  ]
+}
