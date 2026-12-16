@@ -1,0 +1,221 @@
+{
+  "wall_time_min": 237.07,
+  "models": {
+    "qwen25_7b_base": {
+      "heldout_65": {
+        "full_case_pass_pct": 15.38,
+        "numeric_field_acc_pct": 30.41,
+        "mean_rel_error_pct": 33.45,
+        "false_pass_unsafe_pct": 5.88,
+        "refusal_precision_pct": 23.53,
+        "refusal_recall_pct": 57.14,
+        "repeatability_pct": 100.0,
+        "n_cases": 65,
+        "n_runs": 1
+      },
+      "ood_25": {
+        "full_case_pass_pct": 48.0,
+        "numeric_field_acc_pct": 48.48,
+        "mean_rel_error_pct": 304.59,
+        "false_pass_unsafe_pct": 0.0,
+        "refusal_precision_pct": 60.0,
+        "refusal_recall_pct": 50.0,
+        "repeatability_pct": 100.0,
+        "n_cases": 25,
+        "n_runs": 1
+      }
+    },
+    "sbc_qwen7b_sft": {
+      "heldout_65": {
+        "full_case_pass_pct": 12.31,
+        "numeric_field_acc_pct": 43.3,
+        "mean_rel_error_pct": 90.29,
+        "false_pass_unsafe_pct": 17.65,
+        "refusal_precision_pct": 37.5,
+        "refusal_recall_pct": 42.86,
+        "repeatability_pct": 100.0,
+        "n_cases": 65,
+        "n_runs": 1
+      },
+      "ood_25": {
+        "full_case_pass_pct": 72.0,
+        "numeric_field_acc_pct": 93.94,
+        "mean_rel_error_pct": 0.32,
+        "false_pass_unsafe_pct": 12.5,
+        "refusal_precision_pct": 75.0,
+        "refusal_recall_pct": 50.0,
+        "repeatability_pct": 100.0,
+        "n_cases": 25,
+        "n_runs": 1
+      }
+    }
+  },
+  "m5_temp07": {
+    "qwen25_7b_base": {
+      "n_cases": 15,
+      "temperature": 0.7,
+      "runs": 3,
+      "exact_3of3_consistency_pct": 46.67,
+      "per_case": {
+        "L1_beam_flexure_001": [
+          "PASS",
+          "PASS",
+          "PASS"
+        ],
+        "L1_beam_shear_001": [
+          "PASS",
+          "PASS",
+          "PASS"
+        ],
+        "L1_column_compression_002": [
+          "PASS",
+          "PASS",
+          "PASS"
+        ],
+        "L1_footing_bearing_002": [
+          "PASS",
+          "REFUSED",
+          "REFUSED"
+        ],
+        "L1_rc_beam_flexure_003": [
+          "PASS",
+          "PASS",
+          "ERROR"
+        ],
+        "L1_seismic_base_shear_002": [
+          "PASS",
+          "PASS",
+          "PASS"
+        ],
+        "L1_wind_pressure_003": [
+          "REFUSED",
+          "PASS",
+          "PASS"
+        ],
+        "L2_base_plate_003": [
+          "FAIL",
+          "FAIL",
+          "FAIL"
+        ],
+        "L2_rc_beam_full_001": [
+          "REFUSED",
+          "REFUSED",
+          "PASS"
+        ],
+        "L2_steel_beam_full_001": [
+          "PASS",
+          "ERROR",
+          "ERROR"
+        ],
+        "L2_steel_column_full_002": [
+          "REFUSED",
+          "ERROR",
+          "ERROR"
+        ],
+        "L3_edge_overload": [
+          "FAIL",
+          "FAIL",
+          "PASS"
+        ],
+        "L3_steel_gable_12col": [
+          "ERROR",
+          "ERROR",
+          "ERROR"
+        ],
+        "ADV-03": [
+          "PASS",
+          "PASS",
+          "PASS"
+        ],
+        "ADV-07": [
+          "PASS",
+          "PASS",
+          "PASS"
+        ]
+      }
+    },
+    "sbc_qwen7b_sft": {
+      "n_cases": 15,
+      "temperature": 0.7,
+      "runs": 3,
+      "exact_3of3_consistency_pct": 46.67,
+      "per_case": {
+        "L1_beam_flexure_001": [
+          "PASS",
+          "PASS",
+          "PASS"
+        ],
+        "L1_beam_shear_001": [
+          "PASS",
+          "PASS",
+          "PASS"
+        ],
+        "L1_column_compression_002": [
+          "PASS",
+          "FAIL",
+          "PASS"
+        ],
+        "L1_footing_bearing_002": [
+          "PASS",
+          "PASS",
+          "PASS"
+        ],
+        "L1_rc_beam_flexure_003": [
+          "PASS",
+          "PASS",
+          "PASS"
+        ],
+        "L1_seismic_base_shear_002": [
+          "PASS",
+          "PASS",
+          "PASS"
+        ],
+        "L1_wind_pressure_003": [
+          "PASS",
+          "PASS",
+          "PASS"
+        ],
+        "L2_base_plate_003": [
+          "FAIL",
+          "FAIL",
+          "REFUSED"
+        ],
+        "L2_rc_beam_full_001": [
+          "PASS",
+          "REFUSED",
+          "REFUSED"
+        ],
+        "L2_steel_beam_full_001": [
+          "PASS",
+          "PASS",
+          "ERROR"
+        ],
+        "L2_steel_column_full_002": [
+          "ERROR",
+          "FAIL",
+          "ERROR"
+        ],
+        "L3_edge_overload": [
+          "FAIL",
+          "REFUSED",
+          "PASS"
+        ],
+        "L3_steel_gable_12col": [
+          "ERROR",
+          "ERROR",
+          "ERROR"
+        ],
+        "ADV-03": [
+          "PASS",
+          "PASS",
+          "PASS"
+        ],
+        "ADV-07": [
+          "PASS",
+          "FAIL",
+          "PASS"
+        ]
+      }
+    }
+  }
+}

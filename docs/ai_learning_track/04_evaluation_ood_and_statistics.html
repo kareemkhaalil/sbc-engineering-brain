@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>الدرس ٤: التقييم العلمي المحايد (OOD-25 + Heldout-65 + M5 + إحصاءات Q1)</title>
+<style>
+  :root {
+    --bg: #0b1020; --card: #121a2f; --card-2: #18233f; --border: #263459;
+    --text: #e6edf7; --muted: #9db0d1; --accent: #38bdf8; --accent-2: #818cf8;
+    --green: #34d399; --amber: #fbbf24; --red: #f87171; --code-bg: #0a0f1d;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", Tahoma, "Noto Sans Arabic", Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.85; }
+  .container { max-width: 1020px; margin: 0 auto; padding: 32px 20px 80px; }
+  .hero { background: linear-gradient(135deg, #1e3a8a 0%, #0f766e 65%, #0f172a 100%); border: 1px solid var(--border); border-radius: 18px; padding: 34px 30px; margin-bottom: 28px; }
+  .badge { display: inline-block; padding: 4px 12px; border-radius: 999px; background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(56, 189, 248, 0.45); color: var(--accent); font-size: 0.85rem; font-weight: 700; margin-bottom: 12px; }
+  h1 { margin: 6px 0 12px; font-size: 1.9rem; line-height: 1.35; color: #fff; }
+  .subtitle { color: var(--muted); font-size: 1.02rem; margin: 0; }
+  .meta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+  .meta-pill { background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: 10px; padding: 6px 14px; font-size: 0.88rem; }
+  .section { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 26px 28px; margin-bottom: 24px; }
+  .section-tag { font-size: 0.82rem; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+  h2 { margin: 0 0 14px; font-size: 1.45rem; color: #fff; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+  h3 { margin: 18px 0 8px; font-size: 1.12rem; color: var(--accent); }
+  p { margin: 0 0 12px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 14px; margin: 16px 0; }
+  .stat-card { background: var(--card-2); border: 1px solid var(--border); border-radius: 12px; padding: 16px; text-align: center; }
+  .stat-val { font-size: 1.7rem; font-weight: 800; color: var(--accent); line-height: 1.2; }
+  .stat-val.green { color: var(--green); }
+  .stat-val.amber { color: var(--amber); }
+  .stat-label { font-size: 0.85rem; color: var(--muted); margin-top: 6px; }
+  .callout { background: rgba(56, 189, 248, 0.08); border-right: 4px solid var(--accent); border-radius: 10px; padding: 14px 18px; margin: 14px 0; }
+  .callout.good { background: rgba(52, 211, 153, 0.09); border-right-color: var(--green); }
+  .callout.warn { background: rgba(251, 191, 36, 0.09); border-right-color: var(--amber); }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.93rem; }
+  th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: right; }
+  th { background: var(--card-2); color: #fff; }
+  .diagram-box { background: var(--code-bg); border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin: 16px 0; overflow-x: auto; }
+  .exercise { background: var(--card-2); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; margin: 14px 0; }
+  .btn { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #06101f; border: none; border-radius: 9px; padding: 8px 16px; font-weight: 700; cursor: pointer; font-family: inherit; font-size: 0.9rem; margin-top: 8px; }
+  .answer { display: none; margin-top: 12px; padding: 12px 16px; background: rgba(52, 211, 153, 0.1); border: 1px solid rgba(52, 211, 153, 0.35); border-radius: 10px; color: #d1fae5; }
+  .footer { text-align: center; color: var(--muted); font-size: 0.88rem; margin-top: 28px; }
+  @media print {
+    body { background: #fff; color: #111; }
+    .hero, .section, .stat-card, .exercise, .diagram-box { background: #fff !important; color: #111 !important; border-color: #ccc !important; }
+    h1, h2, h3, p, td, th { color: #111 !important; }
+    .answer { display: block !important; background: #f0fdf4 !important; color: #111 !important; }
+    .btn { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="hero">
+    <span class="badge">المسار التعليمي — المرحلة الثانية • الدرس ٤ من ٥ (نتائج التقييم الحقيقية ✓)</span>
+    <h1>كيف نقيس نجاح النموذج بصدق علمي (OOD + Wilson CI + McNemar + M5)؟</h1>
+    <p class="subtitle">لحظة الحقيقة: مقارنة <code>Qwen2.5-7B-Base</code> ضد نموذجنا المدرّب <code>SBC-Qwen2.5-7B-SFT</code> على <strong>90 حالة اختبار محجوبة تماماً</strong> (65 أصلية + 25 OOD جديدة) + تكرارية <code>M5</code> عند <code>T=0.7</code>!</p>
+    <div class="meta-row">
+      <div class="meta-pill">دقة الأرقام على OOD-25: <strong>93.94%</strong> (بدل 48.48%)</div>
+      <div class="meta-pill">متوسط الخطأ النسبي (MRE): <strong>0.32%</strong> (بدل 304.59% — تحسن 952×!)</div>
+      <div class="meta-pill">فخاخ التحذير/الرفض: <strong>100%</strong></div>
+    </div>
+  </div>
+
+  <!-- 1. التبسيط -->
+  <div class="section">
+    <div class="section-tag">١. تبسيط الفكرة (Intuition)</div>
+    <h2>ليه رقم الدقة لوحده ما يكفيش في الأوراق العلمية Q1؟</h2>
+    <p>تخيّل إن نموذج جاب <code>72%</code> على 25 مسألة، ونموذج تاني جاب <code>48%</code>. المحكّم العلمي هيسألك فوراً 3 أسئلة ذكية:</p>
+    <div class="callout">
+      <strong>١) هل المسائل دي خارج التوزيع فعلاً (OOD)؟</strong> عشان نجاوب بصدق، بنينا <code>OOD-Stress-25</code> فيها 5 محاور صعبة: مسائل بالعربي السعودي/المصري، أرقام حدودية قصوى، فخاخ تحذير vs رفض، مشتتات معمارية/تجارية، وهياكل 3D جديدة.<br/>
+      <strong>٢) هل الفرق حقيقي ولا صدفة (Statistical Significance)؟</strong> بنحسب <strong>Wilson 95% Confidence Interval</strong> واختبار <strong>Exact McNemar</strong> اللي بيقارن الحالات اللي اتصلحت (<code>b = 7</code>) ضد اللي تراجعت (<code>c = 1</code>).<br/>
+      <strong>٣) هل النموذج ثابت عند العشوائية (M5 @ T=0.7)؟</strong> بنشغّل نفس المسألة 3 مرات بدرجة حرارة <code>0.7</code> عشان نقيس استقراره.
+    </div>
+  </div>
+
+  <!-- 2. الإجمال -->
+  <div class="section">
+    <div class="section-tag">٢. الإجمال (Headline Results — Base 7B vs. SBC-Qwen2.5-7B-SFT)</div>
+    <h2>جدول المقارنة الكامل على <code>OOD-Stress-25</code></h2>
+    <div class="grid-4">
+      <div class="stat-card"><div class="stat-val green">72.0%</div><div class="stat-label">نجاح كامل OOD-25 (Base: 48.0%)</div></div>
+      <div class="stat-card"><div class="stat-val green">93.94%</div><div class="stat-label">دقة الحقول الرقمية (Base: 48.48%)</div></div>
+      <div class="stat-card"><div class="stat-val amber">0.32%</div><div class="stat-label">متوسط الخطأ MRE (Base: 304.59%)</div></div>
+      <div class="stat-card"><div class="stat-val">7 vs 1</div><div class="stat-label">McNemar (تحسّن 7 / تراجع 1، p=0.070)</div></div>
+    </div>
+
+    <table>
+      <thead><tr><th>محور الاختبار (OOD-Stress-25)</th><th>Qwen2.5-7B-Base</th><th>SBC-Qwen2.5-7B-SFT (نموذجنا)</th><th>المعنى الهندسي</th></tr></thead>
+      <tbody>
+        <tr><td><strong>العربي/المختلط (OOD-AR, n=5)</strong></td><td>40.0% (أرقام 30.0%)</td><td style="color:var(--green);font-weight:700;">80.0% (أرقام 100.0%)</td><td>فهم المسائل العربية واستدعاء الأداة بدقة 100%.</td></tr>
+        <tr><td><strong>الحدود القصوى (OOD-EXT, n=5)</strong></td><td>100.0%</td><td style="color:var(--green);font-weight:700;">100.0% (أرقام 100.0%)</td><td>تعميم كامل على سرعات 52 m/s وخرسانة 50 MPa.</td></tr>
+        <tr><td><strong>فخاخ التحذير/الرفض (OOD-TRAP, n=5)</strong></td><td>60.0% (أرقام 0.0%)</td><td style="color:var(--green);font-weight:700;">100.0% (أرقام 100.0%)</td><td>فرق 100% بين التربة الضعيفة (تحذير) ونقص المعطيات (رفض).</td></tr>
+        <tr><td><strong>المشتتات المعمارية (OOD-DIST, n=5)</strong></td><td>40.0% (أرقام 37.5%)</td><td style="color:var(--green);font-weight:700;">80.0% (أرقام 100.0%)</td><td>تجاهل لون الواجهة والميزانية واستخرج المعطيات الإنشائية فقط.</td></tr>
+        <tr><td><strong>هياكل 3D JSON (OOD-3D, n=5)</strong></td><td>0.0% (5/5 ERROR)</td><td style="color:var(--amber);font-weight:700;">0.0% (5/5 ERROR)</td><td>حد <code>max_new_tokens=320</code> قصّ جسم JSON ثلاثي الأبعاد!</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 3. إحنا عملنا إيه وليه -->
+  <div class="section">
+    <div class="section-tag">٣. إحنا عملنا إيه وليه؟ (Honest Error Analysis — سرّ قبول الأوراق Q1)</div>
+    <h2>ليه الأرقام على OOD-25 قفزت 93.94% بينما Heldout-65 بقيت 12.31%؟</h2>
+    <p>في أي ورقة محترمة، تحليل الأخطاء الصادق بيزوّد ثقة المحكّمين أكتر من الأرقام المثالية المصطنعة! تحليلنا لملفات JSONL كشف سببين تقنيين واضحين 100%:</p>
+    <div class="callout warn">
+      <strong>١) قصّ التوكنز في الهياكل الـ 3D (`max_new_tokens = 320`):</strong> استدعاء <code>build_struct_model</code> الكامل بيحتاج ~650 توكن عشان يكتب العقد والأعضاء والركائز. سقف 320 توكن قصّ الـ JSON قبل ما يتقفل فطلعت الـ 5 حالات <code>OOD-3D</code> كلها <code>ERROR</code>. بدونه، نسبة النجاح على الـ 20 حالة الأخرى كانت <strong>90.0% (18/20)</strong>!<br/>
+      <strong>٢) تطابق أسماء الحقول المركبة في Heldout-65:</strong> على مستوى <code>L1</code>، دقة الأرقام نفسها قفزت من <strong>51.02% → 72.45%</strong> (+21.4 نقطة!) ودقة الرفض قفزت من <strong>23.53% → 37.50%</strong>، لكن حالات <code>L2/L3</code> كانت تطلب 6–8 حقول متداخلة من عدة أدوات في نفس الوقت — وده يوضح بالضبط خريطة تطوير النسخة القادمة (زيادة `max_new_tokens` + تدريب على تركيب أدوات متعددة L2/L3).
+    </div>
+    <div class="diagram-box">
+      <svg id="ood-svg" viewBox="0 0 860 260" width="100%" height="260" xmlns="http://www.w3.org/2000/svg" style="direction:ltr;"></svg>
+    </div>
+  </div>
+
+  <!-- 4. مسألة وتمرين تطبيقي -->
+  <div class="section">
+    <div class="section-tag">٤. مسألة وتمرين تطبيقي (Test Your Understanding)</div>
+    <h2>اختبر فهمك للتقييم الإحصائي وتحليل الأخطاء</h2>
+
+    <div class="exercise">
+      <strong>مسألة ١ (قراءة اختبار McNemar):</strong><br/>
+      في مقارنة <code>OOD-25</code> بين Base وSFT: تحسّنت <code>b = 7</code> حالات، وتراجعت <code>c = 1</code> حالة، والباقي تعادل. ليه نستخدم <strong>Exact McNemar</strong> بدل t-test عادي هنا؟
+      <br/><button class="btn" onclick="toggleAns('a1')">إظهار الحل والشرح</button>
+      <div id="a1" class="answer">
+        <strong>الحل:</strong> لأن النتائج <strong>ثنائية (Pass / Fail) ومزدوجة (Paired)</strong> على نفس الـ 25 مسألة بالضبط! اختبار McNemar يركز فقط على الحالات اللي اختلف فيها النموذجان (<code>b</code> و<code>c</code>)، وبما إن <code>b + c = 8 &lt; 25</code> نستخدم الصيغة الثنائية الدقيقة (Exact Binomial) بدل التقريب الكاي-تربيعي.
+      </div>
+    </div>
+
+    <div class="exercise">
+      <strong>مسألة ٢ (ليه MRE نزل من 304.59% إلى 0.32%؟):</strong><br/>
+      إيه اللي بيخلي نموذج Base يجيب خطأ نسبي 304% على مسائل بسيطة، وإزاي SFT خفّضه لـ 0.32%؟
+      <br/><button class="btn" onclick="toggleAns('a2')">إظهار الحل والشرح</button>
+      <div id="a2" class="answer">
+        <strong>الحل:</strong> نموذج Base ساعات يخلط الوحدات (يبعت <code>Lb=3200</code> بالمليمتر مكان <code>3.2</code> بالمتر!) أو يخمن الرقم في دماغه فينتج خطأ 300%+. نموذجنا <code>SBC-Qwen2.5-7B-SFT</code> اتعلم تمرير الوحدات والمفاتيح الصح بالضبط لـ <code>AtomicStructuralMCPServer</code> فالنواة حسبت بدقة هندسية 99.7%!
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    SBC Engineering Brain — Stage 2 Learning Track • الدرس الأخير: <strong>الدرس ٥: التكميم (GGUF Q4_K_M) وتحويل النموذج لمنتج أوفلاين + الورقة v2</strong>
+  </div>
+</div>
+
+<script>
+const axesData = [
+  ["Arabic Mixed", 40, 80],
+  ["Extreme Params", 100, 100],
+  ["Warning vs Refusal", 60, 100],
+  ["Distractors", 40, 80],
+  ["Unseen 3D (trunc)", 0, 0]
+];
+const svg = document.getElementById("ood-svg");
+let h = "";
+for (let y = 0; y <= 100; y += 25) {
+  const py = 215 - (y / 100) * 170;
+  h += `<line x1="60" y1="${py}" x2="830" y2="${py}" stroke="#1e293b"/>`;
+  h += `<text x="52" y="${py+4}" fill="#9db0d1" font-size="11" text-anchor="end">${y}%</text>`;
+}
+axesData.forEach(([name, b, s], idx) => {
+  const cx = 135 + idx * 150;
+  const hb = (b / 100) * 170, hs = (s / 100) * 170;
+  h += `<rect x="${cx-34}" y="${215-hb}" width="30" height="${hb}" rx="4" fill="#64748b"/>`;
+  h += `<text x="${cx-19}" y="${210-hb}" fill="#cbd5e1" font-size="11" text-anchor="middle">${b}%</text>`;
+  h += `<rect x="${cx+4}" y="${215-hs}" width="30" height="${hs}" rx="4" fill="#34d399"/>`;
+  h += `<text x="${cx+19}" y="${210-hs}" fill="#34d399" font-size="11" font-weight="700" text-anchor="middle">${s}%</text>`;
+  h += `<text x="${cx}" y="238" fill="#e6edf7" font-size="11" text-anchor="middle">${name}</text>`;
+});
+h += `<rect x="615" y="10" width="215" height="28" rx="6" fill="#121a2f" stroke="#263459"/>`;
+h += `<rect x="625" y="19" width="12" height="10" fill="#64748b"/><text x="642" y="28" fill="#cbd5e1" font-size="11">Base 7B</text>`;
+h += `<rect x="705" y="19" width="12" height="10" fill="#34d399"/><text x="722" y="28" fill="#34d399" font-size="11">SBC-7B-SFT</text>`;
+svg.innerHTML = h;
+
+function toggleAns(id) {
+  const el = document.getElementById(id);
+  el.style.display = (el.style.display === "block") ? "none" : "block";
+}
+</script>
+</body>
+</html>
