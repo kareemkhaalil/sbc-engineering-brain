@@ -125,7 +125,7 @@ def main() -> None:
     if str(repo_dir) not in sys.path:
         sys.path.insert(0, str(repo_dir))
 
-    from benchmark.eval_harness import evaluate_predictions, load_combined_benchmark, run_b3_live_case
+    from benchmark.eval_harness import load_combined_benchmark, run_b3_live_case, score_predictions
     from benchmark.ood_stress_25 import load_ood_stress_25
     from training.train_sft_kaggle import _load_openai_tools
 
@@ -189,7 +189,7 @@ def main() -> None:
                     fp.flush()
                     if idx % 10 == 0 or idx == len(suite_cases):
                         print(f"[{tag} | {suite_name}] {idx}/{len(suite_cases)} -> {p.get('status')}", flush=True)
-            metrics = evaluate_predictions(suite_cases, preds)
+            metrics = score_predictions(suite_cases, [preds])
             summary["models"][tag][suite_name] = metrics
             print(f"==> {tag} on {suite_name}: {json.dumps(metrics)}", flush=True)
 
