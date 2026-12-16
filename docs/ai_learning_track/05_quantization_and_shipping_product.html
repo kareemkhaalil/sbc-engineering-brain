@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>الدرس ٥: التكميم (GGUF Q4_K_M) وتحويل النموذج لمنتج هندسي أوفلاين</title>
+<style>
+  :root {
+    --bg: #0b1020; --card: #121a2f; --card-2: #18233f; --border: #263459;
+    --text: #e6edf7; --muted: #9db0d1; --accent: #38bdf8; --accent-2: #818cf8;
+    --green: #34d399; --amber: #fbbf24; --code-bg: #0a0f1d;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", Tahoma, "Noto Sans Arabic", Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.85; }
+  .container { max-width: 1020px; margin: 0 auto; padding: 32px 20px 80px; }
+  .hero { background: linear-gradient(135deg, #3b0764 0%, #1e3a8a 60%, #0f172a 100%); border: 1px solid var(--border); border-radius: 18px; padding: 34px 30px; margin-bottom: 28px; }
+  .badge { display: inline-block; padding: 4px 12px; border-radius: 999px; background: rgba(52, 211, 153, 0.16); border: 1px solid rgba(52, 211, 153, 0.45); color: var(--green); font-size: 0.85rem; font-weight: 700; margin-bottom: 12px; }
+  h1 { margin: 6px 0 12px; font-size: 1.9rem; line-height: 1.35; color: #fff; }
+  .subtitle { color: var(--muted); font-size: 1.02rem; margin: 0; }
+  .meta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+  .meta-pill { background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: 10px; padding: 6px 14px; font-size: 0.88rem; }
+  .section { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 26px 28px; margin-bottom: 24px; }
+  .section-tag { font-size: 0.82rem; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+  h2 { margin: 0 0 14px; font-size: 1.45rem; color: #fff; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+  h3 { margin: 18px 0 8px; font-size: 1.12rem; color: var(--accent); }
+  p { margin: 0 0 12px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 14px; margin: 16px 0; }
+  .stat-card { background: var(--card-2); border: 1px solid var(--border); border-radius: 12px; padding: 16px; text-align: center; }
+  .stat-val { font-size: 1.7rem; font-weight: 800; color: var(--accent); line-height: 1.2; }
+  .stat-val.green { color: var(--green); }
+  .stat-val.amber { color: var(--amber); }
+  .stat-label { font-size: 0.85rem; color: var(--muted); margin-top: 6px; }
+  .callout { background: rgba(56, 189, 248, 0.08); border-right: 4px solid var(--accent); border-radius: 10px; padding: 14px 18px; margin: 14px 0; }
+  .callout.good { background: rgba(52, 211, 153, 0.09); border-right-color: var(--green); }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.93rem; }
+  th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: right; }
+  th { background: var(--card-2); color: #fff; }
+  pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 12px; padding: 16px; overflow-x: auto; direction: ltr; text-align: left; font-family: Consolas, monospace; font-size: 0.86rem; color: #dbeafe; }
+  .exercise { background: var(--card-2); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; margin: 14px 0; }
+  .btn { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #06101f; border: none; border-radius: 9px; padding: 8px 16px; font-weight: 700; cursor: pointer; font-family: inherit; font-size: 0.9rem; margin-top: 8px; }
+  .answer { display: none; margin-top: 12px; padding: 12px 16px; background: rgba(52, 211, 153, 0.1); border: 1px solid rgba(52, 211, 153, 0.35); border-radius: 10px; color: #d1fae5; }
+  .footer { text-align: center; color: var(--muted); font-size: 0.88rem; margin-top: 28px; }
+  @media print {
+    body { background: #fff; color: #111; }
+    .hero, .section, .stat-card, .exercise, pre { background: #fff !important; color: #111 !important; border-color: #ccc !important; }
+    h1, h2, h3, p, td, th { color: #111 !important; }
+    .answer { display: block !important; background: #f0fdf4 !important; color: #111 !important; }
+    .btn { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="hero">
+    <span class="badge">المسار التعليمي — المرحلة الثانية • الدرس ٥ والأخير 🎓</span>
+    <h1>التكميم (GGUF Q4_K_M) وتحويل نموذجك المدرب إلى منتج هندسي أوفلاين!</h1>
+    <p class="subtitle">كيف ندمج محوّل LoRA في النموذج الأصلي، ونضغطه من <strong>15.3 GB</strong> إلى <strong>~4.6 GB</strong> يشتغل بدون إنترنت على أي لابتوب مكتب استشارات هندسية عبر <code>Ollama + Atomic MCP</code>.</p>
+    <div class="meta-row">
+      <div class="meta-pill">مستودع المنتج: <code>kareemKhalil/sbc-qwen2.5-7b-gguf</code></div>
+      <div class="meta-pill">الضغط: <strong>FP16 (15.3 GB) → Q4_K_M (~4.6 GB)</strong></div>
+      <div class="meta-pill">المنتج المحلي: <code>app/cli_copilot.py</code></div>
+    </div>
+  </div>
+
+  <!-- 1. التبسيط -->
+  <div class="section">
+    <div class="section-tag">١. تبسيط الفكرة (Intuition)</div>
+    <h2>إيه اللي بيحصل من "ملف LoRA" إلى "برنامج شغال على لابتوب المهندس"؟</h2>
+    <p>بعد التدريب في الدرس ٢، بقى عندنا ملف صغير (<code>adapter_model.safetensors</code> حجمه ~160 MB) فيه مصفوفات <code>A</code> و<code>B</code>. عشان أي مهندس يشغّله بسهولة في <strong>Ollama</strong> بدون PyTorch ولا GPU ضخم، بنمر بـ 3 خطوات:</p>
+    <div class="callout good">
+      <strong>١) الدمج (Merge &amp; Unload):</strong> بنجمع مصفوفات LoRA داخل أوزان النموذج الأصلي بدقة FP16: <code>W_merged = W_base + (alpha / r) · (B × A)</code>.<br/>
+      <strong>٢) التحويل لصيغة GGUF:</strong> صيغة ملف واحد سريع جداً مصممة لمحرك <code>llama.cpp</code> و<code>Ollama</code>.<br/>
+      <strong>٣) التكميم الذكي (Q4_K_M Quantization):</strong> بنحفظ معظم الأوزان بـ <strong>4.5 بت</strong> بدل 16 بت (مع إبقاء الطبقات الحساسة زي Attention بدقة 6 بت)، فينزل الحجم <strong>3.3×</strong> مع الحفاظ على ~99% من ذكاء النموذج!
+    </div>
+  </div>
+
+  <!-- 2. الإجمال -->
+  <div class="section">
+    <div class="section-tag">٢. الإجمال (مقارنة صيغ التوزيع)</div>
+    <table>
+      <thead><tr><th>الصيغة</th><th>الحجم (7B)</th><th>الرام المطلوب</th><th>الاستخدام الأنسب</th></tr></thead>
+      <tbody>
+        <tr><td><strong>FP16 (Safetensors)</strong></td><td>~15.3 GB</td><td>≥ 20 GB VRAM</td><td>سيرفرات GPU السحابية والدمج.</td></tr>
+        <tr><td><strong>Q8_0 (8-bit GGUF)</strong></td><td>~8.1 GB</td><td>≥ 12 GB RAM</td><td>دقة مطابقة تقريباً لـ FP16 لأجهزة 16 GB.</td></tr>
+        <tr><td><strong>Q4_K_M (4-bit GGUF) ★</strong></td><td style="color:var(--green);font-weight:700;">~4.6 GB</td><td><strong>8 GB RAM فقط!</strong></td><td><strong>أفضل توازن للمكاتب الهندسية والعمل الأوفلاين (اختيارنا).</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 3. إحنا عملنا إيه وليه -->
+  <div class="section">
+    <div class="section-tag">٣. إحنا عملنا إيه وليه؟ (تشغيل المنتج على أي جهاز في ٣ أوامر)</div>
+    <h2>إزاي تشغّل <code>SBC-Qwen-7B</code> كمساعد إنشائي أوفلاين في مكتبك؟</h2>
+    <p>بنينا سكريبت [training/export_gguf_kaggle.py] عشان يعمل الدمج وبناء <code>llama.cpp</code> والتكميم على Kaggle (30 GB RAM) ويرفع الناتج على Hugging Face، وبنينا [app/cli_copilot.py] عشان يربط Ollama مباشرة بنواتنا الحتمية <code>AtomicStructuralMCPServer</code>:</p>
+<pre># 1) تحميل النموذج المكمّم وملف التعريف من حسابك على Hugging Face
+huggingface-cli download kareemKhalil/sbc-qwen2.5-7b-gguf --local-dir ./sbc_gguf
+
+# 2) إنشاء النموذج داخل Ollama بأمر واحد
+cd sbc_gguf && ollama create sbc-qwen2.5-7b -f Modelfile
+
+# 3) تشغيل المساعد الهندسي الأوفلاين المرتبط بنواة Atomic MCP
+python -m app.cli_copilot --model sbc-qwen2.5-7b</pre>
+    <p>أي سؤال تسأله بالعربي أو الإنجليزي، المساعد هينادي الأداة الصح في Python، يتحقق من الكود السعودي SBC 301/303/304/306، ويرجعلك النتيجة بعلامة <code>PENDING_LICENSED_ENGINEER_REVIEW</code> بدون ما يبعت حرف واحد للإنترنت (خصوصية 100% لبيانات المكتب الاستشاري!).</p>
+  </div>
+
+  <!-- 4. مسألة وتمرين تطبيقي -->
+  <div class="section">
+    <div class="section-tag">٤. مسألة وتمرين ختامي (Test Your Mastery)</div>
+    <div class="exercise">
+      <strong>التمرين الختامي (معمارية منتج هندسي آمن):</strong><br/>
+      لو مكتب استشارات هندسية طلب منك تنشر مساعد ذكاء اصطناعي لمراجعة تصاميم SBC على أجهزة مهندسيه (رام 16 GB، بدون إنترنت، سرية تامة). ليه معماريتنا (<strong>7B GGUF Q4_K_M + Atomic MCP Server</strong>) أفضل من استخدام نموذج ضخم 70B سحابي بدون أدوات؟
+      <br/><button class="btn" onclick="toggleAns('a1')">إظهار الحل والشرح</button>
+      <div id="a1" class="answer">
+        <strong>الحل (٤ مزايا حاسمة):</strong><br/>
+        ١. <strong>الدقة الحتمية (0.32% MRE)</strong>: الحساب بيتم في نواة Python موثّقة مش في دماغ النموذج.<br/>
+        ٢. <strong>الأمان والرفض الحتمي</strong>: أي معطى ناقص أو منشأ غير مستقر بيترفض أوتوماتيكياً بدل Silent False-PASS.<br/>
+        ٣. <strong>الخصوصية والتكلفة 0$</strong>: ملف GGUF حجمه 4.6 GB يشتغل أوفلاين تماماً داخل المكتب بدون اشتراكات API أو تسريب مخططات العملاء.<br/>
+        ٤. <strong>الربط ببرامج السوق</strong>: يصدّر ملفات <code>.s2k</code> (SAP2000) و<code>.f2k</code> (CSI SAFE) جاهزة للفتح والمراجعة!
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    مبروك إتمام المسار التعليمي الكامل (الدروس ١ إلى ٥)! أنت الآن بنيت ودرّبت وقيّمت ونشرت نموذج AI هندسي متخصص من الصفر حتى المنتج النهائي 🎉
+  </div>
+</div>
+<script>
+function toggleAns(id) {
+  const el = document.getElementById(id);
+  el.style.display = (el.style.display === "block") ? "none" : "block";
+}
+</script>
+</body>
+</html>
