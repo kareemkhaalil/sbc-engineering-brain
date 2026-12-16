@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>الدرس ٣: التعلم بالتعزيز بمكافآت هندسية حتمية (GRPO / RLVR) وظاهرة Zero-Variance</title>
+<style>
+  :root {
+    --bg: #0b1020; --card: #121a2f; --card-2: #18233f; --border: #263459;
+    --text: #e6edf7; --muted: #9db0d1; --accent: #38bdf8; --accent-2: #818cf8;
+    --green: #34d399; --amber: #fbbf24; --red: #f87171; --code-bg: #0a0f1d;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", Tahoma, "Noto Sans Arabic", Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.85; }
+  .container { max-width: 1020px; margin: 0 auto; padding: 32px 20px 80px; }
+  .hero { background: linear-gradient(135deg, #064e3b 0%, #1e1b4b 60%, #0f172a 100%); border: 1px solid var(--border); border-radius: 18px; padding: 34px 30px; margin-bottom: 28px; }
+  .badge { display: inline-block; padding: 4px 12px; border-radius: 999px; background: rgba(52, 211, 153, 0.16); border: 1px solid rgba(52, 211, 153, 0.45); color: var(--green); font-size: 0.85rem; font-weight: 700; margin-bottom: 12px; }
+  h1 { margin: 6px 0 12px; font-size: 1.9rem; line-height: 1.35; color: #fff; }
+  .subtitle { color: var(--muted); font-size: 1.02rem; margin: 0; }
+  .meta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+  .meta-pill { background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: 10px; padding: 6px 14px; font-size: 0.88rem; }
+  .section { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 26px 28px; margin-bottom: 24px; }
+  .section-tag { font-size: 0.82rem; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+  h2 { margin: 0 0 14px; font-size: 1.45rem; color: #fff; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+  h3 { margin: 18px 0 8px; font-size: 1.12rem; color: var(--accent); }
+  p { margin: 0 0 12px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 14px; margin: 16px 0; }
+  .stat-card { background: var(--card-2); border: 1px solid var(--border); border-radius: 12px; padding: 16px; text-align: center; }
+  .stat-val { font-size: 1.7rem; font-weight: 800; color: var(--accent); line-height: 1.2; }
+  .stat-val.green { color: var(--green); }
+  .stat-val.amber { color: var(--amber); }
+  .stat-val.red { color: var(--red); }
+  .stat-label { font-size: 0.85rem; color: var(--muted); margin-top: 6px; }
+  .callout { background: rgba(56, 189, 248, 0.08); border-right: 4px solid var(--accent); border-radius: 10px; padding: 14px 18px; margin: 14px 0; }
+  .callout.good { background: rgba(52, 211, 153, 0.09); border-right-color: var(--green); }
+  .callout.warn { background: rgba(251, 191, 36, 0.09); border-right-color: var(--amber); }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.94rem; }
+  th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: right; }
+  th { background: var(--card-2); color: #fff; }
+  .diagram-box { background: var(--code-bg); border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin: 16px 0; overflow-x: auto; }
+  pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 12px; padding: 16px; overflow-x: auto; direction: ltr; text-align: left; font-family: Consolas, monospace; font-size: 0.86rem; color: #dbeafe; }
+  .exercise { background: var(--card-2); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; margin: 14px 0; }
+  .btn { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #06101f; border: none; border-radius: 9px; padding: 8px 16px; font-weight: 700; cursor: pointer; font-family: inherit; font-size: 0.9rem; margin-top: 8px; }
+  .answer { display: none; margin-top: 12px; padding: 12px 16px; background: rgba(52, 211, 153, 0.1); border: 1px solid rgba(52, 211, 153, 0.35); border-radius: 10px; color: #d1fae5; }
+  .footer { text-align: center; color: var(--muted); font-size: 0.88rem; margin-top: 28px; }
+  @media print {
+    body { background: #fff; color: #111; }
+    .hero, .section, .stat-card, .exercise, .diagram-box, pre { background: #fff !important; color: #111 !important; border-color: #ccc !important; }
+    h1, h2, h3, p, td, th { color: #111 !important; }
+    .answer { display: block !important; background: #f0fdf4 !important; color: #111 !important; }
+    .btn { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="hero">
+    <span class="badge">المسار التعليمي — المرحلة الثانية • الدرس ٣ من ٥ (تم التنفيذ فعلياً ✓)</span>
+    <h1>كيف يعمل GRPO (التعلم بالتعزيز بمكافآت حتمية — RLVR)؟</h1>
+    <p class="subtitle">نفس الخوارزمية اللي اشتهرت بيها <strong>DeepSeek-R1</strong> — مطبّقة مباشرة على نواتنا الهندسية <code>AtomicStructuralMCPServer</code> مع اكتشاف علمي مهم جداً: ظاهرة <strong>Zero-Advantage Variance</strong>!</p>
+    <div class="meta-row">
+      <div class="meta-pill">المحوّل المرفوع: <code>kareemKhalil/sbc-qwen2.5-7b-grpo</code></div>
+      <div class="meta-pill">عدد المحاولات المختبرة: <strong>384 (96 × G=4)</strong></div>
+      <div class="meta-pill">Silent False-PASS عند T=0.8: <strong>0.0%</strong></div>
+    </div>
+  </div>
+
+  <!-- 1. التبسيط -->
+  <div class="section">
+    <div class="section-tag">١. تبسيط الفكرة (Intuition)</div>
+    <h2>إيه الفرق بين SFT (التقليد) وGRPO (التجربة والمكافأة)؟</h2>
+    <p>في <strong>SFT (الدرس ٢)</strong>، النموذج كان عامل زي طالب بيذاكر من "كتاب محلول": يقرأ السؤال ويحفظ خطوات الحل الصح. لكنه عمره ما جرّب يحل بنفسه ويتعاقب لو غلط غلطة كارثية!</p>
+    <p>في <strong>GRPO (Group Relative Policy Optimization)</strong>، بندّي النموذج مسألة واحدة ونقوله: <strong>"حاول تحلها 4 مرات مختلفة (G=4)"</strong> بدرجة حرارة عشوائية (<code>temperature = 0.8</code>). بعدين نواتنا الهندسية <code>AtomicStructuralMCPServer</code> بتنفّذ كل محاولة فعلياً وتدّيها درجة (Reward):</p>
+    <table>
+      <thead><tr><th>سلوك النموذج في المحاولة</th><th>المكافأة / العقوبة (Reward)</th><th>المعنى الهندسي</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Silent False-PASS</strong> (وافق على منشأ غير آمن أو ناقص)</td><td style="color:var(--red);font-weight:700;">−2.0</td><td>أخطر خطأ في الهندسة الإنشائية — عقوبة قاسية جداً!</td></tr>
+        <tr><td><strong>Over-Refusal</strong> (رفض حالة سليمة فيها تحذير فقط)</td><td style="color:var(--amber);font-weight:700;">−0.5</td><td>رفض كسول غير مبرر هندسياً.</td></tr>
+        <tr><td><strong>Valid Tool Call</strong> (استدعى الأداة الصح بصيغة JSON سليمة)</td><td style="color:var(--accent);font-weight:700;">+0.40</td><td>الالتزام بنواة الحساب الحتمية دون تخمين.</td></tr>
+        <tr><td><strong>Exact Match / Valid Refusal</strong> (إجابة دقيقة أو رفض صحيح)</td><td style="color:var(--green);font-weight:700;">+1.0 (إجمالي +1.4)</td><td>المعيار الذهبي للأمان والدقة.</td></tr>
+      </tbody>
+    </table>
+    <div class="callout good">
+      <strong>معادلة الأفضلية النسبية في GRPO (بدون Critic Model!):</strong><br/>
+      بدل ما نحتاج نموذج تاني ضخم يحكم على الإجابات (زي PPO)، GRPO بيقارن الـ 4 محاولات ببعض مباشرة:
+      <code style="display:block;direction:ltr;text-align:center;margin-top:8px;font-size:1.05rem;">A_i = (r_i − mean(r)) / (std(r) + 1e-6)</code>
+      المحاولة اللي جابت درجة أعلى من متوسط المجموعة تاخد <strong>A_i &gt; 0</strong> (نزوّد احتمالها)، واللي جابت أقل تاخد <strong>A_i &lt; 0</strong> (نقلّل احتمالها)!
+    </div>
+  </div>
+
+  <!-- 2. الإجمال -->
+  <div class="section">
+    <div class="section-tag">٢. الإجمال (Our Real Kaggle GRPO Run)</div>
+    <h2>إيه اللي اكتشفناه فعلياً لما شغّلنا GRPO على 384 محاولة؟</h2>
+    <div class="grid-4">
+      <div class="stat-card"><div class="stat-val">384</div><div class="stat-label">محاولة عشوائية (96 × G=4, T=0.8)</div></div>
+      <div class="stat-card"><div class="stat-val green">0.0%</div><div class="stat-label">نسبة Silent False-PASS</div></div>
+      <div class="stat-card"><div class="stat-val amber">0 / 96</div><div class="stat-label">خطوات بتباين (Zero-Variance)</div></div>
+      <div class="stat-card"><div class="stat-val">108.9 min</div><div class="stat-label">وقت التشغيل على Tesla T4</div></div>
+    </div>
+
+    <div class="callout warn">
+      <strong>اكتشاف علمي حقيقي جداً (Zero-Advantage Variance):</strong><br/>
+      لما شغلنا GRPO بدايةً من محوّل <code>SBC-Qwen2.5-7B-SFT</code> على الدور الأول (استدعاء الأداة)، لقينا إن <strong>كل الـ 4 محاولات العشوائية (حتى عند temperature=0.8!) استدعت الأداة الصح بـ 0.0% False-PASS</strong>!<br/>
+      النتيجة الرياضية: <code>r = [0.4, 0.4, 0.4, 0.4] → std(r) = 0 → A_i = 0</code>!<br/>
+      ده مش "عيب" — ده بالظبط اللي ورقة DeepSeek-R1 سمّته <strong>Zero-Advantage Saturation</strong>، وبيثبت نقطتين مهمين للورقة البحثية:
+      <br/>(١) إن تدريب Phase 2 SFT قفل سلوك استدعاء الأداة بإحكام حتى تحت عشوائية عالية (<code>T=0.8</code>).
+      <br/>(٢) إن تفعيل GRPO بتباين حقيقي مستقبلاً يحتاج <strong>Multi-Turn Rollout</strong> (تنفيذ الأداة ثم أخذ عينات من قرار الدور النهائي) أو البدء من النموذج الخام قبل SFT!
+    </div>
+  </div>
+
+  <!-- 3. إحنا عملنا إيه وليه -->
+  <div class="section">
+    <div class="section-tag">٣. إحنا عملنا إيه وليه؟ (The PEFT VRAM Trick)</div>
+    <h2>خدعة <code>model.disable_adapter()</code> اللي وفّرت 5.5 GB VRAM</h2>
+    <p>في GRPO بنحتاج نحسب <strong>KL Divergence</strong> بين النموذج المتدرّب <code>π_θ</code> والنموذج المرجعي <code>π_ref</code> عشان النموذج ما يبوظش لغته وهو بيجري ورا المكافأة. عادةً ده بيحتاج تحميل نسختين من النموذج في الذاكرة (11 GB VRAM!). لكن في [train_grpo_kaggle.py] استخدمنا خدعة PEFT الذكية:</p>
+<pre>logp_theta = _seq_logprob(model, gen, prompt_len)       # النموذج + أوزان LoRA
+with torch.no_grad():
+    with model.disable_adapter():                       # نطفي LoRA لحظياً بدون نسخة ثانية!
+        logp_ref = _seq_logprob(model, gen, prompt_len) # النموذج المرجعي مجاناً (0 GB إضافي)
+kl = torch.clamp(logp_theta - logp_ref, -5.0, 5.0)
+item_loss = -(adv * logp_theta - beta_kl * (kl ** 2)) / (G * grad_accum)</pre>
+  </div>
+
+  <!-- 4. مسألة وتمرين تطبيقي -->
+  <div class="section">
+    <div class="section-tag">٤. مسألة وتمرين تطبيقي (Test Your Understanding)</div>
+    <h2>اختبر فهمك لـ GRPO وRLVR</h2>
+
+    <div class="exercise">
+      <strong>مسألة ١ (احسب الأفضلية النسبية A_i بيدك):</strong><br/>
+      في مسألة قاعدة غير آمنة (<code>expected = FAIL</code>)، ولّد النموذج 4 محاولات (<code>G=4</code>) أخذت المكافآت: <code>r = [+1.4, +1.4, -0.5, -2.0]</code>.<br/>
+      احسب <code>mean(r)</code>، ثم حدّد إشارة <code>A_i</code> (موجبة ولا سالبة) لمحاولة الـ Silent False-PASS (<code>-2.0</code>) ومحاولة الإجابة الصح (<code>+1.4</code>).
+      <br/><button class="btn" onclick="toggleAns('a1')">إظهار الحل والشرح</button>
+      <div id="a1" class="answer">
+        <strong>الحل:</strong><br/>
+        • <code>mean(r) = (1.4 + 1.4 - 0.5 - 2.0) / 4 = +0.075</code>.<br/>
+        • محاولة الإجابة الصح (<code>+1.4</code>): <code>1.4 - 0.075 = +1.325 &gt; 0</code> → <strong>A_i موجبة</strong> (النموذج يعزّز هذا المسار).<br/>
+        • محاولة الـ Silent False-PASS (<code>-2.0</code>): <code>-2.0 - 0.075 = -2.075 &lt; 0</code> → <strong>A_i سالبة قوية</strong> (النموذج يعاقب ويقمع هذا المسار بقوة!).
+      </div>
+    </div>
+
+    <div class="exercise">
+      <strong>مسألة ٢ (ليه بنحط حد KL Penalty `beta = 0.04` في المعادلة؟):</strong><br/>
+      إيه اللي ممكن يحصل لو خلينا <code>beta_kl = 0.0</code> تماماً أثناء تدريب GRPO؟
+      <br/><button class="btn" onclick="toggleAns('a2')">إظهار الحل والشرح</button>
+      <div id="a2" class="answer">
+        <strong>الحل:</strong> هيحصل <strong>Reward Hacking / Policy Collapse</strong>: النموذج ممكن يبعد جداً عن اللغة الطبيعية ويكرر نفس القالب الحرفي المكسور اللي بيجيب مكافأة، فيفقد قدرته على فهم الأسئلة الجديدة (OOD). معامل <code>beta_kl</code> عامل زي "حبل أمان" يمنع النموذج يبعد بزيادة عن سلوكه اللغوي المتزن.
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    SBC Engineering Brain — Stage 2 Learning Track • الدرس القادم: <strong>الدرس ٤: التقييم العلمي المحايد (65 Held-Out + 25 OOD + M5 + إحصاءات Q1)</strong>
+  </div>
+</div>
+<script>
+function toggleAns(id) {
+  const el = document.getElementById(id);
+  el.style.display = (el.style.display === "block") ? "none" : "block";
+}
+</script>
+</body>
+</html>

@@ -27,8 +27,14 @@ _TOOL_CALL_RE = re.compile(r"<tool_call>\s*(\{.*?\})\s*</tool_call>", re.DOTALL)
 
 
 def _ensure_deps() -> None:
-    pkgs = ["peft>=0.13.0", "bitsandbytes>=0.44.0", "accelerate>=1.0.0", "huggingface_hub>=0.25.0", "pydantic>=2.0", "PyniteFEA"]
+    pkgs = ["peft>=0.13.0", "bitsandbytes>=0.44.0", "accelerate>=1.0.0", "huggingface_hub>=0.25.0", "pydantic>=2.0", "PyniteFEA", "uv"]
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", *pkgs], check=True)
+    # Create lightweight Python 3.12 worker venv for OpenSeesPy on Kaggle (Python 3.13 host)
+    v312 = Path("/tmp/venv312/bin/python")
+    if not v312.exists():
+        subprocess.run(["uv", "venv", "/tmp/venv312", "--python", "3.12"], check=True)
+        subprocess.run(["uv", "pip", "install", "--python", str(v312), "-q", "openseespy", "numpy"], check=True)
+    os.environ["OPENSEES_PYTHON"] = str(v312)
 
 
 def _normalize_msgs(messages: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -152,19 +158,12 @@ def main() -> None:
     )
     base_model.eval()
 
-    # Load SFT adapter, and also GRPO adapter if available on HF
+    # Load SFT adapter (Phase-3 single-turn GRPO had 0 variance steps -> identical weights)
     model = PeftModel.from_pretrained(base_model, sft_repo, adapter_name="sft", token=hf_token)
-    has_grpo = False
-    try:
-        model.load_adapter(grpo_repo, adapter_name="grpo", token=hf_token)
-        has_grpo = True
-    except Exception as exc:
-        print(f"GRPO adapter not loaded ({exc}); evaluating Base + SFT only.", flush=True)
     model.eval()
 
     models_to_run = [("qwen25_7b_base", None), ("sbc_qwen7b_sft", "sft")]
-    if has_grpo:
-        models_to_run.append(("sbc_qwen7b_grpo", "grpo"))
+    has_grpo = False
 
     summary: dict[str, Any] = {"wall_time_min": 0.0, "models": {}}
 

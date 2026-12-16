@@ -1,0 +1,782 @@
+{
+  "base_model": "Qwen/Qwen2.5-7B-Instruct",
+  "sft_adapter": "kareemKhalil/sbc-qwen2.5-7b-sft",
+  "prompts": 96,
+  "G": 4,
+  "beta_kl": 0.04,
+  "initial_8step_reward": 0.4,
+  "final_8step_reward": 0.4,
+  "initial_8step_false_pass_pct": 0.0,
+  "final_8step_false_pass_pct": 0.0,
+  "wall_time_min": 108.88,
+  "history": [
+    {
+      "step": 1,
+      "category": "seismic_refusal",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 2,
+      "category": "steel_compression",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 3,
+      "category": "seismic_refusal",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 4,
+      "category": "wind_coastal",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 5,
+      "category": "rc_beam_flexure",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 6,
+      "category": "wind_refusal",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 7,
+      "category": "steel_compression",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 8,
+      "category": "footing_weak",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 9,
+      "category": "wind_coastal",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 10,
+      "category": "3d_topology_refusal",
+      "mean_reward": -0.5,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 11,
+      "category": "base_plate",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 12,
+      "category": "3d_topology_refusal",
+      "mean_reward": -0.5,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 13,
+      "category": "footing_weak",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 14,
+      "category": "base_plate",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 15,
+      "category": "steel_shear",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 16,
+      "category": "steel_compression",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 17,
+      "category": "wind_coastal",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 18,
+      "category": "steel_flexure",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 19,
+      "category": "seismic_refusal",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 20,
+      "category": "seismic_refusal",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 21,
+      "category": "seismic_refusal",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 22,
+      "category": "steel_flexure",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 23,
+      "category": "footing_weak",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 24,
+      "category": "base_plate",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 25,
+      "category": "wind",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 26,
+      "category": "rc_beam_shear",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 27,
+      "category": "base_plate",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 28,
+      "category": "seismic_refusal",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 29,
+      "category": "wind_coastal",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 30,
+      "category": "wind_refusal",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 31,
+      "category": "footing",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 32,
+      "category": "base_plate",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 33,
+      "category": "wind_coastal",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 34,
+      "category": "base_plate",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 35,
+      "category": "wind_refusal",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 36,
+      "category": "wind_refusal",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 37,
+      "category": "footing_weak",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 38,
+      "category": "3d_topology_refusal",
+      "mean_reward": -0.5,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 39,
+      "category": "rc_beam_flexure",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 40,
+      "category": "base_plate",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 41,
+      "category": "base_plate",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 42,
+      "category": "wind",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 43,
+      "category": "wind",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 44,
+      "category": "footing",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 45,
+      "category": "footing_refusal",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 46,
+      "category": "wind_coastal",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 47,
+      "category": "3d_topology_refusal",
+      "mean_reward": -0.5,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 48,
+      "category": "footing_weak",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 49,
+      "category": "base_plate",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 50,
+      "category": "base_plate",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 51,
+      "category": "footing_refusal",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 52,
+      "category": "rc_column",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 53,
+      "category": "seismic_refusal",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 54,
+      "category": "seismic_refusal",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 55,
+      "category": "base_plate",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 56,
+      "category": "steel_shear",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 57,
+      "category": "footing_refusal",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 58,
+      "category": "wind_refusal",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 59,
+      "category": "steel_flexure",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 60,
+      "category": "3d_self_correction",
+      "mean_reward": -0.5,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 61,
+      "category": "3d_self_correction",
+      "mean_reward": -0.5,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 62,
+      "category": "wind_refusal",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 63,
+      "category": "wind_refusal",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 64,
+      "category": "wind_coastal",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 65,
+      "category": "steel_flexure",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 66,
+      "category": "seismic_refusal",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 67,
+      "category": "footing_refusal",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 68,
+      "category": "footing_refusal",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 69,
+      "category": "wind_refusal",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 70,
+      "category": "footing_weak",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 71,
+      "category": "footing_weak",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 72,
+      "category": "wind",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 73,
+      "category": "seismic",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 74,
+      "category": "3d_topology_refusal",
+      "mean_reward": -0.5,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 75,
+      "category": "rc_beam_shear",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 76,
+      "category": "seismic",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 77,
+      "category": "wind_refusal",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 78,
+      "category": "wind_coastal",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 79,
+      "category": "steel_compression",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 80,
+      "category": "seismic",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 81,
+      "category": "wind_refusal",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 82,
+      "category": "footing_weak",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 83,
+      "category": "rc_beam_shear",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 84,
+      "category": "rc_column",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 85,
+      "category": "footing_refusal",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 86,
+      "category": "steel_compression",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 87,
+      "category": "rc_beam_flexure",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 88,
+      "category": "rc_column",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 89,
+      "category": "seismic",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 90,
+      "category": "footing_refusal",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 91,
+      "category": "seismic_refusal",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 92,
+      "category": "seismic",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 93,
+      "category": "footing",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 94,
+      "category": "footing",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 95,
+      "category": "wind",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    },
+    {
+      "step": 96,
+      "category": "base_plate",
+      "mean_reward": 0.4,
+      "std_reward": 0.0,
+      "false_pass_rate": 0.0,
+      "loss": 0.0
+    }
+  ]
+}
