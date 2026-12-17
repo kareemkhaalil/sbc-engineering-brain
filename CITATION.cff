@@ -5,9 +5,9 @@ type: software
 authors:
   - family-names: "Khalil"
     given-names: "Kareem"
-version: "0.4.0"
+version: "2.0.0"
 doi: "10.6084/m9.figshare.35320138"
-date-released: "2026-12-14"
+date-released: "2026-12-17"
 license: "MIT"
 repository-code: "https://github.com/kareemkhaalil/sbc-engineering-brain"
 keywords:

@@ -23,19 +23,19 @@ def main() -> None:
     assert clean.count("{") == clean.count("}"), f"Brace mismatch: {clean.count('{')} vs {clean.count('}')}"
 
     figs = re.findall(r"\\includegraphics\[[^\]]*\]\{([^}]+)\}", tex)
-    assert len(figs) == 3, f"Expected 3 figures, found {figs}"
+    assert len(figs) == 5, f"Expected 5 figures (Stage 1 + Stage 2), found {figs}"
 
-    out_zip = ROOT / "dist" / "arxiv_submission.zip"
-    out_zip.parent.mkdir(parents=True, exist_ok=True)
-    with zipfile.ZipFile(out_zip, "w", zipfile.ZIP_DEFLATED) as zf:
-        zf.write(tex_path, arcname="main.tex")
-        for fg in figs:
-            fp = PAPER_DIR / fg
-            assert fp.exists(), f"Missing figure: {fp}"
-            zf.write(fp, arcname=fg.replace("\\", "/"))
-
-    print(f"Built {out_zip} ({out_zip.stat().st_size / 1024:.1f} KB)")
-    with zipfile.ZipFile(out_zip) as zf:
+    for fname in ("paper_v2_submission.zip", "arxiv_submission.zip"):
+        out_zip = ROOT / "dist" / fname
+        out_zip.parent.mkdir(parents=True, exist_ok=True)
+        with zipfile.ZipFile(out_zip, "w", zipfile.ZIP_DEFLATED) as zf:
+            zf.write(tex_path, arcname="main.tex")
+            for fg in figs:
+                fp = PAPER_DIR / fg
+                assert fp.exists(), f"Missing figure: {fp}"
+                zf.write(fp, arcname=fg.replace("\\", "/"))
+        print(f"Built {out_zip} ({out_zip.stat().st_size / 1024:.1f} KB)")
+    with zipfile.ZipFile(ROOT / "dist" / "paper_v2_submission.zip") as zf:
         print("Contents:", zf.namelist())
 
 

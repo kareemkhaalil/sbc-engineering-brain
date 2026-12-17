@@ -1,7 +1,7 @@
 {
-  "title": "Atomic Structural MCP Kernel & SBC-Bench v0.4: A Safety-First Benchmark and Dual-Solver MCP Server for Structural Engineering",
+  "title": "Atomic Structural MCP Kernel, SBC-Bench v0.4, OOD-Stress-25 & SBC-Qwen2.5-7B (v2.0)",
   "upload_type": "software",
-  "description": "Stage-1 open research release accompanying the preprint 'From Silent False-PASS to Deterministic Refusal: An Atomic Structural MCP Kernel and Safety-First Benchmark for LLM-Orchestrated Structural Engineering'. Includes the canonical StructModel IR, pre-solve topology/mechanism and No-Silent-Assumptions validators, PyniteFEA + OpenSeesPy dual-solver verification, deterministic SBC 301/303/304/306 (ASCE 7-16 / ACI 318-14 / AISC 360-16) code checkers, CSI SAP2000/SAFE round-trip exporters, 65 benchmark cases, and raw multi-model JSONL evaluation traces.",
+  "description": "Version 2.0 open research release accompanying the preprint 'From Silent False-PASS to Deterministic Refusal: An Atomic Structural MCP Kernel and Safety-First Benchmark for LLM-Orchestrated Structural Engineering' (DOI: 10.6084/m9.figshare.35320138). Includes the canonical StructModel IR, pre-solve topology/mechanism and No-Silent-Assumptions validators, PyniteFEA + OpenSeesPy dual-solver verification, deterministic SBC 301/303/304/306 (ASCE 7-16 / ACI 318-14 / AISC 360-16) code checkers, CSI SAP2000/SAFE round-trip exporters, 65 held-out benchmark cases, 25 OOD-Stress-25 cases, 1,600 zero-contamination training traces, QLoRA SFT + GRPO RLVR training scripts, offline GGUF Q4_K_M Ollama copilot, and 5 interactive Arabic AI engineering lessons.",
   "creators": [
     {
       "name": "Khalil, Kareem"

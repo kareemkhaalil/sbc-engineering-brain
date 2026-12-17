@@ -1,46 +1,80 @@
-# Atomic Structural MCP Kernel (`SBC_Engineering_Brain`)
+# Atomic Structural MCP Kernel & `SBC-Qwen2.5-7B` (`SBC_Engineering_Brain`)
 
-[![Preprint DOI](https://img.shields.io/badge/Preprint%20DOI-10.6084%2Fm9.figshare.35320138-blue)](https://doi.org/10.6084/m9.figshare.35320138)
+[![Preprint DOI](https://img.shields.io/badge/Figshare%20DOI-10.6084%2Fm9.figshare.35320138-blue)](https://doi.org/10.6084/m9.figshare.35320138)
+[![HF GGUF](https://img.shields.io/badge/HuggingFace-GGUF%20Q4__K__M-yellow)](https://huggingface.co/kareemKhalil/sbc-qwen2.5-7b-gguf)
+[![HF SFT](https://img.shields.io/badge/HuggingFace-SFT%20Adapter-orange)](https://huggingface.co/kareemKhalil/sbc-qwen2.5-7b-sft)
+[![HF Dataset](https://img.shields.io/badge/HuggingFace-1.6k%20Traces%20Dataset-green)](https://huggingface.co/datasets/kareemKhalil/sbc-structural-tool-traces)
 
-**Versioned Canonical IR, Topology & Mechanism Validators, Dual-Solver 3D FEA (`PyniteFEA` + `OpenSeesPy`), Deterministic Code Compliance (`SBC 301/303/304/306`, `AISC 360-16`, `ACI 318-14`), and CSI Round-Trip Interoperability (`.s2k` / `.f2k`)**
+**Versioned Canonical IR • Pre-Solve Topology/Mechanism & No-Silent-Assumptions Gates • Dual-Solver 3D FEA (`PyniteFEA` + `OpenSeesPy`) • Deterministic Code Compliance (`SBC 301/303/304/306`, `AISC 360-16`, `ACI 318-14`) • CSI Round-Trip Exporters (`.s2k` / `.f2k`) • Fine-Tuned Offline `SBC-Qwen2.5-7B` Copilot**
 
-> **Stage-1 Preprint:** *From Silent False-PASS to Deterministic Refusal: An Atomic Structural MCP Kernel and Safety-First Benchmark for LLM-Orchestrated Structural Engineering* — [https://doi.org/10.6084/m9.figshare.35320138](https://doi.org/10.6084/m9.figshare.35320138)
-
----
-
-## Overview
-
-`SBC_Engineering_Brain` (`feat/atomic-mcp-kernel`) provides a **general-purpose, deterministic structural engineering kernel** exposed over **Model Context Protocol (MCP / JSON-RPC 2.0)**. Instead of letting an LLM hallucinate engineering math or write brittle single-solver FEA scripts, the LLM acts strictly as an orchestrator over 20 atomic, versioned, physics-verified tools:
-
-1. **Canonical Structural IR (`kernel/ir/schema.py`, `store.py`):** Pydantic v2 `StructModel` with immutable versioned snapshots, rollback, token-efficient summaries, and strict separation of **physical members (`DesignGroup`)** from **analytical FEA segments (`Member1D`)**. Zero `if project_type` hacks.
-2. **Pre-Solve Topology, Stability & No-Silent-Assumptions Gates (`kernel/ir/validators.py`):** Graph BFS connectivity (catches floating sub-structures), 3D T-junction unsplit-member detection, torsion spin, collinear pinned-support mechanisms, duplicate members, coplanar overlapping foundation/slab shells, and mandatory refusal on missing site inputs (`V_ms`, `exposure_category`, `SDS/SD1`, `soil_bearing_kpa`).
-3. **Generalized 3D Dual-Solver (`kernel/solver/dual_solver.py`, `opensees_worker.py`):** Builds and solves every `StructModel` independently in **PyniteFEA** and **OpenSeesPy** (`LINEAR` and `P_DELTA` + AISC Ch. C notional loads + `MemberPointLoad` + `Shell2D` subgrade springs), enforcing:
-   - **6-DOF Global Equilibrium Gate:** `<= 0.1%` (`LINEAR`) / `<= 0.25%` (`P_DELTA`).
-   - **Dual-Solver Parity Gate:** `<= 1.0%` (`LINEAR`) / `<= 2.0%` (`P_DELTA`).
-4. **Deterministic Code-Checking Engine (`kernel/design/`):** Fully decoupled from `benchmark/`:
-   - **Steel (`aisc360.py`, `base_plate.py`):** AISC 360-16 / SBC 306 Ch. D/E/E7/F/G/H biaxial interaction, LTB over physical `DesignGroup`s, serviceability deflection, and AISC DG1 base plates (`max(m, n, λ·n')`).
-   - **Reinforced Concrete (`aci318.py`):** SBC 304-18 / ACI 318-14 beam flexure/shear/torsion threshold + column biaxial `P-Mx-My` Bresler interaction.
-   - **Foundations (`foundations.py`):** SBC 303-18 / 304-18 bearing, partial contact (`e > B/6`), high water-table buoyancy, uplift & overturning (`FS >= 1.5`), punching with unbalanced moment (`γv·Mu`), and automatic Mat/Raft promotion (`> 55%` footprint).
-   - Every compliance output enforces `review_status: "PENDING_LICENSED_ENGINEER_REVIEW"`.
-5. **Single-Source-of-Truth Commercial Exporters (`kernel/exporters/`):** Pure IR-driven **CSI SAP2000 (`.s2k`)** and **CSI SAFE (`.f2k`)** exporters with automated round-trip syntax/re-solve verification.
-6. **65-Case Research Benchmark & Real Ablation Harness (`benchmark/eval_harness.py`):**
-   - `50` audited **SBC-Bench v0.4** cases (L1/L2/L3 + edge cases with verified SBC 301/303/304/306 clauses).
-   - `12` **Blind-Adversarial-3D** non-templated scenarios (`P-Δ`, split-rafter `DesignGroup`, net uplift/overturning, 12m cantilever space truss, combined footing, biaxial RC `P-Mx-My`, torsional spandrel, buoyancy, slender angle, and 3 missing-input refusal traps).
-   - `3` **Topology-Trap-3D** models (floating purlins, unsplit T-junction, overlapping foundation shells).
+> **Research Preprint (v1 & v2):** *From Silent False-PASS to Deterministic Refusal: An Atomic Structural MCP Kernel and Safety-First Benchmark for LLM-Orchestrated Structural Engineering* — [https://doi.org/10.6084/m9.figshare.35320138](https://doi.org/10.6084/m9.figshare.35320138)
 
 ---
 
-## Quickstart
+## Key Empirical Findings (Stage 1 + Stage 2)
 
-```powershell
-# 1. Run full test suite (IR, Dual-Solver, Code Checkers, Unseen 3D Generality, MCP, Decoupling, CSI Round-Trip)
-& "engine\.venv\Scripts\python.exe" -m pytest -v
+### Stage 1 — 65-Case Safety-First Benchmark (`B0`–`B3-Live`)
+- **Unrestricted Python/FEA code-gen (`B2`) fails silently:** Only `1–5/65` runtime crashes, yet **44/65 (67.7%)** wrong building-code formulas at both 14B and 32B, yielding up to **58.8% Silent False-PASS**.
+- **Atomic MCP Kernel (`B3-Live`):** Raises full-case pass **4.3–4.7×** (`p < 0.002`, exact McNemar), collapses median numeric error to **0.00%**, reaches **100.0% refusal recall**, and cuts unsafe Silent False-PASS to **11.8%** (14B, `p = 0.0078`) and **5.9%** (32B, `1/17`), while exposing an ~80% orchestration gap on off-the-shelf models.
 
-# 2. Launch 20-tool Atomic Structural MCP Server (stdio JSON-RPC 2.0)
-& "engine\.venv\Scripts\python.exe" -m kernel.mcp_server
+### Stage 2 — Domain-Specialized Post-Training (`SBC-Qwen2.5-7B`)
+Fine-tuned `Qwen/Qwen2.5-7B-Instruct` via 4-bit NF4 QLoRA SFT (`r=16, alpha=32`, `0.53%` trainable params, `6.90 GB` peak VRAM on Kaggle T4, `eval_loss = 0.00651`) on **1,600 zero-contamination verified traces** (SHA-256 verified `0%` overlap with all 65 eval cases), audited with verifiable-reward GRPO (`0.0%` Silent False-PASS across 384 `T=0.8` rollouts):
 
-# 3. Replay 100% Real (Non-Mocked) 65-Case Ablation Study
-& "engine\.venv\Scripts\python.exe" -m benchmark.eval_harness --tier B3-Oracle --runs 1 --out-dir benchmark/results/real_ablation
+| Suite | Model | Full-Case Pass | Numeric Field Acc | Mean Rel. Error (MRE) | Refusal Precision |
+|---|---|---:|---:|---:|---:|
+| **`OOD-Stress-25`** (Arabic, Extremes, Traps, Distractors, 3D) | `Qwen2.5-7B-Base` | `48.0%` (`12/25`) | `48.48%` | `304.59%` | `60.0%` |
+| **`OOD-Stress-25`** | **`SBC-Qwen2.5-7B-SFT` (Ours)** | **`72.0%`** (`18/25`, `90%` non-3D) | **`93.94%`** (`100%` non-3D) | **`0.32%` (952× lower!)** | **`75.0%`** |
+| **`Heldout-65`** (Original 65 cases) | `Qwen2.5-7B-Base` | `15.38%` | `30.41%` (`L1: 51.0%`) | `33.45%` | `23.53%` |
+| **`Heldout-65`** | **`SBC-Qwen2.5-7B-SFT` (Ours)** | `12.31%` | **`43.30%`** (`L1: 72.5%`) | `90.29%` | **`37.50%`** |
+
+---
+
+## Run Your Offline Structural Engineering Copilot (3 Commands)
+
+Works 100% offline on any 8 GB+ laptop with zero API cost and full client data privacy:
+
+```bash
+# 1. Download quantized GGUF (Q4_K_M, ~4.6 GB) & Modelfile from Hugging Face
+huggingface-cli download kareemKhalil/sbc-qwen2.5-7b-gguf --local-dir ./sbc_gguf
+
+# 2. Register in Ollama
+cd sbc_gguf && ollama create sbc-qwen2.5-7b -f Modelfile
+
+# 3. Launch the Offline Structural Copilot backed by AtomicStructuralMCPServer
+python -m app.cli_copilot --model sbc-qwen2.5-7b
 ```
 
-See [REPRODUCIBILITY.md](REPRODUCIBILITY.md) for environment setup, Kaggle 2×T4 free GPU instructions (`experiments/kaggle_run_b0_b3.ipynb`), and explicit scope/limitations.
+---
+
+## Architecture Highlights
+
+1. **Canonical Structural IR (`kernel/ir/schema.py`, `store.py`):** Pydantic v2 `StructModel` with immutable versioned snapshots, rollback, and strict separation of physical members (`DesignGroup`) from analytical FEA segments (`Member1D`).
+2. **Pre-Solve Topology, Mechanism & No-Silent-Assumptions Validators (`kernel/ir/validators.py`):** Graph BFS connectivity, 3D T-junction unsplit-member detection, torsion spin, collinear pinned mechanisms, duplicate members, coplanar overlapping shells, and mandatory refusal on missing hazard/soil inputs.
+3. **Generalized 3D Dual-Solver (`kernel/solver/dual_solver.py`):** Independent **PyniteFEA** + **OpenSeesPy** (`LINEAR` & `P_DELTA` + AISC Ch. C notional loads) enforcing `<= 0.1%` 6-DOF equilibrium and `<= 1.0%` (`2.0%` P-Delta) parity.
+4. **Deterministic Code Checkers (`kernel/design/`):** Fully decoupled from `benchmark/`; covers `SBC 301/303/304/306`, `AISC 360-16` (Ch. D/E/E7/F/G/H + DG1 base plates), and `ACI 318-14` beams & biaxial `P-Mx-My` columns. Every output carries `review_status: "PENDING_LICENSED_ENGINEER_REVIEW"`.
+5. **Commercial CSI Exporters (`kernel/exporters/`):** Pure IR-driven **SAP2000 (`.s2k`)** and **CSI SAFE (`.f2k`)** with automated round-trip verification.
+
+---
+
+## Interactive Arabic AI Engineering Learning Track (`docs/ai_learning_track/`)
+
+5 self-contained, browser-openable, PDF-printable Arabic RTL lessons documenting every step from raw traces to quantized offline deployment:
+1. [`01_tool_calling_and_synthetic_data.html`](docs/ai_learning_track/01_tool_calling_and_synthetic_data.html) — Tool Calling & Zero-Contamination Synthetic Data
+2. [`02_qlora_sft_under_the_hood.html`](docs/ai_learning_track/02_qlora_sft_under_the_hood.html) — QLoRA 4-bit SFT Under the Hood (Tesla T4, 6.9 GB VRAM)
+3. [`03_grpo_verifiable_rewards.html`](docs/ai_learning_track/03_grpo_verifiable_rewards.html) — Verifiable-Reward GRPO (RLVR) & Zero-Advantage Variance
+4. [`04_evaluation_ood_and_statistics.html`](docs/ai_learning_track/04_evaluation_ood_and_statistics.html) — OOD-25 Evaluation, Wilson 95% CI, Exact McNemar & M5
+5. [`05_quantization_and_shipping_product.html`](docs/ai_learning_track/05_quantization_and_shipping_product.html) — LoRA Merge, GGUF Q4_K_M Quantization & Offline Product
+
+---
+
+## Developer Quickstart & Reproducibility
+
+```powershell
+# Run full test suite (IR, Dual-Solver, Code Checkers, Unseen 3D, MCP, Decoupling, Training Hygiene)
+& "engine\.venv\Scripts\python.exe" -m pytest -v
+
+# Launch 20-tool Atomic Structural MCP Server (stdio JSON-RPC 2.0)
+& "engine\.venv\Scripts\python.exe" -m kernel.mcp_server
+```
+
+See [REPRODUCIBILITY.md](REPRODUCIBILITY.md) for full reproduction commands and hardware notes.
