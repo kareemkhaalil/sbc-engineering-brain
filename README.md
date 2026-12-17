@@ -3,6 +3,7 @@
 [![Preprint DOI](https://img.shields.io/badge/Figshare%20DOI-10.6084%2Fm9.figshare.35320138-blue)](https://doi.org/10.6084/m9.figshare.35320138)
 [![HF GGUF](https://img.shields.io/badge/HuggingFace-GGUF%20Q4__K__M-yellow)](https://huggingface.co/kareemKhalil/sbc-qwen2.5-7b-gguf)
 [![HF SFT](https://img.shields.io/badge/HuggingFace-SFT%20Adapter-orange)](https://huggingface.co/kareemKhalil/sbc-qwen2.5-7b-sft)
+[![HF GRPO](https://img.shields.io/badge/HuggingFace-GRPO%20RLVR%20Audit-purple)](https://huggingface.co/kareemKhalil/sbc-qwen2.5-7b-grpo)
 [![HF Dataset](https://img.shields.io/badge/HuggingFace-1.6k%20Traces%20Dataset-green)](https://huggingface.co/datasets/kareemKhalil/sbc-structural-tool-traces)
 
 **Versioned Canonical IR • Pre-Solve Topology/Mechanism & No-Silent-Assumptions Gates • Dual-Solver 3D FEA (`PyniteFEA` + `OpenSeesPy`) • Deterministic Code Compliance (`SBC 301/303/304/306`, `AISC 360-16`, `ACI 318-14`) • CSI Round-Trip Exporters (`.s2k` / `.f2k`) • Fine-Tuned Offline `SBC-Qwen2.5-7B` Copilot**
@@ -18,14 +19,16 @@
 - **Atomic MCP Kernel (`B3-Live`):** Raises full-case pass **4.3–4.7×** (`p < 0.002`, exact McNemar), collapses median numeric error to **0.00%**, reaches **100.0% refusal recall**, and cuts unsafe Silent False-PASS to **11.8%** (14B, `p = 0.0078`) and **5.9%** (32B, `1/17`), while exposing an ~80% orchestration gap on off-the-shelf models.
 
 ### Stage 2 — Domain-Specialized Post-Training (`SBC-Qwen2.5-7B`)
-Fine-tuned `Qwen/Qwen2.5-7B-Instruct` via 4-bit NF4 QLoRA SFT (`r=16, alpha=32`, `0.53%` trainable params, `6.90 GB` peak VRAM on Kaggle T4, `eval_loss = 0.00651`) on **1,600 zero-contamination verified traces** (SHA-256 verified `0%` overlap with all 65 eval cases), audited with verifiable-reward GRPO (`0.0%` Silent False-PASS across 384 `T=0.8` rollouts):
+Fine-tuned `Qwen/Qwen2.5-7B-Instruct` via 4-bit NF4 QLoRA SFT (`r=16, alpha=32`, `0.53%` trainable params, `6.90 GB` peak VRAM on Kaggle T4 using the 11 compacted single-turn orchestrator schemas out of the 20 kernel tools, `eval_loss = 0.00651`) on **1,600 zero-contamination verified traces** (SHA-256 verified `0%` overlap with all 65 eval cases), and audited with verifiable-reward GRPO (`kareemKhalil/sbc-qwen2.5-7b-grpo`, `0.0%` Silent False-PASS and `std(r) = 0` turn-1 saturation across 384 `T=0.8` rollouts, so `SBC-Qwen2.5-7B-SFT` is shipped as the quantized `GGUF` production checkpoint):
 
-| Suite | Model | Full-Case Pass | Numeric Field Acc | Mean Rel. Error (MRE) | Refusal Precision |
-|---|---|---:|---:|---:|---:|
-| **`OOD-Stress-25`** (Arabic, Extremes, Traps, Distractors, 3D) | `Qwen2.5-7B-Base` | `48.0%` (`12/25`) | `48.48%` | `304.59%` | `60.0%` |
-| **`OOD-Stress-25`** | **`SBC-Qwen2.5-7B-SFT` (Ours)** | **`72.0%`** (`18/25`, `90%` non-3D) | **`93.94%`** (`100%` non-3D) | **`0.32%` (952× lower!)** | **`75.0%`** |
-| **`Heldout-65`** (Original 65 cases) | `Qwen2.5-7B-Base` | `15.38%` | `30.41%` (`L1: 51.0%`) | `33.45%` | `23.53%` |
-| **`Heldout-65`** | **`SBC-Qwen2.5-7B-SFT` (Ours)** | `12.31%` | **`43.30%`** (`L1: 72.5%`) | `90.29%` | **`37.50%`** |
+| Suite | Model | Full-Case Pass | Numeric Field Acc | Mean Rel. Error (MRE) | Refusal Precision | Exec/Trunc. Err |
+|---|---|---:|---:|---:|---:|---:|
+| **`OOD-Stress-25`** (Arabic, Extremes, Traps, Distractors, 3D) | `Qwen2.5-7B-Base` | `48.0%` (`12/25`) | `48.48%` | `304.59%` | `60.0%` | `5` |
+| **`OOD-Stress-25`** | **`SBC-Qwen2.5-7B-SFT` (Ours)** | **`72.0%`** (`18/25`, `90%` non-3D) | **`93.94%`** (`100%` non-3D) | **`0.32%` (952× lower!)** | **`75.0%`** | `5` |
+| **`Heldout-65`** (Original 65 cases) | `Qwen2.5-7B-Base` | `15.38%` | `30.41%` (`L1: 51.0%`) | `33.45%` (`L1: 22.4%`) | `23.53%` | `20` |
+| **`Heldout-65`** | **`SBC-Qwen2.5-7B-SFT` (Ours)** | `12.31%` | **`43.30%`** (`L1: 72.5%`) | `90.29%` (`L1: 21.0%`)* | **`37.50%`** | **`16`** |
+
+*\*Note: On `Heldout-65`, SFT reduces execution/JSON errors (`20 → 16`) and lowers `L1` single-component MRE (`22.44% → 20.99%`), while aggregate MRE reflects single-turn calls on 4 previously crashing multi-step `L2/L3` cases and 320-token truncation on 3D `build_struct_model` payloads.*
 
 ---
 
@@ -58,7 +61,8 @@ python -m app.cli_copilot --model sbc-qwen2.5-7b
 
 ## Interactive Arabic AI Engineering Learning Track (`docs/ai_learning_track/`)
 
-5 self-contained, browser-openable, PDF-printable Arabic RTL lessons documenting every step from raw traces to quantized offline deployment:
+6 self-contained, browser-openable, PDF-printable Arabic RTL lessons documenting every step from LLM internals and raw traces to quantized offline deployment:
+0. [`00_llm_internals_for_programmers.html`](docs/ai_learning_track/00_llm_internals_for_programmers.html) — LLM Internals & Transformers for Programmers
 1. [`01_tool_calling_and_synthetic_data.html`](docs/ai_learning_track/01_tool_calling_and_synthetic_data.html) — Tool Calling & Zero-Contamination Synthetic Data
 2. [`02_qlora_sft_under_the_hood.html`](docs/ai_learning_track/02_qlora_sft_under_the_hood.html) — QLoRA 4-bit SFT Under the Hood (Tesla T4, 6.9 GB VRAM)
 3. [`03_grpo_verifiable_rewards.html`](docs/ai_learning_track/03_grpo_verifiable_rewards.html) — Verifiable-Reward GRPO (RLVR) & Zero-Advantage Variance

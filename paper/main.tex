@@ -222,7 +222,7 @@ Reference Project & \texttt{.s2k} Nodes & \texttt{.s2k} Frames & \texttt{.s2k} S
 To directly target the Stage-1 tool-orchestration gap using a compact, locally deployable 7B model, we synthesize 1,600 verified multi-turn ChatML tool-calling traces (\texttt{1,440} train / \texttt{160} validation, published at \texttt{kareemKhalil/sbc-structural-tool-traces}) by sampling continuous engineering parameters in English and Arabic-mixed prompts and executing every call live against \texttt{AtomicStructuralMCPServer}. A SHA-256 input-signature guard enforces \textbf{0\% overlap} with all 65 held-out evaluation cases.
 
 \subsection{QLoRA SFT and Verifiable-Reward GRPO (RLVR)}
-We fine-tune \texttt{Qwen/Qwen2.5-7B-Instruct} in 4-bit NF4 QLoRA ($r=16, \alpha=32$, 40.37M trainable parameters = $0.53\%$) with assistant-only cross-entropy loss masking on a free Kaggle Tesla T4 GPU. Compacting the 11 active orchestrator tool schemas keeps peak VRAM at \textbf{6.90~GB}. Held-out validation loss decreases monotonically across all checkpoints ($0.01124 \to 0.00788 \to 0.00671 \to \mathbf{0.00651}$ at step~180; Figure~\ref{fig:sftloss}), confirming zero overfitting. We subsequently run Group Relative Policy Optimization (\texttt{GRPO}, $G=4$, $T=0.8$, $\beta_{\text{KL}}=0.04$ via adapter-disabled reference log-probs) across 96 safety-critical prompts (384 rollouts) scored deterministically by our kernel ($-2.0$ Silent False-PASS, $-0.5$ over-refusal, $+1.4$ exact tool-grounded match). Remarkably, the SFT policy already achieves \textbf{0.0\% Silent False-PASS} and identical valid first-turn tool calls across all 384 stochastic rollouts (\emph{Zero-Advantage Variance}, $\text{std}(r)=0$), demonstrating that single-turn tool invocation is already saturated by SFT and that future RLVR gains require multi-turn end-to-end rollouts.
+We fine-tune \texttt{Qwen/Qwen2.5-7B-Instruct} in 4-bit NF4 QLoRA ($r=16, \alpha=32$, 40.37M trainable parameters = $0.53\%$) with assistant-only cross-entropy loss masking on a free Kaggle Tesla T4 GPU. Compacting the 11 active single-turn orchestrator tool schemas (out of the 20 kernel tools, excluding the 9 incremental step-by-step mutators) keeps peak VRAM at \textbf{6.90~GB}. Held-out validation loss decreases monotonically across all checkpoints ($0.01124 \to 0.00788 \to 0.00671 \to \mathbf{0.00651}$ at step~180; Figure~\ref{fig:sftloss}), confirming zero overfitting. We subsequently run Group Relative Policy Optimization (\texttt{GRPO}, $G=4$, $T=0.8$, $\beta_{\text{KL}}=0.04$ via adapter-disabled reference log-probs) across 96 safety-critical prompts (384 rollouts) scored deterministically by our kernel ($-2.0$ Silent False-PASS, $-0.5$ over-refusal, $+1.4$ exact tool-grounded match). Remarkably, the SFT policy already achieves \textbf{0.0\% Silent False-PASS} and identical valid first-turn tool calls across all 384 stochastic rollouts (\emph{Zero-Advantage Variance}, $\text{std}(r)=0$), demonstrating that single-turn tool invocation is already saturated by SFT and that future RLVR gains require multi-turn end-to-end rollouts.
 
 \begin{figure}[t]
 \centering
@@ -235,7 +235,7 @@ We fine-tune \texttt{Qwen/Qwen2.5-7B-Instruct} in 4-bit NF4 QLoRA ($r=16, \alpha
 We evaluate \texttt{Qwen2.5-7B-Base} against \texttt{SBC-Qwen2.5-7B-SFT} under identical \texttt{B3-Live} MCP conditions on both the 65 held-out cases and a brand-new 25-case OOD stress suite (\texttt{OOD-Stress-25}: Arabic/mixed prompts, extreme regimes, subtle warning-vs-refusal traps, architectural distractors, and unseen 3D frames), plus 15-case stochastic consistency (\texttt{M5} at $T=0.7$, $N=3$). Table~\ref{tab:stage2} and Figure~\ref{fig:stage2ood} summarize the results:
 \begin{itemize}
   \item \textbf{Massive OOD Component Generalization:} On \texttt{OOD-Stress-25}, \texttt{SBC-Qwen2.5-7B-SFT} boosts \texttt{Full-Case Pass} from $48.0\%$ ($12/25$, Wilson 95\% CI $[30.0\%, 66.5\%]$) to $\mathbf{72.0\%}$ ($18/25$, CI $[52.4\%, 85.7\%]$; exact McNemar $b=7$ improved vs.\ $c=1$ regressed, $p=0.0703$), raises \texttt{Numeric Field Accuracy} from $48.48\%$ to $\mathbf{93.94\%}$ ($\mathbf{100.0\%}$ across Arabic, Extreme, Warning/Refusal Trap, and Distractor axes), and slashes \texttt{Mean Relative Error} by \textbf{952$\times$} from $304.59\%$ to $\mathbf{0.32\%}$.
-  \item \textbf{Transparent Error Taxonomy on 3D \& Composite Schemas:} On \texttt{Heldout-65}, SFT raises \texttt{L1} numeric accuracy from $51.02\%$ to $\mathbf{72.45\%}$ ($+21.43$~pp) and overall \texttt{Refusal Precision} from $23.53\%$ to $\mathbf{37.50\%}$, while \texttt{OOD-3D} ($5/5$ \texttt{ERROR} for both Base and SFT) exposes an explicit inference bottleneck: our $320$-token generation cap truncates verbose 3D \texttt{build\_struct\_model} JSON payloads ($\sim 650$ tokens). Excluding truncated 3D payloads, \texttt{SBC-Qwen2.5-7B-SFT} achieves $\mathbf{90.0\%}$ ($18/20$) full-case pass on unseen OOD engineering tasks.
+  \item \textbf{Transparent Error Taxonomy on 3D \& Composite Schemas:} On \texttt{Heldout-65}, SFT reduces total execution/JSON errors from $20$ to $\mathbf{16}$, raises \texttt{L1} single-component numeric accuracy from $51.02\%$ to $\mathbf{72.45\%}$ ($+21.43$~pp) while lowering \texttt{L1} MRE ($22.44\% \to \mathbf{20.99\%}$), and lifts overall \texttt{Refusal Precision} from $23.53\%$ to $\mathbf{37.50\%}$. Aggregate \texttt{Heldout-65} MRE increases ($33.45\% \to 90.29\%$) because SFT emits syntactically valid single-turn calls on $4$ previously crashing multi-step \texttt{L2}/\texttt{L3} cases without completing multi-tool chains, whereas \texttt{OOD-3D} ($5/5$ \texttt{ERROR} for both Base and SFT) exposes an explicit inference bottleneck: our $320$-token generation cap truncates verbose 3D \texttt{build\_struct\_model} JSON payloads ($\sim 650$ tokens). Excluding truncated 3D payloads, \texttt{SBC-Qwen2.5-7B-SFT} achieves $\mathbf{90.0\%}$ ($18/20$) full-case pass on unseen OOD engineering tasks.
   \item \textbf{Stochastic Repeatability ($T=0.7$):} Under non-zero sampling temperature ($T=0.7$, $N=3$), both 7B models score $46.67\%$ exact 3-of-3 status consistency, confirming that deterministic $T=0.0$ decoding remains mandatory for production engineering workflows.
 \end{itemize}
 
@@ -246,13 +246,13 @@ We evaluate \texttt{Qwen2.5-7B-Base} against \texttt{SBC-Qwen2.5-7B-SFT} under i
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{llccccc}
 \toprule
-\textbf{Suite} & \textbf{Model} & \textbf{Full Pass (\%)} & \textbf{Num.\ Acc (\%)} & \textbf{MRE (\%)} & \textbf{Ref.\ Prec (\%)} & \textbf{3D/Trunc.\ Err} \\
+\textbf{Suite} & \textbf{Model} & \textbf{Full Pass (\%)} & \textbf{Num.\ Acc (\%)} & \textbf{MRE (\%)} & \textbf{Ref.\ Prec (\%)} & \textbf{Exec/Trunc.\ Err} \\
 \midrule
 \texttt{OOD-Stress-25} & \texttt{Qwen2.5-7B-Base} & 48.0 & 48.48 & 304.59 & 60.0 & 5 \\
 \texttt{OOD-Stress-25} & \textbf{\texttt{SBC-Qwen2.5-7B-SFT}} & \textbf{72.0} & \textbf{93.94} & \textbf{0.32} & \textbf{75.0} & 5 \\
 \midrule
-\texttt{Heldout-65} & \texttt{Qwen2.5-7B-Base} & 15.38 & 30.41 & 33.45 & 23.53 & 14 \\
-\texttt{Heldout-65} & \textbf{\texttt{SBC-Qwen2.5-7B-SFT}} & 12.31 & \textbf{43.30} & 90.29 & \textbf{37.50} & 16 \\
+\texttt{Heldout-65} & \texttt{Qwen2.5-7B-Base} & 15.38 & 30.41 & 33.45 & 23.53 & 20 \\
+\texttt{Heldout-65} & \textbf{\texttt{SBC-Qwen2.5-7B-SFT}} & 12.31 & \textbf{43.30} & 90.29 & \textbf{37.50} & \textbf{16} \\
 \bottomrule
 \end{tabular}%
 }
@@ -266,50 +266,50 @@ We evaluate \texttt{Qwen2.5-7B-Base} against \texttt{SBC-Qwen2.5-7B-SFT} under i
 \end{figure}
 
 \section{Threats to Validity, Limitations, and Future Work}
-To support rigorous community build-out, we state six explicit limitations of this Stage-1 release:
+To support rigorous community build-out, we state six explicit limitations of this Version~2 (Stage~1--2) release:
 \begin{enumerate}
-  \item \textbf{Shared Mathematical Specification in \texttt{B3-Oracle}:} While \texttt{kernel/design/} contains zero code imports from \texttt{benchmark/}, both implement the same closed-form \texttt{AISC 360-16}, \texttt{ACI 318-14}, and \texttt{ASCE 7-16} equations (audited across four iterative engineering review passes from v0.1 to v0.4, and cross-checked by two independent 3D FEA solvers on 3D cases). Consequently, \texttt{B3-Oracle = 100\%} represents internal specification consistency rather than external third-party software agreement; independent blind hand-audit by external licensed engineers on a stratified subset is planned for Stage~2.
+  \item \textbf{Shared Mathematical Specification in \texttt{B3-Oracle}:} While \texttt{kernel/design/} contains zero code imports from \texttt{benchmark/}, both implement the same closed-form \texttt{AISC 360-16}, \texttt{ACI 318-14}, and \texttt{ASCE 7-16} equations (audited across four iterative engineering review passes from v0.1 to v0.4, and cross-checked by two independent 3D FEA solvers on 3D cases). Consequently, \texttt{B3-Oracle = 100\%} represents internal specification consistency rather than external third-party software agreement; independent blind hand-audit by external licensed engineers on a stratified subset is planned for Stage~3 future work.
   \item \textbf{Commercial GUI Execution vs.\ Round-Trip Verification:} Table~\ref{tab:roundtrip} verifies syntactic validity and round-trip FEA re-solve parity of exported \texttt{.s2k}/\texttt{.f2k} files, not execution inside proprietary \texttt{SAP2000 v24} or \texttt{CSI SAFE v20} binaries.
   \item \textbf{Sample Size and Confidence Widths:} With $N = 65$ total cases and $N_{\text{unsafe}} = 17$, exact McNemar comparisons on \texttt{Full-Case Pass} ($p < 0.002$) and 14B safety ($p = 0.0078$) are statistically significant, whereas 32B unsafe False-PASS ($1/17 = 5.88\%$, Wilson 95\% CI $[1.0\%, 27.0\%]$) requires an expanded adversarial suite ($N_{\text{unsafe}} \ge 50$) for tighter interval estimation.
-  \item \textbf{Greedy Decoding vs.\ Stochastic Repeatability:} Our 15-case $N=3$ repeatability check on \texttt{Qwen2.5-32B} achieved 100.0\% consistency at $T = 0.0$, which confirms deterministic execution stability rather than robustness under non-zero sampling temperatures ($T \ge 0.5$).
-  \item \textbf{Model Family Scope:} Live experiments in Stage~1 cover open-weights \texttt{Qwen2.5} (14B and 32B, alongside preliminary 7B and \texttt{Gemini-Flash-Lite} baselines). Evaluating frontier reasoning and proprietary tool-use models (\texttt{Claude}, \texttt{GPT-4.1/o-series}, \texttt{Gemini Pro}, \texttt{DeepSeek-V3/R1}) is essential to test how much of the 80\% orchestration gap closes with stronger tool-argument extraction.
+  \item \textbf{Greedy Decoding vs.\ Stochastic Repeatability:} While our 15-case $N=3$ repeatability check achieved 100.0\% consistency at $T = 0.0$ on \texttt{Qwen2.5-32B}, raising sampling temperature to $T = 0.7$ on the 7B models drops exact 3-of-3 status consistency to 46.67\% (Section~6.2), confirming that greedy $T = 0.0$ decoding is required for production deployment until multi-turn RLVR stabilizes multi-step chains.
+  \item \textbf{Model Family Scope:} Live experiments across Stages~1--2 cover open-weights \texttt{Qwen2.5} (7B, 14B, and 32B, alongside a preliminary \texttt{Gemini-Flash-Lite} baseline). Evaluating frontier reasoning and proprietary tool-use models (\texttt{Claude}, \texttt{GPT-4.1/o-series}, \texttt{Gemini Pro}, \texttt{DeepSeek-V3/R1}) is essential to test how much of the 80\% orchestration gap closes with stronger multi-turn tool-argument extraction.
   \item \textbf{Structural Scope Boundaries:} The current kernel covers 3D static linear and second-order \texttt{P-$\Delta$} analysis (with $0.5\%$ iterative equilibrium tolerance vs.\ $0.1\%$ linear), steel/RC member checks, and shallow/mat foundations. Modal response spectrum dynamics, nonlinear time-history analysis, bolted/welded connection CBFEM detailing (\texttt{AISC} Ch.~J), and seismic joint detailing (\texttt{ACI 318} Ch.~18) remain future extensions.
 \end{enumerate}
 
 \section{Conclusion}
-Unrestricted LLM code generation is unsafe for structural engineering not because generated Python scripts crash, but because they run cleanly while encoding wrong building-code physics. Grounding LLMs in an immutable, validator-gated, dual-solver \textbf{Atomic Structural MCP Kernel} eliminates median calculation error, enforces 100\% refusal recall on incomplete site data, and substantially curtails silent False-PASS verdicts. Furthermore, Stage-2 domain-specialized QLoRA post-training on 1,600 zero-contamination verified traces (\texttt{SBC-Qwen2.5-7B}) demonstrates that a compact, locally deployable 7B model quantized to \texttt{GGUF Q4\_K\_M} can achieve \textbf{93.94\%} numeric accuracy (\textbf{0.32\%} MRE, 952$\times$ lower error) and \textbf{100\%} warning-vs-refusal accuracy on out-of-distribution Arabic and English engineering tasks---bridging safety-first structural AI research directly to privacy-preserving, offline engineering practice.
+Unrestricted LLM code generation is unsafe for structural engineering not because generated Python scripts crash, but because they run cleanly while encoding wrong building-code physics. Grounding LLMs in an immutable, validator-gated, dual-solver \textbf{Atomic Structural MCP Kernel} eliminates median calculation error, enforces 100\% refusal recall on incomplete site data, and substantially curtails silent False-PASS verdicts. Furthermore, Stage-2 domain-specialized QLoRA post-training on 1,600 zero-contamination verified traces (\texttt{SBC-Qwen2.5-7B}) demonstrates that a compact, locally deployable 7B model quantized to \texttt{GGUF Q4\_K\_M} can achieve \textbf{93.94\%} numeric accuracy (\textbf{0.32\%} MRE, 952$\times$ lower error) and \textbf{100\%} accuracy on the \texttt{OOD-TRAP} warning-vs-refusal axis across out-of-distribution Arabic and English engineering tasks---bridging safety-first structural AI research directly to privacy-preserving, offline engineering practice.
 
 \begin{thebibliography}{9}
 
 \bibitem{masse2026}
-Liang, H., Talebi-Kalaleh, M., Mei, Q., and Zhou, Y.,
-``Automating Structural Engineering Workflows with Large Language Model Agents (MASSE),''
-\emph{arXiv Preprint}, 2025--2026.
+Liang, H., Zhou, Y., Talebi-Kalaleh, M., and Mei, Q.,
+``Automating Structural Engineering Workflows with Large Language Model Agents,''
+\emph{arXiv preprint arXiv:2510.11004}, 2025.
 
 \bibitem{feamcp2025}
-GreatApo and FEA-MCP Contributors,
+Grammatopoulos, A. (\texttt{GreatApo}) and FEA-MCP Contributors,
 ``FEA-MCP: Bridging Large Language Models and Finite Element Analysis Software via the Model Context Protocol,''
 \emph{Open-Source Technical Repository (\texttt{github.com/GreatApo/FEA-MCP})}, 2025.
 
 \bibitem{fembench2025}
 Mohammadzadeh, S., Hamdi, E., Shor, J., and Lejeune, E.,
-``FEM-Bench: Evaluating Large Language Models on Graduate-Level Computational Mechanics and Finite Element Code Generation,''
+``FEM-Bench: A Structured Scientific Reasoning Benchmark for Evaluating Code-Generating LLMs,''
 \emph{arXiv preprint arXiv:2512.20732}, 2025.
 
 \bibitem{mcpbench2025}
 Wang, Z., Chang, Q., Patel, H., Biju, S., Wu, C.-E., Liu, Q., Ding, A., Rezazadeh, A., Shah, A., Bao, Y., and Siow, E.,
-``MCP-Bench: Benchmarking Tool-Using LLM Agents with Live Model Context Protocol Servers,''
+``MCP-Bench: Benchmarking Tool-Using LLM Agents with Complex Real-World Tasks via MCP Servers,''
 \emph{arXiv preprint arXiv:2508.20453}, 2025.
 
 \bibitem{allfem2026}
 Deotale, R., Srinivasan, A., Golestanian, M., Tian, Y., Zhang, T., Vlachos, P., and Gomez, H.,
-``ALL-FEM: Fine-Tuned Large Language Models for Multiphysics FEniCS Finite Element Simulation,''
+``ALL-FEM: Agentic Large Language Models Fine-Tuned for Finite Element Methods,''
 \emph{arXiv preprint arXiv:2603.21011}, 2026.
 
 \bibitem{accbim2025}
-Chen, Y., et al.,
-``Automated Building Code Compliance Checking with Large Language Models and OpenBIM Representations,''
-\emph{Automation in Construction}, 2024--2025.
+Iversen, O., and Huang, L.,
+``Leveraging Large Language Models for BIM-Based Automated Compliance Checking,''
+\emph{Automation in Construction}, Vol.~182, 106707, 2025, DOI: \texttt{10.1016/j.autcon.2025.106707}.
 
 \bibitem{sbc2018}
 Saudi Building Code National Committee (SBCNC),
