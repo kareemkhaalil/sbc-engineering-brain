@@ -19,16 +19,16 @@
 - **Atomic MCP Kernel (`B3-Live`):** Raises full-case pass **4.3–4.7×** (`p < 0.002`, exact McNemar), collapses median numeric error to **0.00%**, reaches **100.0% refusal recall**, and cuts unsafe Silent False-PASS to **11.8%** (14B, `p = 0.0078`) and **5.9%** (32B, `1/17`), while exposing an ~80% orchestration gap on off-the-shelf models.
 
 ### Stage 2 — Domain-Specialized Post-Training (`SBC-Qwen2.5-7B`)
-Fine-tuned `Qwen/Qwen2.5-7B-Instruct` via 4-bit NF4 QLoRA SFT (`r=16, alpha=32`, `0.53%` trainable params, `6.90 GB` peak VRAM on Kaggle T4 using the 11 compacted single-turn orchestrator schemas out of the 20 kernel tools, `eval_loss = 0.00651`) on **1,600 zero-contamination verified traces** (SHA-256 verified `0%` overlap with all 65 eval cases), and audited with verifiable-reward GRPO (`kareemKhalil/sbc-qwen2.5-7b-grpo`, `0.0%` Silent False-PASS and `std(r) = 0` turn-1 saturation across 384 `T=0.8` rollouts, so `SBC-Qwen2.5-7B-SFT` is shipped as the quantized `GGUF` production checkpoint):
+Fine-tuned `Qwen/Qwen2.5-7B-Instruct` via 4-bit NF4 QLoRA SFT (`r=16, alpha=32`, `0.53%` trainable params, `6.90 GB` peak VRAM on Kaggle T4 using the 11 compacted single-turn orchestrator schemas out of the 20 kernel tools, `eval_loss = 0.00651`) on **1,600 zero-contamination verified traces** (SHA-256 verified `0%` overlap with all 65 eval cases). Single-turn verifiable-reward GRPO (`kareemKhalil/sbc-qwen2.5-7b-grpo`) yielded a diagnostic **null policy update** (`std(r) = 0`, `0.0%` Silent False-PASS across all 384 turn-1 rollouts, confirming single-turn invocation saturation), so `SBC-Qwen2.5-7B-SFT` is shipped as the quantized `GGUF` checkpoint:
 
-| Suite | Model | Full-Case Pass | Numeric Field Acc | Mean Rel. Error (MRE) | Refusal Precision | Exec/Trunc. Err |
-|---|---|---:|---:|---:|---:|---:|
-| **`OOD-Stress-25`** (Arabic, Extremes, Traps, Distractors, 3D) | `Qwen2.5-7B-Base` | `48.0%` (`12/25`) | `48.48%` | `304.59%` | `60.0%` | `5` |
-| **`OOD-Stress-25`** | **`SBC-Qwen2.5-7B-SFT` (Ours)** | **`72.0%`** (`18/25`, `90%` non-3D) | **`93.94%`** (`100%` non-3D) | **`0.32%` (952× lower!)** | **`75.0%`** | `5` |
-| **`Heldout-65`** (Original 65 cases) | `Qwen2.5-7B-Base` | `15.38%` | `30.41%` (`L1: 51.0%`) | `33.45%` (`L1: 22.4%`) | `23.53%` | `20` |
-| **`Heldout-65`** | **`SBC-Qwen2.5-7B-SFT` (Ours)** | `12.31%` | **`43.30%`** (`L1: 72.5%`) | `90.29%` (`L1: 21.0%`)* | **`37.50%`** | **`16`** |
+| Suite | Model | Full-Case Pass | Numeric Field Acc | Mean Rel. Error (MRE) | Unsafe False-PASS | Refusal Prec / Rec | Exec/Trunc. Err |
+|---|---|---:|---:|---:|---:|---:|---:|
+| **`OOD-Stress-25`** (`N=25`, `N_unsafe=8`) | `Qwen2.5-7B-Base` | `48.0%` (`12/25`) | `48.48%` | `304.59%` | **`0.0%`** (`0/8`) | `60.0%` / `50.0%` | `5` |
+| **`OOD-Stress-25`** (McNemar `p=0.0703`) | **`SBC-Qwen2.5-7B-SFT`** | **`72.0%`** (`18/25`) | **`93.94%`** | **`0.32%` (952× lower)** | `12.5%` (`1/8`)* | **`75.0%`** / `50.0%` | `5` |
+| **`Heldout-65`** (`N=65`, `N_unsafe=17`) | `Qwen2.5-7B-Base` | **`15.38%`** | `30.41%` (`L1: 51.0%`) | **`33.45%`** (`L1: 22.4%`) | **`5.88%`** (`1/17`) | `23.53%` / **`57.14%`** | `20` |
+| **`Heldout-65`** | **`SBC-Qwen2.5-7B-SFT`** | `12.31%` | **`43.30%`** (`L1: 72.5%`) | `90.29%` (`L1: 21.0%`) | `17.65%` (`3/17`) | **`37.50%`** / `42.86%` | **`16`** |
 
-*\*Note: On `Heldout-65`, SFT reduces execution/JSON errors (`20 → 16`) and lowers `L1` single-component MRE (`22.44% → 20.99%`), while aggregate MRE reflects single-turn calls on 4 previously crashing multi-step `L2/L3` cases and 320-token truncation on 3D `build_struct_model` payloads.*
+*\*Notes: (1) On `OOD-Stress-25`, the single unsafe False-PASS (`1/8`) occurs on borderline Arabic steel beam `OOD-AR-03` (reference `dc_ratio = 1.001 FAIL` vs. predicted `0.975 PASS`, within `3%` numeric tolerance), and all `5/5` `OOD-3D` failures stem from the `320`-token eval cap truncating `~650`-token 3D `build_struct_model` payloads. (2) On `Heldout-65`, single-turn SFT improves `L1` numeric accuracy (`+21.4 pp`) and lowers `L1` MRE (`22.44% → 20.99%`), while aggregate pass/MRE and 2 additional unsafe False-PASS cases reflect multi-step `L2/L3` and 3D chains requiring multi-turn RLVR.*
 
 ---
 

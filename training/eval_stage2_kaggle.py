@@ -68,7 +68,7 @@ def _make_local_chat_fn(model: Any, tokenizer: Any, compact_tools: list[dict[str
         in_len = in_ids.shape[1]
         gen_kwargs: dict[str, Any] = {
             "input_ids": in_ids,
-            "max_new_tokens": 320,
+            "max_new_tokens": int(os.environ.get("SBC_EVAL_MAX_NEW_TOKENS", "1024")),
             "pad_token_id": tokenizer.pad_token_id,
         }
         if temperature and temperature > 0.0:
