@@ -20,6 +20,7 @@ os.environ.setdefault("HF_HOME", "/tmp/hf_cache")
 
 def main() -> None:
     t0 = time.time()
+    subprocess.run([sys.executable, "-m", "pip", "uninstall", "-y", "-q", "torchao"], check=False)
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "peft>=0.13.0", "huggingface_hub>=0.25.0", "gguf", "sentencepiece"], check=True)
 
     import torch
@@ -51,7 +52,7 @@ def main() -> None:
     tokenizer = AutoTokenizer.from_pretrained(base_id, trust_remote_code=True, token=hf_token)
     base_model = AutoModelForCausalLM.from_pretrained(
         base_id,
-        torch_dtype=torch.float16,
+        dtype=torch.float16,
         device_map="cpu",
         low_cpu_mem_usage=True,
         trust_remote_code=True,
