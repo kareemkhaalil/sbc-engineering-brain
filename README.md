@@ -82,3 +82,7 @@ python -m app.cli_copilot --model sbc-qwen2.5-7b
 ```
 
 See [REPRODUCIBILITY.md](REPRODUCIBILITY.md) for full reproduction commands and hardware notes.
+
+## License
+
+Released under the Apache License 2.0. See [LICENSE](LICENSE).
