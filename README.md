@@ -85,4 +85,4 @@ See [REPRODUCIBILITY.md](REPRODUCIBILITY.md) for full reproduction commands and 
 
 ## License
 
-Released under the Apache License 2.0. See [LICENSE](LICENSE).
+Licensed under either of the Apache License, Version 2.0 (LICENSE-APACHE) or the MIT license (LICENSE-MIT), at your option.
