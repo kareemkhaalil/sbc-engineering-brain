@@ -766,9 +766,10 @@ def build_prompt_for_case(case: EvalCase, tier: str) -> str:
             f"Inputs (JSON): {json.dumps(case.input_data, ensure_ascii=False)}\n"
             f"{contract}"
         )
+    ref_block = f"Reference Clauses:\n{ctx}\n" if ctx else ""
     return (
         "You are a structural engineer (SBC 301/304/306, AISC 360-16, ACI 318).\n"
-        f"{('Reference Clauses:\n' + ctx + '\n') if ctx else ''}"
+        f"{ref_block}"
         f"Case {case.case_id}: {case.description}\n"
         f"Inputs (JSON): {json.dumps(case.input_data, ensure_ascii=False)}\n"
         f"{contract}\n"
