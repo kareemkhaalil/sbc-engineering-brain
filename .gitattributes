@@ -1,0 +1,12 @@
+04_Projects/** linguist-vendored
+benchmark/results/** linguist-vendored
+benchmark/results_smoke/** linguist-vendored
+benchmark/cases/** linguist-vendored
+benchmark/reference/** linguist-vendored
+*.html linguist-generated=true
+*.json linguist-generated=true
+*.jsonl linguist-generated=true
+*.dxf linguist-vendored
+*.s2k linguist-vendored
+*.f2k linguist-vendored
+*.ifc linguist-vendored

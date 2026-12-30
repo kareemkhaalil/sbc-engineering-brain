@@ -44,3 +44,6 @@ dist/
 training/data/*.jsonl
 training/sft_out/
 training/grpo_out/
+
+# Internal AI handoff / scratch notes
+*_HANDOFF.md
