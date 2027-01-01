@@ -133,7 +133,7 @@ Table~\ref{tab:b2_taxonomy} reconciles all 65 \texttt{B2} outcomes at both model
 
 \begin{table}[t]
 \centering
-\caption{Complete 65-case outcome reconciliation of unrestricted Python/\texttt{PyniteFEA} code generation (\texttt{B2}). \emph{Status / Timeout} accounts for non-numeric status mismatches (2 on 14B; 2 on 32B) plus 4 outer inference timeouts on 32B so each row sums to $N=65$.}
+\caption{Complete 65-case mutually exclusive outcome reconciliation of unrestricted Python/\texttt{PyniteFEA} code generation (\texttt{B2}). \emph{Silent False-PASS} here counts cases whose primary taxonomy label is silent false approval (8 on 14B; 2 on 32B), whereas Table~\ref{tab:main_results} counts all unsafe \texttt{PASS} verdicts across the 17 unsafe cases (10/17 = 58.82\% on 14B, including 2 refusal-trap cases bucketed under \emph{Missed Refusal} here). \emph{Status / Timeout} accounts for non-numeric status mismatches (2 on 14B; 2 on 32B) plus 4 outer inference timeouts on 32B so each row sums to $N=65$.}
 \label{tab:b2_taxonomy}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lccccccc}
