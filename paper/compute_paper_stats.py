@@ -207,7 +207,7 @@ def main() -> None:
     # Figure 2: Copy/Regenerate Real 65-Case Ablation Plot cleanly
     abl_json = json.loads((ROOT / "benchmark/results/real_ablation/eval_results.json").read_text(encoding="utf-8"))["ablation"]
     cfgs = list(abl_json.keys())
-    short_cfgs = ["Full Kernel\n(B3 Ceiling)", "w/o Topology &\nMechanism Gates", "w/o No-Silent-\nAssumptions", "w/o DesignGroup\nSeparation", "Single Solver\n(No Parity Gate)"]
+    short_cfgs = ["Full Kernel\n(B3-Oracle)", "w/o Topology &\nMechanism Gates", "w/o No-Silent-\nAssumptions", "w/o DesignGroup\nSeparation", "Single Solver\n(No Parity Gate)"]
     p_3d = [abl_json[k]["by_suite"]["3D Adv + Topo (15)"]["full_case_pass_pct"] for k in cfgs]
     fp_comb = [abl_json[k]["false_pass_unsafe_pct"] for k in cfgs]
     fig, ax = plt.subplots(figsize=(8.6, 4.4), dpi=300)
